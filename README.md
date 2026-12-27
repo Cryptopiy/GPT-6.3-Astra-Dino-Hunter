@@ -1,8 +1,8 @@
 # Dino Hunter · 24h & 48h
 
-**24h готова к запуску.** [Скачать Play-24h.exe](https://github.com/Cryptopiy/GPT-6.3-Astra-Dino-Hunter/releases/download/v1.0.0/Play-24h.exe). Сборка 48h и данные для редактора ещё загружаются. Дождитесь сообщения о готовности перед их запуском.
+**Обе игры готовы к запуску.** Загружайте Play-24h.exe или Play-48h.exe. Данные для редактора ещё загружаются. Используйте Get-Projects.exe после завершения передачи.
 
-**24h is ready to play.** [Download Play-24h.exe](https://github.com/Cryptopiy/GPT-6.3-Astra-Dino-Hunter/releases/download/v1.0.0/Play-24h.exe). The 48h build and editor data are still uploading. Please wait for their availability before launching them.
+**Both games are ready to play.** Download Play-24h.exe or Play-48h.exe. Editor data is still uploading. Use Get-Projects.exe after the transfer completes.
 
 [Русский](#ru) · [English](#en) · [YouTube · Cryptopiy](https://www.youtube.com/@cryptopiy_) · [Releases](https://github.com/Cryptopiy/GPT-6.3-Astra-Dino-Hunter/releases)
 
