@@ -1,0 +1,22 @@
+{
+	"FileVersion": 3,
+	"EngineAssociation": "5.8",
+	"Category": "Games",
+	"Description": "Dino Hunter: a realistic first-person dinosaur hunting game",
+	"Modules": [
+		{ "Name": "DinoCore", "Type": "Runtime", "LoadingPhase": "PostConfigInit", "AdditionalDependencies": [ "Engine" ] },
+		{ "Name": "DinoGpu", "Type": "Runtime", "LoadingPhase": "PostConfigInit", "AdditionalDependencies": [ "Engine", "DinoCore" ] },
+		{ "Name": "DinoWorld", "Type": "Runtime", "LoadingPhase": "Default" },
+		{ "Name": "DinoCreature", "Type": "Runtime", "LoadingPhase": "Default" },
+		{ "Name": "DinoWeapon", "Type": "Runtime", "LoadingPhase": "Default" },
+		{ "Name": "DinoAudio", "Type": "Runtime", "LoadingPhase": "Default" },
+		{ "Name": "DinoHunter", "Type": "Runtime", "LoadingPhase": "Default" },
+		{ "Name": "DinoHunterEd", "Type": "Editor", "LoadingPhase": "Default" }
+	],
+	"Plugins": [
+		{ "Name": "PythonScriptPlugin", "Enabled": true, "TargetAllowList": [ "Editor" ] },
+		{ "Name": "EditorScriptingUtilities", "Enabled": true, "TargetAllowList": [ "Editor" ] },
+		{ "Name": "DynamicWind", "Enabled": true },
+		{ "Name": "ModelingToolsEditorMode", "Enabled": false }
+	]
+}

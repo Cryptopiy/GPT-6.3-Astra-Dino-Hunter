@@ -1,0 +1,36 @@
+{ "assets": [
+ {"type":"material","path":"/Game/Foliage/Trees/M_Needles","model":"MSM_TwoSidedFoliage","props":{"TwoSided":true,"MaterialDecalResponse":"MDR_None"},
+  "usage":["Nanite","Voxels","SkeletalMesh","InstancedSkinnedMesh","InstancedStaticMeshes"],
+  "nodes":{
+   "uv0":{"class":"TextureCoordinate"}, "uv1":{"class":"TextureCoordinate","props":{"CoordinateIndex":1}}, "uv2":{"class":"TextureCoordinate","props":{"CoordinateIndex":2}},
+   "wp":{"class":"WorldPosition"}, "loc":{"class":"TransformPosition","props":{"TransformSourceType":"TRANSFORMPOSSOURCE_World","TransformType":"TRANSFORMPOSSOURCE_Instance"},"in":{"":"wp"}},
+   "rnd":{"class":"PerInstanceRandom"}, "ground":{"mpc":"EnvGround"}, "leaf":{"mpc":"EnvLeaf"},
+   "old":{"vector":"OldColor","default":[0.034,0.062,0.019]}, "fresh":{"vector":"FreshColor","default":[0.20,0.30,0.040]}, "dry":{"vector":"DryColor","default":[0.21,0.095,0.028]}, "wood":{"vector":"WoodColor","default":[0.155,0.098,0.055]},
+   "trans":{"scalar":"Transmission","default":0.9},
+   "f":{"custom":"return DT_Needles(Parameters, Uv0, Uv1, Uv2, World, Local, Tree, Ground, Leaf, OldCol, FreshCol, DryCol, WoodCol, Transmission, OutSub, OutRough, OutAO, OutSpec);","include":["/DinoHunter/DinoTree.ush"],"out":"float3",
+    "in":{"Uv0":"uv0","Uv1":"uv1","Uv2":"uv2","World":"wp","Local":"loc","Tree":"rnd","Ground":"ground","Leaf":"leaf","OldCol":"old","FreshCol":"fresh","DryCol":"dry","WoodCol":"wood","Transmission":"trans"},
+    "outs":{"OutSub":"float3","OutRough":"float1","OutAO":"float1","OutSpec":"float1"}}},
+  "pins":{"BaseColor":"f","SubsurfaceColor":"f.OutSub","Roughness":"f.OutRough","AmbientOcclusion":"f.OutAO","Specular":"f.OutSpec"}},
+
+ {"type":"material","path":"/Game/Foliage/Trees/M_Bark","model":"MSM_DefaultLit",
+  "usage":["Nanite","Voxels","SkeletalMesh","InstancedSkinnedMesh","InstancedStaticMeshes"],
+  "nodes":{
+   "uv0":{"class":"TextureCoordinate"}, "uv1":{"class":"TextureCoordinate","props":{"CoordinateIndex":1}}, "uv2":{"class":"TextureCoordinate","props":{"CoordinateIndex":2}},
+   "wp":{"class":"WorldPosition"}, "rnd":{"class":"PerInstanceRandom"}, "ground":{"mpc":"EnvGround"},
+   "c":{"texture":"BarkColor","default":"/Game/Foliage/Trees/T_bark_fir_C"}, "n":{"texture":"BarkNormal","default":"/Game/Foliage/Trees/T_bark_fir_N"}, "m":{"texture":"BarkMasks","default":"/Game/Foliage/Trees/T_bark_fir_M"},
+   "mc":{"texture":"MossColor","default":"/Game/Foliage/Trees/T_moss_C"}, "mn":{"texture":"MossNormal","default":"/Game/Foliage/Trees/T_moss_N"}, "mm":{"texture":"MossMasks","default":"/Game/Foliage/Trees/T_moss_M"},
+   "tint":{"vector":"Tint","default":[1,1,1]}, "moss":{"scalar":"MossAmount","default":0.55}, "lichen":{"scalar":"LichenAmount","default":0.5}, "ns":{"scalar":"NormalScale","default":1.0},
+   "f":{"custom":"return DT_Bark(Parameters, Uv0, Uv1, Uv2, World, Tree, Ground, ColT, NrmT, MskT, MossC, MossN, MossM, Tint, MossAmount, LichenAmount, NormalScale, OutNormal, OutRough, OutAO);","include":["/DinoHunter/DinoTree.ush"],"out":"float3",
+    "in":{"Uv0":"uv0","Uv1":"uv1","Uv2":"uv2","World":"wp","Tree":"rnd","Ground":"ground","ColT":"c","NrmT":"n","MskT":"m","MossC":"mc","MossN":"mn","MossM":"mm","Tint":"tint","MossAmount":"moss","LichenAmount":"lichen","NormalScale":"ns"},
+    "outs":{"OutNormal":"float3","OutRough":"float1","OutAO":"float1"}}},
+  "pins":{"BaseColor":"f","Normal":"f.OutNormal","Roughness":"f.OutRough","AmbientOcclusion":"f.OutAO"}},
+
+ {"type":"material","path":"/Game/Foliage/Trees/M_TreeSnow","model":"MSM_DefaultLit","props":{"TwoSided":true,"MaterialDecalResponse":"MDR_None"},
+  "usage":["Nanite","Voxels","SkeletalMesh","InstancedSkinnedMesh","InstancedStaticMeshes"],
+  "nodes":{"uv0":{"class":"TextureCoordinate"}, "wp":{"class":"WorldPosition"},
+   "f":{"custom":"return DT_Snow(Parameters, World, OutNormal, OutRough, OutSub);","include":["/DinoHunter/DinoTree.ush"],"out":"float3","in":{"World":"wp","Uv0":"uv0"},"outs":{"OutNormal":"float3","OutRough":"float1","OutSub":"float3"}}},
+  "pins":{"BaseColor":"f","Normal":"f.OutNormal","Roughness":"f.OutRough"}},
+
+ {"type":"instance","path":"/Game/Foliage/Trees/MI_Needles_Fir","parent":"/Game/Foliage/Trees/M_Needles","scalars":{"Transmission":0.75},"vectors":{"OldColor":[0.0205,0.0430,0.0205],"FreshColor":[0.095,0.165,0.042]}},
+ {"type":"instance","path":"/Game/Foliage/Trees/MI_Bark_Fir","parent":"/Game/Foliage/Trees/M_Bark","scalars":{"MossAmount":0.68}}
+] }

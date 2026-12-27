@@ -1,0 +1,12 @@
+[
+  {
+    "out": "References/dinos/trex/trex_skin.png",
+    "refs": [
+      "References/dinos/trex/side.png",
+      "References/dinos/trex/head_side.png",
+      "References/dinos/trex/eye.png",
+      "References/dinos/trex/top.png"
+    ],
+    "prompt": "An extreme macro natural history photograph of the distinctive scaly hide of this EXACT adult Tyrannosaurus rex. Study the pattern of the reference. Fill the image with a section 42 centimetres wide of the middle of the flank, below the spine, including one diagonal boundary of a muted near-black transverse band on a straw ochre background including its mottled pigment transitions. A living animal with tiny contiguous irregular non-overlapping 3-6 mm polygonal scales, a few larger bumps, shallow folds in the skin. Larger rosettes at the edge of two colour areas. Beautiful resolved keratin micro surface, realistic variation of growth, a slightly matte satin wax sheen at grazing angles. Square composition. No eye, prominent features, text, water, fur, feathers, blood, or background. Soft neutral daylight, even diffuse lighting, white balance correct, little reflected glare. The photograph will serve as the material and texture reference for the articulated animal."
+  }
+]

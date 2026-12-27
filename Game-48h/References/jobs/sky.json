@@ -1,0 +1,16 @@
+[
+ {
+  "out": "References/sky/moon.png",
+  "refs": [],
+  "prompt": "A square telescope photograph of the full moon, the disc exactly centred and filling 96 percent of the frame, perfectly round, pure black background, natural neutral grey colour with the true pattern of dark maria, bright highlands, Tycho rays and small craters as seen from the northern hemisphere, sharp to the limb, moderate contrast, no glow, no stars, no clouds, no text, no border.",
+  "after": []
+ },
+ {
+  "out": "References/sky/night_stars.png",
+  "refs": [
+   "Style/01.png"
+  ],
+  "prompt": "A single wide edge-to-edge 16:9 horizontal image, 2048 x 1152, for visual development of an original, exceptionally photorealistic first-person dinosaur hunting simulation. Use the realism of a wildlife documentary and the clarity of a high-end real-time game capture. Natural photographic exposure, fine material response, rich but restrained local color, deep soft shadows with detail, atmospheric depth, crisp legible silhouettes. Avoid overprocessing, painterly marks, fantasy, movie-poster staging, fake bloom, teal-orange grading or stylized concept art. No lettering, numbers, watermark, UI, logos, borders or collage. One fictional temperate mountain reserve. A glacial lake beneath a distinctive split crown of two jagged grey mountains with pale snow streaks, the left peak slightly higher, distant densely forested ridges, tall Douglas firs, cedars, small groups of white-barked aspen, silvery fallen snags, glacial boulders, lush sword ferns, moss, willow and varied wild grasses. No buildings or man-made landmarks. No people, no hands, no weapon, no dinosaurs or other animals. Clear moonless-looking summer night at the shore of the glacial lake, eye height 1.65 m, wide 24 mm view toward the twin peaks. About half of the frame is sky: thousands of fine sharp stars of very different brightness, a faint restrained natural Milky Way band rising diagonally behind the peaks, not oversaturated, deep blue-grey night sky that is slightly lighter at the horizon, thin silver mist lies on the lake, silhouettes of firs, a soft low moonlight from the left on the snow of the peaks. Long exposure realism but restrained, no light pollution, no aurora, no meteor.",
+  "after": []
+ }
+]

@@ -1,0 +1,740 @@
+{
+ "assets": [
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/ankylosaurus/T_Ankylosaurus_Head_D.png",
+   "path": "/Game/Dinos/Ankylosaurus/T_Ankylosaurus_Head_D",
+   "kind": "hero"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/ankylosaurus/T_Ankylosaurus_Head_N.png",
+   "path": "/Game/Dinos/Ankylosaurus/T_Ankylosaurus_Head_N",
+   "kind": "normal"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/ankylosaurus/T_Ankylosaurus_Head_M.png",
+   "path": "/Game/Dinos/Ankylosaurus/T_Ankylosaurus_Head_M",
+   "kind": "masksbc7"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/ankylosaurus/T_Ankylosaurus_Head_R.png",
+   "path": "/Game/Dinos/Ankylosaurus/T_Ankylosaurus_Head_R",
+   "kind": "masksbc7"
+  },
+  {
+   "type": "instance",
+   "path": "/Game/Dinos/Ankylosaurus/MI_Ankylosaurus_Head",
+   "parent": "/Game/Dinos/Common/M_DinoSkin",
+   "textures": {
+    "Detail": "/Game/Dinos/Common/T_HideDetail_N",
+    "Color": "/Game/Dinos/Ankylosaurus/T_Ankylosaurus_Head_D",
+    "Normal": "/Game/Dinos/Ankylosaurus/T_Ankylosaurus_Head_N",
+    "Mask": "/Game/Dinos/Ankylosaurus/T_Ankylosaurus_Head_M",
+    "Region": "/Game/Dinos/Ankylosaurus/T_Ankylosaurus_Head_R"
+   },
+   "vectors": {
+    "Var1": [
+     0.88,
+     0.74,
+     0.55,
+     0.93
+    ],
+    "Var2": [
+     1.1,
+     0.92,
+     0.72,
+     1.06
+    ],
+    "Var3": [
+     0.72,
+     0.76,
+     0.7,
+     0.88
+    ],
+    "Base": [
+     0.82,
+     0.79,
+     0.74,
+     0.0
+    ],
+    "Look": [
+     34,
+     0.42,
+     1.0,
+     0.19
+    ]
+   }
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/ankylosaurus/T_Ankylosaurus_Body_D.png",
+   "path": "/Game/Dinos/Ankylosaurus/T_Ankylosaurus_Body_D",
+   "kind": "hero"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/ankylosaurus/T_Ankylosaurus_Body_N.png",
+   "path": "/Game/Dinos/Ankylosaurus/T_Ankylosaurus_Body_N",
+   "kind": "normal"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/ankylosaurus/T_Ankylosaurus_Body_M.png",
+   "path": "/Game/Dinos/Ankylosaurus/T_Ankylosaurus_Body_M",
+   "kind": "masksbc7"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/ankylosaurus/T_Ankylosaurus_Body_R.png",
+   "path": "/Game/Dinos/Ankylosaurus/T_Ankylosaurus_Body_R",
+   "kind": "masksbc7"
+  },
+  {
+   "type": "instance",
+   "path": "/Game/Dinos/Ankylosaurus/MI_Ankylosaurus_Body",
+   "parent": "/Game/Dinos/Common/M_DinoSkin",
+   "textures": {
+    "Detail": "/Game/Dinos/Common/T_HideDetail_N",
+    "Color": "/Game/Dinos/Ankylosaurus/T_Ankylosaurus_Body_D",
+    "Normal": "/Game/Dinos/Ankylosaurus/T_Ankylosaurus_Body_N",
+    "Mask": "/Game/Dinos/Ankylosaurus/T_Ankylosaurus_Body_M",
+    "Region": "/Game/Dinos/Ankylosaurus/T_Ankylosaurus_Body_R"
+   },
+   "vectors": {
+    "Var1": [
+     0.88,
+     0.74,
+     0.55,
+     0.93
+    ],
+    "Var2": [
+     1.1,
+     0.92,
+     0.72,
+     1.06
+    ],
+    "Var3": [
+     0.72,
+     0.76,
+     0.7,
+     0.88
+    ],
+    "Base": [
+     0.82,
+     0.79,
+     0.74,
+     0.0
+    ],
+    "Look": [
+     64,
+     0.42,
+     1.0,
+     0.19
+    ]
+   }
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/ankylosaurus/T_Ankylosaurus_Mouth_D.png",
+   "path": "/Game/Dinos/Ankylosaurus/T_Ankylosaurus_Mouth_D",
+   "kind": "hero"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/ankylosaurus/T_Ankylosaurus_Mouth_N.png",
+   "path": "/Game/Dinos/Ankylosaurus/T_Ankylosaurus_Mouth_N",
+   "kind": "normal"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/ankylosaurus/T_Ankylosaurus_Mouth_M.png",
+   "path": "/Game/Dinos/Ankylosaurus/T_Ankylosaurus_Mouth_M",
+   "kind": "masksbc7"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/ankylosaurus/T_Ankylosaurus_Mouth_R.png",
+   "path": "/Game/Dinos/Ankylosaurus/T_Ankylosaurus_Mouth_R",
+   "kind": "masksbc7"
+  },
+  {
+   "type": "instance",
+   "path": "/Game/Dinos/Ankylosaurus/MI_Ankylosaurus_Mouth",
+   "parent": "/Game/Dinos/Common/M_DinoSkin",
+   "textures": {
+    "Detail": "/Game/Dinos/Common/T_HideDetail_N",
+    "Color": "/Game/Dinos/Ankylosaurus/T_Ankylosaurus_Mouth_D",
+    "Normal": "/Game/Dinos/Ankylosaurus/T_Ankylosaurus_Mouth_N",
+    "Mask": "/Game/Dinos/Ankylosaurus/T_Ankylosaurus_Mouth_M",
+    "Region": "/Game/Dinos/Ankylosaurus/T_Ankylosaurus_Mouth_R"
+   },
+   "vectors": {
+    "Var1": [
+     0.88,
+     0.74,
+     0.55,
+     0.93
+    ],
+    "Var2": [
+     1.1,
+     0.92,
+     0.72,
+     1.06
+    ],
+    "Var3": [
+     0.72,
+     0.76,
+     0.7,
+     0.88
+    ],
+    "Base": [
+     0.82,
+     0.79,
+     0.74,
+     0.0
+    ],
+    "Look": [
+     34,
+     0.42,
+     1.0,
+     0.6
+    ]
+   }
+  },
+  {
+   "type": "instance",
+   "path": "/Game/Dinos/Ankylosaurus/MI_Ankylosaurus_Eye",
+   "parent": "/Game/Dinos/Common/M_DinoEye",
+   "vectors": {
+    "Iris": [
+     0.232,
+     0.092,
+     0.02,
+     0.45
+    ],
+    "IrisInner": [
+     0.11,
+     0.036,
+     0.009,
+     1.0
+    ],
+    "Sclera": [
+     0.05,
+     0.032,
+     0.02,
+     1.0
+    ],
+    "Shape": [
+     0.335,
+     0.095,
+     1.02,
+     0.93
+    ]
+   }
+  },
+  {
+   "type": "skeletal",
+   "src": "Assets/build/dinos/ankylosaurus/SK_Ankylosaurus_LOD0.dmesh",
+   "lods": [
+    "Assets/build/dinos/ankylosaurus/SK_Ankylosaurus_LOD1.dmesh",
+    "Assets/build/dinos/ankylosaurus/SK_Ankylosaurus_LOD2.dmesh"
+   ],
+   "hit": "Assets/build/dinos/ankylosaurus/SK_Ankylosaurus_Hit.dmesh",
+   "mass": 6800.0,
+   "path": "/Game/Dinos/Ankylosaurus/SK_Ankylosaurus",
+   "nanite": {},
+   "materials": {
+    "head": "/Game/Dinos/Ankylosaurus/MI_Ankylosaurus_Head",
+    "body": "/Game/Dinos/Ankylosaurus/MI_Ankylosaurus_Body",
+    "mouth": "/Game/Dinos/Ankylosaurus/MI_Ankylosaurus_Mouth",
+    "eye": "/Game/Dinos/Ankylosaurus/MI_Ankylosaurus_Eye"
+   },
+   "physics": {
+    "foot_l": {
+     "share": 0.0022882
+    },
+    "foot_r": {
+     "share": 0.0023353
+    },
+    "forearm_l": {
+     "share": 0.0056176
+    },
+    "forearm_r": {
+     "share": 0.005625
+    },
+    "hand_l": {
+     "share": 0.0042941
+    },
+    "hand_r": {
+     "share": 0.0043382
+    },
+    "head": {
+     "share": 0.0327074,
+     "twist": 9.0,
+     "swing1": 14.0,
+     "swing2": 16.0
+    },
+    "humerus_l": {
+     "share": 0.0078338
+    },
+    "humerus_r": {
+     "share": 0.0078059
+    },
+    "jaw": {
+     "share": 0.0032191,
+     "bend_min": -2.0,
+     "bend_max": 14.0
+    },
+    "meta_l": {
+     "share": 0.0037618
+    },
+    "meta_r": {
+     "share": 0.0036074
+    },
+    "neck_01": {
+     "share": 0.0559074,
+     "twist": 7.0,
+     "swing1": 13.0,
+     "swing2": 11.0
+    },
+    "neck_02": {
+     "share": 0.0321544,
+     "twist": 7.0,
+     "swing1": 13.0,
+     "swing2": 11.0
+    },
+    "neck_03": {
+     "share": 0.0206221,
+     "twist": 7.0,
+     "swing1": 13.0,
+     "swing2": 11.0
+    },
+    "neck_04": {
+     "share": 0.0042279,
+     "twist": 7.0,
+     "swing1": 13.0,
+     "swing2": 11.0
+    },
+    "pelvis": {
+     "share": 0.1008029
+    },
+    "shin_l": {
+     "share": 0.0100912
+    },
+    "shin_r": {
+     "share": 0.0100868
+    },
+    "spine_01": {
+     "share": 0.2385882
+    },
+    "spine_03": {
+     "share": 0.2151353
+    },
+    "spine_05": {
+     "share": 0.1146441
+    },
+    "tail_01": {
+     "share": 0.0261029
+    },
+    "tail_02": {
+     "share": 0.0154838
+    },
+    "tail_03": {
+     "share": 0.0083
+    },
+    "tail_04": {
+     "share": 0.00625
+    },
+    "tail_05": {
+     "share": 0.0148382,
+     "twist": 5.0,
+     "swing1": 7.0,
+     "swing2": 7.0
+    },
+    "tail_06": {
+     "share": 0.0237191,
+     "twist": 2.0,
+     "swing1": 2.0,
+     "swing2": 2.0
+    },
+    "thigh_l": {
+     "share": 0.0097676
+    },
+    "thigh_r": {
+     "share": 0.0098441
+    }
+   }
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/ankylosaurus/T_Ankylosaurus_OldBull_Head_D.png",
+   "path": "/Game/Dinos/Ankylosaurus/T_Ankylosaurus_OldBull_Head_D",
+   "kind": "hero"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/ankylosaurus/T_Ankylosaurus_OldBull_Head_N.png",
+   "path": "/Game/Dinos/Ankylosaurus/T_Ankylosaurus_OldBull_Head_N",
+   "kind": "normal"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/ankylosaurus/T_Ankylosaurus_OldBull_Head_M.png",
+   "path": "/Game/Dinos/Ankylosaurus/T_Ankylosaurus_OldBull_Head_M",
+   "kind": "masksbc7"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/ankylosaurus/T_Ankylosaurus_OldBull_Head_R.png",
+   "path": "/Game/Dinos/Ankylosaurus/T_Ankylosaurus_OldBull_Head_R",
+   "kind": "masksbc7"
+  },
+  {
+   "type": "instance",
+   "path": "/Game/Dinos/Ankylosaurus/MI_Ankylosaurus_OldBull_Head",
+   "parent": "/Game/Dinos/Common/M_DinoSkin",
+   "textures": {
+    "Detail": "/Game/Dinos/Common/T_HideDetail_N",
+    "Color": "/Game/Dinos/Ankylosaurus/T_Ankylosaurus_OldBull_Head_D",
+    "Normal": "/Game/Dinos/Ankylosaurus/T_Ankylosaurus_OldBull_Head_N",
+    "Mask": "/Game/Dinos/Ankylosaurus/T_Ankylosaurus_OldBull_Head_M",
+    "Region": "/Game/Dinos/Ankylosaurus/T_Ankylosaurus_OldBull_Head_R"
+   },
+   "vectors": {
+    "Var1": [
+     0.88,
+     0.74,
+     0.55,
+     0.93
+    ],
+    "Var2": [
+     1.1,
+     0.92,
+     0.72,
+     1.06
+    ],
+    "Var3": [
+     0.72,
+     0.76,
+     0.7,
+     0.88
+    ],
+    "Base": [
+     0.9,
+     0.775,
+     0.61,
+     0.0
+    ],
+    "Look": [
+     34,
+     0.42,
+     1.0,
+     0.19
+    ]
+   }
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/ankylosaurus/T_Ankylosaurus_OldBull_Body_D.png",
+   "path": "/Game/Dinos/Ankylosaurus/T_Ankylosaurus_OldBull_Body_D",
+   "kind": "hero"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/ankylosaurus/T_Ankylosaurus_OldBull_Body_N.png",
+   "path": "/Game/Dinos/Ankylosaurus/T_Ankylosaurus_OldBull_Body_N",
+   "kind": "normal"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/ankylosaurus/T_Ankylosaurus_OldBull_Body_M.png",
+   "path": "/Game/Dinos/Ankylosaurus/T_Ankylosaurus_OldBull_Body_M",
+   "kind": "masksbc7"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/ankylosaurus/T_Ankylosaurus_OldBull_Body_R.png",
+   "path": "/Game/Dinos/Ankylosaurus/T_Ankylosaurus_OldBull_Body_R",
+   "kind": "masksbc7"
+  },
+  {
+   "type": "instance",
+   "path": "/Game/Dinos/Ankylosaurus/MI_Ankylosaurus_OldBull_Body",
+   "parent": "/Game/Dinos/Common/M_DinoSkin",
+   "textures": {
+    "Detail": "/Game/Dinos/Common/T_HideDetail_N",
+    "Color": "/Game/Dinos/Ankylosaurus/T_Ankylosaurus_OldBull_Body_D",
+    "Normal": "/Game/Dinos/Ankylosaurus/T_Ankylosaurus_OldBull_Body_N",
+    "Mask": "/Game/Dinos/Ankylosaurus/T_Ankylosaurus_OldBull_Body_M",
+    "Region": "/Game/Dinos/Ankylosaurus/T_Ankylosaurus_OldBull_Body_R"
+   },
+   "vectors": {
+    "Var1": [
+     0.88,
+     0.74,
+     0.55,
+     0.93
+    ],
+    "Var2": [
+     1.1,
+     0.92,
+     0.72,
+     1.06
+    ],
+    "Var3": [
+     0.72,
+     0.76,
+     0.7,
+     0.88
+    ],
+    "Base": [
+     0.9,
+     0.775,
+     0.61,
+     0.0
+    ],
+    "Look": [
+     64,
+     0.42,
+     1.0,
+     0.19
+    ]
+   }
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/ankylosaurus/T_Ankylosaurus_OldBull_Mouth_D.png",
+   "path": "/Game/Dinos/Ankylosaurus/T_Ankylosaurus_OldBull_Mouth_D",
+   "kind": "hero"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/ankylosaurus/T_Ankylosaurus_OldBull_Mouth_N.png",
+   "path": "/Game/Dinos/Ankylosaurus/T_Ankylosaurus_OldBull_Mouth_N",
+   "kind": "normal"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/ankylosaurus/T_Ankylosaurus_OldBull_Mouth_M.png",
+   "path": "/Game/Dinos/Ankylosaurus/T_Ankylosaurus_OldBull_Mouth_M",
+   "kind": "masksbc7"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/ankylosaurus/T_Ankylosaurus_OldBull_Mouth_R.png",
+   "path": "/Game/Dinos/Ankylosaurus/T_Ankylosaurus_OldBull_Mouth_R",
+   "kind": "masksbc7"
+  },
+  {
+   "type": "instance",
+   "path": "/Game/Dinos/Ankylosaurus/MI_Ankylosaurus_OldBull_Mouth",
+   "parent": "/Game/Dinos/Common/M_DinoSkin",
+   "textures": {
+    "Detail": "/Game/Dinos/Common/T_HideDetail_N",
+    "Color": "/Game/Dinos/Ankylosaurus/T_Ankylosaurus_OldBull_Mouth_D",
+    "Normal": "/Game/Dinos/Ankylosaurus/T_Ankylosaurus_OldBull_Mouth_N",
+    "Mask": "/Game/Dinos/Ankylosaurus/T_Ankylosaurus_OldBull_Mouth_M",
+    "Region": "/Game/Dinos/Ankylosaurus/T_Ankylosaurus_OldBull_Mouth_R"
+   },
+   "vectors": {
+    "Var1": [
+     0.88,
+     0.74,
+     0.55,
+     0.93
+    ],
+    "Var2": [
+     1.1,
+     0.92,
+     0.72,
+     1.06
+    ],
+    "Var3": [
+     0.72,
+     0.76,
+     0.7,
+     0.88
+    ],
+    "Base": [
+     0.9,
+     0.775,
+     0.61,
+     0.0
+    ],
+    "Look": [
+     34,
+     0.42,
+     1.0,
+     0.6
+    ]
+   }
+  },
+  {
+   "type": "instance",
+   "path": "/Game/Dinos/Ankylosaurus/MI_Ankylosaurus_OldBull_Eye",
+   "parent": "/Game/Dinos/Common/M_DinoEye",
+   "vectors": {
+    "Iris": [
+     0.205,
+     0.083,
+     0.022,
+     0.42
+    ],
+    "IrisInner": [
+     0.1,
+     0.034,
+     0.01,
+     1.0
+    ],
+    "Sclera": [
+     0.054,
+     0.034,
+     0.021,
+     1.0
+    ],
+    "Shape": [
+     0.335,
+     0.095,
+     1.02,
+     0.9
+    ]
+   }
+  },
+  {
+   "type": "skeletal",
+   "src": "Assets/build/dinos/ankylosaurus/SK_Ankylosaurus_OldBull_LOD0.dmesh",
+   "lods": [
+    "Assets/build/dinos/ankylosaurus/SK_Ankylosaurus_OldBull_LOD1.dmesh",
+    "Assets/build/dinos/ankylosaurus/SK_Ankylosaurus_OldBull_LOD2.dmesh"
+   ],
+   "hit": "Assets/build/dinos/ankylosaurus/SK_Ankylosaurus_OldBull_Hit.dmesh",
+   "mass": 7900.0,
+   "path": "/Game/Dinos/Ankylosaurus/SK_Ankylosaurus_OldBull",
+   "nanite": {},
+   "materials": {
+    "head": "/Game/Dinos/Ankylosaurus/MI_Ankylosaurus_OldBull_Head",
+    "body": "/Game/Dinos/Ankylosaurus/MI_Ankylosaurus_OldBull_Body",
+    "mouth": "/Game/Dinos/Ankylosaurus/MI_Ankylosaurus_OldBull_Mouth",
+    "eye": "/Game/Dinos/Ankylosaurus/MI_Ankylosaurus_OldBull_Eye"
+   },
+   "physics": {
+    "foot_l": {
+     "share": 0.0022873
+    },
+    "foot_r": {
+     "share": 0.0023354
+    },
+    "forearm_l": {
+     "share": 0.0056177
+    },
+    "forearm_r": {
+     "share": 0.0056241
+    },
+    "hand_l": {
+     "share": 0.0042937
+    },
+    "hand_r": {
+     "share": 0.004338
+    },
+    "head": {
+     "share": 0.0327076,
+     "twist": 9.0,
+     "swing1": 14.0,
+     "swing2": 16.0
+    },
+    "humerus_l": {
+     "share": 0.0078329
+    },
+    "humerus_r": {
+     "share": 0.0078051
+    },
+    "jaw": {
+     "share": 0.003219,
+     "bend_min": -2.0,
+     "bend_max": 14.0
+    },
+    "meta_l": {
+     "share": 0.003762
+    },
+    "meta_r": {
+     "share": 0.0036063
+    },
+    "neck_01": {
+     "share": 0.0559063,
+     "twist": 7.0,
+     "swing1": 13.0,
+     "swing2": 11.0
+    },
+    "neck_02": {
+     "share": 0.0321544,
+     "twist": 7.0,
+     "swing1": 13.0,
+     "swing2": 11.0
+    },
+    "neck_03": {
+     "share": 0.0206228,
+     "twist": 7.0,
+     "swing1": 13.0,
+     "swing2": 11.0
+    },
+    "neck_04": {
+     "share": 0.0042291,
+     "twist": 7.0,
+     "swing1": 13.0,
+     "swing2": 11.0
+    },
+    "pelvis": {
+     "share": 0.1008025
+    },
+    "shin_l": {
+     "share": 0.0100911
+    },
+    "shin_r": {
+     "share": 0.0100873
+    },
+    "spine_01": {
+     "share": 0.2385873
+    },
+    "spine_03": {
+     "share": 0.2151342
+    },
+    "spine_05": {
+     "share": 0.114643
+    },
+    "tail_01": {
+     "share": 0.0261025
+    },
+    "tail_02": {
+     "share": 0.0154835
+    },
+    "tail_03": {
+     "share": 0.0083
+    },
+    "tail_04": {
+     "share": 0.0062506
+    },
+    "tail_05": {
+     "share": 0.014838,
+     "twist": 5.0,
+     "swing1": 7.0,
+     "swing2": 7.0
+    },
+    "tail_06": {
+     "share": 0.023719,
+     "twist": 2.0,
+     "swing1": 2.0,
+     "swing2": 2.0
+    },
+    "thigh_l": {
+     "share": 0.0097684
+    },
+    "thigh_r": {
+     "share": 0.0098443
+    }
+   }
+  }
+ ]
+}

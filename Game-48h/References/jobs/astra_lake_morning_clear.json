@@ -1,0 +1,9 @@
+[
+  {
+    "out": "References/world/lake_morning_clear.png",
+    "refs": [
+      "Style/01.png"
+    ],
+    "prompt": "Produce one photorealistic 16:9 horizontal landscape plate for an original Unreal game. This is the same lake shore, twin mountain peaks, tall fir forest and sun direction as the source, purely a natural landscape study. The foreground should be an undisturbed lakeshore without any people, weapons, animals, interface or man-made objects, no collage. Keep the low shore perspective between the two same trunks with moss and delicate ferns, some small glossy leaves catching rim light on both sides, a pale fallen branch on the gravel at the right and a group of three small mossy rounded stones protruding from the water near the center. A few pale aspen saplings on the right. Luminous morning in the mountains, low bright sun in the upper left of frame, warm shafts through a patch of humid morning air on the left, broken cloud shadows on blue-green forested slopes, snow on the steep gullies, a wisp of ground fog by the far shore. The mountain peaks are easily visible against a soft blue sky. Natural dark clear lake water, stones brown under the shallow transparent margins, reflections of the mountains and trees stretching out but broken by subtle windswept ripples. Restrained blue grey, never tropical turquoise. Not a fantasy, no heavy color grade. Beautiful photographic fine detail in the shadows of the bark and ferns as well as soft rolloff in the clouds, plausible rich natural color, AAA wildlife documentary still from the same world as the supplied image. No text."
+  }
+]

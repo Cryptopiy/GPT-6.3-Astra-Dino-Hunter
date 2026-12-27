@@ -1,0 +1,575 @@
+{
+ "species": "ankylosaurus",
+ "length_m": 7.0,
+ "animal": "adult Ankylosaurus magniventris, 7 metres long, only 1.65 metres high at the hips, very broad and low armoured plant eating dinosaur of about 6 tonnes, natural history accurate: low wide triangular head with a broad horn beak, small eye under a bony ridge, mosaic of flat bone plates on the skull, two short blunt pyramid horns at the back corners of the head and two on the cheeks, oval nostrils on the SIDE of the snout, very short neck covered by two bony half rings made of large keeled plates, back and hips covered with straight crosswise rows of low oval keeled bony osteoderms, larger along the flanks where they form a low row of short blunt side points, small round bony buttons between them, soft pebbled skin between the rows, short strong column legs, five short toes with blunt hooves on the fore foot, three on the hind foot, tail muscular at the base, its second half a stiff straight slim handle that ends in a large flat rounded bone club of two big side lobes, carried just above the ground; no long spikes anywhere",
+ "colours": "camouflage of a mossy forest slope: dark umber and grey brown hide, osteoderms weathered pale grey with a slight greenish and ochre lichen like patina, paler buff belly and throat, dark slate beak and hooves; one memorable mark: the stiff tail handle in front of the club carries three broad cream bands alternating with dark rust brown bands like a warning sign, the club itself is worn pale bone grey, brown eye",
+ "guide": {
+  "px_per_m": 222,
+  "origin": [
+   768,
+   650
+  ],
+  "far": [
+   [
+    [
+     0.05,
+     1.0,
+     0.35
+    ],
+    [
+     0.42,
+     0.62,
+     0.22
+    ],
+    [
+     0.28,
+     0.24,
+     0.15
+    ],
+    [
+     0.42,
+     0.08,
+     0.13
+    ]
+   ],
+   [
+    [
+     1.95,
+     0.8,
+     0.25
+    ],
+    [
+     1.85,
+     0.5,
+     0.17
+    ],
+    [
+     2.05,
+     0.2,
+     0.13
+    ],
+    [
+     2.12,
+     0.08,
+     0.13
+    ]
+   ]
+  ],
+  "body": [
+   [
+    [
+     -3.3,
+     0.84,
+     0.09
+    ],
+    [
+     -2.6,
+     0.88,
+     0.12
+    ],
+    [
+     -1.8,
+     0.95,
+     0.2
+    ],
+    [
+     -1.0,
+     1.05,
+     0.36
+    ],
+    [
+     -0.2,
+     1.09,
+     0.53
+    ],
+    [
+     0.7,
+     1.03,
+     0.6
+    ],
+    [
+     1.5,
+     0.95,
+     0.52
+    ],
+    [
+     2.0,
+     0.93,
+     0.4
+    ],
+    [
+     2.35,
+     0.95,
+     0.31
+    ],
+    [
+     2.65,
+     0.95,
+     0.27
+    ]
+   ],
+   [
+    [
+     2.6,
+     0.95,
+     0.28
+    ],
+    [
+     2.85,
+     0.88,
+     0.24
+    ],
+    [
+     3.05,
+     0.8,
+     0.17
+    ],
+    [
+     3.18,
+     0.75,
+     0.12
+    ]
+   ],
+   [
+    [
+     -3.72,
+     0.84,
+     0.09
+    ],
+    [
+     -3.52,
+     0.84,
+     0.115
+    ],
+    [
+     -3.3,
+     0.84,
+     0.1
+    ]
+   ]
+  ],
+  "near": [
+   [
+    [
+     0,
+     0.95,
+     0.38
+    ],
+    [
+     0.22,
+     0.58,
+     0.24
+    ],
+    [
+     0.0,
+     0.24,
+     0.16
+    ],
+    [
+     0.12,
+     0.08,
+     0.14
+    ]
+   ],
+   [
+    [
+     1.72,
+     0.8,
+     0.28
+    ],
+    [
+     1.48,
+     0.5,
+     0.18
+    ],
+    [
+     1.6,
+     0.2,
+     0.135
+    ],
+    [
+     1.68,
+     0.08,
+     0.135
+    ]
+   ]
+  ]
+ },
+ "pictures": {
+  "side": {
+   "stage": "side",
+   "canvas": "wide",
+   "refs": [
+    "crops/guide_side",
+    "Style/03.png"
+   ],
+   "prompt": "Scientific reference plate for a 3D scan, whole animal, exactly from the LEFT side: strict lateral profile, snout pointing LEFT, tail pointing RIGHT. {ortho}The FIRST attached picture is a crude grey mannequin that fixes only the size in the frame, the proportions, the joint positions and the pose: total length, hip height, the thickness of neck, trunk and tail, the position of every knee, ankle, elbow, foot and the head follow it closely (light grey = near legs, dark grey = far legs). Replace the crude tubes by true anatomy. The SECOND attached picture shows other animals (Triceratops): take from it only the photographic realism of thick hide, NOT the shape, frill or horns.  The animal: {animal}. Colours: {colours}. Neutral quiet standing pose on all four legs, all feet flat on the same ground line, near legs and far legs a little apart so that every leg can be seen separately, head low and level, tail straight back and level, mouth closed. The whole animal is inside the frame, nothing cut off, tail tip and snout tip complete. Only ONE eye is visible because the view is exactly lateral. {light}"
+  },
+  "side_nearlegs": {
+   "stage": "nearlegs",
+   "canvas": "wide",
+   "refs": [
+    "side"
+   ],
+   "prompt": "{aligned} The only change: remove the two FAR legs (the darker ones behind the near ones, whose feet stand further left) completely and show the plain grey background there; complete the outline of chest and belly smoothly where they were. The two near legs with their complete feet, head, body, tail and every scale stay exactly as they are. Plain uniform mid grey background, no shadow, no text."
+  },
+  "top": {
+   "stage": "plan",
+   "canvas": "wide",
+   "refs": [
+    "side"
+   ],
+   "prompt": "{same}The whole animal seen exactly from ABOVE: plan view, camera looking straight down on the backbone. {ortho}Snout at the LEFT, tail tip at the RIGHT, the backbone is a perfectly straight horizontal line through the middle of the picture, perfectly mirror symmetric about it, head straight, both sides equal. The picture has exactly the same scale and the same horizontal positions as the attached side view, in pixels of this 1672 x 941 picture: {xs}. Greatest width of the trunk {tw} px, width of the head {hw} px. The body is extremely BROAD, like a wide oval shield. From left to right: broad blunt beak, triangular head as wide as long with short pyramid horns at the back corners, very short neck with two complete crosswise half rings of big keeled plates, broad shoulders, huge oval trunk widest just in front of the hips with straight crosswise rows of oval keeled osteoderms and a row of short blunt side points along both edges, tail tapering quickly into a slim stiff handle with three cream bands, large flat rounded club made of one big half round lobe left and right and small knobs at the tip. Only the outer edges of the feet may peek out beside the body. {light}"
+  },
+  "bottom": {
+   "stage": "plan2",
+   "canvas": "wide",
+   "refs": [
+    "top",
+    "side"
+   ],
+   "prompt": "{same}The whole animal seen exactly from BELOW: camera looking straight UP at the belly side, as if the animal stood on a glass floor. {ortho}Exactly the same outline, size and position in the frame as the attached top view: snout at the LEFT, tail tip at the RIGHT, the body axis a perfectly straight horizontal line through the middle, mirror symmetric about it. Visible: broad lower beak and wide lower jaws, pale throat, soft pale buff belly of small pebbled scales without any armour, the row of side points seen from below along both edges, the soles of the two fore feet with five short toes with blunt hooves and of the two hind feet with three broad toes, all pointing left, the underside of the tail, handle and club. {light}"
+  },
+  "head_side": {
+   "stage": "details",
+   "refs": [
+    "side"
+   ],
+   "prompt": "{same} Photorealistic macro wildlife photograph, sharp everywhere, very rich fine real detail. Close-up of the HEAD and neck in strict left profile, snout pointing left: broad beak, oval nostril on the side of the snout, closed mouth line and cheek, small brown eye under a bony ridge, mosaic of flat bone plates on the skull, pyramid horns behind the eye and on the cheek, first bony half ring on the neck. {light}",
+   "crop": [
+    35,
+    335,
+    345,
+    545
+   ]
+  },
+  "head_front": {
+   "stage": "details",
+   "refs": [
+    "head_side",
+    "side"
+   ],
+   "prompt": "{same} Photorealistic macro wildlife photograph, sharp everywhere, very rich fine real detail. Close-up of only the HEAD of this animal exactly from the FRONT, camera on the body axis at eye height, head level, perfectly mirror symmetric, both eyes visible at the sides, mouth closed, the neck recedes straight behind the head. Very wide low triangular head with a broad beak, pyramid horns at both back corners and both cheeks, small eyes at the sides, behind it the curved front edge of the first bony half ring. {light}"
+  },
+  "head_34": {
+   "stage": "details",
+   "refs": [
+    "head_side",
+    "side"
+   ],
+   "prompt": "{same} Photorealistic macro wildlife photograph, sharp everywhere, very rich fine real detail. Close-up of the HEAD and upper neck of this animal in three quarter view from the front left at eye height, mouth closed. Both neck half rings are visible. {light}"
+  },
+  "head_top": {
+   "stage": "details",
+   "refs": [
+    "top",
+    "head_side"
+   ],
+   "prompt": "{same} Photorealistic macro wildlife photograph, sharp everywhere, very rich fine real detail. Close-up of only the HEAD and neck exactly from ABOVE, snout pointing left, mirror symmetric about the horizontal centre line: broad beak, mosaic of flat bone plates on the triangular skull that is as wide as long, four short pyramid horns, the two bony half rings on the neck made of three big keeled plates on each side. {light}"
+  },
+  "eye": {
+   "stage": "details",
+   "refs": [
+    "head_side"
+   ],
+   "prompt": "{same} Photorealistic macro wildlife photograph, sharp everywhere, very rich fine real detail. Extreme macro of the EYE exactly from the side: dark brown iris with fine radial fibres, round black pupil, moist cornea, wet dark lid line, thick heavily wrinkled armoured eyelids, bony ridge above. The eyeball is about one third of the picture width. {light}"
+  },
+  "armour_back": {
+   "stage": "details",
+   "refs": [
+    "top",
+    "side"
+   ],
+   "prompt": "{same} Photorealistic macro wildlife photograph, sharp everywhere, very rich fine real detail. Close-up of the ARMOUR of the middle of the back exactly from above, filling the whole frame: straight crosswise rows of low oval keeled osteoderms, weathered pale grey bone with worn horn, pits, cracks and a lichen like patina, small round bony buttons and pebbled skin between them, soft skin creases between the rows. Snout direction is left, the keels run left to right. {light}"
+  },
+  "armour_side": {
+   "stage": "details",
+   "refs": [
+    "side"
+   ],
+   "prompt": "{same} Photorealistic macro wildlife photograph, sharp everywhere, very rich fine real detail. Close-up of the ARMOUR of the flank exactly from the side: the row of short blunt side points, keeled osteoderms above it, small buttons, and the soft pebbled hide of the belly side below. {light}",
+   "crop": [
+    500,
+    370,
+    760,
+    600
+   ]
+  },
+  "club": {
+   "stage": "details",
+   "refs": [
+    "side"
+   ],
+   "prompt": "{same} Photorealistic macro wildlife photograph, sharp everywhere, very rich fine real detail. Close-up of the TAIL CLUB and the end of the banded handle exactly from the left side, tip pointing right: flat rounded heavy bone club with worn, pitted, chipped surface like old bone and thick horn, handle with cream and rust brown bands of flat scales. {light}",
+   "canvas": "wide",
+   "crop": [
+    1260,
+    400,
+    1650,
+    520
+   ]
+  },
+  "club_top": {
+   "stage": "details",
+   "refs": [
+    "top",
+    "club"
+   ],
+   "prompt": "{same} Photorealistic macro wildlife photograph, sharp everywhere, very rich fine real detail. Close-up of the TAIL CLUB and the end of the banded handle exactly from ABOVE, tip pointing right, mirror symmetric: two big half round lobes, a row of small knobs on the middle line, two small knobs at the tip, slim handle with cream and rust brown bands. {light}",
+   "canvas": "wide"
+  },
+  "forefoot": {
+   "stage": "details",
+   "refs": [
+    "side"
+   ],
+   "prompt": "{same} Photorealistic macro wildlife photograph, sharp everywhere, very rich fine real detail. Close-up of the left FORE FOOT and lower fore leg from the front left: exactly five short toes in a half circle with blunt dark hooves, thick column leg with small round bony buttons and pebbled skin. {light}"
+  },
+  "hindfoot": {
+   "stage": "details",
+   "refs": [
+    "side"
+   ],
+   "prompt": "{same} Photorealistic macro wildlife photograph, sharp everywhere, very rich fine real detail. Close-up of the left HIND FOOT and lower hind leg from the front left: exactly three broad toes with blunt dark hooves, thick column leg, wrinkles and pebbled skin. {light}"
+  },
+  "skin_belly": {
+   "stage": "details",
+   "refs": [
+    "side"
+   ],
+   "prompt": "{same} Photorealistic macro wildlife photograph, sharp everywhere, very rich fine real detail. Flat close-up of the skin, filling the whole frame edge to edge, seen straight on: the lower FLANK and elbow fold without armour: small pebbled scales, thick folds and wrinkles, a few small round bony buttons, umber to pale buff. {light}",
+   "crop": [
+    480,
+    520,
+    680,
+    600
+   ]
+  },
+  "side_fix": {
+   "stage": "fix",
+   "canvas": "wide",
+   "refs": [
+    "side"
+   ],
+   "prompt": "{aligned} The only change: the TAIL CLUB at the right end (x 1505 to 1630, y 420 to 508) is too high and has a wrong horizontal split line. The real club is a flat horizontal disc: seen from the side it is a LOW flat lens shaped piece of bone, 1510 to 1628 px in x, but only from y = 438 to y = 490 in height, thickest in its front half, rounded blunt edge, one single big side lobe seen edge-on, no horizontal groove, with two small knobs at the tip, worn pitted old bone. Everything else stays exactly as it is. Plain uniform mid grey background, no shadow, no text."
+  }
+ },
+ "side_ref": "References/dinos/ankylosaurus/side.png",
+ "ground_px": 670,
+ "px_per_m": 229,
+ "sheet": {
+  "sheet": {
+   "scale": 1.15,
+   "ground": 760,
+   "crop_x": [
+    30,
+    385
+   ],
+   "cx_front": 752,
+   "cx_back": 1352,
+   "width_m": 2.0,
+   "heights": {
+    "highest point of the back": 276,
+    "tips of the upper head horns": 357,
+    "eyes": 450,
+    "nostrils": 466,
+    "beak tip": 520,
+    "row of the large side points": 430,
+    "lowest point of the belly": 592,
+    "middle of the tail club": 463
+   },
+   "extra": "The animal is very broad and low, much wider than high, like a flattened barrel. Front view: the wide low head is in the middle in front of the neck half rings, the flat arch of the back with its rows of osteoderms rises behind it, the short blunt side points stick out at both sides, two short strong fore legs stand well apart under the body with five short toes each, the hind legs just visible between and behind them. Back view: the tail comes straight toward the camera on the centre line, strongly foreshortened, the flat wide club in the middle (wider than high), broad hips behind it, two strong hind legs well apart.",
+   "box_front": [
+    449,
+    1028
+   ],
+   "box_back": [
+    1038,
+    1668
+   ]
+  }
+ },
+ "plan": {
+  "x": {
+   "beak tip": 37,
+   "eyes": 152,
+   "tips of the back horns": 280,
+   "the two half rings": "from 262 to 325",
+   "shoulders": 420,
+   "hip joints": 752,
+   "start of the stiff tail handle": 1270,
+   "three cream bands": "at 1328, 1398 and 1465",
+   "club": "from 1510 to 1628"
+  },
+  "trunk_px": 450,
+  "head_px": 165
+ },
+ "body": {
+  "hip_x": 752,
+  "res": 820,
+  "trunk": [
+   -1.6,
+   1.77
+  ],
+  "width_front": 2.19,
+  "width_back": 2.19
+ },
+ "stations_x": [
+  3.1,
+  3.04,
+  2.88,
+  2.73,
+  2.62,
+  2.44,
+  2.22,
+  2,
+  1.77,
+  1.53,
+  1.36,
+  1.06,
+  0.81,
+  0.61,
+  0.41,
+  0.19,
+  0,
+  -0.19,
+  -0.55,
+  -0.84,
+  -1.23,
+  -1.7,
+  -2.14,
+  -2.7,
+  -3.04,
+  -3.34,
+  -3.57,
+  -3.76
+ ],
+ "stations_z": [
+  1.68,
+  1.61,
+  1.52,
+  1.41,
+  1.33,
+  1.25,
+  1.16,
+  1.1,
+  0.99,
+  0.87,
+  0.72,
+  0.64,
+  0.58,
+  0.48,
+  0.39,
+  0.33,
+  0.22,
+  0.11,
+  0.056
+ ],
+ "frames": {
+  "side": {
+   "src": "References/dinos/ankylosaurus/side_nearlegs.png",
+   "ppm": [
+    227.571,
+    227.571
+   ],
+   "origin": [
+    752,
+    672
+   ],
+   "window": [
+    -3.352,
+    4.068,
+    -1.95,
+    0.21
+   ],
+   "px_per_m": 820
+  },
+  "top": {
+   "src": "References/dinos/ankylosaurus/top.png",
+   "ppm": [
+    228.714,
+    228.714
+   ],
+   "origin": [
+    754.591,
+    469.0
+   ],
+   "window": [
+    -3.352,
+    4.068,
+    -1.31,
+    1.31
+   ],
+   "px_per_m": 820
+  },
+  "bottom": {
+   "src": "References/dinos/ankylosaurus/bottom.png",
+   "ppm": [
+    229.0,
+    229.0
+   ],
+   "origin": [
+    755.488,
+    468.5
+   ],
+   "window": [
+    -3.352,
+    4.068,
+    -1.315,
+    1.315
+   ],
+   "px_per_m": 820,
+   "weight": 0.5
+  },
+  "front": {
+   "src": "References/dinos/ankylosaurus/sheet.png",
+   "keep": [
+    449,
+    0,
+    1028,
+    941
+   ],
+   "ppm": [
+    238.356,
+    240.789
+   ],
+   "origin": [
+    738.5,
+    762
+   ],
+   "window": [
+    -1.305,
+    1.305,
+    -1.95,
+    0.21
+   ],
+   "px_per_m": 820,
+   "note": "widths x1.10 to agree with the top view"
+  },
+  "back": {
+   "src": "References/dinos/ankylosaurus/sheet.png",
+   "keep": [
+    1038,
+    0,
+    1668,
+    941
+   ],
+   "ppm": [
+    242.922,
+    241.364
+   ],
+   "origin": [
+    1328.5,
+    762
+   ],
+   "window": [
+    -1.305,
+    1.305,
+    -1.95,
+    0.21
+   ],
+   "px_per_m": 820,
+   "note": "widths x1.08 to agree with the top view"
+  }
+ }
+}

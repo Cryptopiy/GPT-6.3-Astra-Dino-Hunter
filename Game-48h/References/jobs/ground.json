@@ -1,0 +1,202 @@
+[
+ {
+  "out": "References/textures/moss.png",
+  "refs": [
+   "Style/02.png"
+  ],
+  "prompt": "A square 1:1 photogrammetry-style surface scan for a realistic game material. The camera looks exactly perpendicular at a flat surface that fills the whole frame edge to edge, uniform scale everywhere, seamless tileable composition without any unique large landmark, perfectly flat even diffuse light with no directional shadows, no highlights, no vignette, no perspective, razor sharp to every corner, true-to-life natural albedo colors. No text, borders, objects that do not belong to the surface, watermark or collage. Dense vivid forest moss, an area about 40 cm wide: soft yellow-green and deep green feathery moss with tiny darker gaps and a few fallen brown needles.",
+  "after": []
+ },
+ {
+  "out": "References/textures/forest_floor.png",
+  "refs": [
+   "Style/02.png"
+  ],
+  "prompt": "A square 1:1 photogrammetry-style surface scan for a realistic game material. The camera looks exactly perpendicular at a flat surface that fills the whole frame edge to edge, uniform scale everywhere, seamless tileable composition without any unique large landmark, perfectly flat even diffuse light with no directional shadows, no highlights, no vignette, no perspective, razor sharp to every corner, true-to-life natural albedo colors. No text, borders, objects that do not belong to the surface, watermark or collage. Old conifer forest floor, an area about 2 metres wide: brown fir needles, small twigs, crumbs of bark, a few decaying leaves, dark humus, tiny bits of moss.",
+  "after": []
+ },
+ {
+  "out": "References/textures/mud.png",
+  "refs": [
+   "Style/02.png"
+  ],
+  "prompt": "A square 1:1 photogrammetry-style surface scan for a realistic game material. The camera looks exactly perpendicular at a flat surface that fills the whole frame edge to edge, uniform scale everywhere, seamless tileable composition without any unique large landmark, perfectly flat even diffuse light with no directional shadows, no highlights, no vignette, no perspective, razor sharp to every corner, true-to-life natural albedo colors. No text, borders, objects that do not belong to the surface, watermark or collage. Wet dark brown trail mud, an area about 2 metres wide: smooth compressed mud, small crumbs, embedded pebbles, a few needles and roots, damp but without puddles.",
+  "after": []
+ },
+ {
+  "out": "References/textures/gravel.png",
+  "refs": [
+   "Style/07.png"
+  ],
+  "prompt": "A square 1:1 photogrammetry-style surface scan for a realistic game material. The camera looks exactly perpendicular at a flat surface that fills the whole frame edge to edge, uniform scale everywhere, seamless tileable composition without any unique large landmark, perfectly flat even diffuse light with no directional shadows, no highlights, no vignette, no perspective, razor sharp to every corner, true-to-life natural albedo colors. No text, borders, objects that do not belong to the surface, watermark or collage. River gravel bar, an area about 1.5 metres wide: rounded grey, beige and slate pebbles from 1 to 8 cm, coarse sand between them.",
+  "after": []
+ },
+ {
+  "out": "References/textures/rock_lichen.png",
+  "refs": [
+   "Style/01.png",
+   "Style/02.png"
+  ],
+  "prompt": "A square 1:1 photogrammetry-style surface scan for a realistic game material. The camera looks exactly perpendicular at a flat surface that fills the whole frame edge to edge, uniform scale everywhere, seamless tileable composition without any unique large landmark, perfectly flat even diffuse light with no directional shadows, no highlights, no vignette, no perspective, razor sharp to every corner, true-to-life natural albedo colors. No text, borders, objects that do not belong to the surface, watermark or collage. Surface of a grey glacial granite boulder, an area about 1 metre wide: fine crystalline grain, shallow cracks, patches of pale grey and mustard lichen, faint dark water stains.",
+  "after": []
+ },
+ {
+  "out": "References/textures/cliff.png",
+  "refs": [
+   "Style/01.png"
+  ],
+  "prompt": "A square 1:1 photogrammetry-style surface scan for a realistic game material. The camera looks exactly perpendicular at a flat surface that fills the whole frame edge to edge, uniform scale everywhere, seamless tileable composition without any unique large landmark, perfectly flat even diffuse light with no directional shadows, no highlights, no vignette, no perspective, razor sharp to every corner, true-to-life natural albedo colors. No text, borders, objects that do not belong to the surface, watermark or collage. Alpine grey mountain rock wall, an area about 30 metres wide: fractured angular strata, vertical cracks, ledges, lighter and darker grey bands.",
+  "after": []
+ },
+ {
+  "out": "References/textures/meadow_ground.png",
+  "refs": [
+   "Style/03.png"
+  ],
+  "prompt": "A square 1:1 photogrammetry-style surface scan for a realistic game material. The camera looks exactly perpendicular at a flat surface that fills the whole frame edge to edge, uniform scale everywhere, seamless tileable composition without any unique large landmark, perfectly flat even diffuse light with no directional shadows, no highlights, no vignette, no perspective, razor sharp to every corner, true-to-life natural albedo colors. No text, borders, objects that do not belong to the surface, watermark or collage. Ground of a mountain meadow seen from directly above, an area about 2 metres wide: short dense green grass and clover, thin dry stems, tiny gaps with dark soil.",
+  "after": []
+ },
+ {
+  "out": "References/textures/river_cobbles.png",
+  "refs": [
+   "Style/07.png"
+  ],
+  "prompt": "A square 1:1 photogrammetry-style surface scan for a realistic game material. The camera looks exactly perpendicular at a flat surface that fills the whole frame edge to edge, uniform scale everywhere, seamless tileable composition without any unique large landmark, perfectly flat even diffuse light with no directional shadows, no highlights, no vignette, no perspective, razor sharp to every corner, true-to-life natural albedo colors. No text, borders, objects that do not belong to the surface, watermark or collage. Dry river bar, an area about 2.5 metres wide: tightly packed smooth water-worn cobbles and pebbles of very different sizes from 1 cm to 18 cm, mostly pale grey granite, some beige, slate blue and dark basalt, partly bedded in coarse grey sand, a few flat stones overlapping others.",
+  "after": []
+ },
+ {
+  "out": "References/textures/river_sand.png",
+  "refs": [
+   "Style/07.png"
+  ],
+  "prompt": "A square 1:1 photogrammetry-style surface scan for a realistic game material. The camera looks exactly perpendicular at a flat surface that fills the whole frame edge to edge, uniform scale everywhere, seamless tileable composition without any unique large landmark, perfectly flat even diffuse light with no directional shadows, no highlights, no vignette, no perspective, razor sharp to every corner, true-to-life natural albedo colors. No text, borders, objects that do not belong to the surface, watermark or collage. Damp river silt and fine grey-beige sand at the water's edge, an area about 1.5 metres wide: soft low ripple marks, scattered tiny pebbles and a few small twigs and conifer needles, slightly darker damp patches.",
+  "after": []
+ },
+ {
+  "out": "References/textures/moss_needles.png",
+  "refs": [
+   "Style/02.png"
+  ],
+  "prompt": "A square 1:1 photogrammetry-style surface scan for a realistic game material. The camera looks exactly perpendicular at a flat surface that fills the whole frame edge to edge, uniform scale everywhere, seamless tileable composition without any unique large landmark, perfectly flat even diffuse light with no directional shadows, no highlights, no vignette, no perspective, razor sharp to every corner, true-to-life natural albedo colors. No text, borders, objects that do not belong to the surface, watermark or collage. Moss carpet of an old conifer forest, an area about 1.2 metres wide: cushions of deep green and yellow-green feather moss broken by gaps with brown fir needles, small twigs, crumbs of rotten wood and tiny wood sorrel seedlings.",
+  "after": []
+ },
+ {
+  "out": "References/textures/mud_needles.png",
+  "refs": [
+   "Style/02.png"
+  ],
+  "prompt": "A square 1:1 photogrammetry-style surface scan for a realistic game material. The camera looks exactly perpendicular at a flat surface that fills the whole frame edge to edge, uniform scale everywhere, seamless tileable composition without any unique large landmark, perfectly flat even diffuse light with no directional shadows, no highlights, no vignette, no perspective, razor sharp to every corner, true-to-life natural albedo colors. No text, borders, objects that do not belong to the surface, watermark or collage. Edge of a muddy forest game trail, an area about 1.5 metres wide: dark brown lumpy trodden damp mud with clods, many reddish-brown fir needles pressed into it, thin twigs, small half-buried grey pebbles, one or two decayed brown leaves.",
+  "after": []
+ },
+ {
+  "out": "References/textures/aspen_litter.png",
+  "refs": [
+   "Style/03.png"
+  ],
+  "prompt": "A square 1:1 photogrammetry-style surface scan for a realistic game material. The camera looks exactly perpendicular at a flat surface that fills the whole frame edge to edge, uniform scale everywhere, seamless tileable composition without any unique large landmark, perfectly flat even diffuse light with no directional shadows, no highlights, no vignette, no perspective, razor sharp to every corner, true-to-life natural albedo colors. No text, borders, objects that do not belong to the surface, watermark or collage. Floor of an aspen grove in summer, an area about 1.5 metres wide: last year's flattened grey-brown aspen leaves, short sparse green grass blades, clover, thin twigs, bits of dark soil.",
+  "after": []
+ },
+ {
+  "out": "References/textures/aspen_leaves.png",
+  "refs": [
+   "Style/03.png"
+  ],
+  "prompt": "A square 1:1 photogrammetry-style surface scan for a realistic game material. The camera looks exactly perpendicular at a flat surface that fills the whole frame edge to edge, uniform scale everywhere, seamless tileable composition without any unique large landmark, perfectly flat even diffuse light with no directional shadows, no highlights, no vignette, no perspective, razor sharp to every corner, true-to-life natural albedo colors. No text, borders, objects that do not belong to the surface, watermark or collage. Freshly fallen autumn aspen leaves, an area about 1 metre wide: many small round golden-yellow leaves, some orange, some with brown spots, several turned over showing pale undersides, overlapping loosely on dark soil and dry grass that shows in gaps between them.",
+  "after": []
+ },
+ {
+  "out": "References/textures/straw_ground.png",
+  "refs": [
+   "Style/04.png"
+  ],
+  "prompt": "A square 1:1 photogrammetry-style surface scan for a realistic game material. The camera looks exactly perpendicular at a flat surface that fills the whole frame edge to edge, uniform scale everywhere, seamless tileable composition without any unique large landmark, perfectly flat even diffuse light with no directional shadows, no highlights, no vignette, no perspective, razor sharp to every corner, true-to-life natural albedo colors. No text, borders, objects that do not belong to the surface, watermark or collage. Mountain meadow ground in late autumn, an area about 2 metres wide: matted flattened dry straw-coloured grass, bleached stems lying in many directions, a few dull green blades, small gaps with dark soil.",
+  "after": []
+ },
+ {
+  "out": "References/textures/snow_crust.png",
+  "refs": [
+   "Style/04.png"
+  ],
+  "prompt": "A square 1:1 photogrammetry-style surface scan for a realistic game material. The camera looks exactly perpendicular at a flat surface that fills the whole frame edge to edge, uniform scale everywhere, seamless tileable composition without any unique large landmark, perfectly flat even diffuse light with no directional shadows, no highlights, no vignette, no perspective, razor sharp to every corner, true-to-life natural albedo colors. No text, borders, objects that do not belong to the surface, watermark or collage. Untouched settled snow a day after snowfall, an area about 2 metres wide, in flat overcast light: soft shallow wind undulations, fine granular crystals, tiny pits, a few fir needles and one or two very small twigs. The snow is a light neutral grey-white with all its fine relief visible, not blown out to pure white.",
+  "after": []
+ },
+ {
+  "out": "References/textures/snow_trampled.png",
+  "refs": [
+   "Style/04.png"
+  ],
+  "prompt": "A square 1:1 photogrammetry-style surface scan for a realistic game material. The camera looks exactly perpendicular at a flat surface that fills the whole frame edge to edge, uniform scale everywhere, seamless tileable composition without any unique large landmark, perfectly flat even diffuse light with no directional shadows, no highlights, no vignette, no perspective, razor sharp to every corner, true-to-life natural albedo colors. No text, borders, objects that do not belong to the surface, watermark or collage. Trodden snow on a game trail, an area about 2 metres wide, in flat overcast light: compressed lumpy snow with crumbled clods, icy flattened patches, some dirty brown mud showing through, fir needles.",
+  "after": []
+ },
+ {
+  "out": "References/textures/scree.png",
+  "refs": [
+   "Style/01.png"
+  ],
+  "prompt": "A square 1:1 photogrammetry-style surface scan for a realistic game material. The camera looks exactly perpendicular at a flat surface that fills the whole frame edge to edge, uniform scale everywhere, seamless tileable composition without any unique large landmark, perfectly flat even diffuse light with no directional shadows, no highlights, no vignette, no perspective, razor sharp to every corner, true-to-life natural albedo colors. No text, borders, objects that do not belong to the surface, watermark or collage. Alpine scree slope, an area about 4 metres wide: angular broken grey granite and slate fragments from 2 cm to 40 cm, darker gravel between them, a little pale lichen.",
+  "after": []
+ },
+ {
+  "out": "References/textures/canopy_far.png",
+  "refs": [
+   "Style/01.png"
+  ],
+  "prompt": "A square 1:1 photogrammetry-style surface scan for a realistic game material. The camera looks exactly perpendicular at a flat surface that fills the whole frame edge to edge, uniform scale everywhere, seamless tileable composition without any unique large landmark, perfectly flat even diffuse light with no directional shadows, no highlights, no vignette, no perspective, razor sharp to every corner, true-to-life natural albedo colors. No text, borders, objects that do not belong to the surface, watermark or collage. Dense old conifer forest photographed vertically from a high aircraft, an area about 150 metres wide: hundreds of dark green pointed fir crowns of different size seen exactly from above, a few lighter green broadleaf crowns, small very dark gaps between crowns.",
+  "after": []
+ },
+ {
+  "out": "References/textures/alpine_heath.png",
+  "refs": [
+   "Style/01.png"
+  ],
+  "prompt": "A square 1:1 photogrammetry-style surface scan for a realistic game material. The camera looks exactly perpendicular at a flat surface that fills the whole frame edge to edge, uniform scale everywhere, seamless tileable composition without any unique large landmark, perfectly flat even diffuse light with no directional shadows, no highlights, no vignette, no perspective, razor sharp to every corner, true-to-life natural albedo colors. No text, borders, objects that do not belong to the surface, watermark or collage. Alpine slope above the tree line photographed vertically from an aircraft, an area about 100 metres wide: olive green and tan grass and low heath, grey rock outcrops, thin scree streaks, a few dwarf conifers.",
+  "after": []
+ },
+ {
+  "out": "References/world/ground_trail.png",
+  "refs": [
+   "Style/02.png"
+  ],
+  "prompt": "A single wide edge-to-edge 16:9 horizontal image, 2048 x 1152, for visual development of an original, exceptionally photorealistic first-person dinosaur hunting simulation. Use the realism of a wildlife documentary and the clarity of a high-end real-time game capture. Natural photographic exposure, fine material response, rich but restrained local color, deep soft shadows with detail, atmospheric depth, crisp legible silhouettes. Avoid overprocessing, painterly marks, fantasy, movie-poster staging, fake bloom, teal-orange grading or stylized concept art. No lettering, numbers, watermark, UI, logos, borders or collage. The photographer stands upright, eyes 1.6 m above the ground, and looks down and forward at about 30 degrees, so that bare ground fills the whole frame from half a metre in front of the boots at the bottom edge to about 10 metres away at the top edge. 35 mm lens, everything sharp. The subject of the picture is the ground itself. A muddy game trail in the old conifer forest on a bright overcast summer morning after rain: dark brown damp trodden mud with soft clods, reddish fir needles pressed into it, small pebbles, thin twigs and a few surface roots; at both sides the mud passes through needle litter into green moss, small grass tufts and wood sorrel. No people, no hands, no weapon, no dinosaurs or other animals. ",
+  "after": []
+ },
+ {
+  "out": "References/world/ground_gravel.png",
+  "refs": [
+   "Style/07.png",
+   "References/world/river_summer.png"
+  ],
+  "prompt": "A single wide edge-to-edge 16:9 horizontal image, 2048 x 1152, for visual development of an original, exceptionally photorealistic first-person dinosaur hunting simulation. Use the realism of a wildlife documentary and the clarity of a high-end real-time game capture. Natural photographic exposure, fine material response, rich but restrained local color, deep soft shadows with detail, atmospheric depth, crisp legible silhouettes. Avoid overprocessing, painterly marks, fantasy, movie-poster staging, fake bloom, teal-orange grading or stylized concept art. No lettering, numbers, watermark, UI, logos, borders or collage. The photographer stands upright, eyes 1.6 m above the ground, and looks down and forward at about 30 degrees, so that bare ground fills the whole frame from half a metre in front of the boots at the bottom edge to about 10 metres away at the top edge. 35 mm lens, everything sharp. The subject of the picture is the ground itself. A dry gravel bar of the mountain river on an overcast summer day: rounded pale grey, beige and slate pebbles from 1 to 10 cm, a few cobbles of 20 cm, coarse grey sand between them, patches of finer gravel, one piece of driftwood, a strip of clear shallow water at the very top edge. No people, no hands, no weapon, no dinosaurs or other animals. ",
+  "after": [
+   "References/world/river_summer.png"
+  ]
+ },
+ {
+  "out": "References/world/ground_meadow.png",
+  "refs": [
+   "Style/03.png",
+   "References/world/meadow_summer.png"
+  ],
+  "prompt": "A single wide edge-to-edge 16:9 horizontal image, 2048 x 1152, for visual development of an original, exceptionally photorealistic first-person dinosaur hunting simulation. Use the realism of a wildlife documentary and the clarity of a high-end real-time game capture. Natural photographic exposure, fine material response, rich but restrained local color, deep soft shadows with detail, atmospheric depth, crisp legible silhouettes. Avoid overprocessing, painterly marks, fantasy, movie-poster staging, fake bloom, teal-orange grading or stylized concept art. No lettering, numbers, watermark, UI, logos, borders or collage. The photographer stands upright, eyes 1.6 m above the ground, and looks down and forward at about 30 degrees, so that bare ground fills the whole frame from half a metre in front of the boots at the bottom edge to about 10 metres away at the top edge. 35 mm lens, everything sharp. The subject of the picture is the ground itself. A trodden place in the mountain meadow on a sunny summer day: short dense grass, clover, thin dry stems, small bare patches of dark crumbly soil with a few stones, taller grass only at the far edge. No people, no hands, no weapon, no dinosaurs or other animals. ",
+  "after": [
+   "References/world/meadow_summer.png"
+  ]
+ },
+ {
+  "out": "References/world/ground_snow.png",
+  "refs": [
+   "Style/04.png"
+  ],
+  "prompt": "A single wide edge-to-edge 16:9 horizontal image, 2048 x 1152, for visual development of an original, exceptionally photorealistic first-person dinosaur hunting simulation. Use the realism of a wildlife documentary and the clarity of a high-end real-time game capture. Natural photographic exposure, fine material response, rich but restrained local color, deep soft shadows with detail, atmospheric depth, crisp legible silhouettes. Avoid overprocessing, painterly marks, fantasy, movie-poster staging, fake bloom, teal-orange grading or stylized concept art. No lettering, numbers, watermark, UI, logos, borders or collage. The photographer stands upright, eyes 1.6 m above the ground, and looks down and forward at about 30 degrees, so that bare ground fills the whole frame from half a metre in front of the boots at the bottom edge to about 10 metres away at the top edge. 35 mm lens, everything sharp. The subject of the picture is the ground itself. The same mountain reserve in early winter at a cold clear morning with low sun from the left: about 12 cm of settled snow with soft undulations, fine sparkle, brown grass stems and small stones poking through, one line of fresh three-toed dinosaur footprints, each 45 cm long, 10 cm deep, with crisp crumbled edges and blue shadow inside, crossing the frame. No people, no hands, no weapon, no dinosaurs or other animals. ",
+  "after": []
+ },
+ {
+  "out": "References/world/ground_mud_rain.png",
+  "refs": [
+   "Style/02.png",
+   "Style/06.png"
+  ],
+  "prompt": "A single wide edge-to-edge 16:9 horizontal image, 2048 x 1152, for visual development of an original, exceptionally photorealistic first-person dinosaur hunting simulation. Use the realism of a wildlife documentary and the clarity of a high-end real-time game capture. Natural photographic exposure, fine material response, rich but restrained local color, deep soft shadows with detail, atmospheric depth, crisp legible silhouettes. Avoid overprocessing, painterly marks, fantasy, movie-poster staging, fake bloom, teal-orange grading or stylized concept art. No lettering, numbers, watermark, UI, logos, borders or collage. The photographer stands upright, eyes 1.6 m above the ground, and looks down and forward at about 30 degrees, so that bare ground fills the whole frame from half a metre in front of the boots at the bottom edge to about 10 metres away at the top edge. 35 mm lens, everything sharp. The subject of the picture is the ground itself. A muddy forest trail during steady rain on a grey day: dark glossy mud, several irregular puddles with rain rings that reflect the pale sky and dark trunks, two deep three-toed dinosaur footprints 60 cm long filled with brown water, with pushed-up rims, wet needles and shiny pebbles, mossy edges. No people, no hands, no weapon, no dinosaurs or other animals. ",
+  "after": []
+ }
+]

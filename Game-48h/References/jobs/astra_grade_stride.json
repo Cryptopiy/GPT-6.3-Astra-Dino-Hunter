@@ -1,0 +1,12 @@
+[
+  {
+    "out": "References/dinos/triceratops/grade_stride.png",
+    "refs": [
+      "References/dinos/triceratops/side.png",
+      "References/dinos/triceratops/feet.png",
+      "Style/03.png",
+      "References/dinos/triceratops/behavior.png"
+    ],
+    "prompt": "Create a photorealistic natural history locomotion reference sheet for our original mountain reserve game, 3:2 landscape, exact same living adult Triceratops as the attached side portrait and foot study. Four equal panels in two rows of two. Each panel contains a SINGLE complete 8.6 metre animal, all four limbs and all foot contact points visible, viewed nearly perpendicular from its left at shoulder height with a long lens. Same mass, long curving horns, pebble skin, oxidised orange spotted frill, keratin beak and grey brown natural folds throughout. No captions, text, interface, people, decoration or panel borders. Soft overcast mountain daylight at the river valley of Style 03. The biomechanical reference is the whole purpose. Top left the animal walks very carefully downhill toward the left down a visibly 18 degree inclined gravel bank, rump high and head low, far forefoot on the lower step, near forefoot supporting weight with elbow tucked, hind legs flexed on the higher step, heavy torso balanced over feet, muscles and skin compress naturally. Top right next step on the same descent, left front foot mid-swing and toes turning toward downhill gravel while right front foot is loaded, restrained lowered centre of gravity, no sliding. Bottom left same animal walking UP that 18 degree incline toward the left, forefeet uphill, rump lower, short weighty stride. Bottom right careful step on a rough stream bed with the left foot placed on an exposed rounded cobble, other feet in shallow clear rippling water barely covering the toes. Wet edges of toes, subtle ripples, waterline, joints bent and sure-footed. Study mammalian-scale weight, four stout legs with realistic short toes and broad pads, no lifted body, no floating feet, no stretched or sprawling limbs, no dramatic action or open-mouth roaring. Fully resolved fine textures and convincing contact shadows."
+  }
+]

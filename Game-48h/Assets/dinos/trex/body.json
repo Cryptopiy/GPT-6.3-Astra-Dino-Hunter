@@ -1,0 +1,180 @@
+{
+ "mass": 8040,
+ "plant_front": "hand",
+ "biped": true,
+ "walk_speed": 1.4,
+ "run_speed": 7.45,
+ "max_speed": 8.25,
+ "accel": 2.28,
+ "decel": 3.26,
+ "turn_stand": 41,
+ "turn_move": 34,
+ "lat_accel": 2.95,
+ "pivot": 0.038,
+ "belly_clear": 168,
+ "body_radius": 122,
+ "wade_max": 0.586,
+ "neck_up": 43,
+ "neck_down": -84,
+ "neck_yaw": 44,
+ "head_up": 24,
+ "head_down": -62,
+ "head_yaw": 38,
+ "head_roll": 19,
+ "graze_pitch": -48,
+ "fore_drop": 0.398,
+ "head_hz": 0.91,
+ "nod": 1.39,
+ "jaw_deg": 35,
+ "lid_up_deg": 42,
+ "lid_lo_deg": 17,
+ "eye_deg": 12.5,
+ "tail_hz": 0.695,
+ "tail_sway": 4.7,
+ "tail_up": 24,
+ "tail_damp": 0.91,
+ "breath_per_min": 9.2,
+ "breath_cm": 2.64,
+ "blink_every": 5.7,
+ "attack": "bite",
+ "attack_seconds": 1.39,
+ "print_hind": "Rex",
+ "print_front": "Rex",
+ "gaits": [
+  {
+   "speed": 0,
+   "stride": 1.66,
+   "duty": 0.787,
+   "phase": [
+    0,
+    0.5,
+    0.5,
+    0
+   ],
+   "lift": 14,
+   "bounce": 0.18,
+   "sway": 0.93,
+   "width": 1,
+   "lean": 0
+  },
+  {
+   "speed": 1.4,
+   "stride": 2.88,
+   "duty": 0.716,
+   "phase": [
+    0,
+    0.5,
+    0.5,
+    0
+   ],
+   "lift": 21,
+   "bounce": 0.29,
+   "sway": 0.85,
+   "width": 0.951,
+   "lean": -0.4
+  },
+  {
+   "speed": 2.5,
+   "stride": 3.54,
+   "duty": 0.66,
+   "phase": [
+    0,
+    0.5,
+    0.5,
+    0
+   ],
+   "lift": 29,
+   "bounce": 0.39,
+   "sway": 0.721,
+   "width": 0.877,
+   "lean": -1.38
+  },
+  {
+   "speed": 4,
+   "stride": 4.52,
+   "duty": 0.593,
+   "phase": [
+    0,
+    0.5,
+    0.5,
+    0
+   ],
+   "lift": 37,
+   "bounce": 0.55,
+   "sway": 0.568,
+   "width": 0.809,
+   "lean": -2.46
+  },
+  {
+   "speed": 5.75,
+   "stride": 5.51,
+   "duty": 0.546,
+   "phase": [
+    0,
+    0.5,
+    0.5,
+    0
+   ],
+   "lift": 43,
+   "bounce": 0.63,
+   "sway": 0.39,
+   "width": 0.704,
+   "lean": -3.96
+  },
+  {
+   "speed": 7.45,
+   "stride": 6.52,
+   "duty": 0.505,
+   "phase": [
+    0,
+    0.5,
+    0.5,
+    0
+   ],
+   "lift": 54,
+   "bounce": 0.74,
+   "sway": 0.348,
+   "width": 0.574,
+   "lean": -5.51
+  },
+  {
+   "speed": 8.25,
+   "stride": 6.77,
+   "duty": 0.496,
+   "phase": [
+    0,
+    0.5,
+    0.5,
+    0
+   ],
+   "lift": 58,
+   "bounce": 0.81,
+   "sway": 0.329,
+   "width": 0.539,
+   "lean": -5.97
+  }
+ ],
+ "tune": {
+  "bounce": 0.83,
+  "impact_damping": 1.75,
+  "tail_base_depth": 0.424,
+  "tail_end_depth": 0.032,
+  "jaw_closed": 1.16,
+  "vocal_gape": 0,
+  "threat_gape": 0,
+  "distress_gape": 0,
+  "threat_motion": 0.24,
+  "call_lift": 0.55,
+  "drink_gape": 0.21,
+  "feed_gape": 0.72
+ },
+ "variants": {
+  "OldBull": {
+   "turn_stand": 35,
+   "turn_move": 31,
+   "breath_per_min": 10.3,
+   "blink_every": 6.23,
+   "head_hz": 0.825
+  }
+ }
+}

@@ -1,0 +1,211 @@
+{
+  "mass": 81,
+  "plant_front": "hand",
+  "biped": true,
+  "walk_speed": 1.1,
+  "run_speed": 10.1,
+  "max_speed": 11.5,
+  "accel": 6.25,
+  "decel": 8.3,
+  "turn_stand": 187,
+  "turn_move": 117,
+  "lat_accel": 7.85,
+  "pivot": 0.095,
+  "belly_clear": 45,
+  "body_radius": 24.6,
+  "wade_max": 0.61,
+  "neck_up": 39,
+  "neck_down": -89,
+  "neck_yaw": 58,
+  "head_up": 27,
+  "head_down": -72,
+  "head_yaw": 52,
+  "head_roll": 24,
+  "graze_pitch": -48,
+  "fore_drop": 0.46,
+  "head_hz": 2.72,
+  "nod": 1.32,
+  "jaw_deg": 32,
+  "lid_up_deg": 42,
+  "lid_lo_deg": 17,
+  "eye_deg": 14,
+  "tail_hz": 1.71,
+  "tail_sway": 3.85,
+  "tail_up": 8.5,
+  "tail_damp": 0.86,
+  "breath_per_min": 21.5,
+  "breath_cm": 0.735,
+  "blink_every": 4.34,
+  "attack": "bite",
+  "attack_seconds": 0.86,
+  "print_hind": "Raptor",
+  "print_front": "Raptor",
+  "gaits": [
+    {
+      "speed": 0,
+      "stride": 0.422,
+      "duty": 0.792,
+      "phase": [
+        0,
+        0.5,
+        0.5,
+        0
+      ],
+      "lift": 4,
+      "bounce": 0.21,
+      "sway": 0.9,
+      "width": 1,
+      "lean": 0
+    },
+    {
+      "speed": 1.1,
+      "stride": 0.921,
+      "duty": 0.671,
+      "phase": [
+        0,
+        0.5,
+        0.5,
+        0
+      ],
+      "lift": 6,
+      "bounce": 0.37,
+      "sway": 0.784,
+      "width": 0.85,
+      "lean": -0.87
+    },
+    {
+      "speed": 1.9,
+      "stride": 1.254,
+      "duty": 0.588,
+      "phase": [
+        0,
+        0.5,
+        0.5,
+        0
+      ],
+      "lift": 8.5,
+      "bounce": 0.51,
+      "sway": 0.634,
+      "width": 0.74,
+      "lean": -2.14
+    },
+    {
+      "speed": 3.1,
+      "stride": 1.585,
+      "duty": 0.52,
+      "phase": [
+        0,
+        0.5,
+        0.5,
+        0
+      ],
+      "lift": 11,
+      "bounce": 0.59,
+      "sway": 0.518,
+      "width": 0.653,
+      "lean": -3.35
+    },
+    {
+      "speed": 4.2,
+      "stride": 1.912,
+      "duty": 0.452,
+      "phase": [
+        0,
+        0.5,
+        0.5,
+        0
+      ],
+      "lift": 14,
+      "bounce": 0.67,
+      "sway": 0.385,
+      "width": 0.572,
+      "lean": -4.65
+    },
+    {
+      "speed": 6.4,
+      "stride": 2.382,
+      "duty": 0.391,
+      "phase": [
+        0,
+        0.5,
+        0.5,
+        0
+      ],
+      "lift": 18,
+      "bounce": 0.73,
+      "sway": 0.291,
+      "width": 0.495,
+      "lean": -5.7
+    },
+    {
+      "speed": 8.3,
+      "stride": 2.827,
+      "duty": 0.342,
+      "phase": [
+        0,
+        0.5,
+        0.5,
+        0
+      ],
+      "lift": 22,
+      "bounce": 0.81,
+      "sway": 0.26,
+      "width": 0.42,
+      "lean": -6.8
+    },
+    {
+      "speed": 10.1,
+      "stride": 3.319,
+      "duty": 0.301,
+      "phase": [
+        0,
+        0.5,
+        0.5,
+        0
+      ],
+      "lift": 25,
+      "bounce": 0.89,
+      "sway": 0.23,
+      "width": 0.365,
+      "lean": -7.42
+    },
+    {
+      "speed": 11.5,
+      "stride": 3.758,
+      "duty": 0.301,
+      "phase": [
+        0,
+        0.5,
+        0.5,
+        0
+      ],
+      "lift": 27,
+      "bounce": 0.93,
+      "sway": 0.221,
+      "width": 0.324,
+      "lean": -7.91
+    }
+  ],
+  "tune": {
+    "bounce": 0.695,
+    "tail_base_depth": 0.25,
+    "tail_end_depth": 0.023,
+    "jaw_closed": 1.39,
+    "vocal_gape": 0.315,
+    "threat_gape": 0.28,
+    "distress_gape": 0.55,
+    "threat_motion": 0.4,
+    "call_lift": 0.46,
+    "drink_gape": 0.18,
+    "feed_gape": 0.59,
+    "wing": 1,
+    "pelvis_yaw": 7.31,
+    "chest_yaw_biped": 0.51,
+    "suspended": 1,
+    "vault": 0.215,
+    "tail_level": 1.04
+  },
+  "flex_share": 0.45,
+  "toe_peel": 36,
+  "heel_roll": 0.77
+}

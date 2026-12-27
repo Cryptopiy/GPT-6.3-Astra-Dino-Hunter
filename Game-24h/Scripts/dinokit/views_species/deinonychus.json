@@ -1,0 +1,574 @@
+{
+  "species": "deinonychus",
+  "length_m": 3.4,
+  "animal": "adult Deinonychus antirrhopus, 3.4 metres long including the tail feathers and 0.87 metres high at the hips, natural history accurate feathered dromaeosaur, about 75 kilograms: narrow low lizard like head 41 centimetres long with a scaly bare snout, closed scaly lips, no beak, large copper eye, short bristle feathers on crown and nape, slender S shaped neck, compact body wrapped in dense layered body feathers like a hawk, forelimbs folded loosely like short wings with long pennaceous feathers from forearm and hand and three slim clawed fingers visible at the end, feathered thighs, bare scaly birdlike shins and feet with TWO walking toes on the ground, the second (inner) toe held up off the ground with one large curved sickle claw, one tiny hind toe, very long straight stiff horizontal tail with a slim fan of long feathers on both sides along its whole length",
+  "colours": "goshawk plumage: finely barred brown, dark slate and sandy cream, darker back, paler sandy throat, breast and belly with fine dark streaks, tail feathers with about ten regular dark brown bars, a cinnamon orange eyebrow streak from the snout over the eye to the nape, grey brown snout, pale greyish horn coloured legs, near black claws",
+  "guide": {
+    "px_per_m": 465,
+    "origin": [
+      690,
+      765
+    ],
+    "far": [
+      [
+        [
+          0.03,
+          0.78,
+          0.12
+        ],
+        [
+          0.32,
+          0.53,
+          0.08
+        ],
+        [
+          0.18,
+          0.21,
+          0.03
+        ],
+        [
+          0.26,
+          0.045,
+          0.032
+        ]
+      ],
+      [
+        [
+          0.24,
+          0.035,
+          0.03
+        ],
+        [
+          0.43,
+          0.02,
+          0.013
+        ]
+      ],
+      [
+        [
+          0.68,
+          0.7,
+          0.08
+        ],
+        [
+          0.55,
+          0.56,
+          0.07
+        ],
+        [
+          0.76,
+          0.5,
+          0.05
+        ],
+        [
+          0.86,
+          0.38,
+          0.02
+        ]
+      ]
+    ],
+    "body": [
+      [
+        [
+          -1.98,
+          0.86,
+          0.012
+        ],
+        [
+          -1.5,
+          0.87,
+          0.04
+        ],
+        [
+          -0.9,
+          0.86,
+          0.065
+        ],
+        [
+          -0.4,
+          0.83,
+          0.1
+        ],
+        [
+          0,
+          0.79,
+          0.165
+        ],
+        [
+          0.35,
+          0.76,
+          0.185
+        ],
+        [
+          0.62,
+          0.78,
+          0.15
+        ],
+        [
+          0.78,
+          0.88,
+          0.1
+        ],
+        [
+          0.9,
+          1.0,
+          0.08
+        ],
+        [
+          1.0,
+          1.1,
+          0.078
+        ]
+      ],
+      [
+        [
+          1.0,
+          1.12,
+          0.085
+        ],
+        [
+          1.14,
+          1.12,
+          0.078
+        ],
+        [
+          1.28,
+          1.09,
+          0.052
+        ],
+        [
+          1.4,
+          1.065,
+          0.033
+        ]
+      ]
+    ],
+    "near": [
+      [
+        [
+          0,
+          0.77,
+          0.155
+        ],
+        [
+          0.18,
+          0.52,
+          0.09
+        ],
+        [
+          0,
+          0.205,
+          0.034
+        ],
+        [
+          0.07,
+          0.05,
+          0.034
+        ]
+      ],
+      [
+        [
+          0.05,
+          0.038,
+          0.03
+        ],
+        [
+          0.24,
+          0.02,
+          0.013
+        ]
+      ],
+      [
+        [
+          0.6,
+          0.7,
+          0.09
+        ],
+        [
+          0.4,
+          0.56,
+          0.08
+        ],
+        [
+          0.6,
+          0.49,
+          0.055
+        ],
+        [
+          0.72,
+          0.36,
+          0.02
+        ]
+      ]
+    ]
+  },
+  "pictures": {
+    "side": {
+      "stage": "side",
+      "canvas": "wide",
+      "refs": [
+        "crops/guide_side",
+        "Style/06.png"
+      ],
+      "prompt": "Scientific reference plate for a 3D scan, whole animal, exactly from the LEFT side: strict lateral profile, snout pointing LEFT, tail pointing RIGHT. {ortho}The FIRST attached picture is a crude grey mannequin that fixes only the size in the frame, the proportions, the joint positions and the pose: total length, hip height, the thickness of neck, trunk and tail, the position of every knee, ankle, elbow, foot and the head follow it closely (light grey = near legs, dark grey = far legs). Replace the crude tubes by true anatomy. The SECOND attached picture shows the design of this animal (head, plumage, eyebrow streak, wing like arms, feet, sickle claw); it faces right, crouches and is wet there: here it faces left, stands upright and its plumage is dry, dense and well groomed.  The animal: {animal}. Colours: {colours}. Neutral quiet standing pose, weight on both feet, both feet flat on the ground on the same ground line, the far foot one short step ahead (further left) of the near foot so that both legs can be seen separately; body axis horizontal, tail held out straight behind, mouth closed. The folded feathered arm hangs a little away from the breast and does not cover the thigh, the knee outline is readable through the thigh feathers, the raised sickle claw of the near foot is clearly visible in profile. The whole animal is inside the frame, nothing cut off, tail tip and snout tip complete. Only ONE eye is visible because the view is exactly lateral. {light}"
+    },
+    "side_nearlegs": {
+      "stage": "nearlegs",
+      "canvas": "wide",
+      "refs": [
+        "side"
+      ],
+      "prompt": "{aligned} The only change: remove the animal's FAR leg (the darker leg behind, whose foot stands further left) and the FAR arm (the one behind, further left) completely and show the plain grey background there; complete the outline of belly, chest and near thigh smoothly where they were. The near leg with its complete foot, the near arm and hand, head, body, tail and every scale or feather stay exactly as they are. Plain uniform mid grey background, no shadow, no text."
+    },
+    "top": {
+      "stage": "plan",
+      "canvas": "wide",
+      "refs": [
+        "side"
+      ],
+      "prompt": "{same}The whole animal seen exactly from ABOVE: plan view, camera looking straight down on the backbone. {ortho}Snout at the LEFT, tail tip at the RIGHT, the backbone is a perfectly straight horizontal line through the middle of the picture, perfectly mirror symmetric about it, head straight, both sides equal. The picture has exactly the same scale and the same horizontal positions as the attached side view, in pixels of this 1672 x 941 picture: {xs}. Greatest width of the trunk {tw} px, width of the head {hw} px. From left to right: narrow pointed bare snout, wider head with the two cinnamon eyebrow streaks meeting at the nape, slim feathered neck, shoulders with the two folded feathered arms lying along the breast on both sides (barred wing feathers pointing back and slightly outward), compact feathered back, hips, very long straight tail whose feathers form a long slim frond, lance shaped, with regular dark cross bars, narrow rounded tip. Only the outer edges of the feet may peek out beside the body. {light}"
+    },
+    "bottom": {
+      "stage": "plan2",
+      "canvas": "wide",
+      "refs": [
+        "top",
+        "side"
+      ],
+      "prompt": "{same}The whole animal seen exactly from BELOW: camera looking straight UP at the belly side, as if the animal stood on a glass floor. {ortho}Exactly the same outline, size and position in the frame as the attached top view: snout at the LEFT, tail tip at the RIGHT, the body axis a perfectly straight horizontal line through the middle, mirror symmetric about it. Visible: bare underside of the narrow lower jaws, sandy throat and breast feathers with dark streaks, the undersides of both folded feathered arms with three slim clawed fingers each, cream belly, the bare soles of both feet below the hips pointing left, each with two long walking toes, the raised inner toe with the sickle claw beside them and one tiny hind toe, the paler barred underside of the feathered tail. {light}"
+    },
+    "head_side": {
+      "stage": "details",
+      "refs": [
+        "side"
+      ],
+      "prompt": "{same} Photorealistic macro wildlife photograph, sharp everywhere, very rich fine real detail. Close-up of the HEAD and upper neck in strict left profile, snout pointing left: bare finely scaled snout, nostril, closed scaly lips without visible teeth, large copper eye, ear opening hidden by feathers, cinnamon eyebrow streak, short bristle feathers on crown and nape, denser layered neck feathers. {light}",
+      "crop": [
+        20,
+        170,
+        340,
+        380
+      ]
+    },
+    "head_front": {
+      "stage": "details",
+      "refs": [
+        "head_side",
+        "side"
+      ],
+      "prompt": "{same} Photorealistic macro wildlife photograph, sharp everywhere, very rich fine real detail. Close-up of only the HEAD of this animal exactly from the FRONT, camera on the body axis at eye height, head level, perfectly mirror symmetric, both eyes visible at the sides, mouth closed, the neck recedes straight behind the head. Narrow scaly snout in front, both copper eyes look partly forward under feathered brows, cinnamon eyebrow streaks left and right. {light}"
+    },
+    "head_34": {
+      "stage": "details",
+      "refs": [
+        "head_side",
+        "side"
+      ],
+      "prompt": "{same} Photorealistic macro wildlife photograph, sharp everywhere, very rich fine real detail. Close-up of the HEAD and upper neck of this animal in three quarter view from the front left at eye height, mouth closed.  {light}"
+    },
+    "eye": {
+      "stage": "details",
+      "refs": [
+        "head_side"
+      ],
+      "prompt": "{same} Photorealistic macro wildlife photograph, sharp everywhere, very rich fine real detail. Extreme macro of the EYE exactly from the side: copper orange iris with fine radial fibres, round black pupil, moist cornea, wet dark lid line, narrow ring of tiny scales, small bristle feathers around, cinnamon feathers above. The eyeball is about one third of the picture width. {light}"
+    },
+    "arm": {
+      "stage": "details",
+      "refs": [
+        "side"
+      ],
+      "prompt": "{same} Photorealistic macro wildlife photograph, sharp everywhere, very rich fine real detail. Close-up of the left folded feathered ARM exactly from the outer side: small overlapping covert feathers on the upper arm and forearm, long barred pennaceous feathers from forearm and hand pointing back and down, three slim scaly clawed fingers free at the front. {light}",
+      "crop": [
+        270,
+        330,
+        650,
+        620
+      ]
+    },
+    "arm_spread": {
+      "stage": "details",
+      "refs": [
+        "side"
+      ],
+      "prompt": "{same} Photorealistic macro wildlife photograph, sharp everywhere, very rich fine real detail. The left ARM of this animal spread out flat sideways like a bird's wing for a museum study, seen exactly from above on a plain mid grey background, shoulder at the right, fingers at the left: about 14 long barred feathers on the forearm and 9 on the second finger, three rows of shorter coverts over their bases, three slim clawed fingers free at the front edge. The whole arm inside the frame. {light}",
+      "canvas": "wide"
+    },
+    "foot_side": {
+      "stage": "details",
+      "refs": [
+        "side"
+      ],
+      "prompt": "{same} Photorealistic macro wildlife photograph, sharp everywhere, very rich fine real detail. Close-up of the left FOOT and shin exactly from the outer side, toes pointing left: two long walking toes flat on the ground, the inner second toe held up with its large sickle claw, one tiny hind toe, bird like cross scales in front of the metatarsus, end of the thigh feathers above. {light}",
+      "crop": [
+        535,
+        590,
+        720,
+        780
+      ]
+    },
+    "foot_front": {
+      "stage": "details",
+      "refs": [
+        "foot_side",
+        "side"
+      ],
+      "prompt": "{same} Photorealistic macro wildlife photograph, sharp everywhere, very rich fine real detail. Close-up of the same left FOOT and shin exactly from the FRONT: exactly two walking toes on the ground, the raised inner second toe with the large sickle claw beside them, bird like cross scales. {light}"
+    },
+    "feathers_flank": {
+      "stage": "details",
+      "refs": [
+        "side"
+      ],
+      "prompt": "{same} Photorealistic macro wildlife photograph, sharp everywhere, very rich fine real detail. Flat close-up of the PLUMAGE of the flank, filling the whole frame edge to edge, seen straight on: dense overlapping layered body feathers pointing right and slightly down, each brown with a darker centre and fine sandy cream bars and edges, real barbs. {light}",
+      "crop": [
+        640,
+        330,
+        800,
+        450
+      ]
+    },
+    "tail_side": {
+      "stage": "details",
+      "refs": [
+        "side"
+      ],
+      "prompt": "{same} Photorealistic macro wildlife photograph, sharp everywhere, very rich fine real detail. Close-up of the middle of the TAIL exactly from above, horizontal, filling the width of the frame: long barred feathers leave the thin tail at a low angle on both sides, overlapping like in Archaeopteryx, short coverts along the middle. {light}",
+      "canvas": "wide"
+    },
+    "sheet_tail": {
+      "stage": "feathers",
+      "refs": [
+        "side"
+      ],
+      "canvas": "wide",
+      "prompt": "Specimen sheet of single feathers for a texture artist, all taken from the animal of the attached picture, same colours and pattern. Exactly 7 long TAIL feathers, lance shaped with nearly symmetric vanes and rounded tips, 20 to 24 centimetres long, dark slate brown with regular sandy cream cross bars; different sizes from the base to the tip of the tail. Every feather lies perfectly flat, seen exactly from above, separate, straight, vertical, quill at the bottom and tip at the top, complete, not touching or overlapping its neighbours, with wide white gaps, evenly spaced in one row. Real feather anatomy: thin tapering shaft, fine parallel barbs at a natural angle, a few natural splits in the vane, loose downy barbs at the base. {white}"
+    },
+    "sheet_arm": {
+      "stage": "feathers",
+      "refs": [
+        "side"
+      ],
+      "canvas": "wide",
+      "prompt": "Specimen sheet of single feathers for a texture artist, all taken from the animal of the attached picture, same colours and pattern. Exactly 7 long ARM feathers (like the secondaries and primaries of a hawk), 14 to 20 centimetres long, slightly curved, one vane narrower than the other, barred dark brown and buff with a dark tip; three broad rounded ones, two narrow pointed ones and two shorter coverts. Every feather lies perfectly flat, seen exactly from above, separate, straight, vertical, quill at the bottom and tip at the top, complete, not touching or overlapping its neighbours, with wide white gaps, evenly spaced in one row. Real feather anatomy: thin tapering shaft, fine parallel barbs at a natural angle, a few natural splits in the vane, loose downy barbs at the base. {white}"
+    },
+    "sheet_body": {
+      "stage": "feathers",
+      "refs": [
+        "side"
+      ],
+      "canvas": "wide",
+      "prompt": "Specimen sheet of single feathers for a texture artist, all taken from the animal of the attached picture, same colours and pattern. Exactly 9 small BODY contour feathers, 4 to 8 centimetres long, broad and rounded with loose fluffy grey down at the lower half: three dark brown back feathers with fine cream bars, three flank feathers with a dark centre and sandy edges, three pale sandy breast feathers with one dark streak along the shaft. Every feather lies perfectly flat, seen exactly from above, separate, straight, vertical, quill at the bottom and tip at the top, complete, not touching or overlapping its neighbours, with wide white gaps, evenly spaced in one row. Real feather anatomy: thin tapering shaft, fine parallel barbs at a natural angle, a few natural splits in the vane, loose downy barbs at the base. {white}"
+    },
+    "sheet_head": {
+      "stage": "feathers",
+      "refs": [
+        "side"
+      ],
+      "canvas": "wide",
+      "prompt": "Specimen sheet of single feathers for a texture artist, all taken from the animal of the attached picture, same colours and pattern. Exactly 10 tiny HEAD and neck feathers, 1 to 3 centimetres long, narrow and hair like with loose barbs: three dark slate crown bristles, three cinnamon orange eyebrow feathers, four sandy brown neck feathers with dark tips. Every feather lies perfectly flat, seen exactly from above, separate, straight, vertical, quill at the bottom and tip at the top, complete, not touching or overlapping its neighbours, with wide white gaps, evenly spaced in one row. Real feather anatomy: thin tapering shaft, fine parallel barbs at a natural angle, a few natural splits in the vane, loose downy barbs at the base. {white}"
+    },
+    "sheet_down": {
+      "stage": "feathers",
+      "refs": [
+        "side"
+      ],
+      "canvas": "wide",
+      "prompt": "Specimen sheet of single feathers for a texture artist, all taken from the animal of the attached picture, same colours and pattern. Exactly 6 loose DOWN feathers and thigh fluff, 2 to 4 centimetres long, soft fluffy pale grey and buff with very fine separate barbs. Every feather lies perfectly flat, seen exactly from above, separate, straight, vertical, quill at the bottom and tip at the top, complete, not touching or overlapping its neighbours, with wide white gaps, evenly spaced in one row. Real feather anatomy: thin tapering shaft, fine parallel barbs at a natural angle, a few natural splits in the vane, loose downy barbs at the base. {white}"
+    }
+  },
+  "side_ref": "References/dinos/deinonychus/side.png",
+  "ground_px": 763,
+  "px_per_m": 465.9,
+  "sheet": {
+    "sheet": {
+      "scale": 1.5,
+      "crop_x": [
+        15,
+        480
+      ],
+      "cx_front": 1000,
+      "cx_back": 1430,
+      "width_m": 0.44,
+      "heights": {
+        "top of the crown feathers": 197,
+        "eyes": 248,
+        "nostrils": 271,
+        "mouth line": 288,
+        "top of the back": 322,
+        "claws of the hands": 603,
+        "lowest belly feathers": 545,
+        "ankles": 645,
+        "tail tip": 380,
+        "tops of the raised sickle claws": 690
+      },
+      "extra": "Front view: the head is in the middle in front of the neck, below it the breast, the folded feathered arms lie at both sides with the fingers in front, then the feathered thighs and two slim bare legs a hip width apart. Back view: the tail comes straight toward the camera on the centre line and is strongly foreshortened, its slim frond spreads to both sides, the hips and thighs stand behind it, the head is hidden or just shows its crown above the back."
+    }
+  },
+  "plan": {
+    "x": {
+      "snout tip": 33,
+      "eyes": 152,
+      "back of the head": 285,
+      "base of the neck": 370,
+      "shoulders": 410,
+      "hip joints": 683,
+      "end of the tail root": 860,
+      "tail tip": 1617
+    },
+    "trunk_px": "175 (feathers included, folded arms about 215 together with the trunk)",
+    "head_px": 72
+  },
+  "body": {
+    "hip_x": 683,
+    "res": 1600,
+    "trunk": [
+      -0.75,
+      0.25
+    ]
+  },
+  "frames": {
+    "side": {
+      "src": "References/dinos/deinonychus/side_nearlegs.png",
+      "ppm": [
+        466.176,
+        466.176
+      ],
+      "origin": [
+        683,
+        765
+      ],
+      "window": [
+        -1.496,
+        2.108,
+        -1.325,
+        0.102
+      ],
+      "px_per_m": 1600
+    },
+    "top": {
+      "src": "References/dinos/deinonychus/top.png",
+      "ppm": [
+        465.294,
+        465.294
+      ],
+      "origin": [
+        685.77,
+        470.0
+      ],
+      "window": [
+        -1.496,
+        2.108,
+        -0.398,
+        0.398
+      ],
+      "px_per_m": 1600
+    },
+    "bottom": {
+      "src": "References/dinos/deinonychus/bottom.png",
+      "ppm": [
+        467.647,
+        467.647
+      ],
+      "origin": [
+        689.05,
+        472.5
+      ],
+      "window": [
+        -1.496,
+        2.108,
+        -0.41,
+        0.41
+      ],
+      "px_per_m": 1600,
+      "weight": 0.5
+    },
+    "front": {
+      "src": "References/dinos/deinonychus/sheet.png",
+      "keep": [
+        809,
+        0,
+        1191,
+        941
+      ],
+      "ppm": [
+        666.551,
+        666.551
+      ],
+      "origin": [
+        937.5,
+        863
+      ],
+      "window": [
+        -0.327,
+        0.327,
+        -1.325,
+        0.102
+      ],
+      "px_per_m": 1600
+    },
+    "back": {
+      "src": "References/dinos/deinonychus/sheet.png",
+      "keep": [
+        1239,
+        0,
+        1621,
+        941
+      ],
+      "ppm": [
+        665.733,
+        665.733
+      ],
+      "origin": [
+        1391.5,
+        863
+      ],
+      "window": [
+        -0.326,
+        0.326,
+        -1.325,
+        0.102
+      ],
+      "px_per_m": 1600
+    }
+  },
+  "stations_x": [
+    1.34,
+    1.19,
+    1.06,
+    0.92,
+    0.79,
+    0.63,
+    0.41,
+    0.26,
+    0.1,
+    0,
+    -0.17,
+    -0.28,
+    -0.45,
+    -0.58,
+    -0.79,
+    -0.93,
+    -1.23,
+    -1.5,
+    -1.72,
+    -1.95
+  ],
+  "stations_z": [
+    1.18,
+    1.1,
+    1.06,
+    0.985,
+    0.945,
+    0.86,
+    0.75,
+    0.66,
+    0.55,
+    0.44,
+    0.33,
+    0.23,
+    0.14,
+    0.08,
+    0.04
+  ]
+}

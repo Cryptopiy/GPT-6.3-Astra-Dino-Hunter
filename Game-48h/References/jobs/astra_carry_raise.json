@@ -1,0 +1,11 @@
+[
+  {
+    "out": "References/rifle/carry_raise.png",
+    "refs": [
+      "Style/01.png",
+      "Style/08.png",
+      "Style/09.png"
+    ],
+    "prompt": "Edit the supplied first-person game art into an animation pose study for the same photorealistic outdoor game. Make one landscape sheet of FOUR equally sized 16:9 panels, two rows and two columns, clean straight cuts between panels with no writing, diagrams, overlays or separations. Preserve image 1's glacial lake, morning light, tree silhouettes, gold glints on water, and creased brown leather glove with olive jacket cuff. Keep the centre of the composition empty and remove the animals. Image 2 gives the design of the sole walnut sporting rifle and its black scope with narrow brass ring. Image 3 gives its correct RIGHT side and brown glove seams. In these first-person views the camera usually sees the smooth left side, the handle remains on the FAR side. Maintain the same scale, camera position, anatomy and one consistent prop. Show four genuinely different moments. Upper left, relaxed walking carry, muzzle below the horizon, support hand under the fore-end as in image 1. Upper right, running with the stock held low across the bottom edge of the frame, barrel angled left. Lower left, halfway through raising it towards eye level, the eyepiece is well to the right of centre but rising, stock foreshortened. Lower right, the eye just coming in line with the optic, close circular dark rim and a glimpse of a sharper magnified landscape with a fine black duplex crosshair, and a softly blurred outer view. Real glove finger contact and anatomically natural wrists, no bare skin. No shot, no people in the landscape, no target. Restrained daylight exposure, dark steel reflections and visible walnut figuring, natural greens, detailed foreground, no artifacting."
+  }
+]

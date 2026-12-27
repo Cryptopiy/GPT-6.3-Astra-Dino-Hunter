@@ -1,0 +1,12 @@
+[
+  {
+    "out": "References/plants/aspen_turnaround.png",
+    "refs": [
+      "References/plants/aspen_summer.png",
+      "References/plants/aspen_autumn.png",
+      "References/world/aspen_autumn.png",
+      "Style/01.png"
+    ],
+    "prompt": "Natural history asset sheet for our original photorealistic mountain reserve game Dino Hunter. Take the mature trembling aspen in the first two studio studies and describe the SAME tree in four views across a wide 3:2 sheet. Left two fifths show its entire form, from the slightly flared foot with black fissured bark through a slender white-gray trunk with scattered eye shaped black scars, almost branchless lower half, gently crooked, into an airy asymmetrical crown of quivering fine branching and round, subtly toothed leaves. Summer green in backlight. Beside it a second view from the reverse side with the foliage in fall gold, same proportions. On right show an inset top view of crown with gaps between the branch ends, a large close-up of bark pattern on a fork, and the spray of leaves viewed front and reverse on a single twig. Neutral mid gray studio background, soft shadows, realistic scale and color like supplied forest location references, sharp natural detail like a high resolution botanical photograph. No annotations, no logo, no labels, no border, no animals, no humans, no weapons, no design UI, no painterly rendering."
+  }
+]

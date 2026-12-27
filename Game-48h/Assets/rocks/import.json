@@ -1,0 +1,3727 @@
+{
+ "assets": [
+  {
+   "type": "texture",
+   "src": "Assets/build/rocks/tex/T_bark_A.png",
+   "path": "/Game/Foliage/Rocks/T_bark_A",
+   "kind": "colora",
+   "max": 2048
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/rocks/tex/T_bark_N.png",
+   "path": "/Game/Foliage/Rocks/T_bark_N",
+   "kind": "normal",
+   "max": 2048
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/rocks/tex/T_canvas_A.png",
+   "path": "/Game/Foliage/Rocks/T_canvas_A",
+   "kind": "colora",
+   "max": 2048
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/rocks/tex/T_canvas_N.png",
+   "path": "/Game/Foliage/Rocks/T_canvas_N",
+   "kind": "normal",
+   "max": 2048
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/rocks/tex/T_charred_A.png",
+   "path": "/Game/Foliage/Rocks/T_charred_A",
+   "kind": "colora",
+   "max": 2048
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/rocks/tex/T_charred_N.png",
+   "path": "/Game/Foliage/Rocks/T_charred_N",
+   "kind": "normal",
+   "max": 2048
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/rocks/tex/T_cliff_A.png",
+   "path": "/Game/Foliage/Rocks/T_cliff_A",
+   "kind": "colora",
+   "max": 2048
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/rocks/tex/T_cliff_N.png",
+   "path": "/Game/Foliage/Rocks/T_cliff_N",
+   "kind": "normal",
+   "max": 2048
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/rocks/tex/T_driftwood_A.png",
+   "path": "/Game/Foliage/Rocks/T_driftwood_A",
+   "kind": "colora",
+   "max": 2048
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/rocks/tex/T_driftwood_N.png",
+   "path": "/Game/Foliage/Rocks/T_driftwood_N",
+   "kind": "normal",
+   "max": 2048
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/rocks/tex/T_endgrain_A.png",
+   "path": "/Game/Foliage/Rocks/T_endgrain_A",
+   "kind": "colora",
+   "max": 2048,
+   "wrap": "clamp"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/rocks/tex/T_endgrain_N.png",
+   "path": "/Game/Foliage/Rocks/T_endgrain_N",
+   "kind": "normal",
+   "max": 2048
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/rocks/tex/T_granite_A.png",
+   "path": "/Game/Foliage/Rocks/T_granite_A",
+   "kind": "colora",
+   "max": 2048
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/rocks/tex/T_granite_N.png",
+   "path": "/Game/Foliage/Rocks/T_granite_N",
+   "kind": "normal",
+   "max": 2048
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/rocks/tex/T_leather_A.png",
+   "path": "/Game/Foliage/Rocks/T_leather_A",
+   "kind": "colora",
+   "max": 2048
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/rocks/tex/T_leather_N.png",
+   "path": "/Game/Foliage/Rocks/T_leather_N",
+   "kind": "normal",
+   "max": 2048
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/rocks/tex/T_moss_A.png",
+   "path": "/Game/Foliage/Rocks/T_moss_A",
+   "kind": "colora",
+   "max": 2048
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/rocks/tex/T_moss_N.png",
+   "path": "/Game/Foliage/Rocks/T_moss_N",
+   "kind": "normal",
+   "max": 2048
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/rocks/tex/T_paper_A.png",
+   "path": "/Game/Foliage/Rocks/T_paper_A",
+   "kind": "colora",
+   "max": 2048
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/rocks/tex/T_paper_N.png",
+   "path": "/Game/Foliage/Rocks/T_paper_N",
+   "kind": "normal",
+   "max": 2048
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/rocks/tex/T_planks_A.png",
+   "path": "/Game/Foliage/Rocks/T_planks_A",
+   "kind": "colora",
+   "max": 2048
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/rocks/tex/T_planks_N.png",
+   "path": "/Game/Foliage/Rocks/T_planks_N",
+   "kind": "normal",
+   "max": 2048
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/rocks/tex/T_rotten_A.png",
+   "path": "/Game/Foliage/Rocks/T_rotten_A",
+   "kind": "colora",
+   "max": 2048
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/rocks/tex/T_rotten_N.png",
+   "path": "/Game/Foliage/Rocks/T_rotten_N",
+   "kind": "normal",
+   "max": 2048
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/rocks/tex/T_steel_A.png",
+   "path": "/Game/Foliage/Rocks/T_steel_A",
+   "kind": "colora",
+   "max": 2048
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/rocks/tex/T_steel_N.png",
+   "path": "/Game/Foliage/Rocks/T_steel_N",
+   "kind": "normal",
+   "max": 2048
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/rocks/tex/T_waxed_A.png",
+   "path": "/Game/Foliage/Rocks/T_waxed_A",
+   "kind": "colora",
+   "max": 2048
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/rocks/tex/T_waxed_N.png",
+   "path": "/Game/Foliage/Rocks/T_waxed_N",
+   "kind": "normal",
+   "max": 2048
+  },
+  {
+   "type": "material",
+   "path": "/Game/Foliage/Rocks/M_Rock",
+   "props": {
+    "bTangentSpaceNormal": false
+   },
+   "usage": [
+    "Nanite",
+    "InstancedStaticMeshes"
+   ],
+   "nodes": {
+    "u0": {
+     "class": "TextureCoordinate",
+     "props": {
+      "CoordinateIndex": 0
+     }
+    },
+    "u1": {
+     "class": "TextureCoordinate",
+     "props": {
+      "CoordinateIndex": 1
+     }
+    },
+    "u2": {
+     "class": "TextureCoordinate",
+     "props": {
+      "CoordinateIndex": 2
+     }
+    },
+    "vc": {
+     "class": "VertexColor"
+    },
+    "wp": {
+     "class": "WorldPosition"
+    },
+    "rnd": {
+     "class": "PerInstanceRandom"
+    },
+    "g": {
+     "mpc": "EnvGround"
+    },
+    "leaf": {
+     "mpc": "EnvLeaf"
+    },
+    "snowadd": {
+     "scalar": "SnowAdd",
+     "default": 0
+    },
+    "wetadd": {
+     "scalar": "WetAdd",
+     "default": 0
+    },
+    "gg": {
+     "custom": "return float4(saturate(G.x + W), G.y, saturate(G.z + S), G.w);",
+     "out": "float4",
+     "in": {
+      "G": "g",
+      "W": "wetadd",
+      "S": "snowadd"
+     }
+    },
+    "vcf": {
+     "custom": "return float4(C, A);",
+     "out": "float4",
+     "in": {
+      "C": "vc",
+      "A": "vc.A"
+     }
+    },
+    "pa": {
+     "vector": "PA",
+     "default": [
+      0.5,
+      1.67,
+      1.0,
+      1.0
+     ]
+    },
+    "pa4": {
+     "custom": "return float4(C, A);",
+     "out": "float4",
+     "in": {
+      "C": "pa",
+      "A": "pa.A"
+     }
+    },
+    "pb": {
+     "vector": "PB",
+     "default": [
+      0.9,
+      0.92,
+      0.94,
+      5.0
+     ]
+    },
+    "pb4": {
+     "custom": "return float4(C, A);",
+     "out": "float4",
+     "in": {
+      "C": "pb",
+      "A": "pb.A"
+     }
+    },
+    "pc": {
+     "vector": "PC",
+     "default": [
+      0.5,
+      0.6,
+      0.8,
+      0.0
+     ]
+    },
+    "pc4": {
+     "custom": "return float4(C, A);",
+     "out": "float4",
+     "in": {
+      "C": "pc",
+      "A": "pc.A"
+     }
+    },
+    "rocka": {
+     "texture": "RockA",
+     "default": "/Game/Foliage/Rocks/T_granite_A"
+    },
+    "rockn": {
+     "texture": "RockN",
+     "default": "/Game/Foliage/Rocks/T_granite_N"
+    },
+    "mossa": {
+     "texture": "MossA",
+     "default": "/Game/Foliage/Rocks/T_moss_A"
+    },
+    "mossn": {
+     "texture": "MossN",
+     "default": "/Game/Foliage/Rocks/T_moss_N"
+    },
+    "m": {
+     "custom": "return DR_Rock(Parameters, U0, U1, U2, VC, Rnd, Wp.xy, Ground, Leaf, PA, PB, PC, RockA, RockN, MossA, MossN, OutN, OutRough, OutAo);",
+     "include": [
+      "/DinoHunter/DinoRock.ush"
+     ],
+     "out": "float3",
+     "in": {
+      "U0": "u0",
+      "U1": "u1",
+      "U2": "u2",
+      "VC": "vcf",
+      "Rnd": "rnd",
+      "Wp": "wp",
+      "Ground": "gg",
+      "Leaf": "leaf",
+      "PA": "pa4",
+      "PB": "pb4",
+      "PC": "pc4",
+      "RockA": "rocka",
+      "RockN": "rockn",
+      "MossA": "mossa",
+      "MossN": "mossn"
+     },
+     "outs": {
+      "OutN": "float3",
+      "OutRough": "float",
+      "OutAo": "float"
+     }
+    }
+   },
+   "pins": {
+    "BaseColor": "m",
+    "Normal": "m.OutN",
+    "Roughness": "m.OutRough",
+    "AmbientOcclusion": "m.OutAo"
+   }
+  },
+  {
+   "type": "instance",
+   "path": "/Game/Foliage/Rocks/MI_Boulder",
+   "parent": "/Game/Foliage/Rocks/M_Rock",
+   "vectors": {
+    "PA": [
+     0.5,
+     1.67,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "type": "instance",
+   "path": "/Game/Foliage/Rocks/MI_Cobble",
+   "parent": "/Game/Foliage/Rocks/M_Rock",
+   "vectors": {
+    "PA": [
+     1.0,
+     1.67,
+     0.8,
+     0.6
+    ],
+    "PB": [
+     1.3,
+     1.27,
+     1.2,
+     5.0
+    ],
+    "PC": [
+     0.95,
+     0.2,
+     0.7,
+     0.0
+    ]
+   }
+  },
+  {
+   "type": "instance",
+   "path": "/Game/Foliage/Rocks/MI_RiverStone",
+   "parent": "/Game/Foliage/Rocks/M_Rock",
+   "vectors": {
+    "PA": [
+     0.7,
+     1.67,
+     0.8,
+     0.0
+    ],
+    "PB": [
+     1.25,
+     1.23,
+     1.18,
+     5.0
+    ],
+    "PC": [
+     0.5,
+     0.35,
+     0.72,
+     0.0
+    ]
+   }
+  },
+  {
+   "type": "instance",
+   "path": "/Game/Foliage/Rocks/MI_Cliff",
+   "parent": "/Game/Foliage/Rocks/M_Rock",
+   "vectors": {
+    "PA": [
+     0.27,
+     1.67,
+     1.1,
+     1.0
+    ],
+    "PB": [
+     0.8,
+     0.8,
+     0.8,
+     5.0
+    ],
+    "PC": [
+     0.5,
+     0.9,
+     0.84,
+     0.0
+    ]
+   },
+   "textures": {
+    "RockA": "/Game/Foliage/Rocks/T_cliff_A",
+    "RockN": "/Game/Foliage/Rocks/T_cliff_N"
+   }
+  },
+  {
+   "type": "instance",
+   "path": "/Game/Foliage/Rocks/MI_Soot",
+   "parent": "/Game/Foliage/Rocks/M_Rock",
+   "vectors": {
+    "PA": [
+     0.8,
+     1.67,
+     1.0,
+     0.0
+    ],
+    "PB": [
+     0.8,
+     0.78,
+     0.76,
+     5.0
+    ],
+    "PC": [
+     0.6,
+     0.6,
+     0.82,
+     1.0
+    ]
+   }
+  },
+  {
+   "type": "material",
+   "path": "/Game/Foliage/Wood/M_Wood",
+   "props": {
+    "bTangentSpaceNormal": false
+   },
+   "usage": [
+    "Nanite",
+    "InstancedStaticMeshes"
+   ],
+   "nodes": {
+    "u0": {
+     "class": "TextureCoordinate",
+     "props": {
+      "CoordinateIndex": 0
+     }
+    },
+    "u1": {
+     "class": "TextureCoordinate",
+     "props": {
+      "CoordinateIndex": 1
+     }
+    },
+    "u2": {
+     "class": "TextureCoordinate",
+     "props": {
+      "CoordinateIndex": 2
+     }
+    },
+    "vc": {
+     "class": "VertexColor"
+    },
+    "wp": {
+     "class": "WorldPosition"
+    },
+    "rnd": {
+     "class": "PerInstanceRandom"
+    },
+    "g": {
+     "mpc": "EnvGround"
+    },
+    "leaf": {
+     "mpc": "EnvLeaf"
+    },
+    "snowadd": {
+     "scalar": "SnowAdd",
+     "default": 0
+    },
+    "wetadd": {
+     "scalar": "WetAdd",
+     "default": 0
+    },
+    "gg": {
+     "custom": "return float4(saturate(G.x + W), G.y, saturate(G.z + S), G.w);",
+     "out": "float4",
+     "in": {
+      "G": "g",
+      "W": "wetadd",
+      "S": "snowadd"
+     }
+    },
+    "vcf": {
+     "custom": "return float4(C, A);",
+     "out": "float4",
+     "in": {
+      "C": "vc",
+      "A": "vc.A"
+     }
+    },
+    "pa": {
+     "vector": "PA",
+     "default": [
+      1.0,
+      1.67,
+      2.5,
+      1.67
+     ]
+    },
+    "pa4": {
+     "custom": "return float4(C, A);",
+     "out": "float4",
+     "in": {
+      "C": "pa",
+      "A": "pa.A"
+     }
+    },
+    "pb": {
+     "vector": "PB",
+     "default": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "pb4": {
+     "custom": "return float4(C, A);",
+     "out": "float4",
+     "in": {
+      "C": "pb",
+      "A": "pb.A"
+     }
+    },
+    "pc": {
+     "vector": "PC",
+     "default": [
+      0.5,
+      1.0,
+      0.9,
+      0.9
+     ]
+    },
+    "pc4": {
+     "custom": "return float4(C, A);",
+     "out": "float4",
+     "in": {
+      "C": "pc",
+      "A": "pc.A"
+     }
+    },
+    "barka": {
+     "texture": "BarkA",
+     "default": "/Game/Foliage/Rocks/T_bark_A"
+    },
+    "barkn": {
+     "texture": "BarkN",
+     "default": "/Game/Foliage/Rocks/T_bark_N"
+    },
+    "barea": {
+     "texture": "BareA",
+     "default": "/Game/Foliage/Rocks/T_driftwood_A"
+    },
+    "baren": {
+     "texture": "BareN",
+     "default": "/Game/Foliage/Rocks/T_driftwood_N"
+    },
+    "rota": {
+     "texture": "RotA",
+     "default": "/Game/Foliage/Rocks/T_rotten_A"
+    },
+    "rotn": {
+     "texture": "RotN",
+     "default": "/Game/Foliage/Rocks/T_rotten_N"
+    },
+    "mossa": {
+     "texture": "MossA",
+     "default": "/Game/Foliage/Rocks/T_moss_A"
+    },
+    "mossn": {
+     "texture": "MossN",
+     "default": "/Game/Foliage/Rocks/T_moss_N"
+    },
+    "m": {
+     "custom": "return DR_Wood(Parameters, U0, U1, U2, VC, Rnd, Wp.xy, Ground, Leaf, PA, PB, PC, BarkA, BarkN, BareA, BareN, RotA, RotN, MossA, MossN, OutN, OutRough, OutAo);",
+     "include": [
+      "/DinoHunter/DinoRock.ush"
+     ],
+     "out": "float3",
+     "in": {
+      "U0": "u0",
+      "U1": "u1",
+      "U2": "u2",
+      "VC": "vcf",
+      "Rnd": "rnd",
+      "Wp": "wp",
+      "Ground": "gg",
+      "Leaf": "leaf",
+      "PA": "pa4",
+      "PB": "pb4",
+      "PC": "pc4",
+      "BarkA": "barka",
+      "BarkN": "barkn",
+      "BareA": "barea",
+      "BareN": "baren",
+      "RotA": "rota",
+      "RotN": "rotn",
+      "MossA": "mossa",
+      "MossN": "mossn"
+     },
+     "outs": {
+      "OutN": "float3",
+      "OutRough": "float",
+      "OutAo": "float"
+     }
+    }
+   },
+   "pins": {
+    "BaseColor": "m",
+    "Normal": "m.OutN",
+    "Roughness": "m.OutRough",
+    "AmbientOcclusion": "m.OutAo"
+   }
+  },
+  {
+   "type": "instance",
+   "path": "/Game/Foliage/Wood/MI_LogMossy",
+   "parent": "/Game/Foliage/Wood/M_Wood",
+   "vectors": {
+    "PB": [
+     0.62,
+     0.52,
+     0.44,
+     1.0
+    ],
+    "PC": [
+     0.5,
+     1.0,
+     0.95,
+     1.6
+    ]
+   }
+  },
+  {
+   "type": "instance",
+   "path": "/Game/Foliage/Wood/MI_Driftwood",
+   "parent": "/Game/Foliage/Wood/M_Wood",
+   "vectors": {
+    "PB": [
+     1.15,
+     1.2,
+     1.26,
+     1.2
+    ],
+    "PC": [
+     0.55,
+     0.8,
+     0.9,
+     1.1
+    ]
+   }
+  },
+  {
+   "type": "instance",
+   "path": "/Game/Foliage/Wood/MI_Stick",
+   "parent": "/Game/Foliage/Wood/M_Wood",
+   "vectors": {
+    "PA": [
+     2.0,
+     2.2,
+     2.5,
+     1.67
+    ],
+    "PB": [
+     0.6,
+     0.55,
+     0.5,
+     0.8
+    ]
+   }
+  },
+  {
+   "type": "material",
+   "path": "/Game/Foliage/Rocks/M_Moss",
+   "props": {
+    "bTangentSpaceNormal": false,
+    "TwoSided": true
+   },
+   "usage": [
+    "Nanite",
+    "InstancedStaticMeshes"
+   ],
+   "nodes": {
+    "u0": {
+     "class": "TextureCoordinate",
+     "props": {
+      "CoordinateIndex": 0
+     }
+    },
+    "u1": {
+     "class": "TextureCoordinate",
+     "props": {
+      "CoordinateIndex": 1
+     }
+    },
+    "u2": {
+     "class": "TextureCoordinate",
+     "props": {
+      "CoordinateIndex": 2
+     }
+    },
+    "vc": {
+     "class": "VertexColor"
+    },
+    "wp": {
+     "class": "WorldPosition"
+    },
+    "rnd": {
+     "class": "PerInstanceRandom"
+    },
+    "g": {
+     "mpc": "EnvGround"
+    },
+    "leaf": {
+     "mpc": "EnvLeaf"
+    },
+    "snowadd": {
+     "scalar": "SnowAdd",
+     "default": 0
+    },
+    "wetadd": {
+     "scalar": "WetAdd",
+     "default": 0
+    },
+    "gg": {
+     "custom": "return float4(saturate(G.x + W), G.y, saturate(G.z + S), G.w);",
+     "out": "float4",
+     "in": {
+      "G": "g",
+      "W": "wetadd",
+      "S": "snowadd"
+     }
+    },
+    "vcf": {
+     "custom": "return float4(C, A);",
+     "out": "float4",
+     "in": {
+      "C": "vc",
+      "A": "vc.A"
+     }
+    },
+    "tip": {
+     "vector": "Tip",
+     "default": [
+      0.205,
+      0.232,
+      0.03,
+      1
+     ]
+    },
+    "mid": {
+     "vector": "Mid",
+     "default": [
+      0.074,
+      0.093,
+      0.012,
+      1
+     ]
+    },
+    "deep": {
+     "vector": "Deep",
+     "default": [
+      0.017,
+      0.021,
+      0.004,
+      1
+     ]
+    },
+    "m": {
+     "custom": "return DR_Shoot(Parameters, VC, Wp.xy, Ground, Leaf, Tip, Mid, Deep, OutN, OutRough, OutAo, OutSub);",
+     "include": [
+      "/DinoHunter/DinoRock.ush"
+     ],
+     "out": "float3",
+     "in": {
+      "U0": "u0",
+      "U1": "u1",
+      "U2": "u2",
+      "VC": "vcf",
+      "Rnd": "rnd",
+      "Wp": "wp",
+      "Ground": "gg",
+      "Leaf": "leaf",
+      "Tip": "tip",
+      "Mid": "mid",
+      "Deep": "deep"
+     },
+     "outs": {
+      "OutN": "float3",
+      "OutRough": "float",
+      "OutAo": "float",
+      "OutSub": "float3"
+     }
+    }
+   },
+   "pins": {
+    "BaseColor": "m",
+    "Normal": "m.OutN",
+    "Roughness": "m.OutRough",
+    "AmbientOcclusion": "m.OutAo",
+    "SubsurfaceColor": "m.OutSub"
+   },
+   "model": "MSM_TwoSidedFoliage"
+  },
+  {
+   "type": "material",
+   "path": "/Game/Foliage/Rocks/M_SnowCap",
+   "props": {
+    "bTangentSpaceNormal": false,
+    "MaxWorldPositionOffsetDisplacement": 25
+   },
+   "usage": [
+    "Nanite",
+    "InstancedStaticMeshes"
+   ],
+   "nodes": {
+    "u0": {
+     "class": "TextureCoordinate",
+     "props": {
+      "CoordinateIndex": 0
+     }
+    },
+    "u1": {
+     "class": "TextureCoordinate",
+     "props": {
+      "CoordinateIndex": 1
+     }
+    },
+    "u2": {
+     "class": "TextureCoordinate",
+     "props": {
+      "CoordinateIndex": 2
+     }
+    },
+    "vc": {
+     "class": "VertexColor"
+    },
+    "wp": {
+     "class": "WorldPosition"
+    },
+    "rnd": {
+     "class": "PerInstanceRandom"
+    },
+    "g": {
+     "mpc": "EnvGround"
+    },
+    "leaf": {
+     "mpc": "EnvLeaf"
+    },
+    "snowadd": {
+     "scalar": "SnowAdd",
+     "default": 0
+    },
+    "wetadd": {
+     "scalar": "WetAdd",
+     "default": 0
+    },
+    "gg": {
+     "custom": "return float4(saturate(G.x + W), G.y, saturate(G.z + S), G.w);",
+     "out": "float4",
+     "in": {
+      "G": "g",
+      "W": "wetadd",
+      "S": "snowadd"
+     }
+    },
+    "vcf": {
+     "custom": "return float4(C, A);",
+     "out": "float4",
+     "in": {
+      "C": "vc",
+      "A": "vc.A"
+     }
+    },
+    "off": {
+     "custom": "return DR_CapOffset(U1.y, G.z);",
+     "include": [
+      "/DinoHunter/DinoRock.ush"
+     ],
+     "out": "float3",
+     "in": {
+      "U1": "u1",
+      "G": "gg"
+     }
+    },
+    "m": {
+     "custom": "OutAo = 1; return DR_Cap(Parameters, U0, U1, Wp.xy, OutN, OutRough);",
+     "include": [
+      "/DinoHunter/DinoRock.ush"
+     ],
+     "out": "float3",
+     "in": {
+      "U0": "u0",
+      "U1": "u1",
+      "U2": "u2",
+      "VC": "vcf",
+      "Rnd": "rnd",
+      "Wp": "wp",
+      "Ground": "gg",
+      "Leaf": "leaf"
+     },
+     "outs": {
+      "OutN": "float3",
+      "OutRough": "float",
+      "OutAo": "float"
+     }
+    }
+   },
+   "pins": {
+    "BaseColor": "m",
+    "Normal": "m.OutN",
+    "Roughness": "m.OutRough",
+    "WorldPositionOffset": "off"
+   }
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/rocks/mesh/SM_Bark_01.dmesh",
+   "path": "/Game/Foliage/Wood/SM_Bark_01",
+   "nanite": {
+    "FallbackPercentTriangles": 0.04
+   },
+   "materials": {
+    "wood": "/Game/Foliage/Wood/MI_LogMossy",
+    "rock": "/Game/Foliage/Rocks/MI_Boulder",
+    "moss": "/Game/Foliage/Rocks/M_Moss",
+    "snow": "/Game/Foliage/Rocks/M_SnowCap"
+   },
+   "collision": "none",
+   "no_df": true
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/rocks/mesh/SM_Bark_02.dmesh",
+   "path": "/Game/Foliage/Wood/SM_Bark_02",
+   "nanite": {
+    "FallbackPercentTriangles": 0.04
+   },
+   "materials": {
+    "wood": "/Game/Foliage/Wood/MI_LogMossy",
+    "rock": "/Game/Foliage/Rocks/MI_Boulder",
+    "moss": "/Game/Foliage/Rocks/M_Moss",
+    "snow": "/Game/Foliage/Rocks/M_SnowCap"
+   },
+   "collision": "none",
+   "no_df": true
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/rocks/mesh/SM_Bark_03.dmesh",
+   "path": "/Game/Foliage/Wood/SM_Bark_03",
+   "nanite": {
+    "FallbackPercentTriangles": 0.04
+   },
+   "materials": {
+    "wood": "/Game/Foliage/Wood/MI_LogMossy",
+    "rock": "/Game/Foliage/Rocks/MI_Boulder",
+    "moss": "/Game/Foliage/Rocks/M_Moss",
+    "snow": "/Game/Foliage/Rocks/M_SnowCap"
+   },
+   "collision": "none",
+   "no_df": true
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/rocks/mesh/SM_Boulder_01.dmesh",
+   "path": "/Game/Foliage/Rocks/SM_Boulder_01",
+   "nanite": {
+    "FallbackPercentTriangles": 0.04
+   },
+   "materials": {
+    "rock": "/Game/Foliage/Rocks/MI_Boulder",
+    "wood": "/Game/Foliage/Wood/MI_Boulder",
+    "moss": "/Game/Foliage/Rocks/M_Moss",
+    "snow": "/Game/Foliage/Rocks/M_SnowCap"
+   },
+   "collision": "complex"
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/rocks/mesh/SM_Boulder_01_Snow.dmesh",
+   "path": "/Game/Foliage/Rocks/SM_Boulder_01_Snow",
+   "nanite": {
+    "FallbackPercentTriangles": 0.2
+   },
+   "materials": {
+    "rock": "/Game/Foliage/Rocks/MI_Boulder",
+    "wood": "/Game/Foliage/Wood/MI_Boulder",
+    "moss": "/Game/Foliage/Rocks/M_Moss",
+    "snow": "/Game/Foliage/Rocks/M_SnowCap"
+   },
+   "collision": "none",
+   "no_df": true
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/rocks/mesh/SM_Boulder_02.dmesh",
+   "path": "/Game/Foliage/Rocks/SM_Boulder_02",
+   "nanite": {
+    "FallbackPercentTriangles": 0.04
+   },
+   "materials": {
+    "rock": "/Game/Foliage/Rocks/MI_Boulder",
+    "wood": "/Game/Foliage/Wood/MI_Boulder",
+    "moss": "/Game/Foliage/Rocks/M_Moss",
+    "snow": "/Game/Foliage/Rocks/M_SnowCap"
+   },
+   "collision": "complex"
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/rocks/mesh/SM_Boulder_02_Snow.dmesh",
+   "path": "/Game/Foliage/Rocks/SM_Boulder_02_Snow",
+   "nanite": {
+    "FallbackPercentTriangles": 0.2
+   },
+   "materials": {
+    "rock": "/Game/Foliage/Rocks/MI_Boulder",
+    "wood": "/Game/Foliage/Wood/MI_Boulder",
+    "moss": "/Game/Foliage/Rocks/M_Moss",
+    "snow": "/Game/Foliage/Rocks/M_SnowCap"
+   },
+   "collision": "none",
+   "no_df": true
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/rocks/mesh/SM_Boulder_03.dmesh",
+   "path": "/Game/Foliage/Rocks/SM_Boulder_03",
+   "nanite": {
+    "FallbackPercentTriangles": 0.04
+   },
+   "materials": {
+    "rock": "/Game/Foliage/Rocks/MI_Boulder",
+    "wood": "/Game/Foliage/Wood/MI_Boulder",
+    "moss": "/Game/Foliage/Rocks/M_Moss",
+    "snow": "/Game/Foliage/Rocks/M_SnowCap"
+   },
+   "collision": "complex"
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/rocks/mesh/SM_Boulder_03_Snow.dmesh",
+   "path": "/Game/Foliage/Rocks/SM_Boulder_03_Snow",
+   "nanite": {
+    "FallbackPercentTriangles": 0.2
+   },
+   "materials": {
+    "rock": "/Game/Foliage/Rocks/MI_Boulder",
+    "wood": "/Game/Foliage/Wood/MI_Boulder",
+    "moss": "/Game/Foliage/Rocks/M_Moss",
+    "snow": "/Game/Foliage/Rocks/M_SnowCap"
+   },
+   "collision": "none",
+   "no_df": true
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/rocks/mesh/SM_Boulder_04.dmesh",
+   "path": "/Game/Foliage/Rocks/SM_Boulder_04",
+   "nanite": {
+    "FallbackPercentTriangles": 0.04
+   },
+   "materials": {
+    "rock": "/Game/Foliage/Rocks/MI_Boulder",
+    "wood": "/Game/Foliage/Wood/MI_Boulder",
+    "moss": "/Game/Foliage/Rocks/M_Moss",
+    "snow": "/Game/Foliage/Rocks/M_SnowCap"
+   },
+   "collision": "complex"
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/rocks/mesh/SM_Boulder_04_Snow.dmesh",
+   "path": "/Game/Foliage/Rocks/SM_Boulder_04_Snow",
+   "nanite": {
+    "FallbackPercentTriangles": 0.2
+   },
+   "materials": {
+    "rock": "/Game/Foliage/Rocks/MI_Boulder",
+    "wood": "/Game/Foliage/Wood/MI_Boulder",
+    "moss": "/Game/Foliage/Rocks/M_Moss",
+    "snow": "/Game/Foliage/Rocks/M_SnowCap"
+   },
+   "collision": "none",
+   "no_df": true
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/rocks/mesh/SM_Boulder_05.dmesh",
+   "path": "/Game/Foliage/Rocks/SM_Boulder_05",
+   "nanite": {
+    "FallbackPercentTriangles": 0.04
+   },
+   "materials": {
+    "rock": "/Game/Foliage/Rocks/MI_Boulder",
+    "wood": "/Game/Foliage/Wood/MI_Boulder",
+    "moss": "/Game/Foliage/Rocks/M_Moss",
+    "snow": "/Game/Foliage/Rocks/M_SnowCap"
+   },
+   "collision": "complex"
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/rocks/mesh/SM_Boulder_05_Snow.dmesh",
+   "path": "/Game/Foliage/Rocks/SM_Boulder_05_Snow",
+   "nanite": {
+    "FallbackPercentTriangles": 0.2
+   },
+   "materials": {
+    "rock": "/Game/Foliage/Rocks/MI_Boulder",
+    "wood": "/Game/Foliage/Wood/MI_Boulder",
+    "moss": "/Game/Foliage/Rocks/M_Moss",
+    "snow": "/Game/Foliage/Rocks/M_SnowCap"
+   },
+   "collision": "none",
+   "no_df": true
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/rocks/mesh/SM_Boulder_06.dmesh",
+   "path": "/Game/Foliage/Rocks/SM_Boulder_06",
+   "nanite": {
+    "FallbackPercentTriangles": 0.04
+   },
+   "materials": {
+    "rock": "/Game/Foliage/Rocks/MI_Boulder",
+    "wood": "/Game/Foliage/Wood/MI_Boulder",
+    "moss": "/Game/Foliage/Rocks/M_Moss",
+    "snow": "/Game/Foliage/Rocks/M_SnowCap"
+   },
+   "collision": "complex"
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/rocks/mesh/SM_Boulder_06_Snow.dmesh",
+   "path": "/Game/Foliage/Rocks/SM_Boulder_06_Snow",
+   "nanite": {
+    "FallbackPercentTriangles": 0.2
+   },
+   "materials": {
+    "rock": "/Game/Foliage/Rocks/MI_Boulder",
+    "wood": "/Game/Foliage/Wood/MI_Boulder",
+    "moss": "/Game/Foliage/Rocks/M_Moss",
+    "snow": "/Game/Foliage/Rocks/M_SnowCap"
+   },
+   "collision": "none",
+   "no_df": true
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/rocks/mesh/SM_Branch_01.dmesh",
+   "path": "/Game/Foliage/Wood/SM_Branch_01",
+   "nanite": {
+    "FallbackPercentTriangles": 0.04
+   },
+   "materials": {
+    "wood": "/Game/Foliage/Wood/MI_Stick",
+    "rock": "/Game/Foliage/Rocks/MI_Boulder",
+    "moss": "/Game/Foliage/Rocks/M_Moss",
+    "snow": "/Game/Foliage/Rocks/M_SnowCap"
+   },
+   "collision": "none",
+   "no_df": true
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/rocks/mesh/SM_Branch_01_Snow.dmesh",
+   "path": "/Game/Foliage/Wood/SM_Branch_01_Snow",
+   "nanite": {
+    "FallbackPercentTriangles": 0.2
+   },
+   "materials": {
+    "wood": "/Game/Foliage/Wood/MI_Stick",
+    "rock": "/Game/Foliage/Rocks/MI_Boulder",
+    "moss": "/Game/Foliage/Rocks/M_Moss",
+    "snow": "/Game/Foliage/Rocks/M_SnowCap"
+   },
+   "collision": "none",
+   "no_df": true
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/rocks/mesh/SM_Branch_02.dmesh",
+   "path": "/Game/Foliage/Wood/SM_Branch_02",
+   "nanite": {
+    "FallbackPercentTriangles": 0.04
+   },
+   "materials": {
+    "wood": "/Game/Foliage/Wood/MI_Stick",
+    "rock": "/Game/Foliage/Rocks/MI_Boulder",
+    "moss": "/Game/Foliage/Rocks/M_Moss",
+    "snow": "/Game/Foliage/Rocks/M_SnowCap"
+   },
+   "collision": "none",
+   "no_df": true
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/rocks/mesh/SM_Branch_02_Snow.dmesh",
+   "path": "/Game/Foliage/Wood/SM_Branch_02_Snow",
+   "nanite": {
+    "FallbackPercentTriangles": 0.2
+   },
+   "materials": {
+    "wood": "/Game/Foliage/Wood/MI_Stick",
+    "rock": "/Game/Foliage/Rocks/MI_Boulder",
+    "moss": "/Game/Foliage/Rocks/M_Moss",
+    "snow": "/Game/Foliage/Rocks/M_SnowCap"
+   },
+   "collision": "none",
+   "no_df": true
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/rocks/mesh/SM_Branch_03.dmesh",
+   "path": "/Game/Foliage/Wood/SM_Branch_03",
+   "nanite": {
+    "FallbackPercentTriangles": 0.04
+   },
+   "materials": {
+    "wood": "/Game/Foliage/Wood/MI_Stick",
+    "rock": "/Game/Foliage/Rocks/MI_Boulder",
+    "moss": "/Game/Foliage/Rocks/M_Moss",
+    "snow": "/Game/Foliage/Rocks/M_SnowCap"
+   },
+   "collision": "none",
+   "no_df": true
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/rocks/mesh/SM_Branch_03_Snow.dmesh",
+   "path": "/Game/Foliage/Wood/SM_Branch_03_Snow",
+   "nanite": {
+    "FallbackPercentTriangles": 0.2
+   },
+   "materials": {
+    "wood": "/Game/Foliage/Wood/MI_Stick",
+    "rock": "/Game/Foliage/Rocks/MI_Boulder",
+    "moss": "/Game/Foliage/Rocks/M_Moss",
+    "snow": "/Game/Foliage/Rocks/M_SnowCap"
+   },
+   "collision": "none",
+   "no_df": true
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/rocks/mesh/SM_Branch_04.dmesh",
+   "path": "/Game/Foliage/Wood/SM_Branch_04",
+   "nanite": {
+    "FallbackPercentTriangles": 0.04
+   },
+   "materials": {
+    "wood": "/Game/Foliage/Wood/MI_Stick",
+    "rock": "/Game/Foliage/Rocks/MI_Boulder",
+    "moss": "/Game/Foliage/Rocks/M_Moss",
+    "snow": "/Game/Foliage/Rocks/M_SnowCap"
+   },
+   "collision": "none",
+   "no_df": true
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/rocks/mesh/SM_Branch_05.dmesh",
+   "path": "/Game/Foliage/Wood/SM_Branch_05",
+   "nanite": {
+    "FallbackPercentTriangles": 0.04
+   },
+   "materials": {
+    "wood": "/Game/Foliage/Wood/MI_Stick",
+    "rock": "/Game/Foliage/Rocks/MI_Boulder",
+    "moss": "/Game/Foliage/Rocks/M_Moss",
+    "snow": "/Game/Foliage/Rocks/M_SnowCap"
+   },
+   "collision": "none",
+   "no_df": true
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/rocks/mesh/SM_Branch_06.dmesh",
+   "path": "/Game/Foliage/Wood/SM_Branch_06",
+   "nanite": {
+    "FallbackPercentTriangles": 0.04
+   },
+   "materials": {
+    "wood": "/Game/Foliage/Wood/MI_Stick",
+    "rock": "/Game/Foliage/Rocks/MI_Boulder",
+    "moss": "/Game/Foliage/Rocks/M_Moss",
+    "snow": "/Game/Foliage/Rocks/M_SnowCap"
+   },
+   "collision": "none",
+   "no_df": true
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/rocks/mesh/SM_Cobble_06.dmesh",
+   "path": "/Game/Foliage/Rocks/SM_Cobble_06",
+   "nanite": {
+    "FallbackPercentTriangles": 0.04
+   },
+   "materials": {
+    "rock": "/Game/Foliage/Rocks/MI_Cobble",
+    "wood": "/Game/Foliage/Wood/MI_Cobble",
+    "moss": "/Game/Foliage/Rocks/M_Moss",
+    "snow": "/Game/Foliage/Rocks/M_SnowCap"
+   },
+   "collision": "none",
+   "no_df": true
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/rocks/mesh/SM_CobbleBed_01.dmesh",
+   "path": "/Game/Foliage/Rocks/SM_CobbleBed_01",
+   "nanite": {
+    "FallbackPercentTriangles": 0.04
+   },
+   "materials": {
+    "rock": "/Game/Foliage/Rocks/MI_Cobble",
+    "wood": "/Game/Foliage/Wood/MI_Cobble",
+    "moss": "/Game/Foliage/Rocks/M_Moss",
+    "snow": "/Game/Foliage/Rocks/M_SnowCap"
+   },
+   "collision": "none",
+   "no_df": true
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/rocks/mesh/SM_CobbleBed_02.dmesh",
+   "path": "/Game/Foliage/Rocks/SM_CobbleBed_02",
+   "nanite": {
+    "FallbackPercentTriangles": 0.04
+   },
+   "materials": {
+    "rock": "/Game/Foliage/Rocks/MI_Cobble",
+    "wood": "/Game/Foliage/Wood/MI_Cobble",
+    "moss": "/Game/Foliage/Rocks/M_Moss",
+    "snow": "/Game/Foliage/Rocks/M_SnowCap"
+   },
+   "collision": "none",
+   "no_df": true
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/rocks/mesh/SM_DeadTree_01.dmesh",
+   "path": "/Game/Foliage/Wood/SM_DeadTree_01",
+   "nanite": {
+    "FallbackPercentTriangles": 0.04
+   },
+   "materials": {
+    "wood": "/Game/Foliage/Wood/MI_Driftwood",
+    "rock": "/Game/Foliage/Rocks/MI_Boulder",
+    "moss": "/Game/Foliage/Rocks/M_Moss",
+    "snow": "/Game/Foliage/Rocks/M_SnowCap"
+   },
+   "collision": "complex"
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/rocks/mesh/SM_Drift_01.dmesh",
+   "path": "/Game/Foliage/Wood/SM_Drift_01",
+   "nanite": {
+    "FallbackPercentTriangles": 0.04
+   },
+   "materials": {
+    "wood": "/Game/Foliage/Wood/MI_Driftwood",
+    "rock": "/Game/Foliage/Rocks/MI_Boulder",
+    "moss": "/Game/Foliage/Rocks/M_Moss",
+    "snow": "/Game/Foliage/Rocks/M_SnowCap"
+   },
+   "collision": "complex"
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/rocks/mesh/SM_Drift_01_Snow.dmesh",
+   "path": "/Game/Foliage/Wood/SM_Drift_01_Snow",
+   "nanite": {
+    "FallbackPercentTriangles": 0.2
+   },
+   "materials": {
+    "wood": "/Game/Foliage/Wood/MI_Driftwood",
+    "rock": "/Game/Foliage/Rocks/MI_Boulder",
+    "moss": "/Game/Foliage/Rocks/M_Moss",
+    "snow": "/Game/Foliage/Rocks/M_SnowCap"
+   },
+   "collision": "none",
+   "no_df": true
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/rocks/mesh/SM_Drift_02.dmesh",
+   "path": "/Game/Foliage/Wood/SM_Drift_02",
+   "nanite": {
+    "FallbackPercentTriangles": 0.04
+   },
+   "materials": {
+    "wood": "/Game/Foliage/Wood/MI_Driftwood",
+    "rock": "/Game/Foliage/Rocks/MI_Boulder",
+    "moss": "/Game/Foliage/Rocks/M_Moss",
+    "snow": "/Game/Foliage/Rocks/M_SnowCap"
+   },
+   "collision": "complex"
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/rocks/mesh/SM_Drift_02_Snow.dmesh",
+   "path": "/Game/Foliage/Wood/SM_Drift_02_Snow",
+   "nanite": {
+    "FallbackPercentTriangles": 0.2
+   },
+   "materials": {
+    "wood": "/Game/Foliage/Wood/MI_Driftwood",
+    "rock": "/Game/Foliage/Rocks/MI_Boulder",
+    "moss": "/Game/Foliage/Rocks/M_Moss",
+    "snow": "/Game/Foliage/Rocks/M_SnowCap"
+   },
+   "collision": "none",
+   "no_df": true
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/rocks/mesh/SM_FlatStone_01.dmesh",
+   "path": "/Game/Foliage/Rocks/SM_FlatStone_01",
+   "nanite": {
+    "FallbackPercentTriangles": 0.04
+   },
+   "materials": {
+    "rock": "/Game/Foliage/Rocks/MI_Boulder",
+    "wood": "/Game/Foliage/Wood/MI_Boulder",
+    "moss": "/Game/Foliage/Rocks/M_Moss",
+    "snow": "/Game/Foliage/Rocks/M_SnowCap"
+   },
+   "collision": "complex"
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/rocks/mesh/SM_FlatStone_01_Snow.dmesh",
+   "path": "/Game/Foliage/Rocks/SM_FlatStone_01_Snow",
+   "nanite": {
+    "FallbackPercentTriangles": 0.2
+   },
+   "materials": {
+    "rock": "/Game/Foliage/Rocks/MI_Boulder",
+    "wood": "/Game/Foliage/Wood/MI_Boulder",
+    "moss": "/Game/Foliage/Rocks/M_Moss",
+    "snow": "/Game/Foliage/Rocks/M_SnowCap"
+   },
+   "collision": "none",
+   "no_df": true
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/rocks/mesh/SM_FlatStone_02.dmesh",
+   "path": "/Game/Foliage/Rocks/SM_FlatStone_02",
+   "nanite": {
+    "FallbackPercentTriangles": 0.04
+   },
+   "materials": {
+    "rock": "/Game/Foliage/Rocks/MI_Boulder",
+    "wood": "/Game/Foliage/Wood/MI_Boulder",
+    "moss": "/Game/Foliage/Rocks/M_Moss",
+    "snow": "/Game/Foliage/Rocks/M_SnowCap"
+   },
+   "collision": "complex"
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/rocks/mesh/SM_FlatStone_02_Snow.dmesh",
+   "path": "/Game/Foliage/Rocks/SM_FlatStone_02_Snow",
+   "nanite": {
+    "FallbackPercentTriangles": 0.2
+   },
+   "materials": {
+    "rock": "/Game/Foliage/Rocks/MI_Boulder",
+    "wood": "/Game/Foliage/Wood/MI_Boulder",
+    "moss": "/Game/Foliage/Rocks/M_Moss",
+    "snow": "/Game/Foliage/Rocks/M_SnowCap"
+   },
+   "collision": "none",
+   "no_df": true
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/rocks/mesh/SM_FlatStone_03.dmesh",
+   "path": "/Game/Foliage/Rocks/SM_FlatStone_03",
+   "nanite": {
+    "FallbackPercentTriangles": 0.04
+   },
+   "materials": {
+    "rock": "/Game/Foliage/Rocks/MI_Boulder",
+    "wood": "/Game/Foliage/Wood/MI_Boulder",
+    "moss": "/Game/Foliage/Rocks/M_Moss",
+    "snow": "/Game/Foliage/Rocks/M_SnowCap"
+   },
+   "collision": "complex"
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/rocks/mesh/SM_Gravel_01.dmesh",
+   "path": "/Game/Foliage/Rocks/SM_Gravel_01",
+   "nanite": {
+    "FallbackPercentTriangles": 0.04
+   },
+   "materials": {
+    "rock": "/Game/Foliage/Rocks/MI_Cobble",
+    "wood": "/Game/Foliage/Wood/MI_Cobble",
+    "moss": "/Game/Foliage/Rocks/M_Moss",
+    "snow": "/Game/Foliage/Rocks/M_SnowCap"
+   },
+   "collision": "none",
+   "no_df": true
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/rocks/mesh/SM_Log_01.dmesh",
+   "path": "/Game/Foliage/Wood/SM_Log_01",
+   "nanite": {
+    "FallbackPercentTriangles": 0.04
+   },
+   "materials": {
+    "wood": "/Game/Foliage/Wood/MI_LogMossy",
+    "rock": "/Game/Foliage/Rocks/MI_Boulder",
+    "moss": "/Game/Foliage/Rocks/M_Moss",
+    "snow": "/Game/Foliage/Rocks/M_SnowCap"
+   },
+   "collision": "complex"
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/rocks/mesh/SM_Log_01_Snow.dmesh",
+   "path": "/Game/Foliage/Wood/SM_Log_01_Snow",
+   "nanite": {
+    "FallbackPercentTriangles": 0.2
+   },
+   "materials": {
+    "wood": "/Game/Foliage/Wood/MI_LogMossy",
+    "rock": "/Game/Foliage/Rocks/MI_Boulder",
+    "moss": "/Game/Foliage/Rocks/M_Moss",
+    "snow": "/Game/Foliage/Rocks/M_SnowCap"
+   },
+   "collision": "none",
+   "no_df": true
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/rocks/mesh/SM_Log_02.dmesh",
+   "path": "/Game/Foliage/Wood/SM_Log_02",
+   "nanite": {
+    "FallbackPercentTriangles": 0.04
+   },
+   "materials": {
+    "wood": "/Game/Foliage/Wood/MI_LogMossy",
+    "rock": "/Game/Foliage/Rocks/MI_Boulder",
+    "moss": "/Game/Foliage/Rocks/M_Moss",
+    "snow": "/Game/Foliage/Rocks/M_SnowCap"
+   },
+   "collision": "complex"
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/rocks/mesh/SM_Log_02_Snow.dmesh",
+   "path": "/Game/Foliage/Wood/SM_Log_02_Snow",
+   "nanite": {
+    "FallbackPercentTriangles": 0.2
+   },
+   "materials": {
+    "wood": "/Game/Foliage/Wood/MI_LogMossy",
+    "rock": "/Game/Foliage/Rocks/MI_Boulder",
+    "moss": "/Game/Foliage/Rocks/M_Moss",
+    "snow": "/Game/Foliage/Rocks/M_SnowCap"
+   },
+   "collision": "none",
+   "no_df": true
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/rocks/mesh/SM_Log_03.dmesh",
+   "path": "/Game/Foliage/Wood/SM_Log_03",
+   "nanite": {
+    "FallbackPercentTriangles": 0.04
+   },
+   "materials": {
+    "wood": "/Game/Foliage/Wood/MI_LogMossy",
+    "rock": "/Game/Foliage/Rocks/MI_Boulder",
+    "moss": "/Game/Foliage/Rocks/M_Moss",
+    "snow": "/Game/Foliage/Rocks/M_SnowCap"
+   },
+   "collision": "complex"
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/rocks/mesh/SM_Log_03_Snow.dmesh",
+   "path": "/Game/Foliage/Wood/SM_Log_03_Snow",
+   "nanite": {
+    "FallbackPercentTriangles": 0.2
+   },
+   "materials": {
+    "wood": "/Game/Foliage/Wood/MI_LogMossy",
+    "rock": "/Game/Foliage/Rocks/MI_Boulder",
+    "moss": "/Game/Foliage/Rocks/M_Moss",
+    "snow": "/Game/Foliage/Rocks/M_SnowCap"
+   },
+   "collision": "none",
+   "no_df": true
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/rocks/mesh/SM_Log_04.dmesh",
+   "path": "/Game/Foliage/Wood/SM_Log_04",
+   "nanite": {
+    "FallbackPercentTriangles": 0.04
+   },
+   "materials": {
+    "wood": "/Game/Foliage/Wood/MI_LogMossy",
+    "rock": "/Game/Foliage/Rocks/MI_Boulder",
+    "moss": "/Game/Foliage/Rocks/M_Moss",
+    "snow": "/Game/Foliage/Rocks/M_SnowCap"
+   },
+   "collision": "complex"
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/rocks/mesh/SM_Log_04_Snow.dmesh",
+   "path": "/Game/Foliage/Wood/SM_Log_04_Snow",
+   "nanite": {
+    "FallbackPercentTriangles": 0.2
+   },
+   "materials": {
+    "wood": "/Game/Foliage/Wood/MI_LogMossy",
+    "rock": "/Game/Foliage/Rocks/MI_Boulder",
+    "moss": "/Game/Foliage/Rocks/M_Moss",
+    "snow": "/Game/Foliage/Rocks/M_SnowCap"
+   },
+   "collision": "none",
+   "no_df": true
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/rocks/mesh/SM_Outcrop_02.dmesh",
+   "path": "/Game/Foliage/Rocks/SM_Outcrop_02",
+   "nanite": {
+    "FallbackPercentTriangles": 0.04
+   },
+   "materials": {
+    "rock": "/Game/Foliage/Rocks/MI_Boulder",
+    "wood": "/Game/Foliage/Wood/MI_Boulder",
+    "moss": "/Game/Foliage/Rocks/M_Moss",
+    "snow": "/Game/Foliage/Rocks/M_SnowCap"
+   },
+   "collision": "complex"
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/rocks/mesh/SM_Outcrop_02_Snow.dmesh",
+   "path": "/Game/Foliage/Rocks/SM_Outcrop_02_Snow",
+   "nanite": {
+    "FallbackPercentTriangles": 0.2
+   },
+   "materials": {
+    "rock": "/Game/Foliage/Rocks/MI_Boulder",
+    "wood": "/Game/Foliage/Wood/MI_Boulder",
+    "moss": "/Game/Foliage/Rocks/M_Moss",
+    "snow": "/Game/Foliage/Rocks/M_SnowCap"
+   },
+   "collision": "none",
+   "no_df": true
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/rocks/mesh/SM_RiverStone_01.dmesh",
+   "path": "/Game/Foliage/Rocks/SM_RiverStone_01",
+   "nanite": {
+    "FallbackPercentTriangles": 0.04
+   },
+   "materials": {
+    "rock": "/Game/Foliage/Rocks/MI_RiverStone",
+    "wood": "/Game/Foliage/Wood/MI_RiverStone",
+    "moss": "/Game/Foliage/Rocks/M_Moss",
+    "snow": "/Game/Foliage/Rocks/M_SnowCap"
+   },
+   "collision": "complex"
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/rocks/mesh/SM_RiverStone_01_Snow.dmesh",
+   "path": "/Game/Foliage/Rocks/SM_RiverStone_01_Snow",
+   "nanite": {
+    "FallbackPercentTriangles": 0.2
+   },
+   "materials": {
+    "rock": "/Game/Foliage/Rocks/MI_RiverStone",
+    "wood": "/Game/Foliage/Wood/MI_RiverStone",
+    "moss": "/Game/Foliage/Rocks/M_Moss",
+    "snow": "/Game/Foliage/Rocks/M_SnowCap"
+   },
+   "collision": "none",
+   "no_df": true
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/rocks/mesh/SM_RiverStone_02.dmesh",
+   "path": "/Game/Foliage/Rocks/SM_RiverStone_02",
+   "nanite": {
+    "FallbackPercentTriangles": 0.04
+   },
+   "materials": {
+    "rock": "/Game/Foliage/Rocks/MI_RiverStone",
+    "wood": "/Game/Foliage/Wood/MI_RiverStone",
+    "moss": "/Game/Foliage/Rocks/M_Moss",
+    "snow": "/Game/Foliage/Rocks/M_SnowCap"
+   },
+   "collision": "complex"
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/rocks/mesh/SM_RiverStone_02_Snow.dmesh",
+   "path": "/Game/Foliage/Rocks/SM_RiverStone_02_Snow",
+   "nanite": {
+    "FallbackPercentTriangles": 0.2
+   },
+   "materials": {
+    "rock": "/Game/Foliage/Rocks/MI_RiverStone",
+    "wood": "/Game/Foliage/Wood/MI_RiverStone",
+    "moss": "/Game/Foliage/Rocks/M_Moss",
+    "snow": "/Game/Foliage/Rocks/M_SnowCap"
+   },
+   "collision": "none",
+   "no_df": true
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/rocks/mesh/SM_RiverStone_03.dmesh",
+   "path": "/Game/Foliage/Rocks/SM_RiverStone_03",
+   "nanite": {
+    "FallbackPercentTriangles": 0.04
+   },
+   "materials": {
+    "rock": "/Game/Foliage/Rocks/MI_RiverStone",
+    "wood": "/Game/Foliage/Wood/MI_RiverStone",
+    "moss": "/Game/Foliage/Rocks/M_Moss",
+    "snow": "/Game/Foliage/Rocks/M_SnowCap"
+   },
+   "collision": "complex"
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/rocks/mesh/SM_RootPlate_01.dmesh",
+   "path": "/Game/Foliage/Wood/SM_RootPlate_01",
+   "nanite": {
+    "FallbackPercentTriangles": 0.04
+   },
+   "materials": {
+    "wood": "/Game/Foliage/Wood/MI_LogMossy",
+    "rock": "/Game/Foliage/Rocks/MI_Boulder",
+    "moss": "/Game/Foliage/Rocks/M_Moss",
+    "snow": "/Game/Foliage/Rocks/M_SnowCap"
+   },
+   "collision": "complex"
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/rocks/mesh/SM_RootPlate_01_Snow.dmesh",
+   "path": "/Game/Foliage/Wood/SM_RootPlate_01_Snow",
+   "nanite": {
+    "FallbackPercentTriangles": 0.2
+   },
+   "materials": {
+    "wood": "/Game/Foliage/Wood/MI_LogMossy",
+    "rock": "/Game/Foliage/Rocks/MI_Boulder",
+    "moss": "/Game/Foliage/Rocks/M_Moss",
+    "snow": "/Game/Foliage/Rocks/M_SnowCap"
+   },
+   "collision": "none",
+   "no_df": true
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/rocks/mesh/SM_Snag_01.dmesh",
+   "path": "/Game/Foliage/Wood/SM_Snag_01",
+   "nanite": {
+    "FallbackPercentTriangles": 0.04
+   },
+   "materials": {
+    "wood": "/Game/Foliage/Wood/MI_Driftwood",
+    "rock": "/Game/Foliage/Rocks/MI_Boulder",
+    "moss": "/Game/Foliage/Rocks/M_Moss",
+    "snow": "/Game/Foliage/Rocks/M_SnowCap"
+   },
+   "collision": "complex"
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/rocks/mesh/SM_Snag_01_Snow.dmesh",
+   "path": "/Game/Foliage/Wood/SM_Snag_01_Snow",
+   "nanite": {
+    "FallbackPercentTriangles": 0.2
+   },
+   "materials": {
+    "wood": "/Game/Foliage/Wood/MI_Driftwood",
+    "rock": "/Game/Foliage/Rocks/MI_Boulder",
+    "moss": "/Game/Foliage/Rocks/M_Moss",
+    "snow": "/Game/Foliage/Rocks/M_SnowCap"
+   },
+   "collision": "none",
+   "no_df": true
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/rocks/mesh/SM_Snag_02.dmesh",
+   "path": "/Game/Foliage/Wood/SM_Snag_02",
+   "nanite": {
+    "FallbackPercentTriangles": 0.04
+   },
+   "materials": {
+    "wood": "/Game/Foliage/Wood/MI_Driftwood",
+    "rock": "/Game/Foliage/Rocks/MI_Boulder",
+    "moss": "/Game/Foliage/Rocks/M_Moss",
+    "snow": "/Game/Foliage/Rocks/M_SnowCap"
+   },
+   "collision": "complex"
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/rocks/mesh/SM_Snag_02_Snow.dmesh",
+   "path": "/Game/Foliage/Wood/SM_Snag_02_Snow",
+   "nanite": {
+    "FallbackPercentTriangles": 0.2
+   },
+   "materials": {
+    "wood": "/Game/Foliage/Wood/MI_Driftwood",
+    "rock": "/Game/Foliage/Rocks/MI_Boulder",
+    "moss": "/Game/Foliage/Rocks/M_Moss",
+    "snow": "/Game/Foliage/Rocks/M_SnowCap"
+   },
+   "collision": "none",
+   "no_df": true
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/rocks/mesh/SM_Snag_03.dmesh",
+   "path": "/Game/Foliage/Wood/SM_Snag_03",
+   "nanite": {
+    "FallbackPercentTriangles": 0.04
+   },
+   "materials": {
+    "wood": "/Game/Foliage/Wood/MI_Driftwood",
+    "rock": "/Game/Foliage/Rocks/MI_Boulder",
+    "moss": "/Game/Foliage/Rocks/M_Moss",
+    "snow": "/Game/Foliage/Rocks/M_SnowCap"
+   },
+   "collision": "complex"
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/rocks/mesh/SM_Snag_03_Snow.dmesh",
+   "path": "/Game/Foliage/Wood/SM_Snag_03_Snow",
+   "nanite": {
+    "FallbackPercentTriangles": 0.2
+   },
+   "materials": {
+    "wood": "/Game/Foliage/Wood/MI_Driftwood",
+    "rock": "/Game/Foliage/Rocks/MI_Boulder",
+    "moss": "/Game/Foliage/Rocks/M_Moss",
+    "snow": "/Game/Foliage/Rocks/M_SnowCap"
+   },
+   "collision": "none",
+   "no_df": true
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/rocks/mesh/SM_Stump_01.dmesh",
+   "path": "/Game/Foliage/Wood/SM_Stump_01",
+   "nanite": {
+    "FallbackPercentTriangles": 0.04
+   },
+   "materials": {
+    "wood": "/Game/Foliage/Wood/MI_LogMossy",
+    "rock": "/Game/Foliage/Rocks/MI_Boulder",
+    "moss": "/Game/Foliage/Rocks/M_Moss",
+    "snow": "/Game/Foliage/Rocks/M_SnowCap"
+   },
+   "collision": "complex"
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/rocks/mesh/SM_Stump_01_Snow.dmesh",
+   "path": "/Game/Foliage/Wood/SM_Stump_01_Snow",
+   "nanite": {
+    "FallbackPercentTriangles": 0.2
+   },
+   "materials": {
+    "wood": "/Game/Foliage/Wood/MI_LogMossy",
+    "rock": "/Game/Foliage/Rocks/MI_Boulder",
+    "moss": "/Game/Foliage/Rocks/M_Moss",
+    "snow": "/Game/Foliage/Rocks/M_SnowCap"
+   },
+   "collision": "none",
+   "no_df": true
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/rocks/mesh/SM_Stump_02.dmesh",
+   "path": "/Game/Foliage/Wood/SM_Stump_02",
+   "nanite": {
+    "FallbackPercentTriangles": 0.04
+   },
+   "materials": {
+    "wood": "/Game/Foliage/Wood/MI_LogMossy",
+    "rock": "/Game/Foliage/Rocks/MI_Boulder",
+    "moss": "/Game/Foliage/Rocks/M_Moss",
+    "snow": "/Game/Foliage/Rocks/M_SnowCap"
+   },
+   "collision": "complex"
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/rocks/mesh/SM_Stump_02_Snow.dmesh",
+   "path": "/Game/Foliage/Wood/SM_Stump_02_Snow",
+   "nanite": {
+    "FallbackPercentTriangles": 0.2
+   },
+   "materials": {
+    "wood": "/Game/Foliage/Wood/MI_LogMossy",
+    "rock": "/Game/Foliage/Rocks/MI_Boulder",
+    "moss": "/Game/Foliage/Rocks/M_Moss",
+    "snow": "/Game/Foliage/Rocks/M_SnowCap"
+   },
+   "collision": "none",
+   "no_df": true
+  },
+  {
+   "type": "material",
+   "path": "/Game/Camp/M_Prop",
+   "props": {
+    "bTangentSpaceNormal": false
+   },
+   "usage": [
+    "Nanite",
+    "InstancedStaticMeshes"
+   ],
+   "nodes": {
+    "u0": {
+     "class": "TextureCoordinate",
+     "props": {
+      "CoordinateIndex": 0
+     }
+    },
+    "u1": {
+     "class": "TextureCoordinate",
+     "props": {
+      "CoordinateIndex": 1
+     }
+    },
+    "u2": {
+     "class": "TextureCoordinate",
+     "props": {
+      "CoordinateIndex": 2
+     }
+    },
+    "vc": {
+     "class": "VertexColor"
+    },
+    "wp": {
+     "class": "WorldPosition"
+    },
+    "rnd": {
+     "class": "PerInstanceRandom"
+    },
+    "g": {
+     "mpc": "EnvGround"
+    },
+    "leaf": {
+     "mpc": "EnvLeaf"
+    },
+    "snowadd": {
+     "scalar": "SnowAdd",
+     "default": 0
+    },
+    "wetadd": {
+     "scalar": "WetAdd",
+     "default": 0
+    },
+    "gg": {
+     "custom": "return float4(saturate(G.x + W), G.y, saturate(G.z + S), G.w);",
+     "out": "float4",
+     "in": {
+      "G": "g",
+      "W": "wetadd",
+      "S": "snowadd"
+     }
+    },
+    "vcf": {
+     "custom": "return float4(C, A);",
+     "out": "float4",
+     "in": {
+      "C": "vc",
+      "A": "vc.A"
+     }
+    },
+    "pa": {
+     "vector": "PA",
+     "default": [
+      2.0,
+      1.0,
+      0.9,
+      0.7
+     ]
+    },
+    "pa4": {
+     "custom": "return float4(C, A);",
+     "out": "float4",
+     "in": {
+      "C": "pa",
+      "A": "pa.A"
+     }
+    },
+    "pb": {
+     "vector": "PB",
+     "default": [
+      1,
+      1,
+      1,
+      0
+     ]
+    },
+    "pb4": {
+     "custom": "return float4(C, A);",
+     "out": "float4",
+     "in": {
+      "C": "pb",
+      "A": "pb.A"
+     }
+    },
+    "pc": {
+     "vector": "PC",
+     "default": [
+      1.4,
+      0.4,
+      0,
+      0
+     ]
+    },
+    "pc4": {
+     "custom": "return float4(C, A);",
+     "out": "float4",
+     "in": {
+      "C": "pc",
+      "A": "pc.A"
+     }
+    },
+    "ta": {
+     "texture": "TA",
+     "default": "/Game/Foliage/Rocks/T_canvas_A"
+    },
+    "tn": {
+     "texture": "TN",
+     "default": "/Game/Foliage/Rocks/T_canvas_N"
+    },
+    "m": {
+     "custom": "return DR_Prop(Parameters, U0, U1, VC, Wp.xy, Ground, PA, PB, PC, TA, TN, OutN, OutRough, OutAo, OutMetal, OutSub);",
+     "include": [
+      "/DinoHunter/DinoRock.ush"
+     ],
+     "out": "float3",
+     "in": {
+      "U0": "u0",
+      "U1": "u1",
+      "U2": "u2",
+      "VC": "vcf",
+      "Rnd": "rnd",
+      "Wp": "wp",
+      "Ground": "gg",
+      "Leaf": "leaf",
+      "PA": "pa4",
+      "PB": "pb4",
+      "PC": "pc4",
+      "TA": "ta",
+      "TN": "tn"
+     },
+     "outs": {
+      "OutN": "float3",
+      "OutRough": "float",
+      "OutAo": "float",
+      "OutMetal": "float",
+      "OutSub": "float3"
+     }
+    }
+   },
+   "pins": {
+    "BaseColor": "m",
+    "Normal": "m.OutN",
+    "Roughness": "m.OutRough",
+    "AmbientOcclusion": "m.OutAo",
+    "Metallic": "m.OutMetal"
+   }
+  },
+  {
+   "type": "material",
+   "path": "/Game/Camp/M_Cloth",
+   "props": {
+    "bTangentSpaceNormal": false,
+    "TwoSided": true
+   },
+   "usage": [
+    "Nanite",
+    "InstancedStaticMeshes"
+   ],
+   "nodes": {
+    "u0": {
+     "class": "TextureCoordinate",
+     "props": {
+      "CoordinateIndex": 0
+     }
+    },
+    "u1": {
+     "class": "TextureCoordinate",
+     "props": {
+      "CoordinateIndex": 1
+     }
+    },
+    "u2": {
+     "class": "TextureCoordinate",
+     "props": {
+      "CoordinateIndex": 2
+     }
+    },
+    "vc": {
+     "class": "VertexColor"
+    },
+    "wp": {
+     "class": "WorldPosition"
+    },
+    "rnd": {
+     "class": "PerInstanceRandom"
+    },
+    "g": {
+     "mpc": "EnvGround"
+    },
+    "leaf": {
+     "mpc": "EnvLeaf"
+    },
+    "snowadd": {
+     "scalar": "SnowAdd",
+     "default": 0
+    },
+    "wetadd": {
+     "scalar": "WetAdd",
+     "default": 0
+    },
+    "gg": {
+     "custom": "return float4(saturate(G.x + W), G.y, saturate(G.z + S), G.w);",
+     "out": "float4",
+     "in": {
+      "G": "g",
+      "W": "wetadd",
+      "S": "snowadd"
+     }
+    },
+    "vcf": {
+     "custom": "return float4(C, A);",
+     "out": "float4",
+     "in": {
+      "C": "vc",
+      "A": "vc.A"
+     }
+    },
+    "pa": {
+     "vector": "PA",
+     "default": [
+      2.0,
+      1.0,
+      0.9,
+      0.7
+     ]
+    },
+    "pa4": {
+     "custom": "return float4(C, A);",
+     "out": "float4",
+     "in": {
+      "C": "pa",
+      "A": "pa.A"
+     }
+    },
+    "pb": {
+     "vector": "PB",
+     "default": [
+      1,
+      1,
+      1,
+      0
+     ]
+    },
+    "pb4": {
+     "custom": "return float4(C, A);",
+     "out": "float4",
+     "in": {
+      "C": "pb",
+      "A": "pb.A"
+     }
+    },
+    "pc": {
+     "vector": "PC",
+     "default": [
+      1.4,
+      0.4,
+      0,
+      0
+     ]
+    },
+    "pc4": {
+     "custom": "return float4(C, A);",
+     "out": "float4",
+     "in": {
+      "C": "pc",
+      "A": "pc.A"
+     }
+    },
+    "ta": {
+     "texture": "TA",
+     "default": "/Game/Foliage/Rocks/T_canvas_A"
+    },
+    "tn": {
+     "texture": "TN",
+     "default": "/Game/Foliage/Rocks/T_canvas_N"
+    },
+    "m": {
+     "custom": "return DR_Prop(Parameters, U0, U1, VC, Wp.xy, Ground, PA, PB, PC, TA, TN, OutN, OutRough, OutAo, OutMetal, OutSub);",
+     "include": [
+      "/DinoHunter/DinoRock.ush"
+     ],
+     "out": "float3",
+     "in": {
+      "U0": "u0",
+      "U1": "u1",
+      "U2": "u2",
+      "VC": "vcf",
+      "Rnd": "rnd",
+      "Wp": "wp",
+      "Ground": "gg",
+      "Leaf": "leaf",
+      "PA": "pa4",
+      "PB": "pb4",
+      "PC": "pc4",
+      "TA": "ta",
+      "TN": "tn"
+     },
+     "outs": {
+      "OutN": "float3",
+      "OutRough": "float",
+      "OutAo": "float",
+      "OutMetal": "float",
+      "OutSub": "float3"
+     }
+    }
+   },
+   "pins": {
+    "BaseColor": "m",
+    "Normal": "m.OutN",
+    "Roughness": "m.OutRough",
+    "AmbientOcclusion": "m.OutAo",
+    "SubsurfaceColor": "m.OutSub"
+   },
+   "model": "MSM_TwoSidedFoliage"
+  },
+  {
+   "type": "instance",
+   "path": "/Game/Camp/MI_Steel",
+   "parent": "/Game/Camp/M_Prop",
+   "vectors": {
+    "PA": [
+     6.7,
+     0.8,
+     0.46,
+     0.24
+    ],
+    "PB": [
+     1.45,
+     1.45,
+     1.45,
+     1
+    ],
+    "PC": [
+     1.4,
+     0.18,
+     0,
+     0
+    ]
+   },
+   "textures": {
+    "TA": "/Game/Foliage/Rocks/T_steel_A",
+    "TN": "/Game/Foliage/Rocks/T_steel_N"
+   }
+  },
+  {
+   "type": "instance",
+   "path": "/Game/Camp/MI_Lantern",
+   "parent": "/Game/Camp/M_Prop",
+   "vectors": {
+    "PA": [
+     6.7,
+     0.8,
+     0.5,
+     0.27
+    ],
+    "PB": [
+     1.15,
+     1.1,
+     1.02,
+     1
+    ],
+    "PC": [
+     1.5,
+     0.35,
+     0,
+     0
+    ]
+   },
+   "textures": {
+    "TA": "/Game/Foliage/Rocks/T_steel_A",
+    "TN": "/Game/Foliage/Rocks/T_steel_N"
+   }
+  },
+  {
+   "type": "instance",
+   "path": "/Game/Camp/MI_Brass",
+   "parent": "/Game/Camp/M_Prop",
+   "vectors": {
+    "PA": [
+     12,
+     0.6,
+     0.45,
+     0.28
+    ],
+    "PB": [
+     1.5,
+     1.08,
+     0.5,
+     1
+    ],
+    "PC": [
+     1.3,
+     0.4,
+     0,
+     0
+    ]
+   },
+   "textures": {
+    "TA": "/Game/Foliage/Rocks/T_steel_A",
+    "TN": "/Game/Foliage/Rocks/T_steel_N"
+   }
+  },
+  {
+   "type": "instance",
+   "path": "/Game/Camp/MI_Leather",
+   "parent": "/Game/Camp/M_Prop",
+   "vectors": {
+    "PA": [
+     4.0,
+     1.0,
+     0.62,
+     0.42
+    ],
+    "PB": [
+     0.95,
+     0.8,
+     0.72,
+     0
+    ],
+    "PC": [
+     1.9,
+     0.5,
+     0,
+     0
+    ]
+   },
+   "textures": {
+    "TA": "/Game/Foliage/Rocks/T_leather_A",
+    "TN": "/Game/Foliage/Rocks/T_leather_N"
+   }
+  },
+  {
+   "type": "instance",
+   "path": "/Game/Camp/MI_Thread",
+   "parent": "/Game/Camp/M_Prop",
+   "vectors": {
+    "PA": [
+     8,
+     1.0,
+     0.9,
+     0.8
+    ],
+    "PB": [
+     3.6,
+     2.9,
+     3.4,
+     0
+    ],
+    "PC": [
+     1.1,
+     0.3,
+     0,
+     0
+    ]
+   },
+   "textures": {
+    "TA": "/Game/Foliage/Rocks/T_canvas_A",
+    "TN": "/Game/Foliage/Rocks/T_canvas_N"
+   }
+  },
+  {
+   "type": "instance",
+   "path": "/Game/Camp/MI_Paper",
+   "parent": "/Game/Camp/M_Prop",
+   "vectors": {
+    "PA": [
+     5,
+     1.0,
+     0.95,
+     0.85
+    ],
+    "PB": [
+     0.78,
+     0.76,
+     0.8,
+     0
+    ],
+    "PC": [
+     1.0,
+     0.25,
+     0,
+     0
+    ]
+   },
+   "textures": {
+    "TA": "/Game/Foliage/Rocks/T_paper_A",
+    "TN": "/Game/Foliage/Rocks/T_paper_N"
+   }
+  },
+  {
+   "type": "instance",
+   "path": "/Game/Camp/MI_Rope",
+   "parent": "/Game/Camp/M_Prop",
+   "vectors": {
+    "PA": [
+     9,
+     1.0,
+     0.95,
+     0.85
+    ],
+    "PB": [
+     1.45,
+     1.22,
+     0.86,
+     0
+    ],
+    "PC": [
+     1.2,
+     0.5,
+     0,
+     0
+    ]
+   },
+   "textures": {
+    "TA": "/Game/Foliage/Rocks/T_planks_A",
+    "TN": "/Game/Foliage/Rocks/T_planks_N"
+   }
+  },
+  {
+   "type": "instance",
+   "path": "/Game/Camp/MI_EndOld",
+   "parent": "/Game/Camp/M_Prop",
+   "vectors": {
+    "PA": [
+     1,
+     1.0,
+     0.95,
+     0.8
+    ],
+    "PB": [
+     1.0,
+     0.98,
+     0.95,
+     0
+    ],
+    "PC": [
+     1.2,
+     0.3,
+     0,
+     0
+    ]
+   },
+   "textures": {
+    "TA": "/Game/Foliage/Rocks/T_endgrain_A",
+    "TN": "/Game/Foliage/Rocks/T_endgrain_N"
+   }
+  },
+  {
+   "type": "instance",
+   "path": "/Game/Camp/MI_EndFresh",
+   "parent": "/Game/Camp/M_Prop",
+   "vectors": {
+    "PA": [
+     1,
+     1.0,
+     0.9,
+     0.75
+    ],
+    "PB": [
+     2.5,
+     1.9,
+     1.25,
+     0
+    ],
+    "PC": [
+     1.2,
+     0.3,
+     0,
+     0
+    ]
+   },
+   "textures": {
+    "TA": "/Game/Foliage/Rocks/T_endgrain_A",
+    "TN": "/Game/Foliage/Rocks/T_endgrain_N"
+   }
+  },
+  {
+   "type": "instance",
+   "path": "/Game/Camp/MI_Canvas",
+   "parent": "/Game/Camp/M_Cloth",
+   "vectors": {
+    "PA": [
+     2,
+     1.0,
+     0.92,
+     0.8
+    ],
+    "PB": [
+     0.8,
+     0.86,
+     1.05,
+     0
+    ],
+    "PC": [
+     1.7,
+     0.8,
+     0,
+     0.3
+    ]
+   },
+   "textures": {
+    "TA": "/Game/Foliage/Rocks/T_canvas_A",
+    "TN": "/Game/Foliage/Rocks/T_canvas_N"
+   }
+  },
+  {
+   "type": "instance",
+   "path": "/Game/Camp/MI_Waxed",
+   "parent": "/Game/Camp/M_Cloth",
+   "vectors": {
+    "PA": [
+     2.5,
+     1.0,
+     0.72,
+     0.5
+    ],
+    "PB": [
+     0.72,
+     0.74,
+     0.7,
+     0
+    ],
+    "PC": [
+     2.1,
+     0.7,
+     0,
+     0.0
+    ]
+   },
+   "textures": {
+    "TA": "/Game/Foliage/Rocks/T_waxed_A",
+    "TN": "/Game/Foliage/Rocks/T_waxed_N"
+   }
+  },
+  {
+   "type": "instance",
+   "path": "/Game/Foliage/Wood/MI_Table",
+   "parent": "/Game/Foliage/Wood/M_Wood",
+   "vectors": {
+    "PA": [
+     1.0,
+     2.0,
+     2.5,
+     1.67
+    ],
+    "PB": [
+     0.98,
+     0.96,
+     0.92,
+     1.0
+    ],
+    "PC": [
+     0.55,
+     0.85,
+     0.9,
+     0.9
+    ]
+   },
+   "textures": {
+    "BareA": "/Game/Foliage/Rocks/T_planks_A",
+    "BareN": "/Game/Foliage/Rocks/T_planks_N"
+   }
+  },
+  {
+   "type": "instance",
+   "path": "/Game/Foliage/Wood/MI_LogSeat",
+   "parent": "/Game/Foliage/Wood/M_Wood",
+   "vectors": {
+    "PB": [
+     0.62,
+     0.55,
+     0.46,
+     1.0
+    ],
+    "PC": [
+     0.6,
+     0.8,
+     0.9,
+     0.9
+    ]
+   }
+  },
+  {
+   "type": "instance",
+   "path": "/Game/Foliage/Wood/MI_Firewood",
+   "parent": "/Game/Foliage/Wood/M_Wood",
+   "vectors": {
+    "PA": [
+     1.4,
+     2.2,
+     2.5,
+     1.67
+    ],
+    "PB": [
+     1.45,
+     1.05,
+     0.66,
+     1.0
+    ],
+    "PC": [
+     0.5,
+     0.0,
+     1.0,
+     0.9
+    ]
+   }
+  },
+  {
+   "type": "material",
+   "path": "/Game/Camp/M_Char",
+   "props": {
+    "bTangentSpaceNormal": false
+   },
+   "usage": [
+    "Nanite",
+    "InstancedStaticMeshes"
+   ],
+   "nodes": {
+    "u0": {
+     "class": "TextureCoordinate",
+     "props": {
+      "CoordinateIndex": 0
+     }
+    },
+    "u1": {
+     "class": "TextureCoordinate",
+     "props": {
+      "CoordinateIndex": 1
+     }
+    },
+    "u2": {
+     "class": "TextureCoordinate",
+     "props": {
+      "CoordinateIndex": 2
+     }
+    },
+    "vc": {
+     "class": "VertexColor"
+    },
+    "wp": {
+     "class": "WorldPosition"
+    },
+    "rnd": {
+     "class": "PerInstanceRandom"
+    },
+    "g": {
+     "mpc": "EnvGround"
+    },
+    "leaf": {
+     "mpc": "EnvLeaf"
+    },
+    "snowadd": {
+     "scalar": "SnowAdd",
+     "default": 0
+    },
+    "wetadd": {
+     "scalar": "WetAdd",
+     "default": 0
+    },
+    "gg": {
+     "custom": "return float4(saturate(G.x + W), G.y, saturate(G.z + S), G.w);",
+     "out": "float4",
+     "in": {
+      "G": "g",
+      "W": "wetadd",
+      "S": "snowadd"
+     }
+    },
+    "vcf": {
+     "custom": "return float4(C, A);",
+     "out": "float4",
+     "in": {
+      "C": "vc",
+      "A": "vc.A"
+     }
+    },
+    "glow": {
+     "scalar": "Glow",
+     "default": 0,
+     "cpd": 0
+    },
+    "time": {
+     "class": "Time"
+    },
+    "pa": {
+     "vector": "PA",
+     "default": [
+      2.0,
+      5.0,
+      2.5,
+      1.67
+     ]
+    },
+    "pa4": {
+     "custom": "return float4(C, A);",
+     "out": "float4",
+     "in": {
+      "C": "pa",
+      "A": "pa.A"
+     }
+    },
+    "pb": {
+     "vector": "PB",
+     "default": [
+      1,
+      1,
+      1,
+      1.0
+     ]
+    },
+    "pb4": {
+     "custom": "return float4(C, A);",
+     "out": "float4",
+     "in": {
+      "C": "pb",
+      "A": "pb.A"
+     }
+    },
+    "pc": {
+     "vector": "PC",
+     "default": [
+      0.4,
+      0.0,
+      1.0,
+      1.0
+     ]
+    },
+    "pc4": {
+     "custom": "return float4(C, A);",
+     "out": "float4",
+     "in": {
+      "C": "pc",
+      "A": "pc.A"
+     }
+    },
+    "barka": {
+     "texture": "BarkA",
+     "default": "/Game/Foliage/Rocks/T_planks_A"
+    },
+    "barkn": {
+     "texture": "BarkN",
+     "default": "/Game/Foliage/Rocks/T_planks_N"
+    },
+    "barea": {
+     "texture": "BareA",
+     "default": "/Game/Foliage/Rocks/T_charred_A"
+    },
+    "baren": {
+     "texture": "BareN",
+     "default": "/Game/Foliage/Rocks/T_charred_N"
+    },
+    "mossa": {
+     "texture": "MossA",
+     "default": "/Game/Foliage/Rocks/T_moss_A"
+    },
+    "mossn": {
+     "texture": "MossN",
+     "default": "/Game/Foliage/Rocks/T_moss_N"
+    },
+    "em": {
+     "custom": "return DR_Ember(Parameters, U0, U1, U2, VC, BareA, BareN, PA.y, Glow, Time);",
+     "include": [
+      "/DinoHunter/DinoRock.ush"
+     ],
+     "out": "float3",
+     "in": {
+      "U0": "u0",
+      "U1": "u1",
+      "U2": "u2",
+      "VC": "vcf",
+      "BareA": "barea",
+      "BareN": "baren",
+      "PA": "pa4",
+      "Glow": "glow",
+      "Time": "time"
+     }
+    },
+    "m": {
+     "custom": "return DR_Wood(Parameters, U0, U1, U2, float4(0, VC.g, VC.b, 0), Rnd, Wp.xy, Ground, Leaf, PA, PB, PC, BarkA, BarkN, BareA, BareN, BareA, BareN, MossA, MossN, OutN, OutRough, OutAo);",
+     "include": [
+      "/DinoHunter/DinoRock.ush"
+     ],
+     "out": "float3",
+     "in": {
+      "U0": "u0",
+      "U1": "u1",
+      "U2": "u2",
+      "VC": "vcf",
+      "Rnd": "rnd",
+      "Wp": "wp",
+      "Ground": "gg",
+      "Leaf": "leaf",
+      "PA": "pa4",
+      "PB": "pb4",
+      "PC": "pc4",
+      "BarkA": "barka",
+      "BarkN": "barkn",
+      "BareA": "barea",
+      "BareN": "baren",
+      "MossA": "mossa",
+      "MossN": "mossn"
+     },
+     "outs": {
+      "OutN": "float3",
+      "OutRough": "float",
+      "OutAo": "float"
+     }
+    }
+   },
+   "pins": {
+    "BaseColor": "m",
+    "Normal": "m.OutN",
+    "Roughness": "m.OutRough",
+    "AmbientOcclusion": "m.OutAo",
+    "EmissiveColor": "em"
+   }
+  },
+  {
+   "type": "material",
+   "path": "/Game/Camp/M_Ash",
+   "props": {
+    "bTangentSpaceNormal": false
+   },
+   "usage": [
+    "Nanite",
+    "InstancedStaticMeshes"
+   ],
+   "nodes": {
+    "u0": {
+     "class": "TextureCoordinate",
+     "props": {
+      "CoordinateIndex": 0
+     }
+    },
+    "u1": {
+     "class": "TextureCoordinate",
+     "props": {
+      "CoordinateIndex": 1
+     }
+    },
+    "u2": {
+     "class": "TextureCoordinate",
+     "props": {
+      "CoordinateIndex": 2
+     }
+    },
+    "vc": {
+     "class": "VertexColor"
+    },
+    "wp": {
+     "class": "WorldPosition"
+    },
+    "rnd": {
+     "class": "PerInstanceRandom"
+    },
+    "g": {
+     "mpc": "EnvGround"
+    },
+    "leaf": {
+     "mpc": "EnvLeaf"
+    },
+    "snowadd": {
+     "scalar": "SnowAdd",
+     "default": 0
+    },
+    "wetadd": {
+     "scalar": "WetAdd",
+     "default": 0
+    },
+    "gg": {
+     "custom": "return float4(saturate(G.x + W), G.y, saturate(G.z + S), G.w);",
+     "out": "float4",
+     "in": {
+      "G": "g",
+      "W": "wetadd",
+      "S": "snowadd"
+     }
+    },
+    "vcf": {
+     "custom": "return float4(C, A);",
+     "out": "float4",
+     "in": {
+      "C": "vc",
+      "A": "vc.A"
+     }
+    },
+    "glow": {
+     "scalar": "Glow",
+     "default": 0,
+     "cpd": 0
+    },
+    "time": {
+     "class": "Time"
+    },
+    "pa": {
+     "vector": "PA",
+     "default": [
+      4.0,
+      1.67,
+      1.6,
+      0.0
+     ]
+    },
+    "pa4": {
+     "custom": "return float4(C, A);",
+     "out": "float4",
+     "in": {
+      "C": "pa",
+      "A": "pa.A"
+     }
+    },
+    "pb": {
+     "vector": "PB",
+     "default": [
+      0.4,
+      0.47,
+      0.66,
+      4.0
+     ]
+    },
+    "pb4": {
+     "custom": "return float4(C, A);",
+     "out": "float4",
+     "in": {
+      "C": "pb",
+      "A": "pb.A"
+     }
+    },
+    "pc": {
+     "vector": "PC",
+     "default": [
+      1.1,
+      0.0,
+      0.95,
+      1.0
+     ]
+    },
+    "pc4": {
+     "custom": "return float4(C, A);",
+     "out": "float4",
+     "in": {
+      "C": "pc",
+      "A": "pc.A"
+     }
+    },
+    "rocka": {
+     "texture": "RockA",
+     "default": "/Game/Foliage/Rocks/T_paper_A"
+    },
+    "rockn": {
+     "texture": "RockN",
+     "default": "/Game/Foliage/Rocks/T_granite_N"
+    },
+    "mossa": {
+     "texture": "MossA",
+     "default": "/Game/Foliage/Rocks/T_moss_A"
+    },
+    "mossn": {
+     "texture": "MossN",
+     "default": "/Game/Foliage/Rocks/T_moss_N"
+    },
+    "cha": {
+     "texture": "ChA",
+     "default": "/Game/Foliage/Rocks/T_charred_A"
+    },
+    "chn": {
+     "texture": "ChN",
+     "default": "/Game/Foliage/Rocks/T_charred_N"
+    },
+    "em": {
+     "custom": "return DR_Ember(Parameters, U0, U1, U2, float4(VC.rgb, VC.a * 0.45), ChA, ChN, 4.0, Glow, Time);",
+     "include": [
+      "/DinoHunter/DinoRock.ush"
+     ],
+     "out": "float3",
+     "in": {
+      "U0": "u0",
+      "U1": "u1",
+      "U2": "u2",
+      "VC": "vcf",
+      "ChA": "cha",
+      "ChN": "chn",
+      "Glow": "glow",
+      "Time": "time"
+     }
+    },
+    "m": {
+     "custom": "return DR_Rock(Parameters, U0, U1, U2, float4(0, VC.g, VC.b, 0), Rnd, Wp.xy, Ground, Leaf, PA, PB, PC, RockA, RockN, MossA, MossN, OutN, OutRough, OutAo);",
+     "include": [
+      "/DinoHunter/DinoRock.ush"
+     ],
+     "out": "float3",
+     "in": {
+      "U0": "u0",
+      "U1": "u1",
+      "U2": "u2",
+      "VC": "vcf",
+      "Rnd": "rnd",
+      "Wp": "wp",
+      "Ground": "gg",
+      "Leaf": "leaf",
+      "PA": "pa4",
+      "PB": "pb4",
+      "PC": "pc4",
+      "RockA": "rocka",
+      "RockN": "rockn",
+      "MossA": "mossa",
+      "MossN": "mossn"
+     },
+     "outs": {
+      "OutN": "float3",
+      "OutRough": "float",
+      "OutAo": "float"
+     }
+    }
+   },
+   "pins": {
+    "BaseColor": "m",
+    "Normal": "m.OutN",
+    "Roughness": "m.OutRough",
+    "AmbientOcclusion": "m.OutAo",
+    "EmissiveColor": "em"
+   }
+  },
+  {
+   "type": "material",
+   "path": "/Game/Camp/M_Page",
+   "usage": [
+    "Nanite"
+   ],
+   "nodes": {
+    "uv": {
+     "class": "TextureCoordinate",
+     "props": {
+      "CoordinateIndex": 0
+     }
+    },
+    "vc": {
+     "class": "VertexColor"
+    },
+    "page": {
+     "texture": "Page",
+     "default": "/Engine/EngineResources/WhiteSquareTexture.WhiteSquareTexture"
+    },
+    "paper": {
+     "texture": "Paper",
+     "default": "/Game/Foliage/Rocks/T_paper_A"
+    },
+    "m": {
+     "custom": "FDHGrad G = DH_UVGrad(Parameters, UV, float2(1, 1)); const float3 P = DH_Tex(Paper, UV * float2(0.74, 1.09), DH_UVGrad(Parameters, UV * float2(0.74, 1.09), float2(0.74, 1.09))).rgb * float3(0.78, 0.76, 0.80); return P * DH_TexClamp(Page, UV, G).rgb * lerp(0.35, 1, saturate(V.g));",
+     "include": [
+      "/DinoHunter/DinoCommon.ush"
+     ],
+     "out": "float3",
+     "in": {
+      "UV": "uv",
+      "V": "vc",
+      "Page": "page",
+      "Paper": "paper"
+     }
+    },
+    "r": {
+     "scalar": "Rough",
+     "default": 0.88
+    }
+   },
+   "pins": {
+    "BaseColor": "m",
+    "Roughness": "r"
+   }
+  },
+  {
+   "type": "material",
+   "path": "/Game/Camp/M_Glass",
+   "props": {
+    "BlendMode": "BLEND_Translucent",
+    "TranslucencyLightingMode": "TLM_SurfacePerPixelLighting",
+    "TwoSided": true
+   },
+   "usage": [],
+   "nodes": {
+    "uv": {
+     "class": "TextureCoordinate",
+     "props": {
+      "CoordinateIndex": 0
+     }
+    },
+    "wn": {
+     "class": "PixelNormalWS"
+    },
+    "cam": {
+     "class": "CameraVectorWS"
+    },
+    "o": {
+     "custom": "const float F = pow(1 - saturate(abs(dot(N, V))), 2.5); return saturate(0.05 + 0.55 * F + 0.18 * DH_Fbm2(UV * 30, 3) * smoothstep(0.045, 0.09, UV.y));",
+     "include": [
+      "/DinoHunter/DinoCommon.ush"
+     ],
+     "out": "float",
+     "in": {
+      "N": "wn",
+      "V": "cam",
+      "UV": "uv"
+     }
+    },
+    "c": {
+     "custom": "return lerp(float3(0.55, 0.60, 0.58), float3(0.10, 0.08, 0.06), smoothstep(0.05, 0.095, UV.y));",
+     "out": "float3",
+     "in": {
+      "UV": "uv"
+     }
+    },
+    "r": {
+     "scalar": "Rough",
+     "default": 0.07
+    }
+   },
+   "pins": {
+    "BaseColor": "c",
+    "Opacity": "o",
+    "Roughness": "r"
+   }
+  },
+  {
+   "type": "material",
+   "path": "/Game/Camp/M_Flame",
+   "model": "MSM_Unlit",
+   "props": {
+    "BlendMode": "BLEND_Additive",
+    "TwoSided": true
+   },
+   "usage": [],
+   "nodes": {
+    "uv": {
+     "class": "TextureCoordinate",
+     "props": {
+      "CoordinateIndex": 0
+     }
+    },
+    "glow": {
+     "scalar": "Glow",
+     "default": 1,
+     "cpd": 0
+    },
+    "wn": {
+     "class": "VertexNormalWS"
+    },
+    "cam": {
+     "class": "CameraVectorWS"
+    },
+    "e": {
+     "custom": "const float K = pow(saturate(abs(dot(N, V))), 1.4); return lerp(float3(1.0, 0.30, 0.04), float3(1.0, 0.72, 0.30), K) * K * 40.0 * G;",
+     "out": "float3",
+     "in": {
+      "N": "wn",
+      "V": "cam",
+      "G": "glow"
+     }
+    }
+   },
+   "pins": {
+    "EmissiveColor": "e"
+   }
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/camp/mesh/SM_FireLogs.dmesh",
+   "path": "/Game/Camp/SM_FireLogs",
+   "materials": {
+    "steel": "/Game/Camp/MI_Steel",
+    "leather": "/Game/Camp/MI_Leather",
+    "paper": "/Game/Camp/MI_Paper",
+    "brass": "/Game/Camp/MI_Brass",
+    "thread": "/Game/Camp/MI_Thread",
+    "PageL": "/Game/Camp/M_Page",
+    "PageR": "/Game/Camp/M_Page",
+    "rope": "/Game/Camp/MI_Rope",
+    "end": "/Game/Camp/MI_EndOld",
+    "rock": "/Game/Foliage/Rocks/MI_Soot",
+    "ash": "/Game/Camp/M_Ash",
+    "coal": "/Game/Camp/M_Char",
+    "char": "/Game/Camp/M_Char",
+    "canvas": "/Game/Camp/MI_Canvas",
+    "stick": "/Game/Foliage/Wood/MI_Stick",
+    "waxed": "/Game/Camp/MI_Waxed",
+    "glass": "/Game/Camp/M_Glass",
+    "flame": "/Game/Camp/M_Flame",
+    "wood": "/Game/Foliage/Wood/MI_Table"
+   },
+   "collision": "none",
+   "nanite": {
+    "FallbackPercentTriangles": 0.1
+   }
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/camp/mesh/SM_FireRing.dmesh",
+   "path": "/Game/Camp/SM_FireRing",
+   "materials": {
+    "steel": "/Game/Camp/MI_Steel",
+    "leather": "/Game/Camp/MI_Leather",
+    "paper": "/Game/Camp/MI_Paper",
+    "brass": "/Game/Camp/MI_Brass",
+    "thread": "/Game/Camp/MI_Thread",
+    "PageL": "/Game/Camp/M_Page",
+    "PageR": "/Game/Camp/M_Page",
+    "rope": "/Game/Camp/MI_Rope",
+    "end": "/Game/Camp/MI_EndOld",
+    "rock": "/Game/Foliage/Rocks/MI_Soot",
+    "ash": "/Game/Camp/M_Ash",
+    "coal": "/Game/Camp/M_Char",
+    "char": "/Game/Camp/M_Char",
+    "canvas": "/Game/Camp/MI_Canvas",
+    "stick": "/Game/Foliage/Wood/MI_Stick",
+    "waxed": "/Game/Camp/MI_Waxed",
+    "glass": "/Game/Camp/M_Glass",
+    "flame": "/Game/Camp/M_Flame",
+    "wood": "/Game/Foliage/Wood/MI_Table"
+   },
+   "collision": "complex",
+   "nanite": {
+    "FallbackPercentTriangles": 0.1
+   }
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/camp/mesh/SM_Firewood.dmesh",
+   "path": "/Game/Camp/SM_Firewood",
+   "materials": {
+    "steel": "/Game/Camp/MI_Steel",
+    "leather": "/Game/Camp/MI_Leather",
+    "paper": "/Game/Camp/MI_Paper",
+    "brass": "/Game/Camp/MI_Brass",
+    "thread": "/Game/Camp/MI_Thread",
+    "PageL": "/Game/Camp/M_Page",
+    "PageR": "/Game/Camp/M_Page",
+    "rope": "/Game/Camp/MI_Rope",
+    "end": "/Game/Camp/MI_EndFresh",
+    "rock": "/Game/Foliage/Rocks/MI_Soot",
+    "ash": "/Game/Camp/M_Ash",
+    "coal": "/Game/Camp/M_Char",
+    "char": "/Game/Camp/M_Char",
+    "canvas": "/Game/Camp/MI_Canvas",
+    "stick": "/Game/Foliage/Wood/MI_Stick",
+    "waxed": "/Game/Camp/MI_Waxed",
+    "glass": "/Game/Camp/M_Glass",
+    "flame": "/Game/Camp/M_Flame",
+    "wood": "/Game/Foliage/Wood/MI_Firewood"
+   },
+   "collision": "complex",
+   "nanite": {
+    "FallbackPercentTriangles": 0.06
+   }
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/camp/mesh/SM_Jacket.dmesh",
+   "path": "/Game/Camp/SM_Jacket",
+   "materials": {
+    "steel": "/Game/Camp/MI_Steel",
+    "leather": "/Game/Camp/MI_Leather",
+    "paper": "/Game/Camp/MI_Paper",
+    "brass": "/Game/Camp/MI_Brass",
+    "thread": "/Game/Camp/MI_Thread",
+    "PageL": "/Game/Camp/M_Page",
+    "PageR": "/Game/Camp/M_Page",
+    "rope": "/Game/Camp/MI_Rope",
+    "end": "/Game/Camp/MI_EndOld",
+    "rock": "/Game/Foliage/Rocks/MI_Soot",
+    "ash": "/Game/Camp/M_Ash",
+    "coal": "/Game/Camp/M_Char",
+    "char": "/Game/Camp/M_Char",
+    "canvas": "/Game/Camp/MI_Canvas",
+    "stick": "/Game/Foliage/Wood/MI_Stick",
+    "waxed": "/Game/Camp/MI_Waxed",
+    "glass": "/Game/Camp/M_Glass",
+    "flame": "/Game/Camp/M_Flame",
+    "wood": "/Game/Foliage/Wood/MI_Table"
+   },
+   "collision": "none",
+   "nanite": {
+    "FallbackPercentTriangles": 0.1
+   }
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/camp/mesh/SM_Journal.dmesh",
+   "path": "/Game/Camp/SM_Journal",
+   "materials": {
+    "steel": "/Game/Camp/MI_Steel",
+    "leather": "/Game/Camp/MI_Leather",
+    "paper": "/Game/Camp/MI_Paper",
+    "brass": "/Game/Camp/MI_Brass",
+    "thread": "/Game/Camp/MI_Thread",
+    "PageL": "/Game/Camp/M_Page",
+    "PageR": "/Game/Camp/M_Page",
+    "rope": "/Game/Camp/MI_Rope",
+    "end": "/Game/Camp/MI_EndOld",
+    "rock": "/Game/Foliage/Rocks/MI_Soot",
+    "ash": "/Game/Camp/M_Ash",
+    "coal": "/Game/Camp/M_Char",
+    "char": "/Game/Camp/M_Char",
+    "canvas": "/Game/Camp/MI_Canvas",
+    "stick": "/Game/Foliage/Wood/MI_Stick",
+    "waxed": "/Game/Camp/MI_Waxed",
+    "glass": "/Game/Camp/M_Glass",
+    "flame": "/Game/Camp/M_Flame",
+    "wood": "/Game/Foliage/Wood/MI_Table"
+   },
+   "collision": "none",
+   "nanite": {
+    "FallbackPercentTriangles": 0.1
+   }
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/camp/mesh/SM_JournalOpen.dmesh",
+   "path": "/Game/Camp/SM_JournalOpen",
+   "materials": {
+    "steel": "/Game/Camp/MI_Steel",
+    "leather": "/Game/Camp/MI_Leather",
+    "paper": "/Game/Camp/MI_Paper",
+    "brass": "/Game/Camp/MI_Brass",
+    "thread": "/Game/Camp/MI_Thread",
+    "PageL": "/Game/Camp/M_Page",
+    "PageR": "/Game/Camp/M_Page",
+    "rope": "/Game/Camp/MI_Rope",
+    "end": "/Game/Camp/MI_EndOld",
+    "rock": "/Game/Foliage/Rocks/MI_Soot",
+    "ash": "/Game/Camp/M_Ash",
+    "coal": "/Game/Camp/M_Char",
+    "char": "/Game/Camp/M_Char",
+    "canvas": "/Game/Camp/MI_Canvas",
+    "stick": "/Game/Foliage/Wood/MI_Stick",
+    "waxed": "/Game/Camp/MI_Waxed",
+    "glass": "/Game/Camp/M_Glass",
+    "flame": "/Game/Camp/M_Flame",
+    "wood": "/Game/Foliage/Wood/MI_Table"
+   },
+   "collision": "none",
+   "nanite": {
+    "FallbackPercentTriangles": 0.1
+   }
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/camp/mesh/SM_Lantern.dmesh",
+   "path": "/Game/Camp/SM_Lantern",
+   "materials": {
+    "steel": "/Game/Camp/MI_Lantern",
+    "leather": "/Game/Camp/MI_Leather",
+    "paper": "/Game/Camp/MI_Paper",
+    "brass": "/Game/Camp/MI_Brass",
+    "thread": "/Game/Camp/MI_Thread",
+    "PageL": "/Game/Camp/M_Page",
+    "PageR": "/Game/Camp/M_Page",
+    "rope": "/Game/Camp/MI_Rope",
+    "end": "/Game/Camp/MI_EndOld",
+    "rock": "/Game/Foliage/Rocks/MI_Soot",
+    "ash": "/Game/Camp/M_Ash",
+    "coal": "/Game/Camp/M_Char",
+    "char": "/Game/Camp/M_Char",
+    "canvas": "/Game/Camp/MI_Canvas",
+    "stick": "/Game/Foliage/Wood/MI_Stick",
+    "waxed": "/Game/Camp/MI_Waxed",
+    "glass": "/Game/Camp/M_Glass",
+    "flame": "/Game/Camp/M_Flame",
+    "wood": "/Game/Foliage/Wood/MI_Table"
+   },
+   "collision": "none",
+   "nanite": {
+    "FallbackPercentTriangles": 0.1
+   }
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/camp/mesh/SM_LanternFlame.dmesh",
+   "path": "/Game/Camp/SM_LanternFlame",
+   "materials": {
+    "steel": "/Game/Camp/MI_Steel",
+    "leather": "/Game/Camp/MI_Leather",
+    "paper": "/Game/Camp/MI_Paper",
+    "brass": "/Game/Camp/MI_Brass",
+    "thread": "/Game/Camp/MI_Thread",
+    "PageL": "/Game/Camp/M_Page",
+    "PageR": "/Game/Camp/M_Page",
+    "rope": "/Game/Camp/MI_Rope",
+    "end": "/Game/Camp/MI_EndOld",
+    "rock": "/Game/Foliage/Rocks/MI_Soot",
+    "ash": "/Game/Camp/M_Ash",
+    "coal": "/Game/Camp/M_Char",
+    "char": "/Game/Camp/M_Char",
+    "canvas": "/Game/Camp/MI_Canvas",
+    "stick": "/Game/Foliage/Wood/MI_Stick",
+    "waxed": "/Game/Camp/MI_Waxed",
+    "glass": "/Game/Camp/M_Glass",
+    "flame": "/Game/Camp/M_Flame",
+    "wood": "/Game/Foliage/Wood/MI_Table"
+   },
+   "collision": "none",
+   "no_df": true
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/camp/mesh/SM_LanternGlass.dmesh",
+   "path": "/Game/Camp/SM_LanternGlass",
+   "materials": {
+    "steel": "/Game/Camp/MI_Steel",
+    "leather": "/Game/Camp/MI_Leather",
+    "paper": "/Game/Camp/MI_Paper",
+    "brass": "/Game/Camp/MI_Brass",
+    "thread": "/Game/Camp/MI_Thread",
+    "PageL": "/Game/Camp/M_Page",
+    "PageR": "/Game/Camp/M_Page",
+    "rope": "/Game/Camp/MI_Rope",
+    "end": "/Game/Camp/MI_EndOld",
+    "rock": "/Game/Foliage/Rocks/MI_Soot",
+    "ash": "/Game/Camp/M_Ash",
+    "coal": "/Game/Camp/M_Char",
+    "char": "/Game/Camp/M_Char",
+    "canvas": "/Game/Camp/MI_Canvas",
+    "stick": "/Game/Foliage/Wood/MI_Stick",
+    "waxed": "/Game/Camp/MI_Waxed",
+    "glass": "/Game/Camp/M_Glass",
+    "flame": "/Game/Camp/M_Flame",
+    "wood": "/Game/Foliage/Wood/MI_Table"
+   },
+   "collision": "none",
+   "no_df": true
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/camp/mesh/SM_LogSeat.dmesh",
+   "path": "/Game/Camp/SM_LogSeat",
+   "materials": {
+    "steel": "/Game/Camp/MI_Steel",
+    "leather": "/Game/Camp/MI_Leather",
+    "paper": "/Game/Camp/MI_Paper",
+    "brass": "/Game/Camp/MI_Brass",
+    "thread": "/Game/Camp/MI_Thread",
+    "PageL": "/Game/Camp/M_Page",
+    "PageR": "/Game/Camp/M_Page",
+    "rope": "/Game/Camp/MI_Rope",
+    "end": "/Game/Camp/MI_EndOld",
+    "rock": "/Game/Foliage/Rocks/MI_Soot",
+    "ash": "/Game/Camp/M_Ash",
+    "coal": "/Game/Camp/M_Char",
+    "char": "/Game/Camp/M_Char",
+    "canvas": "/Game/Camp/MI_Canvas",
+    "stick": "/Game/Foliage/Wood/MI_Stick",
+    "waxed": "/Game/Camp/MI_Waxed",
+    "glass": "/Game/Camp/M_Glass",
+    "flame": "/Game/Camp/M_Flame",
+    "wood": "/Game/Foliage/Wood/MI_LogSeat"
+   },
+   "collision": "complex",
+   "nanite": {
+    "FallbackPercentTriangles": 0.1
+   }
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/camp/mesh/SM_Mug.dmesh",
+   "path": "/Game/Camp/SM_Mug",
+   "materials": {
+    "steel": "/Game/Camp/MI_Steel",
+    "leather": "/Game/Camp/MI_Leather",
+    "paper": "/Game/Camp/MI_Paper",
+    "brass": "/Game/Camp/MI_Brass",
+    "thread": "/Game/Camp/MI_Thread",
+    "PageL": "/Game/Camp/M_Page",
+    "PageR": "/Game/Camp/M_Page",
+    "rope": "/Game/Camp/MI_Rope",
+    "end": "/Game/Camp/MI_EndOld",
+    "rock": "/Game/Foliage/Rocks/MI_Soot",
+    "ash": "/Game/Camp/M_Ash",
+    "coal": "/Game/Camp/M_Char",
+    "char": "/Game/Camp/M_Char",
+    "canvas": "/Game/Camp/MI_Canvas",
+    "stick": "/Game/Foliage/Wood/MI_Stick",
+    "waxed": "/Game/Camp/MI_Waxed",
+    "glass": "/Game/Camp/M_Glass",
+    "flame": "/Game/Camp/M_Flame",
+    "wood": "/Game/Foliage/Wood/MI_Table"
+   },
+   "collision": "none",
+   "nanite": {
+    "FallbackPercentTriangles": 0.1
+   }
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/camp/mesh/SM_Rope.dmesh",
+   "path": "/Game/Camp/SM_Rope",
+   "materials": {
+    "steel": "/Game/Camp/MI_Steel",
+    "leather": "/Game/Camp/MI_Leather",
+    "paper": "/Game/Camp/MI_Paper",
+    "brass": "/Game/Camp/MI_Brass",
+    "thread": "/Game/Camp/MI_Thread",
+    "PageL": "/Game/Camp/M_Page",
+    "PageR": "/Game/Camp/M_Page",
+    "rope": "/Game/Camp/MI_Rope",
+    "end": "/Game/Camp/MI_EndOld",
+    "rock": "/Game/Foliage/Rocks/MI_Soot",
+    "ash": "/Game/Camp/M_Ash",
+    "coal": "/Game/Camp/M_Char",
+    "char": "/Game/Camp/M_Char",
+    "canvas": "/Game/Camp/MI_Canvas",
+    "stick": "/Game/Foliage/Wood/MI_Stick",
+    "waxed": "/Game/Camp/MI_Waxed",
+    "glass": "/Game/Camp/M_Glass",
+    "flame": "/Game/Camp/M_Flame",
+    "wood": "/Game/Foliage/Wood/MI_Table"
+   },
+   "collision": "none",
+   "nanite": {
+    "FallbackPercentTriangles": 0.1
+   }
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/camp/mesh/SM_Table.dmesh",
+   "path": "/Game/Camp/SM_Table",
+   "materials": {
+    "steel": "/Game/Camp/MI_Steel",
+    "leather": "/Game/Camp/MI_Leather",
+    "paper": "/Game/Camp/MI_Paper",
+    "brass": "/Game/Camp/MI_Brass",
+    "thread": "/Game/Camp/MI_Thread",
+    "PageL": "/Game/Camp/M_Page",
+    "PageR": "/Game/Camp/M_Page",
+    "rope": "/Game/Camp/MI_Rope",
+    "end": "/Game/Camp/MI_EndOld",
+    "rock": "/Game/Foliage/Rocks/MI_Soot",
+    "ash": "/Game/Camp/M_Ash",
+    "coal": "/Game/Camp/M_Char",
+    "char": "/Game/Camp/M_Char",
+    "canvas": "/Game/Camp/MI_Canvas",
+    "stick": "/Game/Foliage/Wood/MI_Stick",
+    "waxed": "/Game/Camp/MI_Waxed",
+    "glass": "/Game/Camp/M_Glass",
+    "flame": "/Game/Camp/M_Flame",
+    "wood": "/Game/Foliage/Wood/MI_Table"
+   },
+   "collision": "complex",
+   "nanite": {
+    "FallbackPercentTriangles": 0.06
+   }
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/camp/mesh/SM_Tent.dmesh",
+   "path": "/Game/Camp/SM_Tent",
+   "materials": {
+    "steel": "/Game/Camp/MI_Steel",
+    "leather": "/Game/Camp/MI_Leather",
+    "paper": "/Game/Camp/MI_Paper",
+    "brass": "/Game/Camp/MI_Brass",
+    "thread": "/Game/Camp/MI_Thread",
+    "PageL": "/Game/Camp/M_Page",
+    "PageR": "/Game/Camp/M_Page",
+    "rope": "/Game/Camp/MI_Rope",
+    "end": "/Game/Camp/MI_EndOld",
+    "rock": "/Game/Foliage/Rocks/MI_Soot",
+    "ash": "/Game/Camp/M_Ash",
+    "coal": "/Game/Camp/M_Char",
+    "char": "/Game/Camp/M_Char",
+    "canvas": "/Game/Camp/MI_Canvas",
+    "stick": "/Game/Foliage/Wood/MI_Stick",
+    "waxed": "/Game/Camp/MI_Waxed",
+    "glass": "/Game/Camp/M_Glass",
+    "flame": "/Game/Camp/M_Flame",
+    "wood": "/Game/Foliage/Wood/MI_Table"
+   },
+   "collision": "complex",
+   "nanite": {
+    "FallbackPercentTriangles": 0.06
+   },
+   "df_two_sided": true
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/camp/mesh/SM_Tumbler.dmesh",
+   "path": "/Game/Camp/SM_Tumbler",
+   "materials": {
+    "steel": "/Game/Camp/MI_Steel",
+    "leather": "/Game/Camp/MI_Leather",
+    "paper": "/Game/Camp/MI_Paper",
+    "brass": "/Game/Camp/MI_Brass",
+    "thread": "/Game/Camp/MI_Thread",
+    "PageL": "/Game/Camp/M_Page",
+    "PageR": "/Game/Camp/M_Page",
+    "rope": "/Game/Camp/MI_Rope",
+    "end": "/Game/Camp/MI_EndOld",
+    "rock": "/Game/Foliage/Rocks/MI_Soot",
+    "ash": "/Game/Camp/M_Ash",
+    "coal": "/Game/Camp/M_Char",
+    "char": "/Game/Camp/M_Char",
+    "canvas": "/Game/Camp/MI_Canvas",
+    "stick": "/Game/Foliage/Wood/MI_Stick",
+    "waxed": "/Game/Camp/MI_Waxed",
+    "glass": "/Game/Camp/M_Glass",
+    "flame": "/Game/Camp/M_Flame",
+    "wood": "/Game/Foliage/Wood/MI_Table"
+   },
+   "collision": "none",
+   "no_df": true
+  }
+ ]
+}

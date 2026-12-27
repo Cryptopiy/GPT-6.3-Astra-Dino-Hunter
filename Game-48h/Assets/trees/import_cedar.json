@@ -1,0 +1,634 @@
+{
+ "assets": [
+  {
+   "type": "texture",
+   "src": "Assets/build/trees/T_bark_cedar_C.png",
+   "path": "/Game/Foliage/Trees/T_bark_cedar_C",
+   "kind": "hero"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/trees/T_bark_cedar_N.png",
+   "path": "/Game/Foliage/Trees/T_bark_cedar_N",
+   "kind": "normal"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/trees/T_bark_cedar_M.png",
+   "path": "/Game/Foliage/Trees/T_bark_cedar_M",
+   "kind": "masks"
+  },
+  {
+   "type": "instance",
+   "path": "/Game/Foliage/Trees/MI_Needles_Cedar",
+   "parent": "/Game/Foliage/Trees/M_Needles",
+   "scalars": {
+    "Transmission": 0.85
+   },
+   "vectors": {
+    "OldColor": [
+     0.026,
+     0.056,
+     0.015
+    ],
+    "FreshColor": [
+     0.105,
+     0.175,
+     0.032
+    ],
+    "DryColor": [
+     0.23,
+     0.1,
+     0.026
+    ],
+    "WoodColor": [
+     0.17,
+     0.08,
+     0.036
+    ]
+   }
+  },
+  {
+   "type": "instance",
+   "path": "/Game/Foliage/Trees/MI_Bark_Cedar",
+   "parent": "/Game/Foliage/Trees/M_Bark",
+   "scalars": {
+    "MossAmount": 0.8,
+    "LichenAmount": 0.35,
+    "NormalScale": 1.15
+   },
+   "vectors": {
+    "Tint": [
+     0.8,
+     0.74,
+     0.7
+    ]
+   },
+   "textures": {
+    "BarkColor": "/Game/Foliage/Trees/T_bark_cedar_C",
+    "BarkNormal": "/Game/Foliage/Trees/T_bark_cedar_N",
+    "BarkMasks": "/Game/Foliage/Trees/T_bark_cedar_M"
+   }
+  },
+  {
+   "type": "treepart",
+   "src": "Assets/build/trees/cedar_spray_l.dmesh",
+   "path": "/Game/Foliage/Trees/Parts/SKP_cedar_spray_l",
+   "materials": {
+    "bark": "/Game/Foliage/Trees/MI_Bark_Cedar",
+    "needles": "/Game/Foliage/Trees/MI_Needles_Cedar",
+    "snow": "/Game/Foliage/Trees/M_TreeSnow"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   }
+  },
+  {
+   "type": "treepart",
+   "src": "Assets/build/trees/cedar_spray_l_snow.dmesh",
+   "path": "/Game/Foliage/Trees/Parts/SKP_cedar_spray_l_snow",
+   "materials": {
+    "bark": "/Game/Foliage/Trees/MI_Bark_Cedar",
+    "needles": "/Game/Foliage/Trees/MI_Needles_Cedar",
+    "snow": "/Game/Foliage/Trees/M_TreeSnow"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   }
+  },
+  {
+   "type": "treepart",
+   "src": "Assets/build/trees/cedar_spray_m.dmesh",
+   "path": "/Game/Foliage/Trees/Parts/SKP_cedar_spray_m",
+   "materials": {
+    "bark": "/Game/Foliage/Trees/MI_Bark_Cedar",
+    "needles": "/Game/Foliage/Trees/MI_Needles_Cedar",
+    "snow": "/Game/Foliage/Trees/M_TreeSnow"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   }
+  },
+  {
+   "type": "treepart",
+   "src": "Assets/build/trees/cedar_spray_m_snow.dmesh",
+   "path": "/Game/Foliage/Trees/Parts/SKP_cedar_spray_m_snow",
+   "materials": {
+    "bark": "/Game/Foliage/Trees/MI_Bark_Cedar",
+    "needles": "/Game/Foliage/Trees/MI_Needles_Cedar",
+    "snow": "/Game/Foliage/Trees/M_TreeSnow"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   }
+  },
+  {
+   "type": "treepart",
+   "src": "Assets/build/trees/cedar_spray_s.dmesh",
+   "path": "/Game/Foliage/Trees/Parts/SKP_cedar_spray_s",
+   "materials": {
+    "bark": "/Game/Foliage/Trees/MI_Bark_Cedar",
+    "needles": "/Game/Foliage/Trees/MI_Needles_Cedar",
+    "snow": "/Game/Foliage/Trees/M_TreeSnow"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   }
+  },
+  {
+   "type": "treepart",
+   "src": "Assets/build/trees/cedar_spray_s_snow.dmesh",
+   "path": "/Game/Foliage/Trees/Parts/SKP_cedar_spray_s_snow",
+   "materials": {
+    "bark": "/Game/Foliage/Trees/MI_Bark_Cedar",
+    "needles": "/Game/Foliage/Trees/MI_Needles_Cedar",
+    "snow": "/Game/Foliage/Trees/M_TreeSnow"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   }
+  },
+  {
+   "type": "treepart",
+   "src": "Assets/build/trees/cedar_spray_shade.dmesh",
+   "path": "/Game/Foliage/Trees/Parts/SKP_cedar_spray_shade",
+   "materials": {
+    "bark": "/Game/Foliage/Trees/MI_Bark_Cedar",
+    "needles": "/Game/Foliage/Trees/MI_Needles_Cedar",
+    "snow": "/Game/Foliage/Trees/M_TreeSnow"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   }
+  },
+  {
+   "type": "treepart",
+   "src": "Assets/build/trees/cedar_spray_shade_snow.dmesh",
+   "path": "/Game/Foliage/Trees/Parts/SKP_cedar_spray_shade_snow",
+   "materials": {
+    "bark": "/Game/Foliage/Trees/MI_Bark_Cedar",
+    "needles": "/Game/Foliage/Trees/MI_Needles_Cedar",
+    "snow": "/Game/Foliage/Trees/M_TreeSnow"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   }
+  },
+  {
+   "type": "tree",
+   "src": "Assets/build/trees/cedar_a.dmesh",
+   "path": "/Game/Foliage/Trees/SK_cedar_a",
+   "materials": {
+    "bark": "/Game/Foliage/Trees/MI_Bark_Cedar",
+    "needles": "/Game/Foliage/Trees/MI_Needles_Cedar",
+    "snow": "/Game/Foliage/Trees/M_TreeSnow"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   },
+   "deps": [
+    "Assets/build/trees/cedar_spray_l.dmesh",
+    "Assets/build/trees/cedar_spray_m.dmesh",
+    "Assets/build/trees/cedar_spray_s.dmesh",
+    "Assets/build/trees/cedar_spray_shade.dmesh",
+    "Assets/build/trees/fir_dead.dmesh",
+    "Assets/build/trees/moss_tuft.dmesh",
+    "Assets/build/trees/moss_mat.dmesh"
+   ],
+   "parts": {
+    "cedar_spray_l": "/Game/Foliage/Trees/Parts/SKP_cedar_spray_l",
+    "cedar_spray_m": "/Game/Foliage/Trees/Parts/SKP_cedar_spray_m",
+    "cedar_spray_s": "/Game/Foliage/Trees/Parts/SKP_cedar_spray_s",
+    "cedar_spray_shade": "/Game/Foliage/Trees/Parts/SKP_cedar_spray_shade",
+    "fir_dead": "/Game/Foliage/Trees/Parts/SKP_fir_dead",
+    "moss_tuft": "/Game/Foliage/Trees/Parts/SKP_moss_tuft",
+    "moss_mat": "/Game/Foliage/Trees/Parts/SKP_moss_mat"
+   },
+   "wind": {
+    "trunk": 0.6,
+    "limb": 0.5,
+    "sub": 0.5
+   }
+  },
+  {
+   "type": "tree",
+   "src": "Assets/build/trees/cedar_a_snow.dmesh",
+   "path": "/Game/Foliage/Trees/SK_cedar_a_snow",
+   "materials": {
+    "bark": "/Game/Foliage/Trees/MI_Bark_Cedar",
+    "needles": "/Game/Foliage/Trees/MI_Needles_Cedar",
+    "snow": "/Game/Foliage/Trees/M_TreeSnow"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   },
+   "deps": [
+    "Assets/build/trees/cedar_spray_l_snow.dmesh",
+    "Assets/build/trees/cedar_spray_m_snow.dmesh",
+    "Assets/build/trees/cedar_spray_s_snow.dmesh",
+    "Assets/build/trees/cedar_spray_shade_snow.dmesh"
+   ],
+   "parts": {
+    "cedar_spray_l_snow": "/Game/Foliage/Trees/Parts/SKP_cedar_spray_l_snow",
+    "cedar_spray_m_snow": "/Game/Foliage/Trees/Parts/SKP_cedar_spray_m_snow",
+    "cedar_spray_s_snow": "/Game/Foliage/Trees/Parts/SKP_cedar_spray_s_snow",
+    "cedar_spray_shade_snow": "/Game/Foliage/Trees/Parts/SKP_cedar_spray_shade_snow"
+   },
+   "wind": {
+    "trunk": 0.6,
+    "limb": 0.5,
+    "sub": 0.5
+   },
+   "skeleton": "/Game/Foliage/Trees/SK_cedar_a_Skeleton"
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/trees/cedar_a_occ.dmesh",
+   "path": "/Game/Foliage/Trees/SM_cedar_a_occ",
+   "materials": {
+    "*": "/Game/Foliage/Trees/MI_Bark_Cedar"
+   },
+   "df": 1.0
+  },
+  {
+   "type": "tree",
+   "src": "Assets/build/trees/cedar_b.dmesh",
+   "path": "/Game/Foliage/Trees/SK_cedar_b",
+   "materials": {
+    "bark": "/Game/Foliage/Trees/MI_Bark_Cedar",
+    "needles": "/Game/Foliage/Trees/MI_Needles_Cedar",
+    "snow": "/Game/Foliage/Trees/M_TreeSnow"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   },
+   "deps": [
+    "Assets/build/trees/cedar_spray_l.dmesh",
+    "Assets/build/trees/cedar_spray_m.dmesh",
+    "Assets/build/trees/cedar_spray_s.dmesh",
+    "Assets/build/trees/cedar_spray_shade.dmesh",
+    "Assets/build/trees/fir_dead.dmesh",
+    "Assets/build/trees/moss_tuft.dmesh",
+    "Assets/build/trees/moss_mat.dmesh"
+   ],
+   "parts": {
+    "cedar_spray_l": "/Game/Foliage/Trees/Parts/SKP_cedar_spray_l",
+    "cedar_spray_m": "/Game/Foliage/Trees/Parts/SKP_cedar_spray_m",
+    "cedar_spray_s": "/Game/Foliage/Trees/Parts/SKP_cedar_spray_s",
+    "cedar_spray_shade": "/Game/Foliage/Trees/Parts/SKP_cedar_spray_shade",
+    "fir_dead": "/Game/Foliage/Trees/Parts/SKP_fir_dead",
+    "moss_tuft": "/Game/Foliage/Trees/Parts/SKP_moss_tuft",
+    "moss_mat": "/Game/Foliage/Trees/Parts/SKP_moss_mat"
+   },
+   "wind": {
+    "trunk": 0.6,
+    "limb": 0.5,
+    "sub": 0.5
+   }
+  },
+  {
+   "type": "tree",
+   "src": "Assets/build/trees/cedar_b_snow.dmesh",
+   "path": "/Game/Foliage/Trees/SK_cedar_b_snow",
+   "materials": {
+    "bark": "/Game/Foliage/Trees/MI_Bark_Cedar",
+    "needles": "/Game/Foliage/Trees/MI_Needles_Cedar",
+    "snow": "/Game/Foliage/Trees/M_TreeSnow"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   },
+   "deps": [
+    "Assets/build/trees/cedar_spray_l_snow.dmesh",
+    "Assets/build/trees/cedar_spray_m_snow.dmesh",
+    "Assets/build/trees/cedar_spray_s_snow.dmesh",
+    "Assets/build/trees/cedar_spray_shade_snow.dmesh"
+   ],
+   "parts": {
+    "cedar_spray_l_snow": "/Game/Foliage/Trees/Parts/SKP_cedar_spray_l_snow",
+    "cedar_spray_m_snow": "/Game/Foliage/Trees/Parts/SKP_cedar_spray_m_snow",
+    "cedar_spray_s_snow": "/Game/Foliage/Trees/Parts/SKP_cedar_spray_s_snow",
+    "cedar_spray_shade_snow": "/Game/Foliage/Trees/Parts/SKP_cedar_spray_shade_snow"
+   },
+   "wind": {
+    "trunk": 0.6,
+    "limb": 0.5,
+    "sub": 0.5
+   },
+   "skeleton": "/Game/Foliage/Trees/SK_cedar_b_Skeleton"
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/trees/cedar_b_occ.dmesh",
+   "path": "/Game/Foliage/Trees/SM_cedar_b_occ",
+   "materials": {
+    "*": "/Game/Foliage/Trees/MI_Bark_Cedar"
+   },
+   "df": 1.0
+  },
+  {
+   "type": "tree",
+   "src": "Assets/build/trees/cedar_c.dmesh",
+   "path": "/Game/Foliage/Trees/SK_cedar_c",
+   "materials": {
+    "bark": "/Game/Foliage/Trees/MI_Bark_Cedar",
+    "needles": "/Game/Foliage/Trees/MI_Needles_Cedar",
+    "snow": "/Game/Foliage/Trees/M_TreeSnow"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   },
+   "deps": [
+    "Assets/build/trees/cedar_spray_l.dmesh",
+    "Assets/build/trees/cedar_spray_m.dmesh",
+    "Assets/build/trees/cedar_spray_s.dmesh",
+    "Assets/build/trees/cedar_spray_shade.dmesh",
+    "Assets/build/trees/fir_dead.dmesh",
+    "Assets/build/trees/moss_tuft.dmesh",
+    "Assets/build/trees/moss_mat.dmesh"
+   ],
+   "parts": {
+    "cedar_spray_l": "/Game/Foliage/Trees/Parts/SKP_cedar_spray_l",
+    "cedar_spray_m": "/Game/Foliage/Trees/Parts/SKP_cedar_spray_m",
+    "cedar_spray_s": "/Game/Foliage/Trees/Parts/SKP_cedar_spray_s",
+    "cedar_spray_shade": "/Game/Foliage/Trees/Parts/SKP_cedar_spray_shade",
+    "fir_dead": "/Game/Foliage/Trees/Parts/SKP_fir_dead",
+    "moss_tuft": "/Game/Foliage/Trees/Parts/SKP_moss_tuft",
+    "moss_mat": "/Game/Foliage/Trees/Parts/SKP_moss_mat"
+   },
+   "wind": {
+    "trunk": 0.6,
+    "limb": 0.5,
+    "sub": 0.5
+   }
+  },
+  {
+   "type": "tree",
+   "src": "Assets/build/trees/cedar_c_snow.dmesh",
+   "path": "/Game/Foliage/Trees/SK_cedar_c_snow",
+   "materials": {
+    "bark": "/Game/Foliage/Trees/MI_Bark_Cedar",
+    "needles": "/Game/Foliage/Trees/MI_Needles_Cedar",
+    "snow": "/Game/Foliage/Trees/M_TreeSnow"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   },
+   "deps": [
+    "Assets/build/trees/cedar_spray_l_snow.dmesh",
+    "Assets/build/trees/cedar_spray_m_snow.dmesh",
+    "Assets/build/trees/cedar_spray_s_snow.dmesh",
+    "Assets/build/trees/cedar_spray_shade_snow.dmesh"
+   ],
+   "parts": {
+    "cedar_spray_l_snow": "/Game/Foliage/Trees/Parts/SKP_cedar_spray_l_snow",
+    "cedar_spray_m_snow": "/Game/Foliage/Trees/Parts/SKP_cedar_spray_m_snow",
+    "cedar_spray_s_snow": "/Game/Foliage/Trees/Parts/SKP_cedar_spray_s_snow",
+    "cedar_spray_shade_snow": "/Game/Foliage/Trees/Parts/SKP_cedar_spray_shade_snow"
+   },
+   "wind": {
+    "trunk": 0.6,
+    "limb": 0.5,
+    "sub": 0.5
+   },
+   "skeleton": "/Game/Foliage/Trees/SK_cedar_c_Skeleton"
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/trees/cedar_c_occ.dmesh",
+   "path": "/Game/Foliage/Trees/SM_cedar_c_occ",
+   "materials": {
+    "*": "/Game/Foliage/Trees/MI_Bark_Cedar"
+   },
+   "df": 1.0
+  },
+  {
+   "type": "tree",
+   "src": "Assets/build/trees/cedar_m.dmesh",
+   "path": "/Game/Foliage/Trees/SK_cedar_m",
+   "materials": {
+    "bark": "/Game/Foliage/Trees/MI_Bark_Cedar",
+    "needles": "/Game/Foliage/Trees/MI_Needles_Cedar",
+    "snow": "/Game/Foliage/Trees/M_TreeSnow"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   },
+   "deps": [
+    "Assets/build/trees/cedar_spray_l.dmesh",
+    "Assets/build/trees/cedar_spray_m.dmesh",
+    "Assets/build/trees/cedar_spray_s.dmesh",
+    "Assets/build/trees/cedar_spray_shade.dmesh",
+    "Assets/build/trees/fir_dead.dmesh",
+    "Assets/build/trees/moss_tuft.dmesh",
+    "Assets/build/trees/moss_mat.dmesh"
+   ],
+   "parts": {
+    "cedar_spray_l": "/Game/Foliage/Trees/Parts/SKP_cedar_spray_l",
+    "cedar_spray_m": "/Game/Foliage/Trees/Parts/SKP_cedar_spray_m",
+    "cedar_spray_s": "/Game/Foliage/Trees/Parts/SKP_cedar_spray_s",
+    "cedar_spray_shade": "/Game/Foliage/Trees/Parts/SKP_cedar_spray_shade",
+    "fir_dead": "/Game/Foliage/Trees/Parts/SKP_fir_dead",
+    "moss_tuft": "/Game/Foliage/Trees/Parts/SKP_moss_tuft",
+    "moss_mat": "/Game/Foliage/Trees/Parts/SKP_moss_mat"
+   },
+   "wind": {
+    "trunk": 0.6,
+    "limb": 0.5,
+    "sub": 0.5
+   }
+  },
+  {
+   "type": "tree",
+   "src": "Assets/build/trees/cedar_m_snow.dmesh",
+   "path": "/Game/Foliage/Trees/SK_cedar_m_snow",
+   "materials": {
+    "bark": "/Game/Foliage/Trees/MI_Bark_Cedar",
+    "needles": "/Game/Foliage/Trees/MI_Needles_Cedar",
+    "snow": "/Game/Foliage/Trees/M_TreeSnow"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   },
+   "deps": [
+    "Assets/build/trees/cedar_spray_l_snow.dmesh",
+    "Assets/build/trees/cedar_spray_m_snow.dmesh",
+    "Assets/build/trees/cedar_spray_s_snow.dmesh",
+    "Assets/build/trees/cedar_spray_shade_snow.dmesh"
+   ],
+   "parts": {
+    "cedar_spray_l_snow": "/Game/Foliage/Trees/Parts/SKP_cedar_spray_l_snow",
+    "cedar_spray_m_snow": "/Game/Foliage/Trees/Parts/SKP_cedar_spray_m_snow",
+    "cedar_spray_s_snow": "/Game/Foliage/Trees/Parts/SKP_cedar_spray_s_snow",
+    "cedar_spray_shade_snow": "/Game/Foliage/Trees/Parts/SKP_cedar_spray_shade_snow"
+   },
+   "wind": {
+    "trunk": 0.6,
+    "limb": 0.5,
+    "sub": 0.5
+   },
+   "skeleton": "/Game/Foliage/Trees/SK_cedar_m_Skeleton"
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/trees/cedar_m_occ.dmesh",
+   "path": "/Game/Foliage/Trees/SM_cedar_m_occ",
+   "materials": {
+    "*": "/Game/Foliage/Trees/MI_Bark_Cedar"
+   },
+   "df": 1.0
+  },
+  {
+   "type": "tree",
+   "src": "Assets/build/trees/cedar_y.dmesh",
+   "path": "/Game/Foliage/Trees/SK_cedar_y",
+   "materials": {
+    "bark": "/Game/Foliage/Trees/MI_Bark_Cedar",
+    "needles": "/Game/Foliage/Trees/MI_Needles_Cedar",
+    "snow": "/Game/Foliage/Trees/M_TreeSnow"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   },
+   "deps": [
+    "Assets/build/trees/cedar_spray_l.dmesh",
+    "Assets/build/trees/cedar_spray_m.dmesh",
+    "Assets/build/trees/cedar_spray_s.dmesh",
+    "Assets/build/trees/cedar_spray_shade.dmesh",
+    "Assets/build/trees/fir_dead.dmesh",
+    "Assets/build/trees/moss_tuft.dmesh",
+    "Assets/build/trees/moss_mat.dmesh"
+   ],
+   "parts": {
+    "cedar_spray_l": "/Game/Foliage/Trees/Parts/SKP_cedar_spray_l",
+    "cedar_spray_m": "/Game/Foliage/Trees/Parts/SKP_cedar_spray_m",
+    "cedar_spray_s": "/Game/Foliage/Trees/Parts/SKP_cedar_spray_s",
+    "cedar_spray_shade": "/Game/Foliage/Trees/Parts/SKP_cedar_spray_shade",
+    "fir_dead": "/Game/Foliage/Trees/Parts/SKP_fir_dead",
+    "moss_tuft": "/Game/Foliage/Trees/Parts/SKP_moss_tuft",
+    "moss_mat": "/Game/Foliage/Trees/Parts/SKP_moss_mat"
+   },
+   "wind": {
+    "trunk": 0.6,
+    "limb": 0.5,
+    "sub": 0.5
+   }
+  },
+  {
+   "type": "tree",
+   "src": "Assets/build/trees/cedar_y_snow.dmesh",
+   "path": "/Game/Foliage/Trees/SK_cedar_y_snow",
+   "materials": {
+    "bark": "/Game/Foliage/Trees/MI_Bark_Cedar",
+    "needles": "/Game/Foliage/Trees/MI_Needles_Cedar",
+    "snow": "/Game/Foliage/Trees/M_TreeSnow"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   },
+   "deps": [
+    "Assets/build/trees/cedar_spray_l_snow.dmesh",
+    "Assets/build/trees/cedar_spray_m_snow.dmesh",
+    "Assets/build/trees/cedar_spray_s_snow.dmesh",
+    "Assets/build/trees/cedar_spray_shade_snow.dmesh"
+   ],
+   "parts": {
+    "cedar_spray_l_snow": "/Game/Foliage/Trees/Parts/SKP_cedar_spray_l_snow",
+    "cedar_spray_m_snow": "/Game/Foliage/Trees/Parts/SKP_cedar_spray_m_snow",
+    "cedar_spray_s_snow": "/Game/Foliage/Trees/Parts/SKP_cedar_spray_s_snow",
+    "cedar_spray_shade_snow": "/Game/Foliage/Trees/Parts/SKP_cedar_spray_shade_snow"
+   },
+   "wind": {
+    "trunk": 0.6,
+    "limb": 0.5,
+    "sub": 0.5
+   },
+   "skeleton": "/Game/Foliage/Trees/SK_cedar_y_Skeleton"
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/trees/cedar_y_occ.dmesh",
+   "path": "/Game/Foliage/Trees/SM_cedar_y_occ",
+   "materials": {
+    "*": "/Game/Foliage/Trees/MI_Bark_Cedar"
+   },
+   "df": 1.0
+  },
+  {
+   "type": "tree",
+   "src": "Assets/build/trees/cedar_s.dmesh",
+   "path": "/Game/Foliage/Trees/SK_cedar_s",
+   "materials": {
+    "bark": "/Game/Foliage/Trees/MI_Bark_Cedar",
+    "needles": "/Game/Foliage/Trees/MI_Needles_Cedar",
+    "snow": "/Game/Foliage/Trees/M_TreeSnow"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   },
+   "deps": [
+    "Assets/build/trees/cedar_spray_l.dmesh",
+    "Assets/build/trees/cedar_spray_m.dmesh",
+    "Assets/build/trees/cedar_spray_s.dmesh",
+    "Assets/build/trees/cedar_spray_shade.dmesh",
+    "Assets/build/trees/fir_dead.dmesh",
+    "Assets/build/trees/moss_tuft.dmesh",
+    "Assets/build/trees/moss_mat.dmesh"
+   ],
+   "parts": {
+    "cedar_spray_l": "/Game/Foliage/Trees/Parts/SKP_cedar_spray_l",
+    "cedar_spray_m": "/Game/Foliage/Trees/Parts/SKP_cedar_spray_m",
+    "cedar_spray_s": "/Game/Foliage/Trees/Parts/SKP_cedar_spray_s",
+    "cedar_spray_shade": "/Game/Foliage/Trees/Parts/SKP_cedar_spray_shade",
+    "fir_dead": "/Game/Foliage/Trees/Parts/SKP_fir_dead",
+    "moss_tuft": "/Game/Foliage/Trees/Parts/SKP_moss_tuft",
+    "moss_mat": "/Game/Foliage/Trees/Parts/SKP_moss_mat"
+   },
+   "wind": {
+    "trunk": 0.6,
+    "limb": 0.5,
+    "sub": 0.5
+   }
+  },
+  {
+   "type": "tree",
+   "src": "Assets/build/trees/cedar_s_snow.dmesh",
+   "path": "/Game/Foliage/Trees/SK_cedar_s_snow",
+   "materials": {
+    "bark": "/Game/Foliage/Trees/MI_Bark_Cedar",
+    "needles": "/Game/Foliage/Trees/MI_Needles_Cedar",
+    "snow": "/Game/Foliage/Trees/M_TreeSnow"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   },
+   "deps": [
+    "Assets/build/trees/cedar_spray_l_snow.dmesh",
+    "Assets/build/trees/cedar_spray_m_snow.dmesh",
+    "Assets/build/trees/cedar_spray_s_snow.dmesh",
+    "Assets/build/trees/cedar_spray_shade_snow.dmesh"
+   ],
+   "parts": {
+    "cedar_spray_l_snow": "/Game/Foliage/Trees/Parts/SKP_cedar_spray_l_snow",
+    "cedar_spray_m_snow": "/Game/Foliage/Trees/Parts/SKP_cedar_spray_m_snow",
+    "cedar_spray_s_snow": "/Game/Foliage/Trees/Parts/SKP_cedar_spray_s_snow",
+    "cedar_spray_shade_snow": "/Game/Foliage/Trees/Parts/SKP_cedar_spray_shade_snow"
+   },
+   "wind": {
+    "trunk": 0.6,
+    "limb": 0.5,
+    "sub": 0.5
+   },
+   "skeleton": "/Game/Foliage/Trees/SK_cedar_s_Skeleton"
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/trees/cedar_s_occ.dmesh",
+   "path": "/Game/Foliage/Trees/SM_cedar_s_occ",
+   "materials": {
+    "*": "/Game/Foliage/Trees/MI_Bark_Cedar"
+   },
+   "df": 1.0
+  }
+ ]
+}

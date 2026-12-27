@@ -1,0 +1,10 @@
+[
+  {
+    "out": "References/dinos/triceratops/oldbull_head_front.png",
+    "refs": [
+      "References/dinos/triceratops/old_bull_side.png",
+      "References/dinos/triceratops/front.png"
+    ],
+    "prompt": "Produce ONE rigorously photoreal natural history specimen reference, in front view at eye level. First image: the actual animal you must depict, a very old and very large bull Triceratops with one healed broken horn and an almost purplish red mottled shield. Second image shows front depth of an unrelated standard adult for pose, front anatomy and camera only. Move the lens to right opposite the nose of the first animal for a medium-close straight-on portrait, centered head, no yaw, crop at the folds on the barrel neck. Both forequarters visible at bottom. Include all of the reddish dusky scalloped frill, all three horns and a narrow neutral gray margin. The animal's anatomical RIGHT brow horn, which is on the LEFT of the picture when facing the observer, is snapped about two thirds of the way out leaving a permanent pale stump with an irregular worn ivory end. Other brow horn intact, strongly sweeping forward. Central nose horn shorter. Worn weathered hides, varied brown-gray pebble scales, strong folds under cheek and on heavy neck, dark beak edge closed, deep set dark amber glossy eyes with horizontal dark pupils and natural catchlights, a few fine pale healed scratches on the side of its frill. Exact old animal in first image, not a reconstruction diagram. Wide horizontal high-resolution reference, diffuse warm key light from high left, realistic fill, neutral grey seamless background outside silhouette, no lettering or labels, no props, no other animal, no open mouth."
+  }
+]

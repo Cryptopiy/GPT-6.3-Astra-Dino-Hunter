@@ -1,0 +1,326 @@
+[
+ {
+  "out": "References/dinos/triceratops/hr/flank.png",
+  "refs": [
+   "Assets/build/dinos/triceratops/crops/flank.png",
+   "References/dinos/triceratops/head_side.png"
+  ],
+  "prompt": "Image restoration and enlargement task, 16:9 horizontal, 2048 x 1152. The first attached picture is a blurry enlarged crop of the flank of a living Triceratops seen exactly from the left side, photographed in flat shadowless light with a long telephoto lens. Reproduce exactly this same crop, with the same framing, the same position, size and shape of every scale, wrinkle, fold, dark crease, color patch and outline, pixel aligned with the input, but as a razor sharp 100 megapixel photograph: every irregular polygonal scale gets crisp edges, thin dark grooves, a slightly domed matt surface with fine secondary cracks, pores and tiny granular scales between the big ones. Keep the same colors and the same brightness as the input. The second picture only shows how sharp the skin of the same animal looks close up; do not copy its content. Even diffuse light, no highlights, no cast shadows. Do not change the composition, do not zoom, do not move or add anything, no text, no borders. Where the input shows the plain grey background keep it plain grey.",
+  "after": []
+ },
+ {
+  "out": "References/dinos/triceratops/hr/muzzle.png",
+  "refs": [
+   "Assets/build/dinos/triceratops/crops/muzzle.png",
+   "References/dinos/triceratops/head_side.png"
+  ],
+  "prompt": "Image restoration and enlargement task, 16:9 horizontal, 2048 x 1152. The first attached picture is a blurry enlarged crop of the muzzle of a living Triceratops seen exactly from the left side: nose horn, nostril, dark horny beak, closed mouth, cheek, photographed in flat shadowless light with a long telephoto lens. Reproduce exactly this same crop, with the same framing, the same position, size and shape of every scale, wrinkle, fold, dark crease, color patch and outline, pixel aligned with the input, but as a razor sharp 100 megapixel photograph: every irregular polygonal scale gets crisp edges, thin dark grooves, a slightly domed matt surface with fine secondary cracks, pores and tiny granular scales between the big ones, crisp fibrous growth lines and hairline cracks on the ivory-brown horn. Keep the same colors and the same brightness as the input. The second picture only shows how sharp the skin of the same animal looks close up; do not copy its content. Even diffuse light, no highlights, no cast shadows. Do not change the composition, do not zoom, do not move or add anything, no text, no borders. Where the input shows the plain grey background keep it plain grey.",
+  "after": []
+ },
+ {
+  "out": "References/dinos/triceratops/hr/eye_area.png",
+  "refs": [
+   "Assets/build/dinos/triceratops/crops/eye_area.png",
+   "References/dinos/triceratops/head_side.png"
+  ],
+  "prompt": "Image restoration and enlargement task, 16:9 horizontal, 2048 x 1152. The first attached picture is a blurry enlarged crop of the eye region of a living Triceratops seen exactly from the left side: brow horn base, eye with wrinkled lids, temple, photographed in flat shadowless light with a long telephoto lens. Reproduce exactly this same crop, with the same framing, the same position, size and shape of every scale, wrinkle, fold, dark crease, color patch and outline, pixel aligned with the input, but as a razor sharp 100 megapixel photograph: every irregular polygonal scale gets crisp edges, thin dark grooves, a slightly domed matt surface with fine secondary cracks, pores and tiny granular scales between the big ones, crisp fibrous growth lines and hairline cracks on the ivory-brown horn. Keep the same colors and the same brightness as the input. The second picture only shows how sharp the skin of the same animal looks close up; do not copy its content. Even diffuse light, no highlights, no cast shadows. Do not change the composition, do not zoom, do not move or add anything, no text, no borders. Where the input shows the plain grey background keep it plain grey.",
+  "after": []
+ },
+ {
+  "out": "References/dinos/triceratops/hr/frill_up.png",
+  "refs": [
+   "Assets/build/dinos/triceratops/crops/frill_up.png",
+   "References/dinos/triceratops/head_side.png"
+  ],
+  "prompt": "Image restoration and enlargement task, 16:9 horizontal, 2048 x 1152. The first attached picture is a blurry enlarged crop of the upper part of the bony frill of a living Triceratops seen from the left side, with blunt horny knobs on its rim, photographed in flat shadowless light with a long telephoto lens. Reproduce exactly this same crop, with the same framing, the same position, size and shape of every scale, wrinkle, fold, dark crease, color patch and outline, pixel aligned with the input, but as a razor sharp 100 megapixel photograph: every irregular polygonal scale gets crisp edges, thin dark grooves, a slightly domed matt surface with fine secondary cracks, pores and tiny granular scales between the big ones. Keep the same colors and the same brightness as the input. The second picture only shows how sharp the skin of the same animal looks close up; do not copy its content. Even diffuse light, no highlights, no cast shadows. Do not change the composition, do not zoom, do not move or add anything, no text, no borders. Where the input shows the plain grey background keep it plain grey.",
+  "after": []
+ },
+ {
+  "out": "References/dinos/triceratops/hr/frill_low.png",
+  "refs": [
+   "Assets/build/dinos/triceratops/crops/frill_low.png",
+   "References/dinos/triceratops/head_side.png"
+  ],
+  "prompt": "Image restoration and enlargement task, 16:9 horizontal, 2048 x 1152. The first attached picture is a blurry enlarged crop of the lower part of the bony frill, the cheek horn and the folded neck of a living Triceratops seen from the left side, photographed in flat shadowless light with a long telephoto lens. Reproduce exactly this same crop, with the same framing, the same position, size and shape of every scale, wrinkle, fold, dark crease, color patch and outline, pixel aligned with the input, but as a razor sharp 100 megapixel photograph: every irregular polygonal scale gets crisp edges, thin dark grooves, a slightly domed matt surface with fine secondary cracks, pores and tiny granular scales between the big ones. Keep the same colors and the same brightness as the input. The second picture only shows how sharp the skin of the same animal looks close up; do not copy its content. Even diffuse light, no highlights, no cast shadows. Do not change the composition, do not zoom, do not move or add anything, no text, no borders. Where the input shows the plain grey background keep it plain grey.",
+  "after": []
+ },
+ {
+  "out": "References/dinos/triceratops/hr/horns.png",
+  "refs": [
+   "Assets/build/dinos/triceratops/crops/horns.png",
+   "References/dinos/triceratops/head_side.png"
+  ],
+  "prompt": "Image restoration and enlargement task, 16:9 horizontal, 2048 x 1152. The first attached picture is a blurry enlarged crop of the two brow horns of a living Triceratops seen from the left side, photographed in flat shadowless light with a long telephoto lens. Reproduce exactly this same crop, with the same framing, the same position, size and shape of every scale, wrinkle, fold, dark crease, color patch and outline, pixel aligned with the input, but as a razor sharp 100 megapixel photograph: every irregular polygonal scale gets crisp edges, thin dark grooves, a slightly domed matt surface with fine secondary cracks, pores and tiny granular scales between the big ones, crisp fibrous growth lines and hairline cracks on the ivory-brown horn. Keep the same colors and the same brightness as the input. The second picture only shows how sharp the skin of the same animal looks close up; do not copy its content. Even diffuse light, no highlights, no cast shadows. Do not change the composition, do not zoom, do not move or add anything, no text, no borders. Where the input shows the plain grey background keep it plain grey.",
+  "after": []
+ },
+ {
+  "out": "References/dinos/triceratops/hr/neck.png",
+  "refs": [
+   "Assets/build/dinos/triceratops/crops/neck.png",
+   "References/dinos/triceratops/head_side.png"
+  ],
+  "prompt": "Image restoration and enlargement task, 16:9 horizontal, 2048 x 1152. The first attached picture is a blurry enlarged crop of the folded neck, throat and shoulder of a living Triceratops seen from the left side, photographed in flat shadowless light with a long telephoto lens. Reproduce exactly this same crop, with the same framing, the same position, size and shape of every scale, wrinkle, fold, dark crease, color patch and outline, pixel aligned with the input, but as a razor sharp 100 megapixel photograph: every irregular polygonal scale gets crisp edges, thin dark grooves, a slightly domed matt surface with fine secondary cracks, pores and tiny granular scales between the big ones. Keep the same colors and the same brightness as the input. The second picture only shows how sharp the skin of the same animal looks close up; do not copy its content. Even diffuse light, no highlights, no cast shadows. Do not change the composition, do not zoom, do not move or add anything, no text, no borders. Where the input shows the plain grey background keep it plain grey.",
+  "after": []
+ },
+ {
+  "out": "References/dinos/triceratops/hr/forelegs.png",
+  "refs": [
+   "Assets/build/dinos/triceratops/crops/forelegs.png",
+   "References/dinos/triceratops/head_side.png"
+  ],
+  "prompt": "Image restoration and enlargement task, 16:9 horizontal, 2048 x 1152. The first attached picture is a blurry enlarged crop of the forelegs of a standing Triceratops seen from the left side, with hoofed toes, photographed in flat shadowless light with a long telephoto lens. Reproduce exactly this same crop, with the same framing, the same position, size and shape of every scale, wrinkle, fold, dark crease, color patch and outline, pixel aligned with the input, but as a razor sharp 100 megapixel photograph: every irregular polygonal scale gets crisp edges, thin dark grooves, a slightly domed matt surface with fine secondary cracks, pores and tiny granular scales between the big ones. Keep the same colors and the same brightness as the input. The second picture only shows how sharp the skin of the same animal looks close up; do not copy its content. Even diffuse light, no highlights, no cast shadows. Do not change the composition, do not zoom, do not move or add anything, no text, no borders. Where the input shows the plain grey background keep it plain grey.",
+  "after": []
+ },
+ {
+  "out": "References/dinos/triceratops/hr/hindlegs.png",
+  "refs": [
+   "Assets/build/dinos/triceratops/crops/hindlegs.png",
+   "References/dinos/triceratops/head_side.png"
+  ],
+  "prompt": "Image restoration and enlargement task, 16:9 horizontal, 2048 x 1152. The first attached picture is a blurry enlarged crop of the hind legs of a standing Triceratops seen from the left side, with hoofed toes, photographed in flat shadowless light with a long telephoto lens. Reproduce exactly this same crop, with the same framing, the same position, size and shape of every scale, wrinkle, fold, dark crease, color patch and outline, pixel aligned with the input, but as a razor sharp 100 megapixel photograph: every irregular polygonal scale gets crisp edges, thin dark grooves, a slightly domed matt surface with fine secondary cracks, pores and tiny granular scales between the big ones. Keep the same colors and the same brightness as the input. The second picture only shows how sharp the skin of the same animal looks close up; do not copy its content. Even diffuse light, no highlights, no cast shadows. Do not change the composition, do not zoom, do not move or add anything, no text, no borders. Where the input shows the plain grey background keep it plain grey.",
+  "after": []
+ },
+ {
+  "out": "References/dinos/triceratops/hr/belly.png",
+  "refs": [
+   "Assets/build/dinos/triceratops/crops/belly.png",
+   "References/dinos/triceratops/head_side.png"
+  ],
+  "prompt": "Image restoration and enlargement task, 16:9 horizontal, 2048 x 1152. The first attached picture is a blurry enlarged crop of the lower flank, the belly and the knee fold of a standing Triceratops seen from the left side, photographed in flat shadowless light with a long telephoto lens. Reproduce exactly this same crop, with the same framing, the same position, size and shape of every scale, wrinkle, fold, dark crease, color patch and outline, pixel aligned with the input, but as a razor sharp 100 megapixel photograph: every irregular polygonal scale gets crisp edges, thin dark grooves, a slightly domed matt surface with fine secondary cracks, pores and tiny granular scales between the big ones. Keep the same colors and the same brightness as the input. The second picture only shows how sharp the skin of the same animal looks close up; do not copy its content. Even diffuse light, no highlights, no cast shadows. Do not change the composition, do not zoom, do not move or add anything, no text, no borders. Where the input shows the plain grey background keep it plain grey.",
+  "after": []
+ },
+ {
+  "out": "References/dinos/triceratops/hr/tail_base.png",
+  "refs": [
+   "Assets/build/dinos/triceratops/crops/tail_base.png",
+   "References/dinos/triceratops/head_side.png"
+  ],
+  "prompt": "Image restoration and enlargement task, 16:9 horizontal, 2048 x 1152. The first attached picture is a blurry enlarged crop of the rear of the thigh and the tail of a living Triceratops seen from the left side, photographed in flat shadowless light with a long telephoto lens. Reproduce exactly this same crop, with the same framing, the same position, size and shape of every scale, wrinkle, fold, dark crease, color patch and outline, pixel aligned with the input, but as a razor sharp 100 megapixel photograph: every irregular polygonal scale gets crisp edges, thin dark grooves, a slightly domed matt surface with fine secondary cracks, pores and tiny granular scales between the big ones. Keep the same colors and the same brightness as the input. The second picture only shows how sharp the skin of the same animal looks close up; do not copy its content. Even diffuse light, no highlights, no cast shadows. Do not change the composition, do not zoom, do not move or add anything, no text, no borders. Where the input shows the plain grey background keep it plain grey.",
+  "after": []
+ },
+ {
+  "out": "References/dinos/triceratops/hr/tail_tip.png",
+  "refs": [
+   "Assets/build/dinos/triceratops/crops/tail_tip.png",
+   "References/dinos/triceratops/head_side.png"
+  ],
+  "prompt": "Image restoration and enlargement task, 16:9 horizontal, 2048 x 1152. The first attached picture is a blurry enlarged crop of the end of the tail of a living Triceratops seen from the left side, photographed in flat shadowless light with a long telephoto lens. Reproduce exactly this same crop, with the same framing, the same position, size and shape of every scale, wrinkle, fold, dark crease, color patch and outline, pixel aligned with the input, but as a razor sharp 100 megapixel photograph: every irregular polygonal scale gets crisp edges, thin dark grooves, a slightly domed matt surface with fine secondary cracks, pores and tiny granular scales between the big ones. Keep the same colors and the same brightness as the input. The second picture only shows how sharp the skin of the same animal looks close up; do not copy its content. Even diffuse light, no highlights, no cast shadows. Do not change the composition, do not zoom, do not move or add anything, no text, no borders. Where the input shows the plain grey background keep it plain grey.",
+  "after": []
+ },
+ {
+  "out": "References/dinos/triceratops/hr/front_up.png",
+  "refs": [
+   "Assets/build/dinos/triceratops/crops/front_up.png",
+   "References/dinos/triceratops/head_side.png"
+  ],
+  "prompt": "Image restoration and enlargement task, 16:9 horizontal, 2048 x 1152. The first attached picture is a blurry enlarged crop of the frill and brow horns of a living Triceratops seen exactly from the front, photographed in flat shadowless light with a long telephoto lens. Reproduce exactly this same crop, with the same framing, the same position, size and shape of every scale, wrinkle, fold, dark crease, color patch and outline, pixel aligned with the input, but as a razor sharp 100 megapixel photograph: every irregular polygonal scale gets crisp edges, thin dark grooves, a slightly domed matt surface with fine secondary cracks, pores and tiny granular scales between the big ones, crisp fibrous growth lines and hairline cracks on the ivory-brown horn. Keep the same colors and the same brightness as the input. The second picture only shows how sharp the skin of the same animal looks close up; do not copy its content. Even diffuse light, no highlights, no cast shadows. Do not change the composition, do not zoom, do not move or add anything, no text, no borders. Where the input shows the plain grey background keep it plain grey.",
+  "after": []
+ },
+ {
+  "out": "References/dinos/triceratops/hr/front_low.png",
+  "refs": [
+   "Assets/build/dinos/triceratops/crops/front_low.png",
+   "References/dinos/triceratops/head_side.png"
+  ],
+  "prompt": "Image restoration and enlargement task, 16:9 horizontal, 2048 x 1152. The first attached picture is a blurry enlarged crop of the face of a living Triceratops seen exactly from the front: eyes, nose horn, nostrils, dark horny beak, cheek horns, photographed in flat shadowless light with a long telephoto lens. Reproduce exactly this same crop, with the same framing, the same position, size and shape of every scale, wrinkle, fold, dark crease, color patch and outline, pixel aligned with the input, but as a razor sharp 100 megapixel photograph: every irregular polygonal scale gets crisp edges, thin dark grooves, a slightly domed matt surface with fine secondary cracks, pores and tiny granular scales between the big ones, crisp fibrous growth lines and hairline cracks on the ivory-brown horn. Keep the same colors and the same brightness as the input. The second picture only shows how sharp the skin of the same animal looks close up; do not copy its content. Even diffuse light, no highlights, no cast shadows. Do not change the composition, do not zoom, do not move or add anything, no text, no borders. Where the input shows the plain grey background keep it plain grey.",
+  "after": []
+ },
+ {
+  "out": "References/dinos/triceratops/hr/front_legs.png",
+  "refs": [
+   "Assets/build/dinos/triceratops/crops/front_legs.png",
+   "References/dinos/triceratops/head_side.png"
+  ],
+  "prompt": "Image restoration and enlargement task, 16:9 horizontal, 2048 x 1152. The first attached picture is a blurry enlarged crop of the legs of a standing Triceratops seen exactly from the front, with hoofed toes, photographed in flat shadowless light with a long telephoto lens. Reproduce exactly this same crop, with the same framing, the same position, size and shape of every scale, wrinkle, fold, dark crease, color patch and outline, pixel aligned with the input, but as a razor sharp 100 megapixel photograph: every irregular polygonal scale gets crisp edges, thin dark grooves, a slightly domed matt surface with fine secondary cracks, pores and tiny granular scales between the big ones. Keep the same colors and the same brightness as the input. The second picture only shows how sharp the skin of the same animal looks close up; do not copy its content. Even diffuse light, no highlights, no cast shadows. Do not change the composition, do not zoom, do not move or add anything, no text, no borders. Where the input shows the plain grey background keep it plain grey.",
+  "after": []
+ },
+ {
+  "out": "References/dinos/triceratops/hr/front_chest.png",
+  "refs": [
+   "Assets/build/dinos/triceratops/crops/front_chest.png",
+   "References/dinos/triceratops/head_side.png"
+  ],
+  "prompt": "Image restoration and enlargement task, 16:9 horizontal, 2048 x 1152. The first attached picture is a blurry enlarged crop of the chest, shoulders and upper forelegs of a standing Triceratops seen exactly from the front, below its beak, photographed in flat shadowless light with a long telephoto lens. Reproduce exactly this same crop, with the same framing, the same position, size and shape of every scale, wrinkle, fold, dark crease, color patch and outline, pixel aligned with the input, but as a razor sharp 100 megapixel photograph: every irregular polygonal scale gets crisp edges, thin dark grooves, a slightly domed matt surface with fine secondary cracks, pores and tiny granular scales between the big ones. Keep the same colors and the same brightness as the input. The second picture only shows how sharp the skin of the same animal looks close up; do not copy its content. Even diffuse light, no highlights, no cast shadows. Do not change the composition, do not zoom, do not move or add anything, no text, no borders. Where the input shows the plain grey background keep it plain grey.",
+  "after": []
+ },
+ {
+  "out": "References/dinos/triceratops/hr/back_up.png",
+  "refs": [
+   "Assets/build/dinos/triceratops/crops/back_up.png",
+   "References/dinos/triceratops/head_side.png"
+  ],
+  "prompt": "Image restoration and enlargement task, 16:9 horizontal, 2048 x 1152. The first attached picture is a blurry enlarged crop of the hips and the tail base of a living Triceratops seen exactly from behind, with the frill beyond, photographed in flat shadowless light with a long telephoto lens. Reproduce exactly this same crop, with the same framing, the same position, size and shape of every scale, wrinkle, fold, dark crease, color patch and outline, pixel aligned with the input, but as a razor sharp 100 megapixel photograph: every irregular polygonal scale gets crisp edges, thin dark grooves, a slightly domed matt surface with fine secondary cracks, pores and tiny granular scales between the big ones. Keep the same colors and the same brightness as the input. The second picture only shows how sharp the skin of the same animal looks close up; do not copy its content. Even diffuse light, no highlights, no cast shadows. Do not change the composition, do not zoom, do not move or add anything, no text, no borders. Where the input shows the plain grey background keep it plain grey.",
+  "after": []
+ },
+ {
+  "out": "References/dinos/triceratops/hr/back_low.png",
+  "refs": [
+   "Assets/build/dinos/triceratops/crops/back_low.png",
+   "References/dinos/triceratops/head_side.png"
+  ],
+  "prompt": "Image restoration and enlargement task, 16:9 horizontal, 2048 x 1152. The first attached picture is a blurry enlarged crop of the thighs and the tail of a living Triceratops seen exactly from behind, photographed in flat shadowless light with a long telephoto lens. Reproduce exactly this same crop, with the same framing, the same position, size and shape of every scale, wrinkle, fold, dark crease, color patch and outline, pixel aligned with the input, but as a razor sharp 100 megapixel photograph: every irregular polygonal scale gets crisp edges, thin dark grooves, a slightly domed matt surface with fine secondary cracks, pores and tiny granular scales between the big ones. Keep the same colors and the same brightness as the input. The second picture only shows how sharp the skin of the same animal looks close up; do not copy its content. Even diffuse light, no highlights, no cast shadows. Do not change the composition, do not zoom, do not move or add anything, no text, no borders. Where the input shows the plain grey background keep it plain grey.",
+  "after": []
+ },
+ {
+  "out": "References/dinos/triceratops/hr/back_feet.png",
+  "refs": [
+   "Assets/build/dinos/triceratops/crops/back_feet.png",
+   "References/dinos/triceratops/head_side.png"
+  ],
+  "prompt": "Image restoration and enlargement task, 16:9 horizontal, 2048 x 1152. The first attached picture is a blurry enlarged crop of the hind legs of a standing Triceratops seen exactly from behind, photographed in flat shadowless light with a long telephoto lens. Reproduce exactly this same crop, with the same framing, the same position, size and shape of every scale, wrinkle, fold, dark crease, color patch and outline, pixel aligned with the input, but as a razor sharp 100 megapixel photograph: every irregular polygonal scale gets crisp edges, thin dark grooves, a slightly domed matt surface with fine secondary cracks, pores and tiny granular scales between the big ones. Keep the same colors and the same brightness as the input. The second picture only shows how sharp the skin of the same animal looks close up; do not copy its content. Even diffuse light, no highlights, no cast shadows. Do not change the composition, do not zoom, do not move or add anything, no text, no borders. Where the input shows the plain grey background keep it plain grey.",
+  "after": []
+ },
+ {
+  "out": "References/dinos/triceratops/hr/top_front.png",
+  "refs": [
+   "Assets/build/dinos/triceratops/crops/top_front.png",
+   "References/dinos/triceratops/head_side.png"
+  ],
+  "prompt": "Image restoration and enlargement task, 16:9 horizontal, 2048 x 1152. The first attached picture is a blurry enlarged crop of the shoulder and one half of the back of a living Triceratops seen exactly from above, spine horizontal at the bottom, photographed in flat shadowless light with a long telephoto lens. Reproduce exactly this same crop, with the same framing, the same position, size and shape of every scale, wrinkle, fold, dark crease, color patch and outline, pixel aligned with the input, but as a razor sharp 100 megapixel photograph: every irregular polygonal scale gets crisp edges, thin dark grooves, a slightly domed matt surface with fine secondary cracks, pores and tiny granular scales between the big ones. Keep the same colors and the same brightness as the input. The second picture only shows how sharp the skin of the same animal looks close up; do not copy its content. Even diffuse light, no highlights, no cast shadows. Do not change the composition, do not zoom, do not move or add anything, no text, no borders. Where the input shows the plain grey background keep it plain grey.",
+  "after": []
+ },
+ {
+  "out": "References/dinos/triceratops/hr/top_rear.png",
+  "refs": [
+   "Assets/build/dinos/triceratops/crops/top_rear.png",
+   "References/dinos/triceratops/head_side.png"
+  ],
+  "prompt": "Image restoration and enlargement task, 16:9 horizontal, 2048 x 1152. The first attached picture is a blurry enlarged crop of the hip, one half of the back and the tail base of a living Triceratops seen exactly from above, spine horizontal at the bottom, photographed in flat shadowless light with a long telephoto lens. Reproduce exactly this same crop, with the same framing, the same position, size and shape of every scale, wrinkle, fold, dark crease, color patch and outline, pixel aligned with the input, but as a razor sharp 100 megapixel photograph: every irregular polygonal scale gets crisp edges, thin dark grooves, a slightly domed matt surface with fine secondary cracks, pores and tiny granular scales between the big ones. Keep the same colors and the same brightness as the input. The second picture only shows how sharp the skin of the same animal looks close up; do not copy its content. Even diffuse light, no highlights, no cast shadows. Do not change the composition, do not zoom, do not move or add anything, no text, no borders. Where the input shows the plain grey background keep it plain grey.",
+  "after": []
+ },
+ {
+  "out": "References/dinos/triceratops/hr/top_tail.png",
+  "refs": [
+   "Assets/build/dinos/triceratops/crops/top_tail.png",
+   "References/dinos/triceratops/head_side.png"
+  ],
+  "prompt": "Image restoration and enlargement task, 16:9 horizontal, 2048 x 1152. The first attached picture is a blurry enlarged crop of the tail of a living Triceratops seen exactly from above, photographed in flat shadowless light with a long telephoto lens. Reproduce exactly this same crop, with the same framing, the same position, size and shape of every scale, wrinkle, fold, dark crease, color patch and outline, pixel aligned with the input, but as a razor sharp 100 megapixel photograph: every irregular polygonal scale gets crisp edges, thin dark grooves, a slightly domed matt surface with fine secondary cracks, pores and tiny granular scales between the big ones. Keep the same colors and the same brightness as the input. The second picture only shows how sharp the skin of the same animal looks close up; do not copy its content. Even diffuse light, no highlights, no cast shadows. Do not change the composition, do not zoom, do not move or add anything, no text, no borders. Where the input shows the plain grey background keep it plain grey.",
+  "after": []
+ },
+ {
+  "out": "References/dinos/triceratops/hr/ob_frill.png",
+  "refs": [
+   "Assets/build/dinos/triceratops/crops/ob_frill.png",
+   "References/dinos/triceratops/head_side.png"
+  ],
+  "prompt": "Image restoration and enlargement task, 16:9 horizontal, 2048 x 1152. The first attached picture is a blurry enlarged crop of the brick red frill with two dark eye patches of an old Triceratops bull seen from the left side, photographed in flat shadowless light with a long telephoto lens. Reproduce exactly this same crop, with the same framing, the same position, size and shape of every scale, wrinkle, fold, dark crease, color patch and outline, pixel aligned with the input, but as a razor sharp 100 megapixel photograph: every irregular polygonal scale gets crisp edges, thin dark grooves, a slightly domed matt surface with fine secondary cracks, pores and tiny granular scales between the big ones, crisp fibrous growth lines and hairline cracks on the ivory-brown horn. Keep the same colors and the same brightness as the input. The second picture only shows how sharp the skin of the same animal looks close up; do not copy its content. Even diffuse light, no highlights, no cast shadows. Do not change the composition, do not zoom, do not move or add anything, no text, no borders. Where the input shows the plain grey background keep it plain grey.",
+  "after": []
+ },
+ {
+  "out": "References/dinos/triceratops/hr/ob_head.png",
+  "refs": [
+   "Assets/build/dinos/triceratops/crops/ob_head.png",
+   "References/dinos/triceratops/head_side.png"
+  ],
+  "prompt": "Image restoration and enlargement task, 16:9 horizontal, 2048 x 1152. The first attached picture is a blurry enlarged crop of the head of an old Triceratops bull seen exactly from the left side, photographed in flat shadowless light with a long telephoto lens. Reproduce exactly this same crop, with the same framing, the same position, size and shape of every scale, wrinkle, fold, dark crease, color patch and outline, pixel aligned with the input, but as a razor sharp 100 megapixel photograph: every irregular polygonal scale gets crisp edges, thin dark grooves, a slightly domed matt surface with fine secondary cracks, pores and tiny granular scales between the big ones, crisp fibrous growth lines and hairline cracks on the ivory-brown horn. Keep the same colors and the same brightness as the input. The second picture only shows how sharp the skin of the same animal looks close up; do not copy its content. Even diffuse light, no highlights, no cast shadows. Do not change the composition, do not zoom, do not move or add anything, no text, no borders. Where the input shows the plain grey background keep it plain grey.",
+  "after": []
+ },
+ {
+  "out": "References/dinos/triceratops/hr/ob_horns.png",
+  "refs": [
+   "Assets/build/dinos/triceratops/crops/ob_horns.png",
+   "References/dinos/triceratops/head_side.png"
+  ],
+  "prompt": "Image restoration and enlargement task, 16:9 horizontal, 2048 x 1152. The first attached picture is a blurry enlarged crop of the brow horns of an old Triceratops bull seen from the left side, one tip broken, photographed in flat shadowless light with a long telephoto lens. Reproduce exactly this same crop, with the same framing, the same position, size and shape of every scale, wrinkle, fold, dark crease, color patch and outline, pixel aligned with the input, but as a razor sharp 100 megapixel photograph: every irregular polygonal scale gets crisp edges, thin dark grooves, a slightly domed matt surface with fine secondary cracks, pores and tiny granular scales between the big ones, crisp fibrous growth lines and hairline cracks on the ivory-brown horn. Keep the same colors and the same brightness as the input. The second picture only shows how sharp the skin of the same animal looks close up; do not copy its content. Even diffuse light, no highlights, no cast shadows. Do not change the composition, do not zoom, do not move or add anything, no text, no borders. Where the input shows the plain grey background keep it plain grey.",
+  "after": []
+ },
+ {
+  "out": "References/dinos/triceratops/hr/ob_shoulder.png",
+  "refs": [
+   "Assets/build/dinos/triceratops/crops/ob_shoulder.png",
+   "References/dinos/triceratops/head_side.png"
+  ],
+  "prompt": "Image restoration and enlargement task, 16:9 horizontal, 2048 x 1152. The first attached picture is a blurry enlarged crop of the charcoal shoulder and flank of an old Triceratops bull with old pale healed scars, seen from the left side, photographed in flat shadowless light with a long telephoto lens. Reproduce exactly this same crop, with the same framing, the same position, size and shape of every scale, wrinkle, fold, dark crease, color patch and outline, pixel aligned with the input, but as a razor sharp 100 megapixel photograph: every irregular polygonal scale gets crisp edges, thin dark grooves, a slightly domed matt surface with fine secondary cracks, pores and tiny granular scales between the big ones. Keep the same colors and the same brightness as the input. The second picture only shows how sharp the skin of the same animal looks close up; do not copy its content. Even diffuse light, no highlights, no cast shadows. Do not change the composition, do not zoom, do not move or add anything, no text, no borders. Where the input shows the plain grey background keep it plain grey.",
+  "after": []
+ },
+ {
+  "out": "References/dinos/triceratops/hr/ob_hip.png",
+  "refs": [
+   "Assets/build/dinos/triceratops/crops/ob_hip.png",
+   "References/dinos/triceratops/head_side.png"
+  ],
+  "prompt": "Image restoration and enlargement task, 16:9 horizontal, 2048 x 1152. The first attached picture is a blurry enlarged crop of the charcoal hip and thigh of an old Triceratops bull with old pale healed scars, seen from the left side, photographed in flat shadowless light with a long telephoto lens. Reproduce exactly this same crop, with the same framing, the same position, size and shape of every scale, wrinkle, fold, dark crease, color patch and outline, pixel aligned with the input, but as a razor sharp 100 megapixel photograph: every irregular polygonal scale gets crisp edges, thin dark grooves, a slightly domed matt surface with fine secondary cracks, pores and tiny granular scales between the big ones. Keep the same colors and the same brightness as the input. The second picture only shows how sharp the skin of the same animal looks close up; do not copy its content. Even diffuse light, no highlights, no cast shadows. Do not change the composition, do not zoom, do not move or add anything, no text, no borders. Where the input shows the plain grey background keep it plain grey.",
+  "after": []
+ },
+ {
+  "out": "References/dinos/triceratops/hr/ob_tail.png",
+  "refs": [
+   "Assets/build/dinos/triceratops/crops/ob_tail.png",
+   "References/dinos/triceratops/head_side.png"
+  ],
+  "prompt": "Image restoration and enlargement task, 16:9 horizontal, 2048 x 1152. The first attached picture is a blurry enlarged crop of the charcoal tail of an old Triceratops bull seen from the left side, photographed in flat shadowless light with a long telephoto lens. Reproduce exactly this same crop, with the same framing, the same position, size and shape of every scale, wrinkle, fold, dark crease, color patch and outline, pixel aligned with the input, but as a razor sharp 100 megapixel photograph: every irregular polygonal scale gets crisp edges, thin dark grooves, a slightly domed matt surface with fine secondary cracks, pores and tiny granular scales between the big ones. Keep the same colors and the same brightness as the input. The second picture only shows how sharp the skin of the same animal looks close up; do not copy its content. Even diffuse light, no highlights, no cast shadows. Do not change the composition, do not zoom, do not move or add anything, no text, no borders. Where the input shows the plain grey background keep it plain grey.",
+  "after": []
+ },
+ {
+  "out": "References/dinos/triceratops/hr/ob_legs.png",
+  "refs": [
+   "Assets/build/dinos/triceratops/crops/ob_legs.png",
+   "References/dinos/triceratops/head_side.png"
+  ],
+  "prompt": "Image restoration and enlargement task, 16:9 horizontal, 2048 x 1152. The first attached picture is a blurry enlarged crop of the legs of an old Triceratops bull seen from the left side, photographed in flat shadowless light with a long telephoto lens. Reproduce exactly this same crop, with the same framing, the same position, size and shape of every scale, wrinkle, fold, dark crease, color patch and outline, pixel aligned with the input, but as a razor sharp 100 megapixel photograph: every irregular polygonal scale gets crisp edges, thin dark grooves, a slightly domed matt surface with fine secondary cracks, pores and tiny granular scales between the big ones. Keep the same colors and the same brightness as the input. The second picture only shows how sharp the skin of the same animal looks close up; do not copy its content. Even diffuse light, no highlights, no cast shadows. Do not change the composition, do not zoom, do not move or add anything, no text, no borders. Where the input shows the plain grey background keep it plain grey.",
+  "after": []
+ },
+ {
+  "out": "References/dinos/triceratops/hr/jv_head.png",
+  "refs": [
+   "Assets/build/dinos/triceratops/crops/jv_head.png",
+   "References/dinos/triceratops/head_side.png"
+  ],
+  "prompt": "Image restoration and enlargement task, 16:9 horizontal, 2048 x 1152. The first attached picture is a blurry enlarged crop of the head of a juvenile Triceratops with a big amber eye and short stub horns seen exactly from the left side, photographed in flat shadowless light with a long telephoto lens. Reproduce exactly this same crop, with the same framing, the same position, size and shape of every scale, wrinkle, fold, dark crease, color patch and outline, pixel aligned with the input, but as a razor sharp 100 megapixel photograph: every irregular polygonal scale gets crisp edges, thin dark grooves, a slightly domed matt surface with fine secondary cracks, pores and tiny granular scales between the big ones, crisp fibrous growth lines and hairline cracks on the ivory-brown horn. Keep the same colors and the same brightness as the input. The second picture only shows how sharp the skin of the same animal looks close up; do not copy its content. Even diffuse light, no highlights, no cast shadows. Do not change the composition, do not zoom, do not move or add anything, no text, no borders. Where the input shows the plain grey background keep it plain grey.",
+  "after": []
+ },
+ {
+  "out": "References/dinos/triceratops/hr/jv_frill.png",
+  "refs": [
+   "Assets/build/dinos/triceratops/crops/jv_frill.png",
+   "References/dinos/triceratops/head_side.png"
+  ],
+  "prompt": "Image restoration and enlargement task, 16:9 horizontal, 2048 x 1152. The first attached picture is a blurry enlarged crop of the small frill with pointed rim knobs of a juvenile Triceratops seen from the left side, photographed in flat shadowless light with a long telephoto lens. Reproduce exactly this same crop, with the same framing, the same position, size and shape of every scale, wrinkle, fold, dark crease, color patch and outline, pixel aligned with the input, but as a razor sharp 100 megapixel photograph: every irregular polygonal scale gets crisp edges, thin dark grooves, a slightly domed matt surface with fine secondary cracks, pores and tiny granular scales between the big ones, crisp fibrous growth lines and hairline cracks on the ivory-brown horn. Keep the same colors and the same brightness as the input. The second picture only shows how sharp the skin of the same animal looks close up; do not copy its content. Even diffuse light, no highlights, no cast shadows. Do not change the composition, do not zoom, do not move or add anything, no text, no borders. Where the input shows the plain grey background keep it plain grey.",
+  "after": []
+ },
+ {
+  "out": "References/dinos/triceratops/hr/jv_fore.png",
+  "refs": [
+   "Assets/build/dinos/triceratops/crops/jv_fore.png",
+   "References/dinos/triceratops/head_side.png"
+  ],
+  "prompt": "Image restoration and enlargement task, 16:9 horizontal, 2048 x 1152. The first attached picture is a blurry enlarged crop of the neck, shoulder and flank of a juvenile Triceratops seen from the left side, photographed in flat shadowless light with a long telephoto lens. Reproduce exactly this same crop, with the same framing, the same position, size and shape of every scale, wrinkle, fold, dark crease, color patch and outline, pixel aligned with the input, but as a razor sharp 100 megapixel photograph: every irregular polygonal scale gets crisp edges, thin dark grooves, a slightly domed matt surface with fine secondary cracks, pores and tiny granular scales between the big ones. Keep the same colors and the same brightness as the input. The second picture only shows how sharp the skin of the same animal looks close up; do not copy its content. Even diffuse light, no highlights, no cast shadows. Do not change the composition, do not zoom, do not move or add anything, no text, no borders. Where the input shows the plain grey background keep it plain grey.",
+  "after": []
+ },
+ {
+  "out": "References/dinos/triceratops/hr/jv_hip.png",
+  "refs": [
+   "Assets/build/dinos/triceratops/crops/jv_hip.png",
+   "References/dinos/triceratops/head_side.png"
+  ],
+  "prompt": "Image restoration and enlargement task, 16:9 horizontal, 2048 x 1152. The first attached picture is a blurry enlarged crop of the hip, thigh and flank of a juvenile Triceratops seen from the left side, photographed in flat shadowless light with a long telephoto lens. Reproduce exactly this same crop, with the same framing, the same position, size and shape of every scale, wrinkle, fold, dark crease, color patch and outline, pixel aligned with the input, but as a razor sharp 100 megapixel photograph: every irregular polygonal scale gets crisp edges, thin dark grooves, a slightly domed matt surface with fine secondary cracks, pores and tiny granular scales between the big ones. Keep the same colors and the same brightness as the input. The second picture only shows how sharp the skin of the same animal looks close up; do not copy its content. Even diffuse light, no highlights, no cast shadows. Do not change the composition, do not zoom, do not move or add anything, no text, no borders. Where the input shows the plain grey background keep it plain grey.",
+  "after": []
+ },
+ {
+  "out": "References/dinos/triceratops/hr/jv_tail.png",
+  "refs": [
+   "Assets/build/dinos/triceratops/crops/jv_tail.png",
+   "References/dinos/triceratops/head_side.png"
+  ],
+  "prompt": "Image restoration and enlargement task, 16:9 horizontal, 2048 x 1152. The first attached picture is a blurry enlarged crop of the tail of a juvenile Triceratops seen from the left side, photographed in flat shadowless light with a long telephoto lens. Reproduce exactly this same crop, with the same framing, the same position, size and shape of every scale, wrinkle, fold, dark crease, color patch and outline, pixel aligned with the input, but as a razor sharp 100 megapixel photograph: every irregular polygonal scale gets crisp edges, thin dark grooves, a slightly domed matt surface with fine secondary cracks, pores and tiny granular scales between the big ones. Keep the same colors and the same brightness as the input. The second picture only shows how sharp the skin of the same animal looks close up; do not copy its content. Even diffuse light, no highlights, no cast shadows. Do not change the composition, do not zoom, do not move or add anything, no text, no borders. Where the input shows the plain grey background keep it plain grey.",
+  "after": []
+ },
+ {
+  "out": "References/dinos/triceratops/hr/jv_legs.png",
+  "refs": [
+   "Assets/build/dinos/triceratops/crops/jv_legs.png",
+   "References/dinos/triceratops/head_side.png"
+  ],
+  "prompt": "Image restoration and enlargement task, 16:9 horizontal, 2048 x 1152. The first attached picture is a blurry enlarged crop of the forelegs of a juvenile Triceratops seen from the left side, photographed in flat shadowless light with a long telephoto lens. Reproduce exactly this same crop, with the same framing, the same position, size and shape of every scale, wrinkle, fold, dark crease, color patch and outline, pixel aligned with the input, but as a razor sharp 100 megapixel photograph: every irregular polygonal scale gets crisp edges, thin dark grooves, a slightly domed matt surface with fine secondary cracks, pores and tiny granular scales between the big ones. Keep the same colors and the same brightness as the input. The second picture only shows how sharp the skin of the same animal looks close up; do not copy its content. Even diffuse light, no highlights, no cast shadows. Do not change the composition, do not zoom, do not move or add anything, no text, no borders. Where the input shows the plain grey background keep it plain grey.",
+  "after": []
+ },
+ {
+  "out": "References/dinos/triceratops/hr/jv_hlegs.png",
+  "refs": [
+   "Assets/build/dinos/triceratops/crops/jv_hlegs.png",
+   "References/dinos/triceratops/head_side.png"
+  ],
+  "prompt": "Image restoration and enlargement task, 16:9 horizontal, 2048 x 1152. The first attached picture is a blurry enlarged crop of the hind legs of a juvenile Triceratops seen from the left side, photographed in flat shadowless light with a long telephoto lens. Reproduce exactly this same crop, with the same framing, the same position, size and shape of every scale, wrinkle, fold, dark crease, color patch and outline, pixel aligned with the input, but as a razor sharp 100 megapixel photograph: every irregular polygonal scale gets crisp edges, thin dark grooves, a slightly domed matt surface with fine secondary cracks, pores and tiny granular scales between the big ones. Keep the same colors and the same brightness as the input. The second picture only shows how sharp the skin of the same animal looks close up; do not copy its content. Even diffuse light, no highlights, no cast shadows. Do not change the composition, do not zoom, do not move or add anything, no text, no borders. Where the input shows the plain grey background keep it plain grey.",
+  "after": []
+ }
+]

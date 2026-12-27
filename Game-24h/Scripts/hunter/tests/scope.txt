@@ -1,0 +1,34 @@
+# raise, settle, zoom, shoot, bolt, lower
+0.0 lookat 9000 0 175
+1.0 shot hip
+1.2 aim 1
+1.2 series raise 0.05
+2.4 stop
+3.5 shot scope4
+3.6 wheel 1
+3.7 wheel 1
+3.8 wheel 1
+3.9 wheel 1
+4.0 wheel 1
+4.1 wheel 1
+4.2 sprint 1
+6.0 shot scope9
+6.05 lookfree
+6.1 fire 1
+6.1 series recoil 0.04
+6.7 fire 0
+8.2 stop
+9.5 aim 0
+9.5 series lower 0.05
+10.2 stop
+10.8 shot hip2
+11.0 press load
+11.0 series load 0.1
+13.5 stop
+14.0 press inspect
+15.5 shot inspect1
+17.0 shot inspect2
+19.0 move 1 0
+19.0 sprint 1
+20.5 shot sprint
+21.5 quit

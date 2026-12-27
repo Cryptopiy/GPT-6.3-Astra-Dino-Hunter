@@ -1,0 +1,62 @@
+[
+ {
+  "out": "References/textures/track_trikefront_h.png",
+  "refs": [
+   "References/textures/track_rex_h.png"
+  ],
+  "prompt": "A technical HEIGHT MAP, a pure greyscale displacement picture for 3D software, square 1:1, seen exactly from above. Brightness means only height: middle grey (50 percent) is the undisturbed flat mud, darker is deeper, lighter is raised. No lighting, no shading, no shadows, no highlights, no color, no water. Smooth continuous greyscale with fine natural crumbly detail. No text, no border. The same technical style, contrast, crumbled raised rims and mud as in the attached height map, but another animal. Subject: one FRONT footprint of a large Triceratops, filling 70 percent of the frame, toes pointing UP: a broad crescent, clearly wider than long, with three short blunt rounded hoof marks along the front edge and a softly hollowed rear edge.",
+  "after": [
+   "References/textures/track_rex_h.png"
+  ]
+ },
+ {
+  "out": "References/textures/track_para_h.png",
+  "refs": [
+   "References/textures/track_rex_h.png"
+  ],
+  "prompt": "A technical HEIGHT MAP, a pure greyscale displacement picture for 3D software, square 1:1, seen exactly from above. Brightness means only height: middle grey (50 percent) is the undisturbed flat mud, darker is deeper, lighter is raised. No lighting, no shading, no shadows, no highlights, no color, no water. Smooth continuous greyscale with fine natural crumbly detail. No text, no border. The same technical style, contrast, crumbled raised rims and mud as in the attached height map, but another animal. Subject: one hind footprint of a large hadrosaur (Parasaurolophus), filling 80 percent of the frame, toes pointing UP: three very broad short blunt rounded toes like a clover leaf, no claws, wide rounded two-lobed heel pad.",
+  "after": [
+   "References/textures/track_rex_h.png"
+  ]
+ },
+ {
+  "out": "References/textures/track_parafront_h.png",
+  "refs": [
+   "References/textures/track_rex_h.png"
+  ],
+  "prompt": "A technical HEIGHT MAP, a pure greyscale displacement picture for 3D software, square 1:1, seen exactly from above. Brightness means only height: middle grey (50 percent) is the undisturbed flat mud, darker is deeper, lighter is raised. No lighting, no shading, no shadows, no highlights, no color, no water. Smooth continuous greyscale with fine natural crumbly detail. No text, no border. The same technical style, contrast, crumbled raised rims and mud as in the attached height map, but another animal. Subject: one small FRONT footprint of a hadrosaur, filling 55 percent of the frame: a simple smooth crescent or half-moon shaped hoof mark, wider than long, convex side UP, no separate toes.",
+  "after": [
+   "References/textures/track_rex_h.png"
+  ]
+ },
+ {
+  "out": "References/textures/track_raptor_h.png",
+  "refs": [
+   "References/textures/track_rex_h.png"
+  ],
+  "prompt": "A technical HEIGHT MAP, a pure greyscale displacement picture for 3D software, square 1:1, seen exactly from above. Brightness means only height: middle grey (50 percent) is the undisturbed flat mud, darker is deeper, lighter is raised. No lighting, no shading, no shadows, no highlights, no color, no water. Smooth continuous greyscale with fine natural crumbly detail. No text, no border. The same technical style, contrast, crumbled raised rims and mud as in the attached height map, but another animal. Subject: one footprint of a Deinonychus, filling 85 percent of the frame height, toes pointing UP: exactly TWO long slender parallel toes with pads and thin sharp claw points, and only a small short round knob mark at the inner side where the raised sickle claw toe starts, narrow heel.",
+  "after": [
+   "References/textures/track_rex_h.png"
+  ]
+ },
+ {
+  "out": "References/textures/track_galli_h.png",
+  "refs": [
+   "References/textures/track_rex_h.png"
+  ],
+  "prompt": "A technical HEIGHT MAP, a pure greyscale displacement picture for 3D software, square 1:1, seen exactly from above. Brightness means only height: middle grey (50 percent) is the undisturbed flat mud, darker is deeper, lighter is raised. No lighting, no shading, no shadows, no highlights, no color, no water. Smooth continuous greyscale with fine natural crumbly detail. No text, no border. The same technical style, contrast, crumbled raised rims and mud as in the attached height map, but another animal. Subject: one footprint of an ostrich-like Gallimimus, filling 85 percent of the frame height, toes pointing UP: three long slender separate toes, the middle one clearly longest, narrow blunt claws, very small heel, the toe marks are almost not joined at the rear.",
+  "after": [
+   "References/textures/track_rex_h.png"
+  ]
+ },
+ {
+  "out": "References/textures/track_anky_h.png",
+  "refs": [
+   "References/textures/track_rex_h.png"
+  ],
+  "prompt": "A technical HEIGHT MAP, a pure greyscale displacement picture for 3D software, square 1:1, seen exactly from above. Brightness means only height: middle grey (50 percent) is the undisturbed flat mud, darker is deeper, lighter is raised. No lighting, no shading, no shadows, no highlights, no color, no water. Smooth continuous greyscale with fine natural crumbly detail. No text, no border. The same technical style, contrast, crumbled raised rims and mud as in the attached height map, but another animal. Subject: one hind footprint of an Ankylosaurus, filling 78 percent of the frame, toes pointing UP: a short broad sturdy pad with three short wide blunt rounded toes, wide heel, evenly pressed sole.",
+  "after": [
+   "References/textures/track_rex_h.png"
+  ]
+ }
+]

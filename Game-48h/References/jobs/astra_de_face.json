@@ -1,0 +1,10 @@
+[
+  {
+    "out": "References/dinos/deinonychus/hr/de_face.png",
+    "refs": [
+      "Assets/build/dinos/deinonychus/crops/de_face.png",
+      "References/dinos/deinonychus/deinonychus_skin.png"
+    ],
+    "prompt": "Restore this exact crop as a sharp natural history photograph at 2048 by 1152, horizontal 16:9. The first reference is a blurred enlargement of a small triangular reptilian face looking directly at the camera from under two orange eyebrows. This is a living Deinonychus with a narrow reptilian muzzle, dark chocolate and buff barred plumage and a charcoal crest. Keep the position, scale and orientation of every part pixel aligned to the FIRST image, the same flat diffuse light and precisely the same brightness, colours and markings. Sharpen the detail according to the actual material. On plumage show the subtle shafts, split vane tips, barbs and soft overlapping edges in their original directions, on exposed skin show minute scales, pebbled lips and wrinkles, on claws show fine keratin striations. The SECOND image only illustrates how sharp the detail should be. Do not copy its contents or change the composition. Keep all grey areas plain grey. No change of distance, cropping or pose, no additional elements, shadows, background objects, text or borders."
+  }
+]

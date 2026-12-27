@@ -1,0 +1,65 @@
+{
+ "assets": [
+  {
+   "type": "material",
+   "path": "/Game/Dev/body/M_DinoTest",
+   "model": "MSM_DefaultLit",
+   "usage": [
+    "SkeletalMesh",
+    "Nanite"
+   ],
+   "nodes": {
+    "uv": {
+     "class": "TextureCoordinate"
+    },
+    "c": {
+     "vector": "Color",
+     "default": [
+      0.2,
+      0.15,
+      0.1
+     ]
+    },
+    "k": {
+     "custom": "float2 q = frac(UV * 4); float g = step(0.04, q.x) * step(0.04, q.y); return C * lerp(0.35, 1.0, g);",
+     "in": {
+      "UV": "uv",
+      "C": "c"
+     }
+    },
+    "r": {
+     "scalar": "Rough",
+     "default": 0.6
+    }
+   },
+   "pins": {
+    "BaseColor": "k",
+    "Roughness": "r"
+   }
+  },
+  {
+   "type": "skeletal",
+   "src": "Assets/build/dinos/synth/quad_lod0.dmesh",
+   "lods": [
+    "Assets/build/dinos/synth/quad_lod1.dmesh"
+   ],
+   "path": "/Game/Dev/body/SK_Quad",
+   "mass": 7500,
+   "materials": {
+    "*": "/Game/Dev/body/M_DinoTest"
+   }
+  },
+  {
+   "type": "skeletal",
+   "src": "Assets/build/dinos/synth/biped_lod0.dmesh",
+   "lods": [
+    "Assets/build/dinos/synth/biped_lod1.dmesh"
+   ],
+   "path": "/Game/Dev/body/SK_Biped",
+   "mass": 7500,
+   "materials": {
+    "*": "/Game/Dev/body/M_DinoTest"
+   }
+  }
+ ]
+}

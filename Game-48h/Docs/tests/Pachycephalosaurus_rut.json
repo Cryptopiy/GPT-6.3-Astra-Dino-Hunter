@@ -1,0 +1,138 @@
+{
+  "source": "DinoMindTest -Mode=Rut -Count=5 -Seeds=64 -Minutes=4",
+  "conditions": "AspenSlope 08:00 clear, no hunter, autonomous herds, 10 Hz",
+  "measure": "Paired shove, heading difference <=17 degrees, longitudinal offset <=62 cm, lateral gap 87..109 cm scaled to an adult, sustained in total >0.3 s. Not skin-collision measurements.",
+  "eligible_seeds": [
+    2,
+    3,
+    5,
+    6,
+    8,
+    9,
+    11,
+    12,
+    18,
+    19,
+    20,
+    22,
+    23,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    33,
+    34,
+    36,
+    37,
+    39,
+    40,
+    41,
+    42,
+    44,
+    45,
+    46,
+    47,
+    50,
+    51,
+    52,
+    53,
+    54,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64
+  ],
+  "summer_starts": 0,
+  "autumn_starts": 10,
+  "autumn_contact": 10,
+  "autumn_pairs": [
+    {
+      "seed": 3,
+      "males": 4,
+      "start": 59.2,
+      "touch": 64.9,
+      "seconds": 4.2,
+      "closest_m": 1.005
+    },
+    {
+      "seed": 5,
+      "males": 2,
+      "start": 103,
+      "touch": 107.3,
+      "seconds": 11.7,
+      "closest_m": 1.003
+    },
+    {
+      "seed": 26,
+      "males": 2,
+      "start": 192.6,
+      "touch": 196.4,
+      "seconds": 13.6,
+      "closest_m": 0.953
+    },
+    {
+      "seed": 29,
+      "males": 2,
+      "start": 54.1,
+      "touch": 59.7,
+      "seconds": 17.5,
+      "closest_m": 1.003
+    },
+    {
+      "seed": 37,
+      "males": 2,
+      "start": 49.1,
+      "touch": 54,
+      "seconds": 12.2,
+      "closest_m": 1.006
+    },
+    {
+      "seed": 42,
+      "males": 3,
+      "start": 85.1,
+      "touch": 89.5,
+      "seconds": 31.4,
+      "closest_m": 0.864
+    },
+    {
+      "seed": 50,
+      "males": 3,
+      "start": 78.1,
+      "touch": 81.1,
+      "seconds": 30.0,
+      "closest_m": 1.005
+    },
+    {
+      "seed": 57,
+      "males": 2,
+      "start": 90.9,
+      "touch": 95.3,
+      "seconds": 3.7,
+      "closest_m": 1.007
+    },
+    {
+      "seed": 58,
+      "males": 3,
+      "start": 144.6,
+      "touch": 150.6,
+      "seconds": 10.9,
+      "closest_m": 1.004
+    },
+    {
+      "seed": 61,
+      "males": 2,
+      "start": 20.9,
+      "touch": 26.9,
+      "seconds": 20.6,
+      "closest_m": 1.004
+    }
+  ]
+}

@@ -1,0 +1,1277 @@
+{
+ "assets": [
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/gallimimus/T_Gallimimus_Tufts.png",
+   "path": "/Game/Dinos/Gallimimus/T_Gallimimus_Tufts",
+   "kind": "masksbc7",
+   "wrap": "clamp",
+   "coverage": true
+  },
+  {
+   "type": "material",
+   "path": "/Game/Dinos/Gallimimus/M_Gallimimus_Down",
+   "model": "MSM_TwoSidedFoliage",
+   "props": {
+    "TwoSided": true,
+    "BlendMode": "BLEND_Masked",
+    "OpacityMaskClipValue": 0.4
+   },
+   "usage": [
+    "SkeletalMesh",
+    "Nanite"
+   ],
+   "nodes": {
+    "uv": {
+     "class": "TextureCoordinate"
+    },
+    "ref": {
+     "class": "VertexInterpolator",
+     "in": {
+      "VS": "pre"
+     }
+    },
+    "base": {
+     "vector": "Base",
+     "default": [
+      1,
+      1,
+      1,
+      0
+     ]
+    },
+    "var1": {
+     "vector": "Var1",
+     "default": [
+      0.75,
+      0.8,
+      0.9,
+      0.85
+     ]
+    },
+    "var2": {
+     "vector": "Var2",
+     "default": [
+      1.2,
+      1.05,
+      0.7,
+      1.1
+     ]
+    },
+    "var3": {
+     "vector": "Var3",
+     "default": [
+      1.5,
+      0.6,
+      0.45,
+      0.7
+     ]
+    },
+    "variant": {
+     "scalar": "Variant",
+     "default": 0.0,
+     "cpd": 5
+    },
+    "shift": {
+     "scalar": "Shift",
+     "default": 0.0,
+     "cpd": 6
+    },
+    "age": {
+     "scalar": "Age",
+     "default": 1.0,
+     "cpd": 7
+    },
+    "wetline": {
+     "scalar": "WetLine",
+     "default": 0.0,
+     "cpd": 0
+    },
+    "rainwet": {
+     "scalar": "RainWet",
+     "default": 0.0,
+     "cpd": 1
+    },
+    "mudline": {
+     "scalar": "MudLine",
+     "default": 0.0,
+     "cpd": 2
+    },
+    "snow": {
+     "scalar": "Snow",
+     "default": 0.0,
+     "cpd": 3
+    },
+    "dust": {
+     "scalar": "Dust",
+     "default": 0.0,
+     "cpd": 4
+    },
+    "count": {
+     "scalar": "WoundCount",
+     "default": 0.0,
+     "cpd": 11
+    },
+    "w0": {
+     "vector": "Wound0",
+     "default": [
+      0,
+      0,
+      -9999,
+      0
+     ]
+    },
+    "b0": {
+     "vector": "WoundB0",
+     "default": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "w1": {
+     "vector": "Wound1",
+     "default": [
+      0,
+      0,
+      -9999,
+      0
+     ]
+    },
+    "b1": {
+     "vector": "WoundB1",
+     "default": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "w2": {
+     "vector": "Wound2",
+     "default": [
+      0,
+      0,
+      -9999,
+      0
+     ]
+    },
+    "b2": {
+     "vector": "WoundB2",
+     "default": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "w3": {
+     "vector": "Wound3",
+     "default": [
+      0,
+      0,
+      -9999,
+      0
+     ]
+    },
+    "b3": {
+     "vector": "WoundB3",
+     "default": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "w4": {
+     "vector": "Wound4",
+     "default": [
+      0,
+      0,
+      -9999,
+      0
+     ]
+    },
+    "b4": {
+     "vector": "WoundB4",
+     "default": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "w5": {
+     "vector": "Wound5",
+     "default": [
+      0,
+      0,
+      -9999,
+      0
+     ]
+    },
+    "b5": {
+     "vector": "WoundB5",
+     "default": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "w6": {
+     "vector": "Wound6",
+     "default": [
+      0,
+      0,
+      -9999,
+      0
+     ]
+    },
+    "b6": {
+     "vector": "WoundB6",
+     "default": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "w7": {
+     "vector": "Wound7",
+     "default": [
+      0,
+      0,
+      -9999,
+      0
+     ]
+    },
+    "b7": {
+     "vector": "WoundB7",
+     "default": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "pre": {
+     "class": "PreSkinnedPosition"
+    },
+    "flow": {
+     "class": "TextureCoordinate",
+     "props": {
+      "CoordinateIndex": 1
+     }
+    },
+    "under": {
+     "class": "TextureCoordinate",
+     "props": {
+      "CoordinateIndex": 2
+     }
+    },
+    "strand": {
+     "texture": "Strand",
+     "default": "/Game/Dinos/Gallimimus/T_Gallimimus_Tufts"
+    },
+    "hide": {
+     "texture": "Color",
+     "default": "/Engine/EngineResources/WhiteSquareTexture.WhiteSquareTexture"
+    },
+    "look": {
+     "vector": "Down",
+     "default": [
+      1.7,
+      0.66,
+      1.0,
+      0.42
+     ]
+    },
+    "pattern": {
+     "scalar": "Pattern",
+     "default": 1.5
+    },
+    "alpha": {
+     "custom": "return DD_Mask(UV, Flow, Ref, Strand, StrandSampler, WetLine, RainWet);",
+     "include": [
+      "/DinoHunter/DinoDown.ush"
+     ],
+     "out": "float",
+     "in": {
+      "UV": "uv",
+      "Flow": "flow",
+      "Ref": "ref",
+      "Strand": "strand",
+      "WetLine": "wetline",
+      "RainWet": "rainwet"
+     }
+    },
+    "coat": {
+     "custom": "return DD_Down(Parameters, UV, Flow, Under, Ref, Strand, Hide, Look, Base, Pattern, Var1, Var2, Var3, Variant, Shift, Age, WetLine, RainWet, MudLine, Snow, Dust, Count, W0, B0, W1, B1, W2, B2, W3, B3, W4, B4, W5, B5, W6, B6, W7, B7, Trans, Rough, Spec, Ao, Nrm);",
+     "include": [
+      "/DinoHunter/DinoDown.ush"
+     ],
+     "out": "float3",
+     "outs": {
+      "Trans": "float3",
+      "Rough": "float",
+      "Spec": "float",
+      "Ao": "float",
+      "Nrm": "float3"
+     },
+     "in": {
+      "UV": "uv",
+      "Flow": "flow",
+      "Under": "under",
+      "Ref": "ref",
+      "Strand": "strand",
+      "Hide": "hide",
+      "Look": "look.RGBA",
+      "Base": "base.RGBA",
+      "Pattern": "pattern",
+      "Var1": "var1.RGBA",
+      "Var2": "var2.RGBA",
+      "Var3": "var3.RGBA",
+      "Variant": "variant",
+      "Shift": "shift",
+      "Age": "age",
+      "WetLine": "wetline",
+      "RainWet": "rainwet",
+      "MudLine": "mudline",
+      "Snow": "snow",
+      "Dust": "dust",
+      "Count": "count",
+      "W0": "w0.RGBA",
+      "B0": "b0.RGBA",
+      "W1": "w1.RGBA",
+      "B1": "b1.RGBA",
+      "W2": "w2.RGBA",
+      "B2": "b2.RGBA",
+      "W3": "w3.RGBA",
+      "B3": "b3.RGBA",
+      "W4": "w4.RGBA",
+      "B4": "b4.RGBA",
+      "W5": "w5.RGBA",
+      "B5": "b5.RGBA",
+      "W6": "w6.RGBA",
+      "B6": "b6.RGBA",
+      "W7": "w7.RGBA",
+      "B7": "b7.RGBA"
+     }
+    }
+   },
+   "pins": {
+    "BaseColor": "coat",
+    "SubsurfaceColor": "coat.Trans",
+    "Roughness": "coat.Rough",
+    "Specular": "coat.Spec",
+    "AmbientOcclusion": "coat.Ao",
+    "Normal": "coat.Nrm",
+    "OpacityMask": "alpha"
+   }
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/gallimimus/T_Gallimimus_Head_D.png",
+   "path": "/Game/Dinos/Gallimimus/T_Gallimimus_Head_D",
+   "kind": "hero"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/gallimimus/T_Gallimimus_Head_N.png",
+   "path": "/Game/Dinos/Gallimimus/T_Gallimimus_Head_N",
+   "kind": "normal"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/gallimimus/T_Gallimimus_Head_M.png",
+   "path": "/Game/Dinos/Gallimimus/T_Gallimimus_Head_M",
+   "kind": "masksbc7"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/gallimimus/T_Gallimimus_Head_R.png",
+   "path": "/Game/Dinos/Gallimimus/T_Gallimimus_Head_R",
+   "kind": "masksbc7"
+  },
+  {
+   "type": "instance",
+   "path": "/Game/Dinos/Gallimimus/MI_Gallimimus_Head",
+   "parent": "/Game/Dinos/Common/M_DinoSkin",
+   "textures": {
+    "Detail": "/Game/Dinos/Common/T_HideDetail_N",
+    "Color": "/Game/Dinos/Gallimimus/T_Gallimimus_Head_D",
+    "Normal": "/Game/Dinos/Gallimimus/T_Gallimimus_Head_N",
+    "Mask": "/Game/Dinos/Gallimimus/T_Gallimimus_Head_M",
+    "Region": "/Game/Dinos/Gallimimus/T_Gallimimus_Head_R"
+   },
+   "vectors": {
+    "Var1": [
+     0.86,
+     0.9,
+     0.98,
+     0.72
+    ],
+    "Var2": [
+     1.1,
+     0.94,
+     0.8,
+     0.92
+    ],
+    "Var3": [
+     1.03,
+     1.04,
+     1.02,
+     1.16
+    ],
+    "Base": [
+     0.9,
+     0.905,
+     0.93,
+     0.0
+    ],
+    "Look": [
+     42,
+     0.3,
+     1.0,
+     0.19
+    ]
+   }
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/gallimimus/T_Gallimimus_Body_D.png",
+   "path": "/Game/Dinos/Gallimimus/T_Gallimimus_Body_D",
+   "kind": "hero"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/gallimimus/T_Gallimimus_Body_N.png",
+   "path": "/Game/Dinos/Gallimimus/T_Gallimimus_Body_N",
+   "kind": "normal"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/gallimimus/T_Gallimimus_Body_M.png",
+   "path": "/Game/Dinos/Gallimimus/T_Gallimimus_Body_M",
+   "kind": "masksbc7"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/gallimimus/T_Gallimimus_Body_R.png",
+   "path": "/Game/Dinos/Gallimimus/T_Gallimimus_Body_R",
+   "kind": "masksbc7"
+  },
+  {
+   "type": "instance",
+   "path": "/Game/Dinos/Gallimimus/MI_Gallimimus_Body",
+   "parent": "/Game/Dinos/Common/M_DinoSkin",
+   "textures": {
+    "Detail": "/Game/Dinos/Common/T_HideDetail_N",
+    "Color": "/Game/Dinos/Gallimimus/T_Gallimimus_Body_D",
+    "Normal": "/Game/Dinos/Gallimimus/T_Gallimimus_Body_N",
+    "Mask": "/Game/Dinos/Gallimimus/T_Gallimimus_Body_M",
+    "Region": "/Game/Dinos/Gallimimus/T_Gallimimus_Body_R"
+   },
+   "vectors": {
+    "Var1": [
+     0.86,
+     0.9,
+     0.98,
+     0.72
+    ],
+    "Var2": [
+     1.1,
+     0.94,
+     0.8,
+     0.92
+    ],
+    "Var3": [
+     1.03,
+     1.04,
+     1.02,
+     1.16
+    ],
+    "Base": [
+     0.9,
+     0.905,
+     0.93,
+     0.0
+    ],
+    "Look": [
+     70,
+     0.3,
+     1.0,
+     0.19
+    ]
+   }
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/gallimimus/T_Gallimimus_Mouth_D.png",
+   "path": "/Game/Dinos/Gallimimus/T_Gallimimus_Mouth_D",
+   "kind": "hero"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/gallimimus/T_Gallimimus_Mouth_N.png",
+   "path": "/Game/Dinos/Gallimimus/T_Gallimimus_Mouth_N",
+   "kind": "normal"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/gallimimus/T_Gallimimus_Mouth_M.png",
+   "path": "/Game/Dinos/Gallimimus/T_Gallimimus_Mouth_M",
+   "kind": "masksbc7"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/gallimimus/T_Gallimimus_Mouth_R.png",
+   "path": "/Game/Dinos/Gallimimus/T_Gallimimus_Mouth_R",
+   "kind": "masksbc7"
+  },
+  {
+   "type": "instance",
+   "path": "/Game/Dinos/Gallimimus/MI_Gallimimus_Mouth",
+   "parent": "/Game/Dinos/Common/M_DinoSkin",
+   "textures": {
+    "Detail": "/Game/Dinos/Common/T_HideDetail_N",
+    "Color": "/Game/Dinos/Gallimimus/T_Gallimimus_Mouth_D",
+    "Normal": "/Game/Dinos/Gallimimus/T_Gallimimus_Mouth_N",
+    "Mask": "/Game/Dinos/Gallimimus/T_Gallimimus_Mouth_M",
+    "Region": "/Game/Dinos/Gallimimus/T_Gallimimus_Mouth_R"
+   },
+   "vectors": {
+    "Var1": [
+     0.86,
+     0.9,
+     0.98,
+     0.72
+    ],
+    "Var2": [
+     1.1,
+     0.94,
+     0.8,
+     0.92
+    ],
+    "Var3": [
+     1.03,
+     1.04,
+     1.02,
+     1.16
+    ],
+    "Base": [
+     0.9,
+     0.905,
+     0.93,
+     0.0
+    ],
+    "Look": [
+     42,
+     0.3,
+     1.0,
+     0.6
+    ]
+   }
+  },
+  {
+   "type": "instance",
+   "path": "/Game/Dinos/Gallimimus/MI_Gallimimus_Eye",
+   "parent": "/Game/Dinos/Common/M_DinoEye",
+   "vectors": {
+    "Iris": [
+     0.4,
+     0.112,
+     0.013,
+     0.62
+    ],
+    "IrisInner": [
+     0.185,
+     0.038,
+     0.005,
+     1.0
+    ],
+    "Sclera": [
+     0.035,
+     0.022,
+     0.016,
+     1.0
+    ],
+    "Shape": [
+     0.338,
+     0.3,
+     1.0,
+     1.35
+    ]
+   }
+  },
+  {
+   "type": "instance",
+   "path": "/Game/Dinos/Gallimimus/MI_Gallimimus_DownBody",
+   "parent": "/Game/Dinos/Gallimimus/M_Gallimimus_Down",
+   "vectors": {
+    "Var1": [
+     0.86,
+     0.9,
+     0.98,
+     0.72
+    ],
+    "Var2": [
+     1.1,
+     0.94,
+     0.8,
+     0.92
+    ],
+    "Var3": [
+     1.03,
+     1.04,
+     1.02,
+     1.16
+    ],
+    "Base": [
+     0.93,
+     0.935,
+     0.92,
+     0.0
+    ],
+    "Down": [
+     1.7,
+     0.66,
+     1.0,
+     0.42
+    ]
+   },
+   "textures": {
+    "Strand": "/Game/Dinos/Gallimimus/T_Gallimimus_Tufts",
+    "Color": "/Game/Dinos/Gallimimus/T_Gallimimus_Body_D"
+   }
+  },
+  {
+   "type": "instance",
+   "path": "/Game/Dinos/Gallimimus/MI_Gallimimus_DownHead",
+   "parent": "/Game/Dinos/Gallimimus/M_Gallimimus_Down",
+   "vectors": {
+    "Var1": [
+     0.86,
+     0.9,
+     0.98,
+     0.72
+    ],
+    "Var2": [
+     1.1,
+     0.94,
+     0.8,
+     0.92
+    ],
+    "Var3": [
+     1.03,
+     1.04,
+     1.02,
+     1.16
+    ],
+    "Base": [
+     0.8370000000000001,
+     0.8415,
+     0.8280000000000001,
+     0.0
+    ],
+    "Down": [
+     1.7,
+     0.66,
+     1.0,
+     0.42
+    ]
+   },
+   "textures": {
+    "Strand": "/Game/Dinos/Gallimimus/T_Gallimimus_Tufts",
+    "Color": "/Game/Dinos/Gallimimus/T_Gallimimus_Head_D"
+   }
+  },
+  {
+   "type": "skeletal",
+   "src": "Assets/build/dinos/gallimimus/SK_Gallimimus_LOD0.dmesh",
+   "lods": [
+    "Assets/build/dinos/gallimimus/SK_Gallimimus_LOD1.dmesh",
+    "Assets/build/dinos/gallimimus/SK_Gallimimus_LOD2.dmesh"
+   ],
+   "hit": "Assets/build/dinos/gallimimus/SK_Gallimimus_Hit.dmesh",
+   "mass": 440.0,
+   "path": "/Game/Dinos/Gallimimus/SK_Gallimimus",
+   "nanite": {
+    "ShapePreservation": "PreserveArea"
+   },
+   "materials": {
+    "head": "/Game/Dinos/Gallimimus/MI_Gallimimus_Head",
+    "body": "/Game/Dinos/Gallimimus/MI_Gallimimus_Body",
+    "mouth": "/Game/Dinos/Gallimimus/MI_Gallimimus_Mouth",
+    "eye": "/Game/Dinos/Gallimimus/MI_Gallimimus_Eye",
+    "feathers": "/Game/Dinos/Gallimimus/MI_Gallimimus_DownBody",
+    "coverts": "/Game/Dinos/Gallimimus/MI_Gallimimus_DownHead"
+   },
+   "physics": {
+    "foot_l": {
+     "share": 0.0054318
+    },
+    "foot_r": {
+     "share": 0.0053864
+    },
+    "forearm_l": {
+     "share": 0.0033409
+    },
+    "forearm_r": {
+     "share": 0.0030909
+    },
+    "hand_l": {
+     "share": 0.0019545
+    },
+    "hand_r": {
+     "share": 0.0018636
+    },
+    "head": {
+     "share": 0.0202727,
+     "twist": 14.0,
+     "swing1": 20.0,
+     "swing2": 22.0
+    },
+    "humerus_l": {
+     "share": 0.0054773
+    },
+    "humerus_r": {
+     "share": 0.0054091
+    },
+    "jaw": {
+     "share": 0.0025909,
+     "bend_min": -1.0,
+     "bend_max": 12.0
+    },
+    "meta_l": {
+     "share": 0.0085682
+    },
+    "meta_r": {
+     "share": 0.0086818
+    },
+    "neck_01": {
+     "share": 0.0386364,
+     "twist": 11.0,
+     "swing1": 17.0,
+     "swing2": 19.0
+    },
+    "neck_03": {
+     "share": 0.0133636,
+     "twist": 11.0,
+     "swing1": 17.0,
+     "swing2": 19.0
+    },
+    "neck_05": {
+     "share": 0.0078636,
+     "twist": 11.0,
+     "swing1": 17.0,
+     "swing2": 19.0
+    },
+    "neck_07": {
+     "share": 0.0029773,
+     "twist": 11.0,
+     "swing1": 17.0,
+     "swing2": 19.0
+    },
+    "pelvis": {
+     "share": 0.1594545
+    },
+    "shin_l": {
+     "share": 0.0289318
+    },
+    "shin_r": {
+     "share": 0.0289318
+    },
+    "spine_01": {
+     "share": 0.2106591
+    },
+    "spine_03": {
+     "share": 0.1537273
+    },
+    "spine_05": {
+     "share": 0.0627955
+    },
+    "tail_01": {
+     "share": 0.0773182
+    },
+    "tail_03": {
+     "share": 0.0372273
+    },
+    "tail_05": {
+     "share": 0.0200227
+    },
+    "tail_07": {
+     "share": 0.01
+    },
+    "tail_09": {
+     "share": 0.0045455
+    },
+    "tail_11": {
+     "share": 0.0014091
+    },
+    "tail_13": {
+     "share": 0.00045
+    },
+    "thigh_l": {
+     "share": 0.0350227
+    },
+    "thigh_r": {
+     "share": 0.0349318
+    }
+   }
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/gallimimus/T_Gallimimus_Juvenile_Head_D.png",
+   "path": "/Game/Dinos/Gallimimus/T_Gallimimus_Juvenile_Head_D",
+   "kind": "hero"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/gallimimus/T_Gallimimus_Juvenile_Head_N.png",
+   "path": "/Game/Dinos/Gallimimus/T_Gallimimus_Juvenile_Head_N",
+   "kind": "normal"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/gallimimus/T_Gallimimus_Juvenile_Head_M.png",
+   "path": "/Game/Dinos/Gallimimus/T_Gallimimus_Juvenile_Head_M",
+   "kind": "masksbc7"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/gallimimus/T_Gallimimus_Juvenile_Head_R.png",
+   "path": "/Game/Dinos/Gallimimus/T_Gallimimus_Juvenile_Head_R",
+   "kind": "masksbc7"
+  },
+  {
+   "type": "instance",
+   "path": "/Game/Dinos/Gallimimus/MI_Gallimimus_Juvenile_Head",
+   "parent": "/Game/Dinos/Common/M_DinoSkin",
+   "textures": {
+    "Detail": "/Game/Dinos/Common/T_HideDetail_N",
+    "Color": "/Game/Dinos/Gallimimus/T_Gallimimus_Juvenile_Head_D",
+    "Normal": "/Game/Dinos/Gallimimus/T_Gallimimus_Juvenile_Head_N",
+    "Mask": "/Game/Dinos/Gallimimus/T_Gallimimus_Juvenile_Head_M",
+    "Region": "/Game/Dinos/Gallimimus/T_Gallimimus_Juvenile_Head_R"
+   },
+   "vectors": {
+    "Var1": [
+     0.86,
+     0.9,
+     0.98,
+     0.72
+    ],
+    "Var2": [
+     1.1,
+     0.94,
+     0.8,
+     0.92
+    ],
+    "Var3": [
+     1.03,
+     1.04,
+     1.02,
+     1.16
+    ],
+    "Base": [
+     0.9,
+     0.905,
+     0.93,
+     0.0
+    ],
+    "Look": [
+     42,
+     0.3,
+     1.0,
+     0.19
+    ]
+   }
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/gallimimus/T_Gallimimus_Juvenile_Body_D.png",
+   "path": "/Game/Dinos/Gallimimus/T_Gallimimus_Juvenile_Body_D",
+   "kind": "hero"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/gallimimus/T_Gallimimus_Juvenile_Body_N.png",
+   "path": "/Game/Dinos/Gallimimus/T_Gallimimus_Juvenile_Body_N",
+   "kind": "normal"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/gallimimus/T_Gallimimus_Juvenile_Body_M.png",
+   "path": "/Game/Dinos/Gallimimus/T_Gallimimus_Juvenile_Body_M",
+   "kind": "masksbc7"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/gallimimus/T_Gallimimus_Juvenile_Body_R.png",
+   "path": "/Game/Dinos/Gallimimus/T_Gallimimus_Juvenile_Body_R",
+   "kind": "masksbc7"
+  },
+  {
+   "type": "instance",
+   "path": "/Game/Dinos/Gallimimus/MI_Gallimimus_Juvenile_Body",
+   "parent": "/Game/Dinos/Common/M_DinoSkin",
+   "textures": {
+    "Detail": "/Game/Dinos/Common/T_HideDetail_N",
+    "Color": "/Game/Dinos/Gallimimus/T_Gallimimus_Juvenile_Body_D",
+    "Normal": "/Game/Dinos/Gallimimus/T_Gallimimus_Juvenile_Body_N",
+    "Mask": "/Game/Dinos/Gallimimus/T_Gallimimus_Juvenile_Body_M",
+    "Region": "/Game/Dinos/Gallimimus/T_Gallimimus_Juvenile_Body_R"
+   },
+   "vectors": {
+    "Var1": [
+     0.86,
+     0.9,
+     0.98,
+     0.72
+    ],
+    "Var2": [
+     1.1,
+     0.94,
+     0.8,
+     0.92
+    ],
+    "Var3": [
+     1.03,
+     1.04,
+     1.02,
+     1.16
+    ],
+    "Base": [
+     0.9,
+     0.905,
+     0.93,
+     0.0
+    ],
+    "Look": [
+     70,
+     0.3,
+     1.0,
+     0.19
+    ]
+   }
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/gallimimus/T_Gallimimus_Juvenile_Mouth_D.png",
+   "path": "/Game/Dinos/Gallimimus/T_Gallimimus_Juvenile_Mouth_D",
+   "kind": "hero"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/gallimimus/T_Gallimimus_Juvenile_Mouth_N.png",
+   "path": "/Game/Dinos/Gallimimus/T_Gallimimus_Juvenile_Mouth_N",
+   "kind": "normal"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/gallimimus/T_Gallimimus_Juvenile_Mouth_M.png",
+   "path": "/Game/Dinos/Gallimimus/T_Gallimimus_Juvenile_Mouth_M",
+   "kind": "masksbc7"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/gallimimus/T_Gallimimus_Juvenile_Mouth_R.png",
+   "path": "/Game/Dinos/Gallimimus/T_Gallimimus_Juvenile_Mouth_R",
+   "kind": "masksbc7"
+  },
+  {
+   "type": "instance",
+   "path": "/Game/Dinos/Gallimimus/MI_Gallimimus_Juvenile_Mouth",
+   "parent": "/Game/Dinos/Common/M_DinoSkin",
+   "textures": {
+    "Detail": "/Game/Dinos/Common/T_HideDetail_N",
+    "Color": "/Game/Dinos/Gallimimus/T_Gallimimus_Juvenile_Mouth_D",
+    "Normal": "/Game/Dinos/Gallimimus/T_Gallimimus_Juvenile_Mouth_N",
+    "Mask": "/Game/Dinos/Gallimimus/T_Gallimimus_Juvenile_Mouth_M",
+    "Region": "/Game/Dinos/Gallimimus/T_Gallimimus_Juvenile_Mouth_R"
+   },
+   "vectors": {
+    "Var1": [
+     0.86,
+     0.9,
+     0.98,
+     0.72
+    ],
+    "Var2": [
+     1.1,
+     0.94,
+     0.8,
+     0.92
+    ],
+    "Var3": [
+     1.03,
+     1.04,
+     1.02,
+     1.16
+    ],
+    "Base": [
+     0.9,
+     0.905,
+     0.93,
+     0.0
+    ],
+    "Look": [
+     42,
+     0.3,
+     1.0,
+     0.6
+    ]
+   }
+  },
+  {
+   "type": "instance",
+   "path": "/Game/Dinos/Gallimimus/MI_Gallimimus_Juvenile_Eye",
+   "parent": "/Game/Dinos/Common/M_DinoEye",
+   "vectors": {
+    "Iris": [
+     0.43,
+     0.13,
+     0.016,
+     0.62
+    ],
+    "IrisInner": [
+     0.2,
+     0.046,
+     0.006,
+     1.0
+    ],
+    "Sclera": [
+     0.035,
+     0.022,
+     0.016,
+     1.0
+    ],
+    "Shape": [
+     0.338,
+     0.3,
+     1.0,
+     1.35
+    ]
+   }
+  },
+  {
+   "type": "instance",
+   "path": "/Game/Dinos/Gallimimus/MI_Gallimimus_Juvenile_DownBody",
+   "parent": "/Game/Dinos/Gallimimus/M_Gallimimus_Down",
+   "vectors": {
+    "Var1": [
+     0.86,
+     0.9,
+     0.98,
+     0.72
+    ],
+    "Var2": [
+     1.1,
+     0.94,
+     0.8,
+     0.92
+    ],
+    "Var3": [
+     1.03,
+     1.04,
+     1.02,
+     1.16
+    ],
+    "Base": [
+     0.93,
+     0.935,
+     0.92,
+     0.0
+    ],
+    "Down": [
+     1.7,
+     0.66,
+     1.0,
+     0.42
+    ]
+   },
+   "textures": {
+    "Strand": "/Game/Dinos/Gallimimus/T_Gallimimus_Tufts",
+    "Color": "/Game/Dinos/Gallimimus/T_Gallimimus_Juvenile_Body_D"
+   }
+  },
+  {
+   "type": "instance",
+   "path": "/Game/Dinos/Gallimimus/MI_Gallimimus_Juvenile_DownHead",
+   "parent": "/Game/Dinos/Gallimimus/M_Gallimimus_Down",
+   "vectors": {
+    "Var1": [
+     0.86,
+     0.9,
+     0.98,
+     0.72
+    ],
+    "Var2": [
+     1.1,
+     0.94,
+     0.8,
+     0.92
+    ],
+    "Var3": [
+     1.03,
+     1.04,
+     1.02,
+     1.16
+    ],
+    "Base": [
+     0.8370000000000001,
+     0.8415,
+     0.8280000000000001,
+     0.0
+    ],
+    "Down": [
+     1.7,
+     0.66,
+     1.0,
+     0.42
+    ]
+   },
+   "textures": {
+    "Strand": "/Game/Dinos/Gallimimus/T_Gallimimus_Tufts",
+    "Color": "/Game/Dinos/Gallimimus/T_Gallimimus_Juvenile_Head_D"
+   }
+  },
+  {
+   "type": "skeletal",
+   "src": "Assets/build/dinos/gallimimus/SK_Gallimimus_Juvenile_LOD0.dmesh",
+   "lods": [
+    "Assets/build/dinos/gallimimus/SK_Gallimimus_Juvenile_LOD1.dmesh",
+    "Assets/build/dinos/gallimimus/SK_Gallimimus_Juvenile_LOD2.dmesh"
+   ],
+   "hit": "Assets/build/dinos/gallimimus/SK_Gallimimus_Juvenile_Hit.dmesh",
+   "mass": 62.0,
+   "path": "/Game/Dinos/Gallimimus/SK_Gallimimus_Juvenile",
+   "nanite": {
+    "ShapePreservation": "PreserveArea"
+   },
+   "materials": {
+    "head": "/Game/Dinos/Gallimimus/MI_Gallimimus_Juvenile_Head",
+    "body": "/Game/Dinos/Gallimimus/MI_Gallimimus_Juvenile_Body",
+    "mouth": "/Game/Dinos/Gallimimus/MI_Gallimimus_Juvenile_Mouth",
+    "eye": "/Game/Dinos/Gallimimus/MI_Gallimimus_Juvenile_Eye",
+    "feathers": "/Game/Dinos/Gallimimus/MI_Gallimimus_Juvenile_DownBody",
+    "coverts": "/Game/Dinos/Gallimimus/MI_Gallimimus_Juvenile_DownHead"
+   },
+   "physics": {
+    "foot_l": {
+     "share": 0.0053226
+    },
+    "foot_r": {
+     "share": 0.0054839
+    },
+    "forearm_l": {
+     "share": 0.0033871
+    },
+    "forearm_r": {
+     "share": 0.0030645
+    },
+    "hand_l": {
+     "share": 0.0019355
+    },
+    "hand_r": {
+     "share": 0.0017742
+    },
+    "head": {
+     "share": 0.0203226,
+     "twist": 14.0,
+     "swing1": 20.0,
+     "swing2": 22.0
+    },
+    "humerus_l": {
+     "share": 0.0054839
+    },
+    "humerus_r": {
+     "share": 0.0054839
+    },
+    "jaw": {
+     "share": 0.0025806,
+     "bend_min": -1.0,
+     "bend_max": 12.0
+    },
+    "meta_l": {
+     "share": 0.0085484
+    },
+    "meta_r": {
+     "share": 0.0087097
+    },
+    "neck_01": {
+     "share": 0.0387097,
+     "twist": 11.0,
+     "swing1": 17.0,
+     "swing2": 19.0
+    },
+    "neck_03": {
+     "share": 0.0133871,
+     "twist": 11.0,
+     "swing1": 17.0,
+     "swing2": 19.0
+    },
+    "neck_05": {
+     "share": 0.0079032,
+     "twist": 11.0,
+     "swing1": 17.0,
+     "swing2": 19.0
+    },
+    "neck_07": {
+     "share": 0.0029032,
+     "twist": 11.0,
+     "swing1": 17.0,
+     "swing2": 19.0
+    },
+    "pelvis": {
+     "share": 0.1595161
+    },
+    "shin_l": {
+     "share": 0.0290323
+    },
+    "shin_r": {
+     "share": 0.0290323
+    },
+    "spine_01": {
+     "share": 0.2106452
+    },
+    "spine_03": {
+     "share": 0.1537097
+    },
+    "spine_05": {
+     "share": 0.0629032
+    },
+    "tail_01": {
+     "share": 0.0772581
+    },
+    "tail_03": {
+     "share": 0.0372581
+    },
+    "tail_05": {
+     "share": 0.02
+    },
+    "tail_07": {
+     "share": 0.01
+    },
+    "tail_09": {
+     "share": 0.0045161
+    },
+    "tail_11": {
+     "share": 0.0012903
+    },
+    "tail_13": {
+     "share": 0.00045
+    },
+    "thigh_l": {
+     "share": 0.035
+    },
+    "thigh_r": {
+     "share": 0.035
+    }
+   }
+  }
+ ]
+}

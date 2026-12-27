@@ -1,0 +1,12 @@
+[
+  {
+    "out": "References/dinos/pachycephalosaurus/pachycephalosaurus_river.png",
+    "refs": [
+      "References/dinos/pachycephalosaurus/female_side.png",
+      "References/dinos/pachycephalosaurus/hr/pc_female.png",
+      "References/world/river_summer.png",
+      "Style/03.png"
+    ],
+    "prompt": "Produce ONE horizontal 16:9 photographic reference for the real-time wildlife simulation. The exact female Pachycephalosaurus from the first two reference images is pausing to look over the bank of this same mountain river. Image 1 governs the entire body silhouette, chest mottling and transverse coffee patches on taupe pebbly skin, image 2 is a close-up of this individual's face. She has a small and low brow dome, a rim of hard knobs around the brow, a beaked closed mouth, one small warm brown eye in a ring of fine wrinkled skin, no pointed horns, no feathers. The right edge of her neck and near shoulder are cropped at the lower right. No other subjects. Eye-level head-and-neck wildlife portrait seen from her front left three quarter angle, about 55 degrees from frontal. Muzzle points left and just a little toward us, crown wholly visible, crown to lower jaw spans about 50 percent of frame height. Alive, attentive but calm, no bared teeth. The light is natural, mid to late afternoon in summer at this latitude, slight warm edge from camera right, light bounced up from the river, deep soft shadows inside the skin folds. The glacial valley in images 3 and 4, especially the design of the riverbank and needles in image 3. Background is soft grey pebbles, clear running water and green summer shrubs under dark firs, realistic optical depth separation as through a 95 mm fast telephoto wildlife lens, eye and individual scales in sharp focus. Preserve subtle skin tints, no glossy plastic, no yellow cast across the entire image. No labels, frame, text, stamps, typographic marks, weapons or human objects, no collage. This is a material and framing reference for the game."
+  }
+]

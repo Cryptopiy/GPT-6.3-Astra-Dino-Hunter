@@ -1,0 +1,10 @@
+[
+  {
+    "out": "References/plants/aspen_winter.png",
+    "refs": [
+      "References/plants/aspen_turnaround.png",
+      "References/world/forest_winter.png"
+    ],
+    "prompt": "Create a photoreal natural history game reference sheet for the exact same quaking aspen in the first image as it looks in cold late autumn and winter, in the mountain reserve of the second image. Landscape format. On a continuous light-grey neutral background show two isolated, entire full trees, same proportions, same fork spacing and slender bone-white stems. Left tree is bare with one or two small curled amber leaves remaining, charcoal branching wiry twigs spreading out and upwards, sparse patches of grey at the base, deep dark eyes in the white satiny bark. Middle tree after snowfall, bare skyward branches, small irregular caps of cold white snow on the upper side of the strong oblique limbs, and some snow between the roots. To the right two detailed close studies at branch height of the fork bark, delicate reddish winter buds and tapering grey-black twigs. All anatomy from a real mountain aspen, very natural slender arching crowns, graceful twin leaders, dark roots with ridges, white trunks, fine details. Clear cool winter sunshine and blue ambient light. No conifers on this sheet. No graphics, labels, human objects, humans, animals or text."
+  }
+]

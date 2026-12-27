@@ -1,0 +1,756 @@
+{
+ "assets": [
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/trex/T_TRex_Head_D.png",
+   "path": "/Game/Dinos/TRex/T_TRex_Head_D",
+   "kind": "hero"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/trex/T_TRex_Head_N.png",
+   "path": "/Game/Dinos/TRex/T_TRex_Head_N",
+   "kind": "normal"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/trex/T_TRex_Head_M.png",
+   "path": "/Game/Dinos/TRex/T_TRex_Head_M",
+   "kind": "masksbc7"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/trex/T_TRex_Head_R.png",
+   "path": "/Game/Dinos/TRex/T_TRex_Head_R",
+   "kind": "masksbc7"
+  },
+  {
+   "type": "instance",
+   "path": "/Game/Dinos/TRex/MI_TRex_Head",
+   "parent": "/Game/Dinos/Common/M_DinoSkin",
+   "textures": {
+    "Detail": "/Game/Dinos/Common/T_HideDetail_N",
+    "Color": "/Game/Dinos/TRex/T_TRex_Head_D",
+    "Normal": "/Game/Dinos/TRex/T_TRex_Head_N",
+    "Mask": "/Game/Dinos/TRex/T_TRex_Head_M",
+    "Region": "/Game/Dinos/TRex/T_TRex_Head_R"
+   },
+   "vectors": {
+    "Var1": [
+     0.723,
+     0.648,
+     0.54,
+     0.91
+    ],
+    "Var2": [
+     1.128,
+     0.924,
+     0.734,
+     1.08
+    ],
+    "Var3": [
+     0.736,
+     0.761,
+     0.683,
+     0.81
+    ],
+    "Base": [
+     1.0,
+     1.0,
+     1.0,
+     0.0
+    ],
+    "Look": [
+     40,
+     0.472,
+     1.0,
+     0.19
+    ]
+   }
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/trex/T_TRex_Body_D.png",
+   "path": "/Game/Dinos/TRex/T_TRex_Body_D",
+   "kind": "hero"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/trex/T_TRex_Body_N.png",
+   "path": "/Game/Dinos/TRex/T_TRex_Body_N",
+   "kind": "normal"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/trex/T_TRex_Body_M.png",
+   "path": "/Game/Dinos/TRex/T_TRex_Body_M",
+   "kind": "masksbc7"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/trex/T_TRex_Body_R.png",
+   "path": "/Game/Dinos/TRex/T_TRex_Body_R",
+   "kind": "masksbc7"
+  },
+  {
+   "type": "instance",
+   "path": "/Game/Dinos/TRex/MI_TRex_Body",
+   "parent": "/Game/Dinos/Common/M_DinoSkin",
+   "textures": {
+    "Detail": "/Game/Dinos/Common/T_HideDetail_N",
+    "Color": "/Game/Dinos/TRex/T_TRex_Body_D",
+    "Normal": "/Game/Dinos/TRex/T_TRex_Body_N",
+    "Mask": "/Game/Dinos/TRex/T_TRex_Body_M",
+    "Region": "/Game/Dinos/TRex/T_TRex_Body_R"
+   },
+   "vectors": {
+    "Var1": [
+     0.723,
+     0.648,
+     0.54,
+     0.91
+    ],
+    "Var2": [
+     1.128,
+     0.924,
+     0.734,
+     1.08
+    ],
+    "Var3": [
+     0.736,
+     0.761,
+     0.683,
+     0.81
+    ],
+    "Base": [
+     1.0,
+     1.0,
+     1.0,
+     0.0
+    ],
+    "Look": [
+     79,
+     0.472,
+     1.0,
+     0.19
+    ]
+   }
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/trex/T_TRex_Mouth_D.png",
+   "path": "/Game/Dinos/TRex/T_TRex_Mouth_D",
+   "kind": "hero"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/trex/T_TRex_Mouth_N.png",
+   "path": "/Game/Dinos/TRex/T_TRex_Mouth_N",
+   "kind": "normal"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/trex/T_TRex_Mouth_M.png",
+   "path": "/Game/Dinos/TRex/T_TRex_Mouth_M",
+   "kind": "masksbc7"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/trex/T_TRex_Mouth_R.png",
+   "path": "/Game/Dinos/TRex/T_TRex_Mouth_R",
+   "kind": "masksbc7"
+  },
+  {
+   "type": "instance",
+   "path": "/Game/Dinos/TRex/MI_TRex_Mouth",
+   "parent": "/Game/Dinos/Common/M_DinoSkin",
+   "textures": {
+    "Detail": "/Game/Dinos/Common/T_HideDetail_N",
+    "Color": "/Game/Dinos/TRex/T_TRex_Mouth_D",
+    "Normal": "/Game/Dinos/TRex/T_TRex_Mouth_N",
+    "Mask": "/Game/Dinos/TRex/T_TRex_Mouth_M",
+    "Region": "/Game/Dinos/TRex/T_TRex_Mouth_R"
+   },
+   "vectors": {
+    "Var1": [
+     0.723,
+     0.648,
+     0.54,
+     0.91
+    ],
+    "Var2": [
+     1.128,
+     0.924,
+     0.734,
+     1.08
+    ],
+    "Var3": [
+     0.736,
+     0.761,
+     0.683,
+     0.81
+    ],
+    "Base": [
+     1.0,
+     1.0,
+     1.0,
+     0.0
+    ],
+    "Look": [
+     40,
+     0.472,
+     1.0,
+     0.6
+    ]
+   }
+  },
+  {
+   "type": "instance",
+   "path": "/Game/Dinos/TRex/MI_TRex_Eye",
+   "parent": "/Game/Dinos/Common/M_DinoEye",
+   "vectors": {
+    "Iris": [
+     0.488,
+     0.202,
+     0.022,
+     0.09
+    ],
+    "IrisInner": [
+     0.196,
+     0.072,
+     0.012,
+     1.0
+    ],
+    "Sclera": [
+     0.151,
+     0.084,
+     0.047,
+     1.0
+    ],
+    "Shape": [
+     0.363,
+     0.143,
+     1.01,
+     0.935
+    ]
+   }
+  },
+  {
+   "type": "skeletal",
+   "src": "Assets/build/dinos/trex/SK_TRex_LOD0.dmesh",
+   "lods": [
+    "Assets/build/dinos/trex/SK_TRex_LOD1.dmesh",
+    "Assets/build/dinos/trex/SK_TRex_LOD2.dmesh"
+   ],
+   "hit": "Assets/build/dinos/trex/SK_TRex_Hit.dmesh",
+   "mass": 8040.0,
+   "path": "/Game/Dinos/TRex/SK_TRex",
+   "nanite": {},
+   "materials": {
+    "head": "/Game/Dinos/TRex/MI_TRex_Head",
+    "body": "/Game/Dinos/TRex/MI_TRex_Body",
+    "mouth": "/Game/Dinos/TRex/MI_TRex_Mouth",
+    "eye": "/Game/Dinos/TRex/MI_TRex_Eye"
+   },
+   "physics": {
+    "foot_l": {
+     "share": 0.0090236
+    },
+    "foot_r": {
+     "share": 0.0091007
+    },
+    "forearm_l": {
+     "share": 0.0008234
+    },
+    "forearm_r": {
+     "share": 0.0008047
+    },
+    "hand_l": {
+     "share": 0.000551
+    },
+    "hand_r": {
+     "share": 0.0004789
+    },
+    "head": {
+     "share": 0.0590062,
+     "twist": 12.0,
+     "swing1": 19.0,
+     "swing2": 23.0
+    },
+    "humerus_l": {
+     "share": 0.0025373
+    },
+    "humerus_r": {
+     "share": 0.0025323
+    },
+    "jaw": {
+     "share": 0.018398,
+     "bend_min": -2.0,
+     "bend_max": 13.0
+    },
+    "meta_l": {
+     "share": 0.0079266
+    },
+    "meta_r": {
+     "share": 0.0079104
+    },
+    "neck_01": {
+     "share": 0.0517164,
+     "twist": 7.0,
+     "swing1": 13.0,
+     "swing2": 15.0
+    },
+    "neck_03": {
+     "share": 0.0178445,
+     "twist": 7.0,
+     "swing1": 13.0,
+     "swing2": 15.0
+    },
+    "neck_04": {
+     "share": 0.0273147,
+     "twist": 7.0,
+     "swing1": 13.0,
+     "swing2": 15.0
+    },
+    "neck_06": {
+     "share": 0.0017002,
+     "twist": 7.0,
+     "swing1": 13.0,
+     "swing2": 15.0,
+     "a": [
+      358,
+      0,
+      339
+     ],
+     "b": [
+      379,
+      0,
+      331
+     ],
+     "r": 50.0
+    },
+    "pelvis": {
+     "share": 0.1190448
+    },
+    "shin_l": {
+     "share": 0.0262289
+    },
+    "shin_r": {
+     "share": 0.0263756
+    },
+    "spine_01": {
+     "share": 0.1569689
+    },
+    "spine_03": {
+     "share": 0.1089751
+    },
+    "spine_05": {
+     "share": 0.0704639
+    },
+    "tail_01": {
+     "share": 0.1106294
+    },
+    "tail_03": {
+     "share": 0.0548595
+    },
+    "tail_05": {
+     "share": 0.0271306
+    },
+    "tail_07": {
+     "share": 0.0137512
+    },
+    "tail_09": {
+     "share": 0.0055734
+    },
+    "tail_11": {
+     "share": 0.0016095
+    },
+    "tail_13": {
+     "share": 0.00045
+    },
+    "thigh_l": {
+     "share": 0.030357
+    },
+    "thigh_r": {
+     "share": 0.0302388
+    }
+   }
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/trex/T_TRex_OldBull_Head_D.png",
+   "path": "/Game/Dinos/TRex/T_TRex_OldBull_Head_D",
+   "kind": "hero"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/trex/T_TRex_OldBull_Head_N.png",
+   "path": "/Game/Dinos/TRex/T_TRex_OldBull_Head_N",
+   "kind": "normal"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/trex/T_TRex_OldBull_Head_M.png",
+   "path": "/Game/Dinos/TRex/T_TRex_OldBull_Head_M",
+   "kind": "masksbc7"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/trex/T_TRex_OldBull_Head_R.png",
+   "path": "/Game/Dinos/TRex/T_TRex_OldBull_Head_R",
+   "kind": "masksbc7"
+  },
+  {
+   "type": "instance",
+   "path": "/Game/Dinos/TRex/MI_TRex_OldBull_Head",
+   "parent": "/Game/Dinos/Common/M_DinoSkin",
+   "textures": {
+    "Detail": "/Game/Dinos/Common/T_HideDetail_N",
+    "Color": "/Game/Dinos/TRex/T_TRex_OldBull_Head_D",
+    "Normal": "/Game/Dinos/TRex/T_TRex_OldBull_Head_N",
+    "Mask": "/Game/Dinos/TRex/T_TRex_OldBull_Head_M",
+    "Region": "/Game/Dinos/TRex/T_TRex_OldBull_Head_R"
+   },
+   "vectors": {
+    "Var1": [
+     0.723,
+     0.648,
+     0.54,
+     0.91
+    ],
+    "Var2": [
+     1.128,
+     0.924,
+     0.734,
+     1.08
+    ],
+    "Var3": [
+     0.736,
+     0.761,
+     0.683,
+     0.81
+    ],
+    "Base": [
+     1.0,
+     1.0,
+     1.0,
+     0.0
+    ],
+    "Look": [
+     40,
+     0.472,
+     1.0,
+     0.19
+    ]
+   }
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/trex/T_TRex_OldBull_Body_D.png",
+   "path": "/Game/Dinos/TRex/T_TRex_OldBull_Body_D",
+   "kind": "hero"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/trex/T_TRex_OldBull_Body_N.png",
+   "path": "/Game/Dinos/TRex/T_TRex_OldBull_Body_N",
+   "kind": "normal"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/trex/T_TRex_OldBull_Body_M.png",
+   "path": "/Game/Dinos/TRex/T_TRex_OldBull_Body_M",
+   "kind": "masksbc7"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/trex/T_TRex_OldBull_Body_R.png",
+   "path": "/Game/Dinos/TRex/T_TRex_OldBull_Body_R",
+   "kind": "masksbc7"
+  },
+  {
+   "type": "instance",
+   "path": "/Game/Dinos/TRex/MI_TRex_OldBull_Body",
+   "parent": "/Game/Dinos/Common/M_DinoSkin",
+   "textures": {
+    "Detail": "/Game/Dinos/Common/T_HideDetail_N",
+    "Color": "/Game/Dinos/TRex/T_TRex_OldBull_Body_D",
+    "Normal": "/Game/Dinos/TRex/T_TRex_OldBull_Body_N",
+    "Mask": "/Game/Dinos/TRex/T_TRex_OldBull_Body_M",
+    "Region": "/Game/Dinos/TRex/T_TRex_OldBull_Body_R"
+   },
+   "vectors": {
+    "Var1": [
+     0.723,
+     0.648,
+     0.54,
+     0.91
+    ],
+    "Var2": [
+     1.128,
+     0.924,
+     0.734,
+     1.08
+    ],
+    "Var3": [
+     0.736,
+     0.761,
+     0.683,
+     0.81
+    ],
+    "Base": [
+     1.0,
+     1.0,
+     1.0,
+     0.0
+    ],
+    "Look": [
+     79,
+     0.472,
+     1.0,
+     0.19
+    ]
+   }
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/trex/T_TRex_OldBull_Mouth_D.png",
+   "path": "/Game/Dinos/TRex/T_TRex_OldBull_Mouth_D",
+   "kind": "hero"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/trex/T_TRex_OldBull_Mouth_N.png",
+   "path": "/Game/Dinos/TRex/T_TRex_OldBull_Mouth_N",
+   "kind": "normal"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/trex/T_TRex_OldBull_Mouth_M.png",
+   "path": "/Game/Dinos/TRex/T_TRex_OldBull_Mouth_M",
+   "kind": "masksbc7"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/trex/T_TRex_OldBull_Mouth_R.png",
+   "path": "/Game/Dinos/TRex/T_TRex_OldBull_Mouth_R",
+   "kind": "masksbc7"
+  },
+  {
+   "type": "instance",
+   "path": "/Game/Dinos/TRex/MI_TRex_OldBull_Mouth",
+   "parent": "/Game/Dinos/Common/M_DinoSkin",
+   "textures": {
+    "Detail": "/Game/Dinos/Common/T_HideDetail_N",
+    "Color": "/Game/Dinos/TRex/T_TRex_OldBull_Mouth_D",
+    "Normal": "/Game/Dinos/TRex/T_TRex_OldBull_Mouth_N",
+    "Mask": "/Game/Dinos/TRex/T_TRex_OldBull_Mouth_M",
+    "Region": "/Game/Dinos/TRex/T_TRex_OldBull_Mouth_R"
+   },
+   "vectors": {
+    "Var1": [
+     0.723,
+     0.648,
+     0.54,
+     0.91
+    ],
+    "Var2": [
+     1.128,
+     0.924,
+     0.734,
+     1.08
+    ],
+    "Var3": [
+     0.736,
+     0.761,
+     0.683,
+     0.81
+    ],
+    "Base": [
+     1.0,
+     1.0,
+     1.0,
+     0.0
+    ],
+    "Look": [
+     40,
+     0.472,
+     1.0,
+     0.6
+    ]
+   }
+  },
+  {
+   "type": "instance",
+   "path": "/Game/Dinos/TRex/MI_TRex_OldBull_Eye",
+   "parent": "/Game/Dinos/Common/M_DinoEye",
+   "vectors": {
+    "Iris": [
+     0.422,
+     0.158,
+     0.017,
+     0.09
+    ],
+    "IrisInner": [
+     0.144,
+     0.049,
+     0.008,
+     1.0
+    ],
+    "Sclera": [
+     0.136,
+     0.069,
+     0.042,
+     1.0
+    ],
+    "Shape": [
+     0.367,
+     0.139,
+     1.01,
+     0.978
+    ]
+   }
+  },
+  {
+   "type": "skeletal",
+   "src": "Assets/build/dinos/trex/SK_TRex_OldBull_LOD0.dmesh",
+   "lods": [
+    "Assets/build/dinos/trex/SK_TRex_OldBull_LOD1.dmesh",
+    "Assets/build/dinos/trex/SK_TRex_OldBull_LOD2.dmesh"
+   ],
+   "hit": "Assets/build/dinos/trex/SK_TRex_OldBull_Hit.dmesh",
+   "mass": 8810.0,
+   "path": "/Game/Dinos/TRex/SK_TRex_OldBull",
+   "nanite": {},
+   "materials": {
+    "head": "/Game/Dinos/TRex/MI_TRex_OldBull_Head",
+    "body": "/Game/Dinos/TRex/MI_TRex_OldBull_Body",
+    "mouth": "/Game/Dinos/TRex/MI_TRex_OldBull_Mouth",
+    "eye": "/Game/Dinos/TRex/MI_TRex_OldBull_Eye"
+   },
+   "physics": {
+    "foot_l": {
+     "share": 0.0090227
+    },
+    "foot_r": {
+     "share": 0.0090999
+    },
+    "forearm_l": {
+     "share": 0.0008229
+    },
+    "forearm_r": {
+     "share": 0.0008048
+    },
+    "hand_l": {
+     "share": 0.0005516
+    },
+    "hand_r": {
+     "share": 0.0004779
+    },
+    "head": {
+     "share": 0.0590068,
+     "twist": 12.0,
+     "swing1": 19.0,
+     "swing2": 23.0
+    },
+    "humerus_l": {
+     "share": 0.0025369
+    },
+    "humerus_r": {
+     "share": 0.0025323
+    },
+    "jaw": {
+     "share": 0.0183973,
+     "bend_min": -2.0,
+     "bend_max": 13.0
+    },
+    "meta_l": {
+     "share": 0.0079274
+    },
+    "meta_r": {
+     "share": 0.0079103
+    },
+    "neck_01": {
+     "share": 0.0517174,
+     "twist": 7.0,
+     "swing1": 13.0,
+     "swing2": 15.0
+    },
+    "neck_03": {
+     "share": 0.0178445,
+     "twist": 7.0,
+     "swing1": 13.0,
+     "swing2": 15.0
+    },
+    "neck_04": {
+     "share": 0.0273133,
+     "twist": 7.0,
+     "swing1": 13.0,
+     "swing2": 15.0
+    },
+    "neck_06": {
+     "share": 0.0017003,
+     "twist": 7.0,
+     "swing1": 13.0,
+     "swing2": 15.0,
+     "a": [
+      364,
+      0,
+      348
+     ],
+     "b": [
+      386,
+      0,
+      339
+     ],
+     "r": 53.0
+    },
+    "pelvis": {
+     "share": 0.1190454
+    },
+    "shin_l": {
+     "share": 0.0262281
+    },
+    "shin_r": {
+     "share": 0.0263757
+    },
+    "spine_01": {
+     "share": 0.1569694
+    },
+    "spine_03": {
+     "share": 0.108975
+    },
+    "spine_05": {
+     "share": 0.070462
+    },
+    "tail_01": {
+     "share": 0.11063
+    },
+    "tail_03": {
+     "share": 0.0548581
+    },
+    "tail_05": {
+     "share": 0.0271317
+    },
+    "tail_07": {
+     "share": 0.0137514
+    },
+    "tail_09": {
+     "share": 0.0055743
+    },
+    "tail_11": {
+     "share": 0.0016095
+    },
+    "tail_13": {
+     "share": 0.00045
+    },
+    "thigh_l": {
+     "share": 0.0303575
+    },
+    "thigh_r": {
+     "share": 0.0302384
+    }
+   }
+  }
+ ]
+}

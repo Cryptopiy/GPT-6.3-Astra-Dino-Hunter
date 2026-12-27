@@ -1,0 +1,11 @@
+[
+  {
+    "out": "References/ui/print_ankylosaurus.png",
+    "refs": [
+      "References/ui/print_triceratops.png",
+      "References/dinos/ankylosaurus/ankylosaurus_stand.png",
+      "References/dinos/ankylosaurus/head_34.png"
+    ],
+    "prompt": "Produce ONLY the naturalist's engraving of a Ankylosaurus, using the separate engraved Triceratops picture strictly as the INK STYLE reference. The pictured animal must be the one in the two LIFE references on grey. A full precisely side-on profile, animal looking to the LEFT with feet planted and head in natural balanced pose, matching the exact profile, natural scale skin texture and proportions of the living specimen on the neutral grey reference. A low, extremely broad, heavy Ankylosaurus. Four stout legs and four short padded feet. Small low head, hooked beak and conical horns at the corners of the broad skull, one high pair and a shorter lower cheek pair. Many distinct oval armoured scutes in rows on the back of a living leathery animal. Its long low tail tapers to a rigid handle with ONE large smooth rounded knob, bilaterally enlarged and made of a few fused oval plates. NO SPIKES. The club and the beak must be entirely visible. The four-legged standing profile of the photographed animal must be instantly identifiable, head toward the LEFT. Incredibly fine etched sepia-brown ink, stipple and cross-hatching on warm ivory midtones within the body, carefully drawn clear outer contour line. Opaque shaded complete animal inside its outline. Outside the entire animal complete TRANSPARENCY. No background, no ground, no shadow or grass at the feet, no page, no typography, nothing else. Very wide landscape 2.2:1, the animal fills it from end to end with only a tiny clear 2 percent margin around horns and tail. The entire animal is included. This is the detailed specimen print for a natural history field journal in a realistic game."
+  }
+]

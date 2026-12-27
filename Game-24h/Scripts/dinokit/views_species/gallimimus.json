@@ -1,0 +1,580 @@
+{
+ "species": "gallimimus",
+ "length_m": 6.0,
+ "animal": "adult Gallimimus bullatus, 6 metres long, 2.05 metres high at the hips, about 440 kilograms, slender ostrich like running dinosaur, natural history accurate: small light head 33 centimetres long on a very long slim S shaped neck, long low toothless horn beak with a broad rounded shovel like tip, closed, very large dark eye at the side of the head, compact deep body, very long hind legs with long shins and long slim metatarsals, bare scaly shins and feet with exactly three forward toes with narrow blunt hoof like claws and no hind toe, long slim arms with long hands of three nearly equal slim fingers with long gently curved claws, long straight slim tail that is more than half of the length; the whole body, neck, upper arms, thighs and tail wear short dense soft down two to four centimetres long like an emu chick or a kiwi, no wings, no long quills, lower legs, hands and face bare",
+ "colours": "camouflage of meadow and gravel bars: soft sandy fawn and grey brown down with faint darker streaks on the back, cream belly and inner thighs; one memorable mark like a demoiselle crane: a charcoal black band from the chin down the whole front of the neck to the chest, with one clean ivory streak running from behind the eye along the side of the upper neck; slate grey bare face skin, horn yellow grey beak with dark tip, warm brown eye, grey scaly legs, dark claws",
+ "guide": {
+  "px_per_m": 264,
+  "origin": [
+   690,
+   865
+  ],
+  "far": [
+   [
+    [
+     0.05,
+     1.75,
+     0.24
+    ],
+    [
+     0.6,
+     1.27,
+     0.13
+    ],
+    [
+     0.4,
+     0.62,
+     0.055
+    ],
+    [
+     0.62,
+     0.12,
+     0.055
+    ]
+   ],
+   [
+    [
+     0.58,
+     0.075,
+     0.05
+    ],
+    [
+     0.96,
+     0.04,
+     0.025
+    ]
+   ],
+   [
+    [
+     1.22,
+     1.62,
+     0.09
+    ],
+    [
+     1.1,
+     1.15,
+     0.055
+    ],
+    [
+     1.42,
+     1.0,
+     0.035
+    ],
+    [
+     1.52,
+     0.68,
+     0.02
+    ]
+   ]
+  ],
+  "body": [
+   [
+    [
+     -3.55,
+     1.66,
+     0.015
+    ],
+    [
+     -2.6,
+     1.75,
+     0.05
+    ],
+    [
+     -1.6,
+     1.79,
+     0.1
+    ],
+    [
+     -0.7,
+     1.8,
+     0.19
+    ],
+    [
+     0,
+     1.76,
+     0.29
+    ],
+    [
+     0.55,
+     1.71,
+     0.32
+    ],
+    [
+     1.0,
+     1.76,
+     0.25
+    ],
+    [
+     1.22,
+     1.9,
+     0.145
+    ],
+    [
+     1.42,
+     2.12,
+     0.1
+    ],
+    [
+     1.66,
+     2.4,
+     0.08
+    ],
+    [
+     1.92,
+     2.66,
+     0.075
+    ],
+    [
+     2.05,
+     2.77,
+     0.075
+    ]
+   ],
+   [
+    [
+     2.05,
+     2.79,
+     0.085
+    ],
+    [
+     2.17,
+     2.78,
+     0.08
+    ],
+    [
+     2.3,
+     2.74,
+     0.045
+    ],
+    [
+     2.42,
+     2.71,
+     0.026
+    ]
+   ]
+  ],
+  "near": [
+   [
+    [
+     0,
+     1.75,
+     0.29
+    ],
+    [
+     0.33,
+     1.2,
+     0.16
+    ],
+    [
+     -0.03,
+     0.58,
+     0.06
+    ],
+    [
+     0.1,
+     0.11,
+     0.06
+    ]
+   ],
+   [
+    [
+     0.07,
+     0.08,
+     0.055
+    ],
+    [
+     0.48,
+     0.04,
+     0.026
+    ]
+   ],
+   [
+    [
+     1.08,
+     1.6,
+     0.1
+    ],
+    [
+     0.86,
+     1.14,
+     0.06
+    ],
+    [
+     1.18,
+     1.0,
+     0.037
+    ],
+    [
+     1.29,
+     0.67,
+     0.02
+    ]
+   ]
+  ]
+ },
+ "pictures": {
+  "side": {
+   "stage": "side",
+   "canvas": "wide",
+   "refs": [
+    "crops/guide_side",
+    "Style/06.png"
+   ],
+   "prompt": "Scientific reference plate for a 3D scan, whole animal, exactly from the LEFT side: strict lateral profile, snout pointing LEFT, tail pointing RIGHT. {ortho}The FIRST attached picture is a crude grey mannequin that fixes only the size in the frame, the proportions, the joint positions and the pose: total length, hip height, the thickness of neck, trunk and tail, the position of every knee, ankle, elbow, foot and the head follow it closely (light grey = near legs, dark grey = far legs). Replace the crude tubes by true anatomy. The SECOND attached picture is another animal: take from it only the photographic realism of real feathers and scaly legs, NOT its shape, head, wings, claws or colours.  The animal: {animal}. Colours: {colours}. Neutral quiet standing pose, weight on both feet, both feet flat on the ground on the same ground line, the far foot one short step ahead (further left) of the near foot so that both legs can be seen separately; body axis horizontal, tail held out straight behind, mouth closed. Both long slim arms hang free in front of the belly with grey background visible around them. The neck rises in an S curve and carries the head high and level. The whole animal is inside the frame, nothing cut off, tail tip and snout tip complete. Only ONE eye is visible because the view is exactly lateral. {light}"
+  },
+  "side_nearlegs": {
+   "stage": "nearlegs",
+   "canvas": "wide",
+   "refs": [
+    "side"
+   ],
+   "prompt": "{aligned} The only change: remove the animal's FAR leg (the darker leg behind, whose foot stands further left) and the FAR arm (the one behind, further left) completely and show the plain grey background there; complete the outline of belly, chest and near thigh smoothly where they were. The near leg with its complete foot, the near arm and hand, head, body, tail and every scale or feather stay exactly as they are. Plain uniform mid grey background, no shadow, no text."
+  },
+  "top": {
+   "stage": "plan",
+   "canvas": "wide",
+   "refs": [
+    "side"
+   ],
+   "prompt": "{same}The whole animal seen exactly from ABOVE: plan view, camera looking straight down on the backbone. {ortho}Snout at the LEFT, tail tip at the RIGHT, the backbone is a perfectly straight horizontal line through the middle of the picture, perfectly mirror symmetric about it, head straight, both sides equal. The picture has exactly the same scale and the same horizontal positions as the attached side view, in pixels of this 1672 x 941 picture: {xs}. Greatest width of the trunk {tw} px, width of the head {hw} px. From left to right: rounded flat beak, small narrow head with the big eyes at the sides, very long slim neck straight on the centre line, narrow shoulders, slim oval trunk, hips with the thighs, long straight slim tail tapering evenly. Down covered back with faint darker streaks. Only the outer edges of the feet may peek out beside the body. {light}"
+  },
+  "bottom": {
+   "stage": "plan2",
+   "canvas": "wide",
+   "refs": [
+    "top",
+    "side"
+   ],
+   "prompt": "{same}The whole animal seen exactly from BELOW: camera looking straight UP at the belly side, as if the animal stood on a glass floor. {ortho}Exactly the same outline, size and position in the frame as the attached top view: snout at the LEFT, tail tip at the RIGHT, the body axis a perfectly straight horizontal line through the middle, mirror symmetric about it. Visible: thin lower jaws, charcoal black band on throat and front of the neck, chest, slim arms with three long slim fingers each, cream downy belly, the soles of both feet below the hips pointing left, each with exactly three slim toes with narrow pads and hoof like claws, cream underside of the slim tail. {light}"
+  },
+  "head_side": {
+   "stage": "details",
+   "refs": [
+    "side"
+   ],
+   "prompt": "{same} Photorealistic macro wildlife photograph, sharp everywhere, very rich fine real detail. Close-up of the HEAD and upper neck in strict left profile, snout pointing left: long low toothless beak with a rounded tip, nostril, closed mouth line, very large warm brown eye, bare slate grey face skin with tiny scales, ear opening, ivory streak behind the eye, charcoal throat, short dense down. {light}",
+   "crop": [
+    25,
+    90,
+    235,
+    230
+   ]
+  },
+  "head_front": {
+   "stage": "details",
+   "refs": [
+    "head_side",
+    "side"
+   ],
+   "prompt": "{same} Photorealistic macro wildlife photograph, sharp everywhere, very rich fine real detail. Close-up of only the HEAD of this animal exactly from the FRONT, camera on the body axis at eye height, head level, perfectly mirror symmetric, both eyes visible at the sides, mouth closed, the neck recedes straight behind the head. Broad rounded flat beak in front, very large eyes bulging at both sides of the narrow head, charcoal throat below. {light}"
+  },
+  "head_34": {
+   "stage": "details",
+   "refs": [
+    "head_side",
+    "side"
+   ],
+   "prompt": "{same} Photorealistic macro wildlife photograph, sharp everywhere, very rich fine real detail. Close-up of the HEAD and upper neck of this animal in three quarter view from the front left at eye height, mouth closed.  {light}"
+  },
+  "eye": {
+   "stage": "details",
+   "refs": [
+    "head_side"
+   ],
+   "prompt": "{same} Photorealistic macro wildlife photograph, sharp everywhere, very rich fine real detail. Extreme macro of the EYE exactly from the side: warm brown iris with fine radial fibres, large round black pupil, moist cornea, wet dark lid line, thin finely wrinkled bare slate grey eyelids with tiny scales, a few bristle like lashes. The eyeball is about one third of the picture width. {light}"
+  },
+  "hand": {
+   "stage": "details",
+   "refs": [
+    "side"
+   ],
+   "prompt": "{same} Photorealistic macro wildlife photograph, sharp everywhere, very rich fine real detail. Close-up of the left forearm and HAND exactly from the outer side: slim long hand with exactly three nearly equal slim fingers, long gently curved dark claws, small scales, the down ends in a soft edge on the forearm. {light}",
+   "crop": [
+    320,
+    570,
+    480,
+    720
+   ]
+  },
+  "foot_side": {
+   "stage": "details",
+   "refs": [
+    "side"
+   ],
+   "prompt": "{same} Photorealistic macro wildlife photograph, sharp everywhere, very rich fine real detail. Close-up of the left FOOT and long metatarsus exactly from the outer side, toes pointing left: slim toes with segmented pads and narrow blunt hoof like claws, large bird like cross scales on the front of the metatarsus, no hind toe. {light}",
+   "crop": [
+    540,
+    680,
+    730,
+    870
+   ]
+  },
+  "foot_front": {
+   "stage": "details",
+   "refs": [
+    "foot_side",
+    "side"
+   ],
+   "prompt": "{same} Photorealistic macro wildlife photograph, sharp everywhere, very rich fine real detail. Close-up of the same left FOOT and long slim metatarsus exactly from the FRONT: exactly three forward toes, the middle one longest, narrow blunt hoof like claws, bird like cross scales, no hind toe. {light}"
+  },
+  "down_flank": {
+   "stage": "details",
+   "refs": [
+    "side"
+   ],
+   "prompt": "{same} Photorealistic macro wildlife photograph, sharp everywhere, very rich fine real detail. Flat close-up of the DOWN of the flank, filling the whole frame edge to edge, seen straight on: dense soft hair like double shafted down feathers like the coat of an emu chick, 2 to 4 centimetres long, lying to the right and slightly down, sandy fawn with grey brown tips and faint darker streaks. {light}",
+   "crop": [
+    620,
+    360,
+    800,
+    480
+   ]
+  },
+  "neck_down": {
+   "stage": "details",
+   "refs": [
+    "side"
+   ],
+   "prompt": "{same} Photorealistic macro wildlife photograph, sharp everywhere, very rich fine real detail. Close-up of the middle of the NECK exactly from the side: very short dense velvet down, charcoal black band at the front (left), clean ivory streak, sandy fawn at the back, natural soft borders between the colours. {light}",
+   "crop": [
+    190,
+    180,
+    340,
+    330
+   ]
+  },
+  "sheet_body": {
+   "stage": "feathers",
+   "refs": [
+    "side"
+   ],
+   "canvas": "wide",
+   "prompt": "Specimen sheet of single feathers for a texture artist, all taken from the animal of the attached picture, same colours and pattern. Exactly 9 BODY down feathers of an emu like animal, 3 to 5 centimetres long, narrow, hair like, double shafted, very loose separate barbs: three sandy fawn, three grey brown with darker tips, three cream. Every feather lies perfectly flat, seen exactly from above, separate, straight, vertical, quill at the bottom and tip at the top, complete, not touching or overlapping its neighbours, with wide white gaps, evenly spaced in one row. Real feather anatomy: thin tapering shaft, fine parallel barbs at a natural angle, a few natural splits in the vane, loose downy barbs at the base. {white}"
+  },
+  "sheet_neck": {
+   "stage": "feathers",
+   "refs": [
+    "side"
+   ],
+   "canvas": "wide",
+   "prompt": "Specimen sheet of single feathers for a texture artist, all taken from the animal of the attached picture, same colours and pattern. Exactly 10 tiny NECK and head down feathers, 1 to 2 centimetres long, hair like with loose barbs: four charcoal black, three ivory white, three sandy fawn. Every feather lies perfectly flat, seen exactly from above, separate, straight, vertical, quill at the bottom and tip at the top, complete, not touching or overlapping its neighbours, with wide white gaps, evenly spaced in one row. Real feather anatomy: thin tapering shaft, fine parallel barbs at a natural angle, a few natural splits in the vane, loose downy barbs at the base. {white}"
+  },
+  "sheet_tail": {
+   "stage": "feathers",
+   "refs": [
+    "side"
+   ],
+   "canvas": "wide",
+   "prompt": "Specimen sheet of single feathers for a texture artist, all taken from the animal of the attached picture, same colours and pattern. Exactly 7 TAIL and upper arm feathers, 5 to 8 centimetres long, slim, hair like with loose separate barbs and thin shafts, sandy fawn with grey brown streak and tips. Every feather lies perfectly flat, seen exactly from above, separate, straight, vertical, quill at the bottom and tip at the top, complete, not touching or overlapping its neighbours, with wide white gaps, evenly spaced in one row. Real feather anatomy: thin tapering shaft, fine parallel barbs at a natural angle, a few natural splits in the vane, loose downy barbs at the base. {white}"
+  }
+ },
+ "side_ref": "References/dinos/gallimimus/side.png",
+ "ground_px": 862,
+ "px_per_m": 264.5,
+ "sheet": {
+  "sheet": {
+   "scale": 1.13,
+   "crop_x": [
+    25,
+    500
+   ],
+   "cx_front": 820,
+   "cx_back": 1300,
+   "width_m": 0.62,
+   "heights": {
+    "top of the head": 106,
+    "eyes": 128,
+    "beak tip": 153,
+    "top of the back": 316,
+    "base of the neck in front": 420,
+    "elbows": 545,
+    "finger tips": 708,
+    "lowest point of the belly": 533,
+    "ankles": 693,
+    "tail tip": 433
+   },
+   "extra": "Front view: the small head is high up on the long slim neck, both on the centre line, the charcoal band runs down the front of the neck, narrow chest, both slim arms hang free at the sides, two long slim legs a hip width apart, three toes each. Back view: the tail comes straight toward the camera on the centre line, strongly foreshortened, tip in the middle, narrow hips and thighs behind it, the neck and the back of the small head rise above the back."
+  }
+ },
+ "plan": {
+  "x": {
+   "beak tip": 40,
+   "eyes": 138,
+   "back of the head": 200,
+   "base of the neck": 375,
+   "shoulders": 410,
+   "hip joints": 690,
+   "end of the tail root": 850,
+   "tail tip": 1627
+  },
+  "trunk_px": "150, together with the thighs 165",
+  "head_px": 42
+ },
+ "body": {
+  "hip_x": 690,
+  "res": 900,
+  "trunk": [
+   -1.0,
+   0.4
+  ]
+ },
+ "stations_x": [
+  2.43,
+  2.29,
+  2.1,
+  1.96,
+  1.85,
+  1.65,
+  1.46,
+  1.26,
+  1.12,
+  0.96,
+  0.78,
+  0.62,
+  0.48,
+  0.31,
+  0.16,
+  0,
+  -0.17,
+  -0.41,
+  -0.67,
+  -0.88,
+  -1.15,
+  -1.35,
+  -1.61,
+  -2.14,
+  -2.44,
+  -2.96,
+  -3.39
+ ],
+ "stations_z": [
+  2.81,
+  2.74,
+  2.63,
+  2.54,
+  2.39,
+  2.14,
+  2.08,
+  1.99,
+  1.93,
+  1.83,
+  1.7,
+  1.52,
+  1.38,
+  1.27,
+  1.16,
+  0.98,
+  0.79,
+  0.69,
+  0.52,
+  0.36,
+  0.25,
+  0.13,
+  0.06
+ ],
+ "frames": {
+  "side": {
+   "src": "References/dinos/gallimimus/side_nearlegs.png",
+   "ppm": [
+    264.833,
+    264.833
+   ],
+   "origin": [
+    690,
+    864
+   ],
+   "window": [
+    -2.638,
+    3.722,
+    -3.05,
+    0.18
+   ],
+   "px_per_m": 900
+  },
+  "top": {
+   "src": "References/dinos/gallimimus/top.png",
+   "ppm": [
+    265.167,
+    265.167
+   ],
+   "origin": [
+    690.819,
+    469.5
+   ],
+   "window": [
+    -2.638,
+    3.722,
+    -0.546,
+    0.546
+   ],
+   "px_per_m": 900
+  },
+  "bottom": {
+   "src": "References/dinos/gallimimus/bottom.png",
+   "ppm": [
+    265.333,
+    265.333
+   ],
+   "origin": [
+    691.229,
+    468.5
+   ],
+   "window": [
+    -2.638,
+    3.722,
+    -0.61,
+    0.61
+   ],
+   "px_per_m": 900,
+   "weight": 0.5
+  },
+  "front": {
+   "src": "References/dinos/gallimimus/sheet.png",
+   "keep": [
+    705,
+    0,
+    935,
+    941
+   ],
+   "ppm": [
+    296.195,
+    296.195
+   ],
+   "origin": [
+    812.5,
+    894
+   ],
+   "window": [
+    -0.531,
+    0.531,
+    -3.05,
+    0.18
+   ],
+   "px_per_m": 900
+  },
+  "back": {
+   "src": "References/dinos/gallimimus/sheet.png",
+   "keep": [
+    1185,
+    0,
+    1415,
+    941
+   ],
+   "ppm": [
+    296.195,
+    296.195
+   ],
+   "origin": [
+    1281.0,
+    894
+   ],
+   "window": [
+    -0.533,
+    0.533,
+    -3.05,
+    0.18
+   ],
+   "px_per_m": 900
+  }
+ }
+}

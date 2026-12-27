@@ -1,0 +1,120 @@
+// Down of the Gallimimus: ribbons with a strand map over a painted hide. Made by Assets/dinos/gallimimus/plumage.py and coat.py.
+// UV0 strand map (R brightness of the strand, G slope across, B slow variation, A cover), UV1 = root..tip and brightness of the tuft,
+// UV2 = the place on the hide below. The colour is that of the hide, so the marks of the animal stay where the sheets show them.
+#pragma once
+#include "/DinoHunter/DinoSkin.ush"
+
+FDHGrad DD_Grad(FMaterialPixelParameters P, float2 UV, float Scale)
+{
+	FDHGrad G;
+#if IS_NANITE_PASS && NUM_TEX_COORD_INTERPOLATORS > 2
+	G.X = P.TexCoords_DDX[2] * Scale;
+	G.Y = P.TexCoords_DDY[2] * Scale;
+#else
+	G.X = ddx(UV) * Scale;
+	G.Y = ddy(UV) * Scale;
+#endif
+	return G;
+}
+
+float DD_Wet(float3 Ref, float WetLine, float RainWet, float Up)
+{
+	float Grain = DS_Noise3(Ref * 0.21);
+	float Wet = saturate(RainWet * (0.80 + 0.35 * Up + 0.40 * Grain));
+	return WetLine > 0.5 ? max(Wet, 1 - smoothstep(WetLine - 5, WetLine + 6, Ref.z + (Grain - 0.5) * 16)) : Wet;
+}
+
+/** Wet tufts close to pointed strands: the thin flanks of the tuft fall out of the mask. */
+float DD_Mask(float2 UV, float2 Flow, float3 Ref, Texture2D Strand, SamplerState S, float WetLine, float RainWet)
+{
+	float4 T = Strand.Sample(S, UV);
+	float Wet = DD_Wet(Ref, WetLine, RainWet, 0.5);
+	// toward the tip the tuft opens into single strands
+	const float Split = lerp(1, saturate(T.r * 2.3 - 0.25), 0.15 + 0.75 * saturate(Flow.x * 1.3 - 0.2));
+	return T.a * Split - Wet * saturate(1.15 - T.r * 1.2) * (0.25 + 0.75 * Flow.x) * 0.85;
+}
+
+float3 DD_Down(FMaterialPixelParameters P, float2 UV, float2 Flow, float2 Under, float3 Ref, Texture2D Strand, Texture2D Hide,
+	float4 Look,        // strand contrast, dark root, light tip, light through the tips
+	float4 Base, float Pattern,
+	float4 Var1, float4 Var2, float4 Var3, float Variant, float Shift, float Age,
+	float WetLine, float RainWet, float MudLine, float Snow, float Dust, float Count,
+	float4 W0, float4 B0, float4 W1, float4 B1, float4 W2, float4 B2, float4 W3, float4 B3,
+	float4 W4, float4 B4, float4 W5, float4 B5, float4 W6, float4 B6, float4 W7, float4 B7,
+	inout float3 Trans, inout float Rough, inout float Spec, inout float Ao, inout float3 Normal)
+{
+	const float3 Skin = normalize(P.TangentToWorld[2]);
+	const float4 T = DH_TexClamp(Strand, UV, DH_UVGrad(P, UV, 1));
+	const float Root = saturate(Flow.x);
+	// One tuft takes the colour of one painted lock below it; the blur over a lock is paid back as contrast against its surroundings.
+	float3 Color;
+	{
+		uint Wd, Ht, Mips;
+		Hide.GetDimensions(0, Wd, Ht, Mips);
+		const FDHGrad G = DD_Grad(P, Under, (float)Wd);
+		const float Lod = 0.5 * log2(max(max(dot(G.X, G.X), dot(G.Y, G.Y)), 1e-6)) + 0.5, Fine = log2(Wd / 1024.0);
+		const float3 Near = Hide.SampleLevel(Material.Wrap_WorldGroupSettings, Under, max(Lod, Fine)).rgb;
+		const float3 Wide = Hide.SampleLevel(Material.Wrap_WorldGroupSettings, Under, max(Lod, Fine + 4.6)).rgb;
+		const float3 Y = float3(0.3, 0.59, 0.11);
+		Color = Near * pow(max(dot(Near, Y), 0.004) / max(dot(Wide, Y), 0.004), Pattern - 1);
+		Color.b = min(Color.b, lerp(Color.g, Color.r, 0.25) * 0.97);      // down is never blue, even beside the bare face
+	}
+	{
+		// the same lift as in DS_Skin; the locks need no more saturation, light between them adds enough
+		const float L0 = max(dot(Color, float3(0.3, 0.59, 0.11)), 0.004);
+		Color = max(L0 + (Color - L0) * 0.90, 0.0) * pow(clamp(L0 / 0.15, 0.25, 3.0), 0.20) * 1.38;
+	}
+	Color *= Base.rgb;
+	const float Strands = pow(max(T.r * 2, 0.05), Look.x) * lerp(0.80, 1.20, T.b);
+	Color *= Strands * Flow.y * lerp(Look.y, Look.z, pow(Root, 0.8));
+	// tips bleach to sand, as on the sheets
+	const float Lum = dot(Color, float3(0.3, 0.59, 0.11));
+	Color = lerp(Color, Lum * float3(1.14, 0.99, 0.80), 0.16 * Root * Root);
+
+	const float4 Tint = Variant < 0.5 ? 1 : Variant < 1.5 ? Var1 : Variant < 2.5 ? Var2 : Var3;
+	Color *= lerp(1, Tint.rgb, 0.75) * Tint.a;
+	Color *= 1 + Shift * float3(0.16, 0.06, -0.08);
+	Color = lerp(Color, dot(Color, float3(0.3, 0.59, 0.11)) * float3(1.05, 1.0, 0.92), saturate(Age - 1.0) * 1.3);
+	Color = lerp(Color, Color * float3(1.12, 1.02, 0.88), saturate(0.7 - Age) * 0.7);
+
+	const float Grain = DS_Noise3(Ref * 0.63);
+	const float Wet = DD_Wet(Ref, WetLine, RainWet, Skin.z);
+	const float Mud = MudLine > 0.5 ? 1 - smoothstep(MudLine - 6, MudLine + 4, Ref.z + (Grain - 0.5) * 13) : 0;
+	Rough = lerp(0.88, 0.74, Root);
+	Spec = lerp(0.06, 0.20, Root) * saturate(T.r * 1.6);
+	Ao = lerp(0.50, 1.0, smoothstep(0.0, 0.75, Root)) * lerp(0.75, 1, saturate(T.r * 1.8));
+	Color = lerp(Color, float3(0.215, 0.165, 0.115), saturate(Dust * Grain * 0.55));
+	Color = lerp(Color, float3(0.105, 0.077, 0.054), Mud * 0.8);
+	DH_Wet(Color, Rough, Wet, 0.52);
+	// Snow stays on the tips of the back, rime on every tip.
+	float Sn = 0;
+	if (Snow > 0.02)
+	{
+		Sn = DH_SnowMask(Skin, Ref.xy, Snow, Grain) * (1 - 0.6 * Wet) * smoothstep(0.12, 0.7, Root);
+		Sn = max(Sn, saturate(Snow * 1.4) * smoothstep(0.72, 1.0, Root) * 0.42 * saturate(Skin.z + 0.75));
+	}
+	Color = lerp(Color, float3(0.80, 0.83, 0.88), Sn);
+	Rough = lerp(Rough, 0.80, Sn);
+	float Blood = 0;
+	if (Count > 0.5)
+	{
+		FDSWound W = (FDSWound)0;
+		const float A = DS_Noise3(Ref * 1.7);
+		DS_AddWound(W, Ref, W0, B0, A, Grain);
+		if (Count > 1.5) DS_AddWound(W, Ref, W1, B1, A, Grain);
+		if (Count > 2.5) DS_AddWound(W, Ref, W2, B2, A, Grain);
+		if (Count > 3.5) DS_AddWound(W, Ref, W3, B3, A, Grain);
+		if (Count > 4.5) DS_AddWound(W, Ref, W4, B4, A, Grain);
+		if (Count > 5.5) DS_AddWound(W, Ref, W5, B5, A, Grain);
+		if (Count > 6.5) DS_AddWound(W, Ref, W6, B6, A, Grain);
+		if (Count > 7.5) DS_AddWound(W, Ref, W7, B7, A, Grain);
+		Blood = W.Blood;
+		Color = lerp(Color, lerp(float3(0.035, 0.010, 0.007), float3(0.120, 0.006, 0.004), W.Fresh), Blood * 0.9);
+		Rough = lerp(Rough, 0.27, W.Fresh * Blood);
+	}
+	Trans = Color * float3(1.10, 1.0, 0.86) * Look.w * smoothstep(0.15, 1.0, Root) * (1 - 0.7 * Sn) * (1 - 0.6 * Wet) * (1 - Blood);
+	// The ribbon is seen from both sides, but the coat is one surface: take back the flip of the engine.
+	Normal = float3((T.g - 0.5) * 1.1, 0, 1);
+	Normal = normalize(Normal) * P.TwoSidedSign;
+	return max(Color, 0.0015);
+}

@@ -1,0 +1,12 @@
+[
+  {
+    "out": "References/dinos/parasaurolophus/parasaurolophus_skin.png",
+    "refs": [
+      "References/dinos/parasaurolophus/side.png",
+      "References/dinos/parasaurolophus/head_side.png",
+      "References/dinos/parasaurolophus/eye.png",
+      "References/dinos/parasaurolophus/top.png"
+    ],
+    "prompt": "An extreme macro natural history photograph of the distinctive scaly hide of this EXACT adult Parasaurolophus. Study the spot pattern of the reference. Fill the image with a section 42 centimetres wide of the middle of the flank, below the spine, including one diagonal boundary of an irregular cream-white spot on the brown olive background. A living animal with tiny contiguous irregular non-overlapping 4-9 mm polygonal scales, a few larger bumps, shallow folds in the skin. Larger rosettes at the edge of two pale patches. Beautiful resolved keratin micro surface, realistic variation of growth, a slightly matte satin wax sheen at grazing angles. Square composition. No eye, prominent features, text, water, fur, feathers, blood, or background. Soft neutral daylight, even diffuse lighting, white balance correct, little reflected glare. The photograph will serve as the material and texture reference for the articulated animal."
+  }
+]

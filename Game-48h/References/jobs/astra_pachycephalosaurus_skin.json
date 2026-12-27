@@ -1,0 +1,12 @@
+[
+  {
+    "out": "References/dinos/pachycephalosaurus/pachycephalosaurus_skin.png",
+    "refs": [
+      "References/dinos/pachycephalosaurus/side.png",
+      "References/dinos/pachycephalosaurus/head_side.png",
+      "References/dinos/pachycephalosaurus/eye.png",
+      "References/dinos/pachycephalosaurus/top.png"
+    ],
+    "prompt": "An extreme macro natural history photograph of the distinctive scaly hide of this EXACT adult Pachycephalosaurus. Study the pattern of the reference. Fill the image with a section 42 centimetres wide of the middle of the flank, below the spine, including one diagonal boundary of an irregular broken umber saddle on a lichen grey-green and muted buff background with small scattered raised bone-coloured nodules. A living animal with tiny contiguous irregular non-overlapping 2-5 mm polygonal scales, a few larger bumps, shallow folds in the skin. Larger rosettes at the edge of two colour areas. Beautiful resolved keratin micro surface, realistic variation of growth, a slightly matte satin wax sheen at grazing angles. Square composition. No eye, prominent features, text, water, fur, feathers, blood, or background. Soft neutral daylight, even diffuse lighting, white balance correct, little reflected glare. The photograph will serve as the material and texture reference for the articulated animal."
+  }
+]

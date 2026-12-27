@@ -1,0 +1,65 @@
+[
+ {
+  "out": "References/rifle/right.png",
+  "refs": [
+   "Style/08.png"
+  ],
+  "prompt": "A neutral reference photograph for a 3D modeller, 16:9 horizontal, 2048 x 1152. One isolated subject on a plain seamless mid-grey background (about 50 percent grey), perfectly even soft shadowless light like a large overcast sky dome, very long telephoto lens so that perspective is negligible and the view feels orthographic, the whole subject inside the frame with a 5 percent margin, true-to-life natural colors, razor sharp from the nearest to the farthest part, high surface detail. Documentary realism, not an illustration, not a render look. No text, numbers, labels, arrows, scale bars, watermark, borders, collage or multiple views. The same classic bolt-action sporting rifle as in the attached pictures: dark honey walnut stock with subtle tiger-stripe figure, a raised comb and a small cheek transition, fine diamond checkering panels on the pistol grip and on the fore-end, a thin black rubber butt pad, satin deep charcoal blued steel receiver and tapered barrel with a small hooded front sight, a matte black telescopic sight on two low rings with one adjustment turret on top and one on the right side, one thin brass line around the eyepiece bell, a bolt handle with a round black knob on the RIGHT side of the receiver behind the rear scope ring, a slim steel trigger guard, unbranded. Strict side view of the RIGHT side of the complete rifle, perfectly horizontal, butt on the LEFT and muzzle on the RIGHT, bolt closed with the handle turned down, unloaded, as in an auction catalogue photograph. The complete silhouette from the butt pad to the muzzle fills the width.",
+  "after": []
+ },
+ {
+  "out": "References/rifle/left.png",
+  "refs": [
+   "Style/08.png",
+   "Style/01.png",
+   "References/rifle/right.png"
+  ],
+  "prompt": "A neutral reference photograph for a 3D modeller, 16:9 horizontal, 2048 x 1152. One isolated subject on a plain seamless mid-grey background (about 50 percent grey), perfectly even soft shadowless light like a large overcast sky dome, very long telephoto lens so that perspective is negligible and the view feels orthographic, the whole subject inside the frame with a 5 percent margin, true-to-life natural colors, razor sharp from the nearest to the farthest part, high surface detail. Documentary realism, not an illustration, not a render look. No text, numbers, labels, arrows, scale bars, watermark, borders, collage or multiple views. The same classic bolt-action sporting rifle as in the attached pictures: dark honey walnut stock with subtle tiger-stripe figure, a raised comb and a small cheek transition, fine diamond checkering panels on the pistol grip and on the fore-end, a thin black rubber butt pad, satin deep charcoal blued steel receiver and tapered barrel with a small hooded front sight, a matte black telescopic sight on two low rings with one adjustment turret on top and one on the right side, one thin brass line around the eyepiece bell, a bolt handle with a round black knob on the RIGHT side of the receiver behind the rear scope ring, a slim steel trigger guard, unbranded. Strict side view of the LEFT side of the complete rifle, perfectly horizontal, muzzle on the LEFT and butt on the RIGHT, as in an auction catalogue photograph. On this side the receiver is a smooth plain wall and no bolt handle is visible at all.",
+  "after": [
+   "References/rifle/right.png"
+  ]
+ },
+ {
+  "out": "References/rifle/top.png",
+  "refs": [
+   "Style/08.png",
+   "References/rifle/right.png"
+  ],
+  "prompt": "A neutral reference photograph for a 3D modeller, 16:9 horizontal, 2048 x 1152. One isolated subject on a plain seamless mid-grey background (about 50 percent grey), perfectly even soft shadowless light like a large overcast sky dome, very long telephoto lens so that perspective is negligible and the view feels orthographic, the whole subject inside the frame with a 5 percent margin, true-to-life natural colors, razor sharp from the nearest to the farthest part, high surface detail. Documentary realism, not an illustration, not a render look. No text, numbers, labels, arrows, scale bars, watermark, borders, collage or multiple views. The same classic bolt-action sporting rifle as in the attached pictures: dark honey walnut stock with subtle tiger-stripe figure, a raised comb and a small cheek transition, fine diamond checkering panels on the pistol grip and on the fore-end, a thin black rubber butt pad, satin deep charcoal blued steel receiver and tapered barrel with a small hooded front sight, a matte black telescopic sight on two low rings with one adjustment turret on top and one on the right side, one thin brass line around the eyepiece bell, a bolt handle with a round black knob on the RIGHT side of the receiver behind the rear scope ring, a slim steel trigger guard, unbranded. Strict TOP view from directly above of the complete rifle, perfectly horizontal, butt on the LEFT and muzzle on the RIGHT, showing the scope tube, turret, rings, the slim stock width, the comb and the bolt handle projecting to the right side of the rifle (toward the bottom of the frame).",
+  "after": [
+   "References/rifle/right.png"
+  ]
+ },
+ {
+  "out": "References/rifle/receiver_right.png",
+  "refs": [
+   "Style/08.png",
+   "Style/09.png",
+   "References/rifle/right.png"
+  ],
+  "prompt": "A neutral reference photograph for a 3D modeller, 16:9 horizontal, 2048 x 1152. One isolated subject on a plain seamless mid-grey background (about 50 percent grey), perfectly even soft shadowless light like a large overcast sky dome, very long telephoto lens so that perspective is negligible and the view feels orthographic, the whole subject inside the frame with a 5 percent margin, true-to-life natural colors, razor sharp from the nearest to the farthest part, high surface detail. Documentary realism, not an illustration, not a render look. No text, numbers, labels, arrows, scale bars, watermark, borders, collage or multiple views. The same classic bolt-action sporting rifle as in the attached pictures: dark honey walnut stock with subtle tiger-stripe figure, a raised comb and a small cheek transition, fine diamond checkering panels on the pistol grip and on the fore-end, a thin black rubber butt pad, satin deep charcoal blued steel receiver and tapered barrel with a small hooded front sight, a matte black telescopic sight on two low rings with one adjustment turret on top and one on the right side, one thin brass line around the eyepiece bell, a bolt handle with a round black knob on the RIGHT side of the receiver behind the rear scope ring, a slim steel trigger guard, unbranded. Catalogue close-up of the middle of the RIGHT side: pistol grip checkering, trigger guard, closed bolt handle with the round knob, receiver, bolt shroud, rear scope ring and the eyepiece half of the scope. Tiny screws, machining marks, worn edges with bright steel, oil sheen, wood pores.",
+  "after": [
+   "References/rifle/right.png"
+  ]
+ },
+ {
+  "out": "References/rifle/foreend.png",
+  "refs": [
+   "Style/08.png",
+   "References/rifle/right.png"
+  ],
+  "prompt": "A neutral reference photograph for a 3D modeller, 16:9 horizontal, 2048 x 1152. One isolated subject on a plain seamless mid-grey background (about 50 percent grey), perfectly even soft shadowless light like a large overcast sky dome, very long telephoto lens so that perspective is negligible and the view feels orthographic, the whole subject inside the frame with a 5 percent margin, true-to-life natural colors, razor sharp from the nearest to the farthest part, high surface detail. Documentary realism, not an illustration, not a render look. No text, numbers, labels, arrows, scale bars, watermark, borders, collage or multiple views. The same classic bolt-action sporting rifle as in the attached pictures: dark honey walnut stock with subtle tiger-stripe figure, a raised comb and a small cheek transition, fine diamond checkering panels on the pistol grip and on the fore-end, a thin black rubber butt pad, satin deep charcoal blued steel receiver and tapered barrel with a small hooded front sight, a matte black telescopic sight on two low rings with one adjustment turret on top and one on the right side, one thin brass line around the eyepiece bell, a bolt handle with a round black knob on the RIGHT side of the receiver behind the rear scope ring, a slim steel trigger guard, unbranded. Catalogue close-up of the fore-end of the RIGHT side: checkering panel with a pointed border, barrel channel, barrel, rounded fore-end tip, sling stud, then the muzzle with the small hooded front sight farther right.",
+  "after": [
+   "References/rifle/right.png"
+  ]
+ },
+ {
+  "out": "References/rifle/fp_reload.png",
+  "refs": [
+   "Style/09.png",
+   "Style/01.png"
+  ],
+  "prompt": "A single wide edge-to-edge 16:9 horizontal image, 2048 x 1152, for visual development of an original, exceptionally photorealistic first-person dinosaur hunting simulation. Use the realism of a wildlife documentary and the clarity of a high-end real-time game capture. Natural photographic exposure, fine material response, rich but restrained local color, deep soft shadows with detail, atmospheric depth, crisp legible silhouettes. Avoid overprocessing, painterly marks, fantasy, movie-poster staging, fake bloom, teal-orange grading or stylized concept art. No lettering, numbers, watermark, UI, logos, borders or collage. One fictional temperate mountain reserve. A glacial lake beneath a distinctive split crown of two jagged grey mountains with pale snow streaks, the left peak slightly higher, distant densely forested ridges, tall Douglas firs, cedars, small groups of white-barked aspen, silvery fallen snags, glacial boulders, lush sword ferns, moss, willow and varied wild grasses. No buildings or man-made landmarks. The same classic bolt-action sporting rifle as in the attached pictures: dark honey walnut stock with subtle tiger-stripe figure, a raised comb and a small cheek transition, fine diamond checkering panels on the pistol grip and on the fore-end, a thin black rubber butt pad, satin deep charcoal blued steel receiver and tapered barrel with a small hooded front sight, a matte black telescopic sight on two low rings with one adjustment turret on top and one on the right side, one thin brass line around the eyepiece bell, a bolt handle with a round black knob on the RIGHT side of the receiver behind the rear scope ring, a slim steel trigger guard, unbranded. First-person view in quiet morning light: the hunter tilts the rifle slightly, muzzle to the upper left, the left gloved hand holds the fore-end, and the right gloved hand holds one brass cartridge between thumb and two fingers just above the open action. Calm careful handling, all fingers anatomically correct. No animals.",
+  "after": []
+ }
+]

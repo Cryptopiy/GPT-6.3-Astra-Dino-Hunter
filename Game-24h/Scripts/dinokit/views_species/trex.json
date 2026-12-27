@@ -1,0 +1,509 @@
+{
+ "species": "trex",
+ "length_m": 12.5,
+ "animal": "adult Tyrannosaurus rex, 12.5 metres long and 3.8 metres high at the hips, natural history accurate: deep blocky skull about 1.45 metres long (one ninth of the total length) with a broad rounded snout, jaws closed with scaly lips that cover every tooth, small eye below a rough bony eyebrow ridge, thick strongly muscled S shaped neck, deep barrel shaped chest and belly, body carried horizontally over the hips, very powerful thighs, straight heavy muscular tail that is more than half of the total length and tapers evenly to a thin tip, very short arms (about one metre) with exactly TWO clawed fingers each, palms facing inward, huge birdlike feet with three walking toes with thick pads and strong dark claws and one small raised inner toe",
+ "colours": "olive umber hide of irregular pebbled scales, broken darker charcoal vertical bands across the neck, back, hips and tail, pale greige lower jaw, throat and belly, a small patch of oxidised brick red over the bony eyebrow ridges, amber eye, near black claws",
+ "guide": {
+  "px_per_m": 126,
+  "origin": [
+   738,
+   800
+  ],
+  "far": [
+   [
+    [
+     0.1,
+     3.0,
+     0.55
+    ],
+    [
+     0.95,
+     2.05,
+     0.36
+    ],
+    [
+     0.62,
+     0.92,
+     0.19
+    ],
+    [
+     0.9,
+     0.25,
+     0.2
+    ]
+   ],
+   [
+    [
+     0.85,
+     0.2,
+     0.17
+    ],
+    [
+     1.65,
+     0.09,
+     0.08
+    ]
+   ],
+   [
+    [
+     3.15,
+     2.42,
+     0.18
+    ],
+    [
+     3.05,
+     2.1,
+     0.11
+    ],
+    [
+     3.3,
+     1.95,
+     0.08
+    ],
+    [
+     3.42,
+     1.72,
+     0.05
+    ]
+   ]
+  ],
+  "body": [
+   [
+    [
+     -6.95,
+     3.0,
+     0.03
+    ],
+    [
+     -5.2,
+     3.14,
+     0.17
+    ],
+    [
+     -3.6,
+     3.2,
+     0.32
+    ],
+    [
+     -2.0,
+     3.18,
+     0.5
+    ],
+    [
+     -0.8,
+     3.14,
+     0.63
+    ],
+    [
+     0.3,
+     3.0,
+     0.78
+    ],
+    [
+     1.5,
+     2.85,
+     0.93
+    ],
+    [
+     2.5,
+     2.92,
+     0.84
+    ],
+    [
+     3.2,
+     3.15,
+     0.66
+    ],
+    [
+     3.75,
+     3.45,
+     0.52
+    ],
+    [
+     4.2,
+     3.62,
+     0.47
+    ]
+   ],
+   [
+    [
+     4.2,
+     3.62,
+     0.48
+    ],
+    [
+     4.7,
+     3.58,
+     0.44
+    ],
+    [
+     5.15,
+     3.5,
+     0.37
+    ],
+    [
+     5.4,
+     3.44,
+     0.29
+    ]
+   ]
+  ],
+  "near": [
+   [
+    [
+     0,
+     3.0,
+     0.68
+    ],
+    [
+     0.5,
+     1.98,
+     0.42
+    ],
+    [
+     0.03,
+     0.88,
+     0.2
+    ],
+    [
+     0.25,
+     0.26,
+     0.22
+    ]
+   ],
+   [
+    [
+     0.2,
+     0.2,
+     0.18
+    ],
+    [
+     1.02,
+     0.09,
+     0.08
+    ]
+   ],
+   [
+    [
+     2.85,
+     2.42,
+     0.2
+    ],
+    [
+     2.65,
+     2.08,
+     0.12
+    ],
+    [
+     2.92,
+     1.92,
+     0.085
+    ],
+    [
+     3.04,
+     1.68,
+     0.05
+    ]
+   ]
+  ]
+ },
+ "pictures": {
+  "side": {
+   "stage": "side",
+   "canvas": "wide",
+   "refs": [
+    "crops/guide_side",
+    "Style/07.png"
+   ],
+   "prompt": "Scientific reference plate for a 3D scan, whole animal, exactly from the LEFT side: strict lateral profile, snout pointing LEFT, tail pointing RIGHT. {ortho}The FIRST attached picture is a crude grey mannequin that fixes only the size in the frame, the proportions, the joint positions and the pose: total length, hip height, the thickness of neck, trunk and tail, the position of every knee, ankle, elbow, foot and the head follow it closely (light grey = near legs, dark grey = far legs). Replace the crude tubes by true anatomy. The SECOND attached picture shows the design of this animal: keep its head, brow, lips, colours, bands, skin and feet exactly. But that picture is foreshortened and walking: the true proportions here come from the mannequin, so the tail is clearly longer, the head relatively smaller and the body longer.  The animal: {animal}. Colours: {colours}. Neutral quiet standing pose, weight on both feet, both feet flat on the ground on the same ground line, the far foot one short step ahead (further left) of the near foot so that both legs can be seen separately; body axis horizontal, tail held out straight behind, mouth closed. Both short arms hang free below the chest with grey background visible around the hands. The whole animal is inside the frame, nothing cut off, tail tip and snout tip complete. Only ONE eye is visible because the view is exactly lateral. {light}"
+  },
+  "side_nearlegs": {
+   "stage": "nearlegs",
+   "canvas": "wide",
+   "refs": [
+    "side"
+   ],
+   "prompt": "{aligned} The only change: remove the animal's FAR leg (the darker leg behind, whose foot stands further left) and the FAR arm (the one behind, further left) completely and show the plain grey background there; complete the outline of belly, chest and near thigh smoothly where they were. The near leg with its complete foot, the near arm and hand, head, body, tail and every scale or feather stay exactly as they are. Plain uniform mid grey background, no shadow, no text."
+  },
+  "top": {
+   "stage": "plan",
+   "canvas": "wide",
+   "refs": [
+    "side"
+   ],
+   "prompt": "{same}The whole animal seen exactly from ABOVE: plan view, camera looking straight down on the backbone. {ortho}Snout at the LEFT, tail tip at the RIGHT, the backbone is a perfectly straight horizontal line through the middle of the picture, perfectly mirror symmetric about it, head straight, both sides equal. The picture has exactly the same scale and the same horizontal positions as the attached side view, in pixels of this 1672 x 941 picture: {xs}. Greatest width of the trunk {tw} px, width of the head {hw} px. From left to right: rounded snout, the skull becoming suddenly much wider behind the eyes (wide cheeks), the two brick red brow ridges left and right, very thick neck, shoulders, broad deep barrel trunk widest in the middle of the belly, a little narrower at the hips with both big thighs bulging out, thick tail root and an evenly tapering straight tail. Dark bands cross the back. Only the outer edges of the feet may peek out beside the body. {light}"
+  },
+  "bottom": {
+   "stage": "plan2",
+   "canvas": "wide",
+   "refs": [
+    "top",
+    "side"
+   ],
+   "prompt": "{same}The whole animal seen exactly from BELOW: camera looking straight UP at the belly side, as if the animal stood on a glass floor. {ortho}Exactly the same outline, size and position in the frame as the attached top view: snout at the LEFT, tail tip at the RIGHT, the body axis a perfectly straight horizontal line through the middle, mirror symmetric about it. Visible: lower jaws forming a wide U, throat, thick neck, chest with the two tiny two fingered arms, pale wrinkled belly, the soles of both huge feet standing below the hips, each with exactly three long thick toes pointing left, spread, rows of rounded pads, dark claw tips and one small inner toe, the pale underside of the thick tail. {light}"
+  },
+  "head_side": {
+   "stage": "details",
+   "refs": [
+    "side"
+   ],
+   "prompt": "{same} Photorealistic macro wildlife photograph, sharp everywhere, very rich fine real detail. Close-up of the HEAD in strict left profile, snout pointing left: closed scaly lips that cover all teeth, one row of slightly larger lip scales, nostril, brick red rough brow ridge, small amber eye, ear opening, deep lower jaw with its dewlap, beginning of the neck. {light}"
+  },
+  "head_front": {
+   "stage": "details",
+   "refs": [
+    "head_side",
+    "side"
+   ],
+   "prompt": "{same} Photorealistic macro wildlife photograph, sharp everywhere, very rich fine real detail. Close-up of only the HEAD of this animal exactly from the FRONT, camera on the body axis at eye height, head level, perfectly mirror symmetric, both eyes visible at the sides, mouth closed, the neck recedes straight behind the head. Rounded narrow snout in front, much wider cheeks behind, both small amber eyes look forward over the snout, brick red brow ridges left and right, closed scaly lips, no teeth visible. {light}"
+  },
+  "head_34": {
+   "stage": "details",
+   "refs": [
+    "head_side",
+    "side"
+   ],
+   "prompt": "{same} Photorealistic macro wildlife photograph, sharp everywhere, very rich fine real detail. Close-up of the HEAD and upper neck of this animal in three quarter view from the front left at eye height, mouth closed. Closed scaly lips, no teeth visible. {light}"
+  },
+  "head_top": {
+   "stage": "details",
+   "refs": [
+    "top",
+    "head_side"
+   ],
+   "prompt": "{same} Photorealistic macro wildlife photograph, sharp everywhere, very rich fine real detail. Close-up of only the HEAD exactly from ABOVE, snout pointing left, mirror symmetric about the horizontal centre line: narrow rounded snout with a rough bumpy ridge on the nose, two brick red brow ridges, suddenly much wider cheeks behind the eyes, beginning of the thick neck. {light}"
+  },
+  "eye": {
+   "stage": "details",
+   "refs": [
+    "head_side"
+   ],
+   "prompt": "{same} Photorealistic macro wildlife photograph, sharp everywhere, very rich fine real detail. Extreme macro of the EYE exactly from the side: amber iris with fine radial fibres, round black pupil, moist cornea, wet dark lid line, thick wrinkled scaly eyelids, the rough brick red brow ridge above it. The eyeball is about one third of the picture width. {light}"
+  },
+  "hand": {
+   "stage": "details",
+   "refs": [
+    "side"
+   ],
+   "prompt": "{same} Photorealistic macro wildlife photograph, sharp everywhere, very rich fine real detail. Close-up of the left ARM and HAND exactly from the outer side: short strong upper arm and forearm, exactly TWO clawed fingers, the inner one thicker, palm facing inward, dark curved claws, small pebbled scales. {light}"
+  },
+  "foot_side": {
+   "stage": "details",
+   "refs": [
+    "side"
+   ],
+   "prompt": "{same} Photorealistic macro wildlife photograph, sharp everywhere, very rich fine real detail. Close-up of the left FOOT and lower leg exactly from the outer side, toes pointing left: ankle, long metatarsus with large plate like cross scales in front, walking toes with thick segmented pads and strong dark blunt claws, flat on the ground. {light}"
+  },
+  "foot_front": {
+   "stage": "details",
+   "refs": [
+    "foot_side",
+    "side"
+   ],
+   "prompt": "{same} Photorealistic macro wildlife photograph, sharp everywhere, very rich fine real detail. Close-up of the same left FOOT and lower leg exactly from the FRONT: exactly three walking toes, the middle one longest, spread like a bird's, strong dark claws toward the camera, one small raised toe at the inner side, cross rows of large scales on the metatarsus. {light}"
+  },
+  "foot_top": {
+   "stage": "details",
+   "refs": [
+    "foot_side",
+    "top"
+   ],
+   "prompt": "{same} Photorealistic macro wildlife photograph, sharp everywhere, very rich fine real detail. Close-up of the same left FOOT from ABOVE, toes pointing left: exactly three spread walking toes with rows of large cross scales on top and dark claws, one small inner toe, the leg cut off above the ankle. {light}"
+  },
+  "skin_flank": {
+   "stage": "details",
+   "refs": [
+    "side"
+   ],
+   "prompt": "{same} Photorealistic macro wildlife photograph, sharp everywhere, very rich fine real detail. Flat close-up of the skin, filling the whole frame edge to edge, seen straight on: the FLANK: irregular pebbled scales of mixed sizes with dark fine grooves, some slightly larger flat ones, thin vertical wrinkles, the ragged border of one charcoal band on olive umber hide. {light}"
+  },
+  "skin_neck": {
+   "stage": "details",
+   "refs": [
+    "side"
+   ],
+   "prompt": "{same} Photorealistic macro wildlife photograph, sharp everywhere, very rich fine real detail. Flat close-up of the skin, filling the whole frame edge to edge, seen straight on: the THROAT and lower neck: soft hanging skin with long folds, small granular scales, pale greige with olive speckles. {light}"
+  },
+  "skin_brow": {
+   "stage": "details",
+   "refs": [
+    "head_side"
+   ],
+   "prompt": "{same} Photorealistic macro wildlife photograph, sharp everywhere, very rich fine real detail. Close-up of the BROW RIDGE exactly from the side: rough bumpy bony bosses covered with thick worn cracked horn like scales in oxidised brick red, chipped edges, joining the olive umber skin above and the eye below. {light}"
+  }
+ },
+ "side_ref": "References/dinos/trex/side.png",
+ "ground_px": 799,
+ "px_per_m": 127.75,
+ "body": {
+  "hip_x": 724,
+  "res": 440,
+  "trunk": [
+   -1.6,
+   2.52
+  ],
+  "width_front": 2.17,
+  "width_back": 2.17
+ },
+ "plan": {
+  "x": {
+   "nose tip": 37,
+   "nostril": 65,
+   "eyes": 159,
+   "back of lower jaw": 236,
+   "nape of neck": 299,
+   "elbows": 444,
+   "fore shoulders": 400,
+   "widest trunk": 555,
+   "very muscular thighs": 713,
+   "hip pivot": 724,
+   "end of tail root": 1006,
+   "tail tip": 1633
+  },
+  "trunk_px": "246 across the belly, 258 across the thighs, 184 at shoulders",
+  "head_px": 131
+ },
+ "sheet": {
+  "sheet": {
+   "scale": 1.55,
+   "crop_x": [
+    26,
+    433
+   ],
+   "cx_front": 916,
+   "cx_back": 1417,
+   "width_m": 2.06,
+   "heights": {
+    "highest point of neck": 282,
+    "top of red brow": 306,
+    "eyes": 346,
+    "nostrils": 386,
+    "closed lips": 424,
+    "highest point on back": 303,
+    "shoulder": 446,
+    "elbows": 514,
+    "tiny hand claws": 591,
+    "deepest part of belly": 578,
+    "hind knees": 555,
+    "hocks": 685,
+    "tail tip": 436
+   },
+   "extra": "Broad robust skull, forward facing golden eyes under paired rust red bony bosses. The lower jaw behind scaly closed lips. Thick muscled neck. The TWO very short forelimbs hang beside the breast and have exactly TWO curved claws and inward facing palms. Upright biped, great muscular thighs, knees below the heavy trunk, the lower leg thinning towards the ankle and widening again at three great toes with blunt curved dark claws. In the rear view the tapering tail obscures much of the hips and there are no visible hands or face. Do not crop the feet.",
+   "box_front": [
+    650,
+    1120
+   ],
+   "box_back": [
+    1135,
+    1625
+   ]
+  }
+ },
+ "frames": {
+  "side": {
+   "src": "References/dinos/trex/side_nearlegs.png",
+   "ppm": [
+    127.76,
+    127.76
+   ],
+   "origin": [
+    724,
+    799
+   ],
+   "window": [
+    -5.752,
+    7.498,
+    -4.414,
+    0.375
+   ],
+   "px_per_m": 440
+  },
+  "top": {
+   "src": "References/dinos/trex/top.png",
+   "ppm": [
+    127.6,
+    127.6
+   ],
+   "origin": [
+    724.14,
+    470.0
+   ],
+   "window": [
+    -5.752,
+    7.498,
+    -1.633,
+    1.633
+   ],
+   "px_per_m": 440
+  },
+  "bottom": {
+   "src": "References/dinos/trex/bottom.png",
+   "ppm": [
+    127.76,
+    127.76
+   ],
+   "origin": [
+    724.0,
+    469.5
+   ],
+   "window": [
+    -5.752,
+    7.498,
+    -1.893,
+    1.893
+   ],
+   "px_per_m": 440,
+   "weight": 0.5
+  },
+  "front": {
+   "src": "References/dinos/trex/sheet.png",
+   "keep": [
+    650,
+    0,
+    1120,
+    941
+   ],
+   "ppm": [
+    182.028,
+    187.926
+   ],
+   "origin": [
+    870.0,
+    843
+   ],
+   "window": [
+    -1.46,
+    1.46,
+    -4.414,
+    0.375
+   ],
+   "px_per_m": 440,
+   "note": "widths x1.09 to agree with the top view"
+  },
+  "back": {
+   "src": "References/dinos/trex/sheet.png",
+   "keep": [
+    1135,
+    0,
+    1625,
+    941
+   ],
+   "ppm": [
+    184.332,
+    187.926
+   ],
+   "origin": [
+    1394.5,
+    842
+   ],
+   "window": [
+    -1.46,
+    1.46,
+    -4.414,
+    0.375
+   ],
+   "px_per_m": 440,
+   "note": "widths x1.07 to agree with the top view"
+  }
+ }
+}

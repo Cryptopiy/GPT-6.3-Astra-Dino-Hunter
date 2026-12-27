@@ -1,0 +1,213 @@
+{
+  "source": "DinoMindTest -Mode=Species -Seeds=10",
+  "species": "Deinonychus",
+  "style": "stalk",
+  "runs": [
+    {
+      "seed": 1,
+      "animals": 1,
+      "alarm_s": 327.9,
+      "alarm_m": 33.39,
+      "reason": "sight:hunter",
+      "chain": "slip > freeze > slip > withdraw > look_back",
+      "closest_m": 33.1,
+      "moved_m": 313.19,
+      "hunter_dead": false,
+      "hunter_hurt": 0,
+      "shots": 0,
+      "dead": 0,
+      "count": {
+        "alarm": 1,
+        "slip": 2,
+        "freeze": 2,
+        "withdraw": 1,
+        "look_back": 1
+      }
+    },
+    {
+      "seed": 2,
+      "animals": 1,
+      "alarm_s": -1,
+      "alarm_m": -1,
+      "reason": "",
+      "chain": "",
+      "closest_m": 36.6,
+      "moved_m": 313.74,
+      "hunter_dead": false,
+      "hunter_hurt": 0,
+      "shots": 0,
+      "dead": 0,
+      "count": {}
+    },
+    {
+      "seed": 3,
+      "animals": 3,
+      "alarm_s": 345.8,
+      "alarm_m": 51.63,
+      "reason": "sight:hunter",
+      "chain": "circle > slip",
+      "closest_m": 28.52,
+      "moved_m": 115.73,
+      "hunter_dead": false,
+      "hunter_hurt": 0,
+      "shots": 0,
+      "dead": 0,
+      "count": {
+        "alarm": 1,
+        "circle": 1,
+        "slip": 1
+      }
+    },
+    {
+      "seed": 4,
+      "animals": 2,
+      "alarm_s": 76.8,
+      "alarm_m": 27.46,
+      "reason": "sight:hunter",
+      "chain": "follow > circle > follow > slip > circle > slip > circle > slip > freeze > slip > stalk > slip > circle",
+      "closest_m": 21.2,
+      "moved_m": 165.85,
+      "hunter_dead": false,
+      "hunter_hurt": 0,
+      "shots": 0,
+      "dead": 0,
+      "count": {
+        "alarm": 3,
+        "follow": 2,
+        "circle": 7,
+        "slip": 5,
+        "freeze": 1,
+        "stalk": 1
+      }
+    },
+    {
+      "seed": 5,
+      "animals": 2,
+      "alarm_s": 125.4,
+      "alarm_m": 61.51,
+      "reason": "sight:hunter",
+      "chain": "follow > circle > follow > circle",
+      "closest_m": 22.35,
+      "moved_m": 202.76,
+      "hunter_dead": false,
+      "hunter_hurt": 0,
+      "shots": 0,
+      "dead": 0,
+      "count": {
+        "follow": 4,
+        "alarm": 1,
+        "circle": 4
+      }
+    },
+    {
+      "seed": 6,
+      "animals": 1,
+      "alarm_s": 153.3,
+      "alarm_m": 45.62,
+      "reason": "sight:hunter",
+      "chain": "stalk > slip > follow",
+      "closest_m": 30.41,
+      "moved_m": 209.21,
+      "hunter_dead": false,
+      "hunter_hurt": 0,
+      "shots": 0,
+      "dead": 0,
+      "count": {
+        "stalk": 1,
+        "alarm": 1,
+        "slip": 4,
+        "follow": 2
+      }
+    },
+    {
+      "seed": 7,
+      "animals": 3,
+      "alarm_s": 156.4,
+      "alarm_m": 60.82,
+      "reason": "sight:hunter",
+      "chain": "circle > freeze > follow > stalk > slip > stalk > circle > follow > circle > follow > slip > circle",
+      "closest_m": 14.23,
+      "moved_m": 176.58,
+      "hunter_dead": false,
+      "hunter_hurt": 0,
+      "shots": 0,
+      "dead": 0,
+      "count": {
+        "circle": 6,
+        "alarm": 1,
+        "freeze": 1,
+        "follow": 3,
+        "stalk": 2,
+        "slip": 3
+      }
+    },
+    {
+      "seed": 8,
+      "animals": 2,
+      "alarm_s": 36.8,
+      "alarm_m": 50.15,
+      "reason": "sight:hunter",
+      "chain": "stalk > slip > circle > freeze > slip > withdraw > look_back > follow > circle > follow > stalk > slip > stalk > circle",
+      "closest_m": 22.56,
+      "moved_m": 156.7,
+      "hunter_dead": false,
+      "hunter_hurt": 0,
+      "shots": 0,
+      "dead": 0,
+      "count": {
+        "stalk": 3,
+        "alarm": 3,
+        "slip": 5,
+        "circle": 5,
+        "freeze": 2,
+        "withdraw": 2,
+        "look_back": 2,
+        "follow": 3
+      }
+    },
+    {
+      "seed": 9,
+      "animals": 2,
+      "alarm_s": 77.1,
+      "alarm_m": 45.58,
+      "reason": "sight:hunter",
+      "chain": "follow > circle > slip > follow > slip > freeze > slip > circle > stalk",
+      "closest_m": 17.3,
+      "moved_m": 126.66,
+      "hunter_dead": false,
+      "hunter_hurt": 0,
+      "shots": 0,
+      "dead": 0,
+      "count": {
+        "follow": 3,
+        "alarm": 2,
+        "circle": 3,
+        "slip": 5,
+        "freeze": 1,
+        "stalk": 1
+      }
+    },
+    {
+      "seed": 10,
+      "animals": 1,
+      "alarm_s": 122.4,
+      "alarm_m": 24.61,
+      "reason": "sight:hunter",
+      "chain": "circle > stalk > slip > freeze > follow > freeze",
+      "closest_m": 16.58,
+      "moved_m": 118.38,
+      "hunter_dead": false,
+      "hunter_hurt": 0,
+      "shots": 0,
+      "dead": 0,
+      "count": {
+        "alarm": 1,
+        "circle": 1,
+        "stalk": 1,
+        "slip": 1,
+        "freeze": 3,
+        "follow": 1
+      }
+    }
+  ]
+}

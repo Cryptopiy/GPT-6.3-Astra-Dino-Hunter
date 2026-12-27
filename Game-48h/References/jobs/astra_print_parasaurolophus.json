@@ -1,0 +1,11 @@
+[
+  {
+    "out": "References/ui/print_parasaurolophus.png",
+    "refs": [
+      "References/ui/print_triceratops.png",
+      "References/dinos/parasaurolophus/side.png",
+      "References/dinos/parasaurolophus/head_34.png"
+    ],
+    "prompt": "Produce ONLY the naturalist's engraving of a Parasaurolophus, using the separate engraved Triceratops picture strictly as the INK STYLE reference. The pictured animal must be the one in the two LIFE references on grey. A full precisely side-on profile, animal looking to the LEFT with feet planted and head in natural balanced pose, matching the exact profile, natural scale skin texture and proportions of the living specimen on the neutral grey reference. Long continuous backward-curving tube crest from the gently downturned duck bill to just behind the top of the neck, blunt rounded tip. Dark reflective eye. Graceful neck, strong deep belly, a row of short pebbly scales along the spine, vertical broken bands of pale scales across the back, four separate, weight-bearing legs, slightly shorter front legs, muscular hind legs with three blunt toes, long stiff tail held clear of the ground, no horns or frill. Incredibly fine etched sepia-brown ink, stipple and cross-hatching on warm ivory midtones within the body, carefully drawn clear outer contour line. Opaque shaded complete animal inside its outline. Outside the entire animal complete TRANSPARENCY. No background, no ground, no shadow or grass at the feet, no page, no typography, nothing else. Very wide landscape 2.2:1, the animal fills it from end to end with only a tiny clear 2 percent margin around horns and tail. The entire animal is included. This is the detailed specimen print for a natural history field journal in a realistic game."
+  }
+]

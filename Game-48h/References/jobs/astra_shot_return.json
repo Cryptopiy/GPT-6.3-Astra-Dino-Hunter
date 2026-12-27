@@ -1,0 +1,12 @@
+[
+  {
+    "out": "References/rifle/shot_return.png",
+    "refs": [
+      "Style/08.png",
+      "Style/09.png",
+      "References/rifle/carry_raise.png",
+      "References/rifle/inspect.png"
+    ],
+    "prompt": "Original game animation visual reference, not a diagram, a 2 by 2 sheet of natural first person game stills at a high mountain valley as in the supplied images. Camera behind gloved hands, olive jacket. The single same polished walnut and matte blued bolt-action sporting rifle, cylindrical black telescopic sight, bolt handle on the right from the user’s perspective. A moment of recoil during a sporting shot in the game and the elastic return to rest. No target, no person or animal in front of the camera, empty field with a steep earth bank. First frame normal resting pose. Next frame a very small warm glint and a wispy, translucent puff of smoke in front of the muzzle as the camera tilts up a little, the stock moves toward camera. Third frame the movement is cushioned by the hands. Last frame steady posture again with fading smoke. Continuity of the one rifle, same point of view and scenery across all images, beautiful morning side light, tactile leather and sleeves. No diagrams, no words, no training or assembly instructions, no injuries, no combat, no target, no UI. This is solely an artistic study of lighting, posture and camera movement for a video game."
+  }
+]

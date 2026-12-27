@@ -1,0 +1,146 @@
+// Gloves and sleeves of the hunter (owner: hands). Textures: Assets/hands/bake.py. Everything small lives in UV space in centimetres,
+// so drops, crystals and threads stay on the leather when the hand moves.
+#pragma once
+#include "/DinoHunter/DinoCommon.ush"
+
+/** Water beads or crystals in a plane given in cm: coverage, tilt of the surface. */
+float DHH_Dots(float2 P, float Cell, float Amount, float RMin, float RMax, float Pixel, inout float2 Tilt)
+{
+	float2 Q = P / Cell, I = floor(Q), F = Q - I;
+	float Cover = 0, Soft = max(0.05, Pixel / Cell);
+	UNROLL for (int y = -1; y <= 1; ++y)
+	UNROLL for (int x = -1; x <= 1; ++x)
+	{
+		float2 O = float2(x, y);
+		float2 H = DH_Hash22(I + O + 3.7);
+		if (H.x > Amount) continue;
+		float2 J = DH_Hash22(I + O + 71.3);
+		float R = lerp(RMin, RMax, H.y * H.y);
+		float2 D = F - O - (0.2 + 0.6 * J);
+		D.x *= 1 + 0.35 * (J.y - 0.5);
+		float L = length(D);
+		float C = 1 - smoothstep(R - Soft, R + Soft * 0.5, L);
+		Tilt += D / max(R, 1e-3) * C;
+		Cover = max(Cover, C);
+	}
+	return Cover;
+}
+
+/** Weather on a worn surface. Bead: 1 waxed cloth (water stands in beads), 0.35 leather (soaks, few beads). */
+void DHH_Weather(float2 Cm, float Pixel, float Up, float Height, float Bead, float4 Ground, float4 Misc, inout float3 Color, inout float Rough, inout float3 N, inout float Spec)
+{
+	float Wet = saturate(Ground.x);
+	BRANCH if (Wet > 0.01)
+	{
+		float Open = smoothstep(-0.4, 0.5, Up);
+		float Soak = Wet * lerp(0.75, 0.38, Bead);
+		DH_Wet(Color, Rough, Soak, lerp(0.8, 0.55, Bead));
+		float Fade = saturate(1.5 - Pixel / 0.09);
+		if (Fade > 0)
+		{
+			float2 T = 0;
+			float A = (0.10 + 0.55 * Wet) * lerp(0.3, 1, Open) * lerp(0.55, 1, Bead);
+			float C = DHH_Dots(Cm, 0.42, A * 0.8, 0.12, 0.42, Pixel, T);
+			C = max(C, DHH_Dots(Cm + 5.3, 0.13, A, 0.14, 0.40, Pixel, T));
+			C *= Fade;
+			N = normalize(float3(N.xy * (1 - 0.8 * C) + T * 0.75 * Fade * saturate(C * 2), N.z));
+			Rough = lerp(Rough, 0.05, C);
+			float Low = smoothstep(0.25, 0.85, T.y) * C;
+			Color *= lerp(1, 0.62, C);
+			Color = lerp(Color, float3(0.30, 0.33, 0.36), 0.45 * Low);
+			Spec = lerp(Spec, 0.35, C);
+		}
+	}
+	float Any = max(saturate(Ground.z) * 0.7, saturate(Misc.w) * 0.8);
+	BRANCH if (Any > 0.01)
+	{
+		float Open = smoothstep(-0.1, 0.7, Up);
+		float2 T = 0;
+		float A = DHH_Dots(Cm + 1.9, 0.20, Any * 0.42 * Open, 0.10, 0.34, Pixel, T);
+		A = max(A, 0.9 * DHH_Dots(Cm + 9.1, 0.09, Any * 0.42 * Open, 0.12, 0.42, Pixel, T));
+		// powder that stays in the folds and on top of the arm
+		float Nse = DH_Fbm2(Cm * 0.75, 3) + 0.35 * DH_Noise2(Cm * 7) + 0.25 * DH_Noise2(Cm * 21);
+		// the arm moves and is warm: snow holds only in the folds and as crumbs on top (Style/04)
+		float Bed = Open * 0.62 + Nse * 0.62 - (Height - 0.5) * 0.9 - (1.62 - 0.34 * Any);
+		float Crumb = DH_Noise2(Cm * 6.0) * 0.55 + DH_Noise2(Cm * 15.0) * 0.45;
+		float Lay = smoothstep(0.36, 0.70, saturate(0.5 + Bed * 2.2) * 0.72 + (Crumb - 0.5) * 1.0) * smoothstep(-0.20, 0.08, Bed) * Open;
+		float M = saturate(max(A, Lay * 0.9));
+		float Gr = DH_Hash21(floor(Cm * 60));
+		Color = lerp(Color, float3(0.80, 0.84, 0.90) * (0.84 + 0.16 * Gr), M);
+		Rough = lerp(Rough, 0.60, M);
+		N = normalize(float3(N.xy + (T * 0.30 + (float2(Gr, DH_Hash21(floor(Cm * 60) + 9)) - 0.5) * 0.45) * M, N.z));
+	}
+}
+
+float3 DHH_Glove(FMaterialPixelParameters Parameters, float2 UV, float Seed, float3 Tint, float4 Ground, float4 Misc, Texture2D ColT, Texture2D NrmT, Texture2D MskT,
+	inout float3 OutNormal, inout float OutRough, inout float OutAO, inout float OutSpec)
+{
+	FDHGrad G = DH_UVGrad(Parameters, UV, 1);
+	float2 Cm = UV * 39.8 + Seed * 17.0;
+	float Pixel = 39.8 * 0.5 * (length(G.X) + length(G.Y));
+	float3 C = DH_Tex(ColT, UV, G).rgb;
+	float4 M = DH_Tex(MskT, UV, G);
+	float3 N = DH_Nrm(NrmT, UV, G);
+	// left and right glove were worn differently
+	float Old = DH_Fbm2(Cm * 0.35 + Seed * 31, 3);
+	C *= Tint * lerp(0.80, 1.16, Old);
+	// oil and sweat have darkened the folds, the crowns of the grain are rubbed lighter (Style/09)
+	C *= lerp(0.62, 1.16, smoothstep(0.25, 0.72, M.b));
+	float Rough = M.g + (Old - 0.5) * 0.12 + 0.05;
+	float Spec = lerp(0.30, 0.44, M.r);
+	// dry earth of the trail: rubbed in where the palm and the fingers touch the ground and the bark, thickest in the seams
+	float Where = DH_Fbm2(Cm * 0.16 + Seed * 11 + 2.3, 3);
+	float Fine = DH_Fbm2(Cm * 1.9 + 9.7, 4);
+	float Dirt = smoothstep(0.46, 0.74, Where + (Fine - 0.5) * 0.55 + (0.5 - M.b) * 0.35);
+	Dirt *= 0.62 * (0.55 + 0.45 * smoothstep(0.35, 0.65, DH_Noise2(Cm * 9.0)));
+	Dirt *= 1 - 0.75 * saturate(Ground.x);
+	C = lerp(C, float3(0.108, 0.083, 0.058), Dirt);
+	Rough = lerp(Rough, 0.90, Dirt);
+	Spec = lerp(Spec, 0.22, Dirt);
+	float Up = mul(N, Parameters.TangentToWorld).z;
+	DHH_Weather(Cm, Pixel, Up, M.b, 0.3, Ground, Misc, C, Rough, N, Spec);
+	OutNormal = N;
+	OutRough = saturate(Rough);
+	OutAO = M.r;
+	OutSpec = Spec;
+	return C;
+}
+
+float3 DHH_Sleeve(FMaterialPixelParameters Parameters, float2 UV, float Seed, float3 Tint, float4 Ground, float4 Misc, Texture2D ColT, Texture2D NrmT, Texture2D MskT,
+	inout float3 OutNormal, inout float OutRough, inout float OutAO, inout float OutSpec)
+{
+	FDHGrad G = DH_UVGrad(Parameters, UV, 1);
+	float2 Cm = UV * 47.2 + Seed * 17.0;
+	float Pixel = 47.2 * 0.5 * (length(G.X) + length(G.Y));
+	float3 C = DH_Tex(ColT, UV, G).rgb;
+	float4 M = DH_Tex(MskT, UV, G);
+	float3 N = DH_Nrm(NrmT, UV, G);
+	// plain weave, threads of 0.45 mm: only where the picture can show it
+	const float Pitch = 0.045;
+	float See = saturate(1.35 - 2.2 * Pixel / Pitch);
+	BRANCH if (See > 0)
+	{
+		float2 Q = Cm / Pitch + 0.25 * float2(DH_Noise2(Cm.yx * 3), DH_Noise2(Cm * 3 + 7));
+		float2 I = floor(Q), F = frac(Q) - 0.5;
+		bool Over = frac((I.x + I.y) * 0.5) > 0.25;
+		float2 T = Over ? float2(F.x * 1.5, F.y * 0.6) : float2(F.x * 0.6, F.y * 1.5);
+		float Thread = 0.85 + 0.3 * DH_Hash21(Over ? float2(I.x, 3) : float2(7, I.y));
+		float Gap = saturate(1 - 2.1 * dot(F, F) * (Over ? 1.0 : 1.2));
+		N = normalize(float3(N.xy + T * 0.42 * See, N.z));
+		C *= lerp(1, Thread * lerp(0.55, 1.15, Gap), See * 0.8);
+	}
+	float Old = DH_Fbm2(Cm * 0.22 + Seed * 31, 3);
+	C *= Tint * lerp(0.80, 1.14, Old);
+	// waxed cotton: dark and a little shiny where the wax still sits, pale and dry on the creases where it has broken
+	float Wax = smoothstep(0.30, 0.66, DH_Fbm2(Cm * 0.45 + Seed * 7 + 5.1, 4) + (0.5 - M.b) * 0.30);
+	C *= lerp(float3(1.22, 1.17, 1.08), float3(0.80, 0.83, 0.82), Wax);
+	float Rough = lerp(min(1, M.g + 0.05), M.g * 0.72, Wax);
+	float Spec = lerp(0.32, 0.46, Wax);
+	float Up = mul(N, Parameters.TangentToWorld).z;
+	DHH_Weather(Cm, Pixel, Up, M.b, 1.0, Ground, Misc, C, Rough, N, Spec);
+	OutNormal = N;
+	OutRough = saturate(Rough);
+	OutAO = M.r;
+	OutSpec = Spec;
+	return C;
+}

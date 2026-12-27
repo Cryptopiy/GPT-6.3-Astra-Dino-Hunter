@@ -1,0 +1,11 @@
+[
+  {
+    "out": "References/ui/stamp_deinonychus.png",
+    "refs": [
+      "References/dinos/deinonychus/side.png",
+      "References/ui/species_index.png",
+      "References/ui/fieldbook_open.png"
+    ],
+    "prompt": "One isolated flat dark brown ink silhouette in the warm sepia of the small printed silhouettes on the left page of the naturalist's journal. This is the fourth silhouette in the attached reference atlas, to be corrected for anatomy. Only ONE Deinonychus in strict left-facing horizontal side profile in this new asset. Use the first reference's realistic anatomy, horizontal narrow neck, snout and very long feathered straight tail, stocky legs. Make the two feathered forelimbs and small curved claws visible below chest, just forward of the long powerful hind legs. Folded wings slope down/back, wrist and hand held off ground. Raised curved sickle claws of digit II on each foot. Feather detailing at the edge, completely flat uniform opaque dark brown inside this silhouette. No letters, no lines, no paper, no props, no ground or shadows, transparent cutout background with actual alpha. Fit the full animal inside a landscape rectangle with narrow even padding."
+  }
+]

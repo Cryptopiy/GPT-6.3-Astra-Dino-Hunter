@@ -1,0 +1,7 @@
+[Русский · машинный перевод](fp-3.ru.md)
+
+<!-- archive -->
+
+AREA: Rifle, hands, still lifes, third round (the second one was cut off by a computer crash at 16:15). Read Docs/STATE.md (section "After the crash"), Docs/FP_ANIM.md, Docs/briefs/fp-2.md, then look at the state on disk: Scripts/ue/fp_build.py (frost material rewritten at 15:39, never imported: `python Tools/ued.py --sb fpa run Scripts/ue/fp_build.py --args {"parts":["materials"]}`), Scripts/fp/still_sets.py (still lifes, last tuned 16:08), Work/fp/t6.json and t6_sets.json (tour that never ran), Shaders/HunterScope.usf (changed 16:08), Work/fp/s1 (last pictures).
+Finish in this order: 1. frost and snow on sleeve, glove and rifle in winter (Style/04), not plastic film, gloves and walnut not orange at dusk; 2. muzzle smoke (UDinoFxSubsystem::MuzzleBlast, you own DinoHunter/Fx): colour follows the light of the scene (at night dark, only two frames of flash), no straight sprite edges in the scope picture, through the scope nearly invisible so the hit can be seen (Work/video/def/D1_scope_flash.jpg shows the fault); 3. the surroundings of the scope: soft blurred real scene as in Style/10, not black; 4. still lifes `style08` (rifle on the olive jacket, mug, gloves, table, lake) and `style09` (gloved hand on the bolt) in Content/Data/sets.json, pictures Pairs/style_08_*, Pairs/style_09_*.
+Push C++ with sb.py push fpa --own DinoHunter/FP,DinoHunter/Fx. The folder Hunter belongs to the autopilot team (sandbox aut). Report before 17:55 local time with what is done; leave nothing half imported.

@@ -1,0 +1,12 @@
+[
+  {
+    "out": "References/dinos/ankylosaurus/ankylosaurus_swing.png",
+    "refs": [
+      "References/dinos/ankylosaurus/top.png",
+      "References/dinos/ankylosaurus/ankylosaurus_stand.png",
+      "References/dinos/ankylosaurus/ankylosaurus_brace.png",
+      "References/dinos/ankylosaurus/club.png"
+    ],
+    "prompt": "Wildlife biomechanics photographic reference for a 3D game. Three broad horizontal photographs arranged one above another in one square plate. Camera directly overhead, exactly vertical and orthographic as in image 1. One massive adult Ankylosaurus per row. First row neutral; second, turns pelvis gently to the left and makes a sideways swing of the heavy rounded club toward its own left flank; third, reverses direction, sweeping the club the opposite way and planting the rear feet. Body facing left in ALL three frames. The animal has exactly four legs, crouched to brace. It is the same low broad dusty umber armoured herbivore seen in the source pictures. The rows of oval bony shields on the domed back, pointed cheeks, folded rear knees, the broad blunt teardrop club with flattened sides and a central seam, must match these sources. The animal bends the muscular first third of its tail in a broad arc, near the hips. The narrow, long, reinforced handle section continuing to the club stays perfectly straight and stiff throughout the arc. Different tail angle in each row, first straight back, second sweeps up toward top right of that panel, third toward bottom right of its own panel. Striking natural heavy momentum without blur. Full figures including beak, club, no overlap. Flat grey ground and soft diffuse ambient light, vivid lifelike details. No extra body parts, no motion trails, no lines, borders, captions, text, people, enemies, wounds or objects."
+  }
+]

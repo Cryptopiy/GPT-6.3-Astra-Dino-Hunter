@@ -1,0 +1,12 @@
+[
+  {
+    "out": "References/dinos/deinonychus/deinonychus_rest.png",
+    "refs": [
+      "References/dinos/deinonychus/side.png",
+      "References/dinos/deinonychus/head_34.png",
+      "References/dinos/deinonychus/feet.png",
+      "References/dinos/deinonychus/wing_open.png"
+    ],
+    "prompt": "A scientific natural history photography sheet for a physically grounded realistic game. A perfectly regular two column, three row grid of SIX different detailed freeze frames of ONE living Deinonychus from these reference photos. It must look like the EXACT same individual in every cell. Each of the six cells contains the full animal, from the end of the snout to the full tip of the tail, without any clipping. Wide profile shots at the animal's shoulder height, overcast natural side light over level stony earth, unobtrusive muted warm grey environment, sharp enough to compare the foot contact and head angle. No writing or labels, no border between frames, no logos, no people, no other subjects or traces of humans. An agile 3.4 metre long, 80 kg feathered Deinonychus with a low long narrow reptilian muzzle covered in tiny grey scales, ochre iris, russet brows, spiky soot coloured crown, buff downy breast, dark earth and tan barred plumage on its two folded clawed wings. An extremely long straight stiff striped feathered tail for balance. Two sinewy scaled bird-like legs, two toes on the ground, one massive upcurved sickle claw elevated on each foot. Both hands have long primary feathers and free claws. No beak, no exposed teeth unless mouth is open. Nothing modern or cartoonish. Six distinct poses, top to bottom and left to right. 1. Alert, wing feathers closed and head held high toward a distant sound, natural stance. 2. Bending to drink from a pool, the muzzle just touches the water. 3. Crouched low to the ground to eat, jaws just parting to show tips of small teeth. 4. Squatting, tucking head back to preen the feathers on its own wing. 5. Sitting upright on its folded legs, folded wings against chest, watchful. 6. Sleeping on a bed of fallen leaves with legs tucked under, head bent back to rest on folded arms, eyes closed, its long tail laid on the ground behind. These are different instants of natural motion. Correct limb counts, clear, anatomically grounded silhouettes. The legs in the distance must be offset so we can see which feet are taking weight. Real weight, living eyes, tiny pores and natural folds, each scene frozen sharply, no motion blur."
+  }
+]

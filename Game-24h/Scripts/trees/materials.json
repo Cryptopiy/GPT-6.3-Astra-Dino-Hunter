@@ -1,0 +1,20 @@
+{
+"BarkFir": {
+"color": "Source_Assets/trees/tex/T_BarkFir_C.png"
+},
+"BarkYoung": {
+"color": "Source_Assets/trees/tex/T_BarkYoung_C.png"
+},
+"BarkCedar": {
+"color": "Source_Assets/trees/tex/T_BarkCedar_C.png"
+},
+"BarkAspen": {
+"color": "Source_Assets/trees/tex/T_BarkAspen_C.png"
+},
+"WoodSilver": {
+"color": "Source_Assets/trees/tex/T_WoodSilver_C.png"
+},
+"AspenLeaf": {
+"leaf": "Source_Assets/trees/tex/T_AspenLeaf_C.png"
+}
+}

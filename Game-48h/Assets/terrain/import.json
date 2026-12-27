@@ -1,0 +1,25 @@
+{
+ "assets": [
+  {
+   "type": "texture",
+   "src": "Assets/build/terrain/T_Land_N.png",
+   "path": "/Game/World/T_Land_N",
+   "kind": "normal",
+   "wrap": "clamp"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/terrain/T_Land_SplatA.png",
+   "path": "/Game/World/T_Land_SplatA",
+   "kind": "masksbc7",
+   "wrap": "clamp"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/terrain/T_Land_SplatB.png",
+   "path": "/Game/World/T_Land_SplatB",
+   "kind": "masksbc7",
+   "wrap": "clamp"
+  }
+ ]
+}

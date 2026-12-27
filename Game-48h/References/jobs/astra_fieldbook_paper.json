@@ -1,0 +1,10 @@
+[
+  {
+    "out": "References/ui/fieldbook_paper.png",
+    "refs": [
+      "References/ui/fieldbook_open.png",
+      "References/textures/paper_old.png"
+    ],
+    "prompt": "Edit the supplied open journal game UI concept into a reusable EMPTY realistic game texture background. Preserve exactly the same top-down completely level 16:9 composition and framing: leather-bound open book centred on the horizontal wood plank table, right strap, brass corners, aged leather stitching, warm, subtle ivory fibre texture and central binding crease and tiny binding stitches. The pages must be entirely blank from edge to edge, unlined. Please remove ALL text, letters, digits, drawings, dinosaurs, page numbers, user interface, lines, symbols, and icons from both pages. Blank warm cream paper for drawing on. Smooth diffuse candle and late afternoon sunlight shading, realistic, no additional objects and no dark shadow over the writing surfaces. High resolution landscape 16:9 for direct game use."
+  }
+]

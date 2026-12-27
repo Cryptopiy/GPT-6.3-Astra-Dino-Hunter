@@ -1,0 +1,8 @@
+[Русский · машинный перевод](fp-look.ru.md)
+
+<!-- archive -->
+
+AREA: Rifle and hands in first person. Read Docs/STATE.md, Docs/briefs/fp-anim.md (the original demands), HUNTER.md, RIFLE.md. You own Source/DinoHunter/FP, Source/DinoHunter/Hunter, Content/Data/fp, /Game/Rifle, Scripts/fp, Scripts/ue/fp_build.py. Sandbox `fpa`.
+First judge what exists: `-Scene=Showcase -Species=Rifle` and `-AutoPlay=Reload`, `-AutoPlay=Shoot`, walking, sprinting, aiming, as series at 15 frames per second (sheets), in morning sun at the lake and in forest shade. Compare with Style/01, 04, 08, 09, 10, Pairs/lake_carry, right_bolt, References/rifle/fp_*, References/hands. Known: hands too dark against Style/01, gloves look a little rubbery; the author asked for highest level animation: carry, raise, aim, shot with recoil, full bolt cycle with flying case, single cartridge loading, inspection, sprint, dry click; hands must touch parts and never pass through them; bolt handle on the right.
+Then fix what a viewer would notice first: timing and weight (anticipation, arcs, overshoot, settling, no linear moves), contact of fingers with knob, cartridge, fore-end and grip (measure penetration), wrists and sleeves, camera reaction to shot and bolt, smooth way into and out of the scope, scope picture like Style/10 (sharp, bright, thin duplex reticle, dark blurred surroundings, coloured rim), rifle material (walnut depth, blued steel), glove leather like Style/09, light on the hands equal to the world. Look at every action from the player's eye and from one side camera.
+Also check movement feel through real input: speeds, head motion not sickening, rifle inertia. Pairs into Pairs/fp_* (carry, raise, aim, shot, bolt open, case flying, loading, inspection, sprint).

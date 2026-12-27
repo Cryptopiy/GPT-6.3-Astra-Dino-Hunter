@@ -1,0 +1,1216 @@
+{
+	"clip": "trex_night.mp4",
+	"fps": 60,
+	"frames": 1800,
+	"seconds": 30,
+	"width": 2560,
+	"height": 1440,
+	"seed": 7,
+	"scene": "Scene=Hunt Species=TRex Count=1 Distance=60 Place=OldForest Hour=22 Weather=Storm Season=Summer Seed=7 Camera=Player AutoPlay=Hunt HUD=0 Seconds=30 Warmup=3 Res=2560x1440 FPS=60 Record=Clips/check/trex_night.mp4 Shot= CamPath=",
+	"sound_peak": 0.89100000000000001,
+	"repeated_frames": 0,
+	"recorded_frames_per_second": 22,
+	"events": [
+		{
+			"t": 0,
+			"frame": 0,
+			"type": "stage",
+			"who": "DinoHunterPawn_2147482272",
+			"location": [
+				13999,
+				-95346,
+				2485
+			],
+			"data":
+			{
+				"autopilot": "something is over there, find it"
+			}
+		},
+		{
+			"t": 1.25,
+			"frame": 75,
+			"type": "stage",
+			"who": "DinoHunterPawn_2147482272",
+			"location": [
+				13999,
+				-95346,
+				2485
+			],
+			"data":
+			{
+				"autopilot": "there it is, look at it through the scope"
+			}
+		},
+		{
+			"t": 1.4000000000000001,
+			"frame": 84,
+			"type": "mind_task",
+			"who": "Dinosaur_2147475937",
+			"species": "TRex",
+			"location": [
+				8038,
+				-94238,
+				2045
+			],
+			"data":
+			{
+				"id": 1,
+				"what": "idle -> patrol: goes round its land",
+				"man_m": 61
+			}
+		},
+		{
+			"t": 4.7167000000000003,
+			"frame": 283,
+			"type": "stage",
+			"who": "DinoHunterPawn_2147482272",
+			"location": [
+				13999,
+				-95346,
+				2485
+			],
+			"data":
+			{
+				"autopilot": "closer, with the wind"
+			}
+		},
+		{
+			"t": 5.9333,
+			"frame": 356,
+			"type": "mind_task",
+			"who": "Dinosaur_2147475937",
+			"species": "TRex",
+			"location": [
+				8520,
+				-94414,
+				2083
+			],
+			"data":
+			{
+				"id": 1,
+				"what": "patrol -> assess: listens",
+				"man_m": 54
+			}
+		},
+		{
+			"t": 6.2667000000000002,
+			"frame": 376,
+			"type": "stage",
+			"who": "DinoHunterPawn_2147482272",
+			"location": [
+				13874,
+				-95296,
+				2452
+			],
+			"data":
+			{
+				"autopilot": "something in the way, a few steps aside"
+			}
+		},
+		{
+			"t": 6.75,
+			"frame": 405,
+			"type": "alarm",
+			"who": "Dinosaur_2147475937",
+			"species": "TRex",
+			"location": [
+				8606,
+				-94439,
+				2094
+			],
+			"data":
+			{
+				"id": 1,
+				"from": "attentive",
+				"to": "alarmed"
+			}
+		},
+		{
+			"t": 6.9333,
+			"frame": 416,
+			"type": "stage",
+			"who": "DinoHunterPawn_2147482272",
+			"location": [
+				13846,
+				-95251,
+				2445
+			],
+			"data":
+			{
+				"autopilot": "here it should be free"
+			}
+		},
+		{
+			"t": 7.3167,
+			"frame": 439,
+			"type": "stage",
+			"who": "DinoHunterPawn_2147482272",
+			"location": [
+				13846,
+				-95248,
+				2445
+			],
+			"data":
+			{
+				"autopilot": "in range, about 54 m, get ready"
+			}
+		},
+		{
+			"t": 8.3833000000000002,
+			"frame": 503,
+			"type": "stage",
+			"who": "DinoHunterPawn_2147482272",
+			"location": [
+				13846,
+				-95248,
+				2445
+			],
+			"data":
+			{
+				"autopilot": "aims"
+			}
+		},
+		{
+			"t": 9.2833000000000006,
+			"frame": 557,
+			"type": "lightning",
+			"who": "Weather",
+			"location": [
+				-364785,
+				195783,
+				0
+			],
+			"data":
+			{
+				"distance_m": 4775.5,
+				"strength": 0.65900000000000003,
+				"thunder_s": 14.045999999999999,
+				"ground": true
+			}
+		},
+		{
+			"t": 10.2333,
+			"frame": 614,
+			"type": "shot",
+			"who": "DinoHunterPawn_2147482272",
+			"location": [
+				13750,
+				-95233,
+				2484
+			],
+			"data":
+			{
+				"shot": 1,
+				"left": 3,
+				"zoom": 3.5,
+				"dir": [
+					-0.98843000000000003,
+					0.15053,
+					-0.01873
+				]
+			}
+		},
+		{
+			"t": 10.283300000000001,
+			"frame": 617,
+			"type": "hit",
+			"who": "Dinosaur_2147475937",
+			"species": "TRex",
+			"location": [
+				9018,
+				-94512,
+				2392
+			],
+			"data":
+			{
+				"shot": 1,
+				"distance": 47.899999999999999,
+				"time": 0.053999999999999999,
+				"energy": 4345,
+				"organs": [
+					"Skin",
+					"Muscle",
+					"Bone",
+					"Muscle"
+				],
+				"exit": false,
+				"deflected": false,
+				"armour_stop": false
+			}
+		},
+		{
+			"t": 10.466700000000001,
+			"frame": 628,
+			"type": "mind_task",
+			"who": "Dinosaur_2147475937",
+			"species": "TRex",
+			"location": [
+				8612,
+				-94441,
+				2095
+			],
+			"data":
+			{
+				"id": 1,
+				"what": "assess -> stalk: man at 53 m, aggression 0.48",
+				"man_m": 53
+			}
+		},
+		{
+			"t": 10.666700000000001,
+			"frame": 640,
+			"type": "lightning",
+			"who": "Weather",
+			"location": [
+				350820,
+				-393313,
+				0
+			],
+			"data":
+			{
+				"distance_m": 4498.8999999999996,
+				"strength": 0.57999999999999996,
+				"thunder_s": 13.231999999999999,
+				"ground": false
+			}
+		},
+		{
+			"t": 10.950000000000001,
+			"frame": 657,
+			"type": "stage",
+			"who": "DinoHunterPawn_2147482272",
+			"location": [
+				13846,
+				-95248,
+				2445
+			],
+			"data":
+			{
+				"autopilot": "shot, look what it does"
+			}
+		},
+		{
+			"t": 11.3833,
+			"frame": 683,
+			"type": "alarm",
+			"who": "Dinosaur_2147475736",
+			"species": "Deinonychus",
+			"location": [
+				6474,
+				-77394,
+				1543
+			],
+			"data":
+			{
+				"id": 29,
+				"from": "calm",
+				"to": "alarmed"
+			}
+		},
+		{
+			"t": 11.450000000000001,
+			"frame": 687,
+			"type": "alarm",
+			"who": "Dinosaur_2147475745",
+			"species": "Deinonychus",
+			"location": [
+				6774,
+				-74363,
+				1461
+			],
+			"data":
+			{
+				"id": 28,
+				"from": "calm",
+				"to": "alarmed"
+			}
+		},
+		{
+			"t": 11.683300000000001,
+			"frame": 701,
+			"type": "alarm",
+			"who": "Dinosaur_2147475727",
+			"species": "Deinonychus",
+			"location": [
+				5932,
+				-77690,
+				1519
+			],
+			"data":
+			{
+				"id": 30,
+				"from": "calm",
+				"to": "alarmed"
+			}
+		},
+		{
+			"t": 11.700000000000001,
+			"frame": 702,
+			"type": "rifle",
+			"who": "DinoHunterPawn_2147482272",
+			"location": [
+				13830,
+				-95245,
+				2481
+			],
+			"data":
+			{
+				"action": "eject",
+				"loaded": 3,
+				"fired": 1
+			}
+		},
+		{
+			"t": 12.4833,
+			"frame": 749,
+			"type": "alarm",
+			"who": "Dinosaur_2147475754",
+			"species": "Deinonychus",
+			"location": [
+				761,
+				-79992,
+				1411
+			],
+			"data":
+			{
+				"id": 27,
+				"from": "calm",
+				"to": "alarmed"
+			}
+		},
+		{
+			"t": 12.583300000000001,
+			"frame": 755,
+			"type": "rifle",
+			"who": "DinoHunterPawn_2147482272",
+			"location": [
+				13830,
+				-95245,
+				2481
+			],
+			"data":
+			{
+				"action": "close",
+				"loaded": 3,
+				"fired": 1
+			}
+		},
+		{
+			"t": 12.816700000000001,
+			"frame": 769,
+			"type": "stage",
+			"who": "DinoHunterPawn_2147482272",
+			"location": [
+				13846,
+				-95248,
+				2445
+			],
+			"data":
+			{
+				"autopilot": "still up: again"
+			}
+		},
+		{
+			"t": 12.816700000000001,
+			"frame": 769,
+			"type": "stage",
+			"who": "DinoHunterPawn_2147482272",
+			"location": [
+				13846,
+				-95248,
+				2445
+			],
+			"data":
+			{
+				"autopilot": "aims"
+			}
+		},
+		{
+			"t": 13,
+			"frame": 780,
+			"type": "shot",
+			"who": "DinoHunterPawn_2147482272",
+			"location": [
+				13750,
+				-95234,
+				2483
+			],
+			"data":
+			{
+				"shot": 2,
+				"left": 2,
+				"zoom": 3.5,
+				"dir": [
+					-0.98885000000000001,
+					0.14624999999999999,
+					-0.028039999999999999
+				]
+			}
+		},
+		{
+			"t": 13.050000000000001,
+			"frame": 783,
+			"type": "hit",
+			"who": "Dinosaur_2147475937",
+			"species": "TRex",
+			"location": [
+				9124,
+				-94548,
+				2350
+			],
+			"data":
+			{
+				"shot": 2,
+				"distance": 46.799999999999997,
+				"time": 0.052999999999999999,
+				"energy": 4361,
+				"organs": [
+					"Skin",
+					"Muscle",
+					"Bone",
+					"Muscle",
+					"Bone",
+					"Bone",
+					"Muscle",
+					"Bone",
+					"Muscle"
+				],
+				"exit": false,
+				"deflected": false,
+				"armour_stop": false
+			}
+		},
+		{
+			"t": 13.2333,
+			"frame": 794,
+			"type": "mind_task",
+			"who": "Dinosaur_2147475937",
+			"species": "TRex",
+			"location": [
+				8612,
+				-94441,
+				2095
+			],
+			"data":
+			{
+				"id": 1,
+				"what": "stalk -> rush: man at 53 m, aggression 0.59",
+				"man_m": 53
+			}
+		},
+		{
+			"t": 13.2333,
+			"frame": 794,
+			"type": "mind_rush",
+			"who": "Dinosaur_2147475937",
+			"species": "TRex",
+			"location": [
+				8612,
+				-94441,
+				2095
+			],
+			"data":
+			{
+				"id": 1,
+				"what": "at the man",
+				"man_m": 53
+			}
+		},
+		{
+			"t": 13.2333,
+			"frame": 794,
+			"type": "attack",
+			"who": "Dinosaur_2147475937",
+			"species": "TRex",
+			"location": [
+				8612,
+				-94441,
+				2095
+			],
+			"data":
+			{
+				"id": 1,
+				"weapon": "bite",
+				"target": "DinoHunterPawn_2147482272"
+			}
+		},
+		{
+			"t": 13.25,
+			"frame": 795,
+			"type": "alarm",
+			"who": "Dinosaur_2147475937",
+			"species": "TRex",
+			"location": [
+				8612,
+				-94441,
+				2095
+			],
+			"data":
+			{
+				"id": 1,
+				"from": "alarmed",
+				"to": "attack"
+			}
+		},
+		{
+			"t": 13.350000000000001,
+			"frame": 801,
+			"type": "stage",
+			"who": "DinoHunterPawn_2147482272",
+			"location": [
+				13846,
+				-95248,
+				2445
+			],
+			"data":
+			{
+				"autopilot": "it threatens, face it"
+			}
+		},
+		{
+			"t": 14.216700000000001,
+			"frame": 853,
+			"type": "rifle",
+			"who": "DinoHunterPawn_2147482272",
+			"location": [
+				13805,
+				-95247,
+				2535
+			],
+			"data":
+			{
+				"action": "eject",
+				"loaded": 2,
+				"fired": 2
+			}
+		},
+		{
+			"t": 14.65,
+			"frame": 879,
+			"type": "lightning",
+			"who": "Weather",
+			"location": [
+				-283984,
+				219638,
+				0
+			],
+			"data":
+			{
+				"distance_m": 4334.1999999999998,
+				"strength": 0.58099999999999996,
+				"thunder_s": 12.747999999999999,
+				"ground": false
+			}
+		},
+		{
+			"t": 15.100000000000001,
+			"frame": 906,
+			"type": "rifle",
+			"who": "DinoHunterPawn_2147482272",
+			"location": [
+				13899,
+				-95191,
+				2542
+			],
+			"data":
+			{
+				"action": "close",
+				"loaded": 2,
+				"fired": 2
+			}
+		},
+		{
+			"t": 16.533300000000001,
+			"frame": 992,
+			"type": "shot",
+			"who": "DinoHunterPawn_2147482272",
+			"location": [
+				13878,
+				-95168,
+				2546
+			],
+			"data":
+			{
+				"shot": 3,
+				"left": 1,
+				"zoom": 3.5,
+				"dir": [
+					-0.99587000000000003,
+					0.08566,
+					-0.030249999999999999
+				]
+			}
+		},
+		{
+			"t": 16.566700000000001,
+			"frame": 994,
+			"type": "hit",
+			"who": "Dinosaur_2147475937",
+			"species": "TRex",
+			"location": [
+				9969,
+				-94832,
+				2426
+			],
+			"data":
+			{
+				"shot": 3,
+				"distance": 39.200000000000003,
+				"time": 0.043999999999999997,
+				"energy": 4398,
+				"organs": [
+					"Skin",
+					"Muscle",
+					"Muscle",
+					"Lung",
+					"Muscle"
+				],
+				"exit": false,
+				"deflected": false,
+				"armour_stop": false
+			}
+		},
+		{
+			"t": 17.666700000000002,
+			"frame": 1060,
+			"type": "rifle",
+			"who": "DinoHunterPawn_2147482272",
+			"location": [
+				14046,
+				-95093,
+				2536
+			],
+			"data":
+			{
+				"action": "eject",
+				"loaded": 1,
+				"fired": 3
+			}
+		},
+		{
+			"t": 17.866700000000002,
+			"frame": 1072,
+			"type": "mind_slip",
+			"who": "Dinosaur_2147475745",
+			"species": "Deinonychus",
+			"location": [
+				6851,
+				-74282,
+				1454
+			],
+			"data":
+			{
+				"id": 28,
+				"what": "behind cover 4 m away, man at 154 m",
+				"man_m": 220
+			}
+		},
+		{
+			"t": 18.100000000000001,
+			"frame": 1086,
+			"type": "mind_slip",
+			"who": "Dinosaur_2147475727",
+			"species": "Deinonychus",
+			"location": [
+				5963,
+				-77825,
+				1528
+			],
+			"data":
+			{
+				"id": 30,
+				"what": "behind cover 8 m away, man at 176 m",
+				"man_m": 191
+			}
+		},
+		{
+			"t": 18.183299999999999,
+			"frame": 1091,
+			"type": "mind_slip",
+			"who": "Dinosaur_2147475754",
+			"species": "Deinonychus",
+			"location": [
+				761,
+				-79992,
+				1411
+			],
+			"data":
+			{
+				"id": 27,
+				"what": "behind cover 5 m away, man at 199 m",
+				"man_m": 202
+			}
+		},
+		{
+			"t": 18.550000000000001,
+			"frame": 1113,
+			"type": "rifle",
+			"who": "DinoHunterPawn_2147482272",
+			"location": [
+				14197,
+				-95004,
+				2520
+			],
+			"data":
+			{
+				"action": "close",
+				"loaded": 1,
+				"fired": 3
+			}
+		},
+		{
+			"t": 18.666700000000002,
+			"frame": 1120,
+			"type": "thunder",
+			"who": "Weather",
+			"location": [
+				-619624,
+				-336473,
+				0
+			]
+		},
+		{
+			"t": 19.9833,
+			"frame": 1199,
+			"type": "shot",
+			"who": "DinoHunterPawn_2147482272",
+			"location": [
+				14170,
+				-94977,
+				2526
+			],
+			"data":
+			{
+				"shot": 4,
+				"left": 0,
+				"zoom": 3.5,
+				"dir": [
+					-0.99944999999999995,
+					0.032750000000000001,
+					-0.0058199999999999997
+				]
+			}
+		},
+		{
+			"t": 19.9833,
+			"frame": 1199,
+			"type": "mind_slip",
+			"who": "Dinosaur_2147475736",
+			"species": "Deinonychus",
+			"location": [
+				6444,
+				-77498,
+				1542
+			],
+			"data":
+			{
+				"id": 29,
+				"what": "behind cover 28 m away, man at 150 m",
+				"man_m": 192
+			}
+		},
+		{
+			"t": 20,
+			"frame": 1200,
+			"type": "hit",
+			"who": "Dinosaur_2147475937",
+			"species": "TRex",
+			"location": [
+				12193,
+				-94912,
+				2514
+			],
+			"data":
+			{
+				"shot": 4,
+				"distance": 19.800000000000001,
+				"time": 0.021999999999999999,
+				"energy": 4513,
+				"organs": [
+					"Skin",
+					"Muscle"
+				],
+				"exit": false,
+				"deflected": false,
+				"armour_stop": false
+			}
+		},
+		{
+			"t": 20.683300000000003,
+			"frame": 1241,
+			"type": "mind_bite",
+			"who": "Dinosaur_2147475937",
+			"species": "TRex",
+			"location": [
+				12110,
+				-94936,
+				2299
+			],
+			"data":
+			{
+				"id": 1,
+				"what": "reaches 10.2 m, closing 5.8 m/s",
+				"man_m": 22
+			}
+		},
+		{
+			"t": 21.116700000000002,
+			"frame": 1267,
+			"type": "rifle",
+			"who": "DinoHunterPawn_2147482272",
+			"location": [
+				14255,
+				-94820,
+				2510
+			],
+			"data":
+			{
+				"action": "eject",
+				"loaded": 0,
+				"fired": 4
+			}
+		},
+		{
+			"t": 22.4833,
+			"frame": 1349,
+			"type": "rifle",
+			"who": "DinoHunterPawn_2147482272",
+			"location": [
+				14349,
+				-94565,
+				2493
+			],
+			"data":
+			{
+				"action": "load",
+				"loaded": 1,
+				"fired": 4
+			}
+		},
+		{
+			"t": 23.333300000000001,
+			"frame": 1400,
+			"type": "thunder",
+			"who": "Weather",
+			"location": [
+				-364785,
+				195783,
+				0
+			]
+		},
+		{
+			"t": 23.466699999999999,
+			"frame": 1408,
+			"type": "mind_outcome",
+			"who": "Dinosaur_2147475937",
+			"species": "TRex",
+			"location": [
+				13612,
+				-94731,
+				2355
+			],
+			"data":
+			{
+				"id": 1,
+				"what": "out of breath",
+				"man_m": 8
+			}
+		},
+		{
+			"t": 23.466699999999999,
+			"frame": 1408,
+			"type": "mind_task",
+			"who": "Dinosaur_2147475937",
+			"species": "TRex",
+			"location": [
+				13612,
+				-94731,
+				2355
+			],
+			"data":
+			{
+				"id": 1,
+				"what": "rush -> leave: out of breath",
+				"man_m": 8
+			}
+		},
+		{
+			"t": 23.4833,
+			"frame": 1409,
+			"type": "alarm",
+			"who": "Dinosaur_2147475937",
+			"species": "TRex",
+			"location": [
+				13618,
+				-94725,
+				2354
+			],
+			"data":
+			{
+				"id": 1,
+				"from": "attack",
+				"to": "alarmed"
+			}
+		},
+		{
+			"t": 23.900000000000002,
+			"frame": 1434,
+			"type": "thunder",
+			"who": "Weather",
+			"location": [
+				350820,
+				-393313,
+				0
+			]
+		},
+		{
+			"t": 23.9833,
+			"frame": 1439,
+			"type": "rifle",
+			"who": "DinoHunterPawn_2147482272",
+			"location": [
+				14164,
+				-94341,
+				2488
+			],
+			"data":
+			{
+				"action": "load",
+				"loaded": 2,
+				"fired": 4
+			}
+		},
+		{
+			"t": 24.5167,
+			"frame": 1471,
+			"type": "stage",
+			"who": "DinoHunterPawn_2147482272",
+			"location": [
+				14280,
+				-94282,
+				2416
+			],
+			"data":
+			{
+				"autopilot": "where is it now?"
+			}
+		},
+		{
+			"t": 24.583300000000001,
+			"frame": 1475,
+			"type": "stage",
+			"who": "DinoHunterPawn_2147482272",
+			"location": [
+				14288,
+				-94280,
+				2416
+			],
+			"data":
+			{
+				"autopilot": "in range, about 7 m, get ready"
+			}
+		},
+		{
+			"t": 25.4833,
+			"frame": 1529,
+			"type": "mind_outcome",
+			"who": "Dinosaur_2147475754",
+			"species": "Deinonychus",
+			"location": [
+				331,
+				-79943,
+				1394
+			],
+			"data":
+			{
+				"id": 27,
+				"what": "slipped away",
+				"man_m": 200
+			}
+		},
+		{
+			"t": 25.650000000000002,
+			"frame": 1539,
+			"type": "stage",
+			"who": "DinoHunterPawn_2147482272",
+			"location": [
+				14292,
+				-94279,
+				2416
+			],
+			"data":
+			{
+				"autopilot": "aims"
+			}
+		},
+		{
+			"t": 25.900000000000002,
+			"frame": 1554,
+			"type": "rifle",
+			"who": "DinoHunterPawn_2147482272",
+			"location": [
+				14275,
+				-94285,
+				2483
+			],
+			"data":
+			{
+				"action": "close",
+				"loaded": 2,
+				"fired": 4
+			}
+		},
+		{
+			"t": 25.933300000000003,
+			"frame": 1556,
+			"type": "lightning",
+			"who": "Weather",
+			"location": [
+				-550726,
+				-93076,
+				0
+			],
+			"data":
+			{
+				"distance_m": 5650.1000000000004,
+				"strength": 0.67500000000000004,
+				"thunder_s": 16.617999999999999,
+				"ground": true
+			}
+		},
+		{
+			"t": 27.100000000000001,
+			"frame": 1626,
+			"type": "shot",
+			"who": "DinoHunterPawn_2147482272",
+			"location": [
+				14200,
+				-94307,
+				2506
+			],
+			"data":
+			{
+				"shot": 5,
+				"left": 1,
+				"zoom": 3.5,
+				"dir": [
+					-0.93193000000000004,
+					-0.28594999999999998,
+					0.22302
+				]
+			}
+		},
+		{
+			"t": 27.100000000000001,
+			"frame": 1626,
+			"type": "hit",
+			"who": "Dinosaur_2147475937",
+			"species": "TRex",
+			"location": [
+				13825,
+				-94423,
+				2596
+			],
+			"data":
+			{
+				"shot": 5,
+				"distance": 4,
+				"time": 0.0040000000000000001,
+				"energy": 4584,
+				"organs": [
+					"Skin",
+					"Muscle",
+					"Lung",
+					"Muscle",
+					"Lung",
+					"Muscle",
+					"Bone",
+					"Skin"
+				],
+				"exit": true,
+				"deflected": false,
+				"armour_stop": false
+			}
+		},
+		{
+			"t": 27.400000000000002,
+			"frame": 1644,
+			"type": "thunder",
+			"who": "Weather",
+			"location": [
+				-283984,
+				219638,
+				0
+			]
+		},
+		{
+			"t": 27.550000000000001,
+			"frame": 1653,
+			"type": "stage",
+			"who": "DinoHunterPawn_2147482272",
+			"location": [
+				14292,
+				-94279,
+				2416
+			],
+			"data":
+			{
+				"autopilot": "shot, look what it does"
+			}
+		},
+		{
+			"t": 28.300000000000001,
+			"frame": 1698,
+			"type": "rifle",
+			"who": "DinoHunterPawn_2147482272",
+			"location": [
+				14254,
+				-94297,
+				2487
+			],
+			"data":
+			{
+				"action": "eject",
+				"loaded": 1,
+				"fired": 5
+			}
+		},
+		{
+			"t": 29.183300000000003,
+			"frame": 1751,
+			"type": "rifle",
+			"who": "DinoHunterPawn_2147482272",
+			"location": [
+				14253,
+				-94297,
+				2488
+			],
+			"data":
+			{
+				"action": "close",
+				"loaded": 1,
+				"fired": 5
+			}
+		}
+	],
+	"before_start": [
+		{
+			"t": -1.2833000000000001,
+			"frame": -77,
+			"type": "lightning",
+			"who": "Weather",
+			"location": [
+				-619624,
+				-336473,
+				0
+			],
+			"data":
+			{
+				"distance_m": 6779.5,
+				"strength": 0.79400000000000004,
+				"thunder_s": 19.940000000000001,
+				"ground": false
+			}
+		}
+	]
+}

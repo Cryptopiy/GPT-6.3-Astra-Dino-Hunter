@@ -1,0 +1,140 @@
+{
+ "mass": 7800,
+ "plant_front": "hand",
+ "walk_speed": 1.25,
+ "run_speed": 6.2,
+ "max_speed": 8.5,
+ "accel": 2.4,
+ "decel": 2.8,
+ "turn_stand": 46,
+ "turn_move": 44,
+ "lat_accel": 3.0,
+ "belly_clear": 92,
+ "body_radius": 105,
+ "wade_max": 0.62,
+ "neck_up": 24,
+ "neck_down": -38,
+ "neck_yaw": 38,
+ "head_up": 24,
+ "head_down": -58,
+ "head_yaw": 26,
+ "head_roll": 26,
+ "graze_pitch": -40,
+ "fore_drop": 0.3,
+ "head_hz": 0.75,
+ "nod": 1.8,
+ "jaw_deg": 17,
+ "lid_up_deg": 42,
+ "lid_lo_deg": 18,
+ "eye_deg": 16,
+ "tail_hz": 0.85,
+ "tail_sway": 3.5,
+ "breath_per_min": 9,
+ "breath_cm": 2.6,
+ "attack": "gore",
+ "attack_seconds": 1.5,
+ "print_hind": "TrikeHind",
+ "print_front": "TrikeFront",
+ "scapula_swing": 0.5,
+ "gaits": [
+  {
+   "speed": 0,
+   "stride": 1.25,
+   "duty": 0.8,
+   "phase": [
+    0,
+    0.5,
+    0.24,
+    0.74
+   ],
+   "lift": 11,
+   "bounce": 0.2,
+   "sway": 1,
+   "width": 1,
+   "lean": 0
+  },
+  {
+   "speed": 1.25,
+   "stride": 2.05,
+   "duty": 0.69,
+   "phase": [
+    0,
+    0.5,
+    0.22,
+    0.72
+   ],
+   "lift": 14,
+   "bounce": 0.3,
+   "sway": 1,
+   "width": 0.92,
+   "lean": 0
+  },
+  {
+   "speed": 2.5,
+   "stride": 2.8,
+   "duty": 0.59,
+   "phase": [
+    0,
+    0.5,
+    0.27,
+    0.77
+   ],
+   "lift": 19,
+   "bounce": 0.5,
+   "sway": 0.8,
+   "width": 0.85,
+   "lean": 0
+  },
+  {
+   "speed": 3.8,
+   "stride": 3.35,
+   "duty": 0.45,
+   "phase": [
+    0,
+    0.5,
+    0.47,
+    0.97
+   ],
+   "lift": 25,
+   "bounce": 0.8,
+   "sway": 0.5,
+   "width": 0.78,
+   "lean": 1
+  },
+  {
+   "speed": 5.5,
+   "stride": 4.2,
+   "duty": 0.36,
+   "phase": [
+    0,
+    0.42,
+    0.49,
+    0.93
+   ],
+   "lift": 30,
+   "bounce": 0.8,
+   "sway": 0.4,
+   "width": 0.72,
+   "lean": 0
+  },
+  {
+   "speed": 8.0,
+   "stride": 5.2,
+   "duty": 0.3,
+   "phase": [
+    0,
+    0.18,
+    0.52,
+    0.7
+   ],
+   "lift": 35,
+   "bounce": 0.8,
+   "sway": 0.3,
+   "width": 0.66,
+   "lean": -1
+  }
+ ],
+ "tune": {
+  "bounce": 1.0
+ }
+}

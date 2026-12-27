@@ -1,0 +1,101 @@
+[
+ {
+  "out": "References/dinos/parasaurolophus/hr/para_eye.png",
+  "refs": [
+   "Assets/build/dinos/parasaurolophus/crops/para_eye.png",
+   "References/dinos/parasaurolophus/parasaurolophus_skin.png"
+  ],
+  "prompt": "Image restoration and enlargement task, 16:9 horizontal, 2048 x 1152. The first attached picture is a blurry enlarged crop of the long golden olive cheek and eye of this exact adult Parasaurolophus, the tip of the duck bill on the left, orange base of its crest above the eye, photographed in flat shadowless light with a long telephoto lens. Reproduce exactly this same crop, with the same framing, the same position, size and shape of every scale, wrinkle, fold, dark crease, color patch and outline, pixel aligned with the input, but as a razor sharp 100 megapixel photograph: every irregular polygonal scale gets crisp edges, thin dark grooves, a slightly domed matt surface with fine secondary cracks, pores and tiny granular scales between the big ones, a moist nostril, a tiny jet black pupil inside the amber eye and subtle horn texture at the lip line. Keep the same colors and the same brightness as the input. The second picture only shows how sharp the skin of the same animal looks close up; do not copy its content. Even diffuse light, no highlights, no cast shadows. Do not change the composition, do not zoom, do not move or add anything, no text, no borders. Where the input shows the plain grey background keep it plain grey.",
+  "after": []
+ },
+ {
+  "out": "References/dinos/parasaurolophus/hr/para_crest.png",
+  "refs": [
+   "Assets/build/dinos/parasaurolophus/crops/para_crest.png",
+   "References/dinos/parasaurolophus/parasaurolophus_skin.png"
+  ],
+  "prompt": "Image restoration and enlargement task, 16:9 horizontal, 2048 x 1152. The first attached picture is a blurry enlarged crop of the entire long backward swept, orange-flecked tubular crest of this exact adult Parasaurolophus in profile, dark transverse bands, curved olive underside, photographed in flat shadowless light with a long telephoto lens. Reproduce exactly this same crop, with the same framing, the same position, size and shape of every scale, wrinkle, fold, dark crease, color patch and outline, pixel aligned with the input, but as a razor sharp 100 megapixel photograph: every irregular polygonal scale gets crisp edges, thin dark grooves, a slightly domed matt surface with fine secondary cracks, pores and tiny granular scales between the big ones. Keep the same colors and the same brightness as the input. The second picture only shows how sharp the skin of the same animal looks close up; do not copy its content. Even diffuse light, no highlights, no cast shadows. Do not change the composition, do not zoom, do not move or add anything, no text, no borders. Where the input shows the plain grey background keep it plain grey.",
+  "after": []
+ },
+ {
+  "out": "References/dinos/parasaurolophus/hr/para_neck.png",
+  "refs": [
+   "Assets/build/dinos/parasaurolophus/crops/para_neck.png",
+   "References/dinos/parasaurolophus/parasaurolophus_skin.png"
+  ],
+  "prompt": "Image restoration and enlargement task, 16:9 horizontal, 2048 x 1152. The first attached picture is a blurry enlarged crop of folded olive and cream skin of the curved neck of a living Parasaurolophus, first orange beads at the top of the neck, photographed in flat shadowless light with a long telephoto lens. Reproduce exactly this same crop, with the same framing, the same position, size and shape of every scale, wrinkle, fold, dark crease, color patch and outline, pixel aligned with the input, but as a razor sharp 100 megapixel photograph: every irregular polygonal scale gets crisp edges, thin dark grooves, a slightly domed matt surface with fine secondary cracks, pores and tiny granular scales between the big ones. Keep the same colors and the same brightness as the input. The second picture only shows how sharp the skin of the same animal looks close up; do not copy its content. Even diffuse light, no highlights, no cast shadows. Do not change the composition, do not zoom, do not move or add anything, no text, no borders. Where the input shows the plain grey background keep it plain grey.",
+  "after": []
+ },
+ {
+  "out": "References/dinos/parasaurolophus/hr/para_flank.png",
+  "refs": [
+   "Assets/build/dinos/parasaurolophus/crops/para_flank.png",
+   "References/dinos/parasaurolophus/parasaurolophus_skin.png"
+  ],
+  "prompt": "Image restoration and enlargement task, 16:9 horizontal, 2048 x 1152. The first attached picture is a blurry enlarged crop of olive flank and cream spot pattern of this same adult Parasaurolophus, small rounded orange scutes tracing the top of the back, photographed in flat shadowless light with a long telephoto lens. Reproduce exactly this same crop, with the same framing, the same position, size and shape of every scale, wrinkle, fold, dark crease, color patch and outline, pixel aligned with the input, but as a razor sharp 100 megapixel photograph: every irregular polygonal scale gets crisp edges, thin dark grooves, a slightly domed matt surface with fine secondary cracks, pores and tiny granular scales between the big ones. Keep the same colors and the same brightness as the input. The second picture only shows how sharp the skin of the same animal looks close up; do not copy its content. Even diffuse light, no highlights, no cast shadows. Do not change the composition, do not zoom, do not move or add anything, no text, no borders. Where the input shows the plain grey background keep it plain grey.",
+  "after": []
+ },
+ {
+  "out": "References/dinos/parasaurolophus/hr/para_hip.png",
+  "refs": [
+   "Assets/build/dinos/parasaurolophus/crops/para_hip.png",
+   "References/dinos/parasaurolophus/parasaurolophus_skin.png"
+  ],
+  "prompt": "Image restoration and enlargement task, 16:9 horizontal, 2048 x 1152. The first attached picture is a blurry enlarged crop of the powerful patterned hip, thigh and tail base of the living Parasaurolophus, photographed in flat shadowless light with a long telephoto lens. Reproduce exactly this same crop, with the same framing, the same position, size and shape of every scale, wrinkle, fold, dark crease, color patch and outline, pixel aligned with the input, but as a razor sharp 100 megapixel photograph: every irregular polygonal scale gets crisp edges, thin dark grooves, a slightly domed matt surface with fine secondary cracks, pores and tiny granular scales between the big ones. Keep the same colors and the same brightness as the input. The second picture only shows how sharp the skin of the same animal looks close up; do not copy its content. Even diffuse light, no highlights, no cast shadows. Do not change the composition, do not zoom, do not move or add anything, no text, no borders. Where the input shows the plain grey background keep it plain grey.",
+  "after": []
+ },
+ {
+  "out": "References/dinos/parasaurolophus/hr/para_tail.png",
+  "refs": [
+   "Assets/build/dinos/parasaurolophus/crops/para_tail.png",
+   "References/dinos/parasaurolophus/parasaurolophus_skin.png"
+  ],
+  "prompt": "Image restoration and enlargement task, 16:9 horizontal, 2048 x 1152. The first attached picture is a blurry enlarged crop of a long pointed tapering tail of the same living Parasaurolophus reaching to the right, photographed in flat shadowless light with a long telephoto lens. Reproduce exactly this same crop, with the same framing, the same position, size and shape of every scale, wrinkle, fold, dark crease, color patch and outline, pixel aligned with the input, but as a razor sharp 100 megapixel photograph: every irregular polygonal scale gets crisp edges, thin dark grooves, a slightly domed matt surface with fine secondary cracks, pores and tiny granular scales between the big ones. Keep the same colors and the same brightness as the input. The second picture only shows how sharp the skin of the same animal looks close up; do not copy its content. Even diffuse light, no highlights, no cast shadows. Do not change the composition, do not zoom, do not move or add anything, no text, no borders. Where the input shows the plain grey background keep it plain grey.",
+  "after": []
+ },
+ {
+  "out": "References/dinos/parasaurolophus/hr/para_frontfeet.png",
+  "refs": [
+   "Assets/build/dinos/parasaurolophus/crops/para_frontfeet.png",
+   "References/dinos/parasaurolophus/parasaurolophus_skin.png"
+  ],
+  "prompt": "Image restoration and enlargement task, 16:9 horizontal, 2048 x 1152. The first attached picture is a blurry enlarged crop of two forelegs of a living Parasaurolophus in left profile, ending in narrow hoofed mittens with small blunt toenails, photographed in flat shadowless light with a long telephoto lens. Reproduce exactly this same crop, with the same framing, the same position, size and shape of every scale, wrinkle, fold, dark crease, color patch and outline, pixel aligned with the input, but as a razor sharp 100 megapixel photograph: every irregular polygonal scale gets crisp edges, thin dark grooves, a slightly domed matt surface with fine secondary cracks, pores and tiny granular scales between the big ones. Keep the same colors and the same brightness as the input. The second picture only shows how sharp the skin of the same animal looks close up; do not copy its content. Even diffuse light, no highlights, no cast shadows. Do not change the composition, do not zoom, do not move or add anything, no text, no borders. Where the input shows the plain grey background keep it plain grey.",
+  "after": []
+ },
+ {
+  "out": "References/dinos/parasaurolophus/hr/para_rearfeet.png",
+  "refs": [
+   "Assets/build/dinos/parasaurolophus/crops/para_rearfeet.png",
+   "References/dinos/parasaurolophus/parasaurolophus_skin.png"
+  ],
+  "prompt": "Image restoration and enlargement task, 16:9 horizontal, 2048 x 1152. The first attached picture is a blurry enlarged crop of two muscular hind legs of the living Parasaurolophus in profile, including strong three-toed feet and blunt hoof-like nails, photographed in flat shadowless light with a long telephoto lens. Reproduce exactly this same crop, with the same framing, the same position, size and shape of every scale, wrinkle, fold, dark crease, color patch and outline, pixel aligned with the input, but as a razor sharp 100 megapixel photograph: every irregular polygonal scale gets crisp edges, thin dark grooves, a slightly domed matt surface with fine secondary cracks, pores and tiny granular scales between the big ones. Keep the same colors and the same brightness as the input. The second picture only shows how sharp the skin of the same animal looks close up; do not copy its content. Even diffuse light, no highlights, no cast shadows. Do not change the composition, do not zoom, do not move or add anything, no text, no borders. Where the input shows the plain grey background keep it plain grey.",
+  "after": []
+ },
+ {
+  "out": "References/dinos/parasaurolophus/hr/para_face.png",
+  "refs": [
+   "Assets/build/dinos/parasaurolophus/crops/para_face.png",
+   "References/dinos/parasaurolophus/parasaurolophus_skin.png"
+  ],
+  "prompt": "Image restoration and enlargement task, 16:9 horizontal, 2048 x 1152. The first attached picture is a blurry enlarged crop of the face of this adult Parasaurolophus in front view, with a pair of amber eyes and dark nostrils, orange crest, photographed in flat shadowless light with a long telephoto lens. Reproduce exactly this same crop, with the same framing, the same position, size and shape of every scale, wrinkle, fold, dark crease, color patch and outline, pixel aligned with the input, but as a razor sharp 100 megapixel photograph: every irregular polygonal scale gets crisp edges, thin dark grooves, a slightly domed matt surface with fine secondary cracks, pores and tiny granular scales between the big ones. Keep the same colors and the same brightness as the input. The second picture only shows how sharp the skin of the same animal looks close up; do not copy its content. Even diffuse light, no highlights, no cast shadows. Do not change the composition, do not zoom, do not move or add anything, no text, no borders. Where the input shows the plain grey background keep it plain grey.",
+  "after": []
+ },
+ {
+  "out": "References/dinos/parasaurolophus/hr/para_top.png",
+  "refs": [
+   "Assets/build/dinos/parasaurolophus/crops/para_top.png",
+   "References/dinos/parasaurolophus/parasaurolophus_skin.png"
+  ],
+  "prompt": "Image restoration and enlargement task, 16:9 horizontal, 2048 x 1152. The first attached picture is a blurry enlarged crop of the cream patterns, orange ridge and shoulders of this olive Parasaurolophus seen straight down from above, photographed in flat shadowless light with a long telephoto lens. Reproduce exactly this same crop, with the same framing, the same position, size and shape of every scale, wrinkle, fold, dark crease, color patch and outline, pixel aligned with the input, but as a razor sharp 100 megapixel photograph: every irregular polygonal scale gets crisp edges, thin dark grooves, a slightly domed matt surface with fine secondary cracks, pores and tiny granular scales between the big ones. Keep the same colors and the same brightness as the input. The second picture only shows how sharp the skin of the same animal looks close up; do not copy its content. Even diffuse light, no highlights, no cast shadows. Do not change the composition, do not zoom, do not move or add anything, no text, no borders. Where the input shows the plain grey background keep it plain grey.",
+  "after": []
+ },
+ {
+  "out": "References/dinos/parasaurolophus/hr/para_calf.png",
+  "refs": [
+   "Assets/build/dinos/parasaurolophus/crops/para_calf.png",
+   "References/dinos/parasaurolophus/parasaurolophus_skin.png"
+  ],
+  "prompt": "Image restoration and enlargement task, 16:9 horizontal, 2048 x 1152. The first attached picture is a blurry enlarged crop of the head of this young Parasaurolophus facing left. Large amber eye, very short crest, no long adult tube. Short small duckbill with smooth closed lips, photographed in flat shadowless light with a long telephoto lens. Reproduce exactly this same crop, with the same framing, the same position, size and shape of every scale, wrinkle, fold, dark crease, color patch and outline, pixel aligned with the input, but as a razor sharp 100 megapixel photograph: every irregular polygonal scale gets crisp edges, thin dark grooves, a slightly domed matt surface with fine secondary cracks, pores and tiny granular scales between the big ones. Keep the same colors and the same brightness as the input. The second picture only shows how sharp the skin of the same animal looks close up; do not copy its content. Even diffuse light, no highlights, no cast shadows. Do not change the composition, do not zoom, do not move or add anything, no text, no borders. Where the input shows the plain grey background keep it plain grey.",
+  "after": []
+ }
+]

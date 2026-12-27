@@ -1,0 +1,85 @@
+{
+ "arrays": [
+  {
+   "path": "/Game/World/TA_GroundColor",
+   "kind": "color",
+   "slices": [
+    "Assets/build/ground/litter_c.png",
+    "Assets/build/ground/mud_c.png",
+    "Assets/build/ground/mud_needles_c.png",
+    "Assets/build/ground/moss_needles_c.png",
+    "Assets/build/ground/moss_c.png",
+    "Assets/build/ground/meadow_c.png",
+    "Assets/build/ground/straw_c.png",
+    "Assets/build/ground/aspen_litter_c.png",
+    "Assets/build/ground/aspen_leaves_c.png",
+    "Assets/build/ground/gravel_c.png",
+    "Assets/build/ground/cobbles_c.png",
+    "Assets/build/ground/sand_c.png",
+    "Assets/build/ground/rock_c.png",
+    "Assets/build/ground/cliff_c.png",
+    "Assets/build/ground/scree_c.png",
+    "Assets/build/ground/snow_c.png",
+    "Assets/build/ground/snow_trod_c.png",
+    "Assets/build/ground/canopy_c.png",
+    "Assets/build/ground/heath_c.png"
+   ]
+  },
+  {
+   "path": "/Game/World/TA_GroundNormal",
+   "kind": "masks",
+   "slices": [
+    "Assets/build/ground/litter_n.png",
+    "Assets/build/ground/mud_n.png",
+    "Assets/build/ground/mud_needles_n.png",
+    "Assets/build/ground/moss_needles_n.png",
+    "Assets/build/ground/moss_n.png",
+    "Assets/build/ground/meadow_n.png",
+    "Assets/build/ground/straw_n.png",
+    "Assets/build/ground/aspen_litter_n.png",
+    "Assets/build/ground/aspen_leaves_n.png",
+    "Assets/build/ground/gravel_n.png",
+    "Assets/build/ground/cobbles_n.png",
+    "Assets/build/ground/sand_n.png",
+    "Assets/build/ground/rock_n.png",
+    "Assets/build/ground/cliff_n.png",
+    "Assets/build/ground/scree_n.png",
+    "Assets/build/ground/snow_n.png",
+    "Assets/build/ground/snow_trod_n.png",
+    "Assets/build/ground/canopy_n.png",
+    "Assets/build/ground/heath_n.png"
+   ]
+  },
+  {
+   "path": "/Game/World/TA_GroundHeight",
+   "kind": "gray",
+   "slices": [
+    "Assets/build/ground/litter_h.png",
+    "Assets/build/ground/mud_h.png",
+    "Assets/build/ground/mud_needles_h.png",
+    "Assets/build/ground/moss_needles_h.png",
+    "Assets/build/ground/moss_h.png",
+    "Assets/build/ground/meadow_h.png",
+    "Assets/build/ground/straw_h.png",
+    "Assets/build/ground/aspen_litter_h.png",
+    "Assets/build/ground/aspen_leaves_h.png",
+    "Assets/build/ground/gravel_h.png",
+    "Assets/build/ground/cobbles_h.png",
+    "Assets/build/ground/sand_h.png",
+    "Assets/build/ground/rock_h.png",
+    "Assets/build/ground/cliff_h.png",
+    "Assets/build/ground/scree_h.png",
+    "Assets/build/ground/snow_h.png",
+    "Assets/build/ground/snow_trod_h.png",
+    "Assets/build/ground/canopy_h.png",
+    "Assets/build/ground/heath_h.png"
+   ]
+  }
+ ],
+ "targets": [
+  {
+   "path": "/Game/World/RT_Tracks",
+   "size": 2048
+  }
+ ]
+}

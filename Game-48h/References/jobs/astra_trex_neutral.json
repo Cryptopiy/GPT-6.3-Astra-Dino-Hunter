@@ -1,0 +1,12 @@
+[
+  {
+    "out": "References/dinos/trex/trex_neutral.png",
+    "refs": [
+      "References/dinos/trex/side.png",
+      "References/dinos/trex/front.png",
+      "References/dinos/trex/feet.png",
+      "References/dinos/trex/head_34.png"
+    ],
+    "prompt": "One 3D modelling reference plate, 3:2 landscape image. Natural history studio photo of EXACTLY the adult Tyrannosaurus rex in these reference photographs, in a relaxed symmetrical pose, left and right hind foot exactly side by side under the hips, head at hip height, horizontal body and tail. The top half of this picture is an accurate strictly orthographic left profile showing the ENTIRE animal including every inch of its tail pointing to the right, with both sturdy legs superimposed since it stands still. In the lower half, two views of that same animal standing still. Lower left full straight front view, lower right full left three quarter view from mid chest height showing the details of the short arms and toes. Flat mid-grey studio background, soft even diffuse illumination, no shadows, no text, no rulers or borders. A robust adult Tyrannosaurus rex, deep convex lower jaw, fully closed fleshy scaly lips that completely cover every tooth, steady small amber eye below a rust-coloured knobby eyebrow. A tawny pebble-scaled back with muted charcoal tiger stripes, cream lower jaw and belly. Massive thighs, broad three-toed feet and a long heavy stiff muscular tail held clear of the ground, two extremely short dangling forearms, exactly two hooked fingers on each little hand, palms facing each other. No roars, no horns, no spikes or feathers."
+  }
+]

@@ -1,0 +1,12 @@
+[
+  {
+    "out": "References/camp/awakening.png",
+    "refs": [
+      "Style/01.png",
+      "References/ui/rest.png",
+      "References/camp/fire_ring.png",
+      "References/camp/tent.png"
+    ],
+    "prompt": "One wide photorealistic 16:9 first-person still from an original high-fidelity natural history exploration game. This is the quiet instant of waking at the established tiny alpine expedition camp, seated at about a metre eye height a few steps behind the round stone campfire. Match the precise rustic design and layout of the supplied camp images, the pair of jagged snowy peaks and tree species of the first image. No human, no hands or weapon in frame, no buildings. Early summer 06:12, an atmospheric bank of pale blue fog over the lake low enough that we can see the twin peaks above. Soft golden light slanting from behind pines at the far left, shafts through blue mist, high contrast, no blown highlights. Modest orange fire and bed of orange embers among charred wood in a ring of rough granite cobbles in the lower middle of the image, faint smoke, canvas tent entering from the left, stacked firewood right, gravel, forest debris and dew-covered ferns. The camp is lived in and small, the lake and mountains loom behind. Realistic material texture, natural filmic exposure. No UI, typography, logo, borders, inset or collage. A still that will guide the wake-up and rest camera, light and objects."
+  }
+]

@@ -1,0 +1,10 @@
+[
+  {
+    "out": "References/dinos/pachycephalosaurus/hr/pc_face.png",
+    "refs": [
+      "Assets/build/dinos/pachycephalosaurus/crops/pc_face.png",
+      "References/dinos/pachycephalosaurus/pachycephalosaurus_skin.png"
+    ],
+    "prompt": "Image restoration and enlargement task, 16:9 horizontal, 2048 x 1152. The first attached picture is a blurry enlarged crop of Pachycephalosaurus face seen head-on, small dark beak, two nostrils, small eyes and bony cap, photographed in flat shadowless light with a long telephoto lens. Reproduce exactly this same crop, with the same framing, the same position, size and shape of every scale, wrinkle, fold, dark crease, color patch and outline, pixel aligned with the input, but as a razor sharp 100 megapixel photograph: every irregular polygonal scale gets crisp edges, thin dark grooves, a slightly domed matt surface with fine secondary cracks, pores and tiny granular scales between the big ones, leave the dome smooth with some old scratches, keep exactly the positions of both pupils. Keep the same colors and the same brightness as the input. The second picture only shows how sharp the skin of the same animal looks close up; do not copy its content. Even diffuse light, no highlights, no cast shadows. Do not change the composition, do not zoom, do not move or add anything, no text, no borders. Where the input shows the plain grey background keep it plain grey."
+  }
+]

@@ -1,0 +1,235 @@
+{
+ "assets": [
+  {
+   "type": "mesh",
+   "src": "Assets/build/trees/fir_a_distant.dmesh",
+   "path": "/Game/Foliage/Trees/SM_fir_a_distant",
+   "materials": {
+    "wood": "/Game/Foliage/Trees/MI_Bark_Fir",
+    "crown": "/Game/Foliage/Trees/MI_Needles_Fir"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   },
+   "df": 0.0
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/trees/fir_b_distant.dmesh",
+   "path": "/Game/Foliage/Trees/SM_fir_b_distant",
+   "materials": {
+    "wood": "/Game/Foliage/Trees/MI_Bark_Fir",
+    "crown": "/Game/Foliage/Trees/MI_Needles_Fir"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   },
+   "df": 0.0
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/trees/fir_c_distant.dmesh",
+   "path": "/Game/Foliage/Trees/SM_fir_c_distant",
+   "materials": {
+    "wood": "/Game/Foliage/Trees/MI_Bark_Fir",
+    "crown": "/Game/Foliage/Trees/MI_Needles_Fir"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   },
+   "df": 0.0
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/trees/fir_m_distant.dmesh",
+   "path": "/Game/Foliage/Trees/SM_fir_m_distant",
+   "materials": {
+    "wood": "/Game/Foliage/Trees/MI_Bark_Fir",
+    "crown": "/Game/Foliage/Trees/MI_Needles_Fir"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   },
+   "df": 0.0
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/trees/fir_y2_distant.dmesh",
+   "path": "/Game/Foliage/Trees/SM_fir_y2_distant",
+   "materials": {
+    "wood": "/Game/Foliage/Trees/MI_Bark_Fir",
+    "crown": "/Game/Foliage/Trees/MI_Needles_Fir"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   },
+   "df": 0.0
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/trees/fir_y1_distant.dmesh",
+   "path": "/Game/Foliage/Trees/SM_fir_y1_distant",
+   "materials": {
+    "wood": "/Game/Foliage/Trees/MI_Bark_Fir",
+    "crown": "/Game/Foliage/Trees/MI_Needles_Fir"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   },
+   "df": 0.0
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/trees/cedar_a_distant.dmesh",
+   "path": "/Game/Foliage/Trees/SM_cedar_a_distant",
+   "materials": {
+    "wood": "/Game/Foliage/Trees/MI_Bark_Cedar",
+    "crown": "/Game/Foliage/Trees/MI_Needles_Cedar"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   },
+   "df": 0.0
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/trees/cedar_b_distant.dmesh",
+   "path": "/Game/Foliage/Trees/SM_cedar_b_distant",
+   "materials": {
+    "wood": "/Game/Foliage/Trees/MI_Bark_Cedar",
+    "crown": "/Game/Foliage/Trees/MI_Needles_Cedar"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   },
+   "df": 0.0
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/trees/cedar_c_distant.dmesh",
+   "path": "/Game/Foliage/Trees/SM_cedar_c_distant",
+   "materials": {
+    "wood": "/Game/Foliage/Trees/MI_Bark_Cedar",
+    "crown": "/Game/Foliage/Trees/MI_Needles_Cedar"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   },
+   "df": 0.0
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/trees/cedar_m_distant.dmesh",
+   "path": "/Game/Foliage/Trees/SM_cedar_m_distant",
+   "materials": {
+    "wood": "/Game/Foliage/Trees/MI_Bark_Cedar",
+    "crown": "/Game/Foliage/Trees/MI_Needles_Cedar"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   },
+   "df": 0.0
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/trees/cedar_y_distant.dmesh",
+   "path": "/Game/Foliage/Trees/SM_cedar_y_distant",
+   "materials": {
+    "wood": "/Game/Foliage/Trees/MI_Bark_Cedar",
+    "crown": "/Game/Foliage/Trees/MI_Needles_Cedar"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   },
+   "df": 0.0
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/trees/cedar_s_distant.dmesh",
+   "path": "/Game/Foliage/Trees/SM_cedar_s_distant",
+   "materials": {
+    "wood": "/Game/Foliage/Trees/MI_Bark_Cedar",
+    "crown": "/Game/Foliage/Trees/MI_Needles_Cedar"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   },
+   "df": 0.0
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/trees/aspen_a_distant.dmesh",
+   "path": "/Game/Foliage/Trees/SM_aspen_a_distant",
+   "materials": {
+    "wood": "/Game/Foliage/Trees/MI_Bark_Aspen",
+    "crown": "/Game/Foliage/Trees/M_AspenDistant"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   },
+   "df": 0.0
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/trees/aspen_b_distant.dmesh",
+   "path": "/Game/Foliage/Trees/SM_aspen_b_distant",
+   "materials": {
+    "wood": "/Game/Foliage/Trees/MI_Bark_Aspen",
+    "crown": "/Game/Foliage/Trees/M_AspenDistant"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   },
+   "df": 0.0
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/trees/aspen_y_distant.dmesh",
+   "path": "/Game/Foliage/Trees/SM_aspen_y_distant",
+   "materials": {
+    "wood": "/Game/Foliage/Trees/MI_Bark_Aspen",
+    "crown": "/Game/Foliage/Trees/M_AspenDistant"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   },
+   "df": 0.0
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/trees/aspen_a_bare_distant.dmesh",
+   "path": "/Game/Foliage/Trees/SM_aspen_a_bare_distant",
+   "materials": {
+    "wood": "/Game/Foliage/Trees/MI_Bark_Aspen"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   },
+   "df": 0.0
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/trees/aspen_b_bare_distant.dmesh",
+   "path": "/Game/Foliage/Trees/SM_aspen_b_bare_distant",
+   "materials": {
+    "wood": "/Game/Foliage/Trees/MI_Bark_Aspen"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   },
+   "df": 0.0
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/trees/aspen_y_bare_distant.dmesh",
+   "path": "/Game/Foliage/Trees/SM_aspen_y_bare_distant",
+   "materials": {
+    "wood": "/Game/Foliage/Trees/MI_Bark_Aspen"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   },
+   "df": 0.0
+  }
+ ]
+}

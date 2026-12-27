@@ -1,0 +1,12 @@
+[
+  {
+    "out": "References/dinos/pachycephalosaurus/pachycephalosaurus_signals.png",
+    "refs": [
+      "References/dinos/pachycephalosaurus/side.png",
+      "References/dinos/pachycephalosaurus/head_34.png",
+      "References/dinos/pachycephalosaurus/front.png",
+      "References/dinos/pachycephalosaurus/feet.png"
+    ],
+    "prompt": "A scientific natural history photography sheet for a physically grounded realistic game. A perfectly regular two column, three row grid of SIX different detailed freeze frames of ONE living Pachycephalosaurus from these reference photos. It must look like the EXACT same individual in every cell. Each of the six cells contains the full animal, from the end of the snout to the full tip of the tail, without any clipping. Wide profile shots at the animal's shoulder height, overcast natural side light over level stony earth, unobtrusive muted warm grey environment, sharp enough to compare the foot contact and head angle. No writing or labels, no border between frames, no logos, no people, no other subjects or traces of humans. undefined Six distinct poses, top to bottom and left to right. 1. Alert to movement further up a hill, turning the head sharply but holding both feet still. 2. A short sharp bark, chin tipped up and rounded beak slightly open beside the high dome, neck wrinkled. 3. Slowly sniffing a scuff in the ground, head low. 4. Raking with a hind foot, a little gravel kicked back. 5. Lower the dome and lean one shoulder sideways for an autumn shoving display. 6. Slowly twisting back upright, stepping sideways to disengage. Keep just one animal in each panel. Do not depict a headbutt. These are different instants of natural motion. Correct limb counts, clear, anatomically grounded silhouettes. The legs in the distance must be offset so we can see which feet are taking weight. Real weight, living eyes, tiny pores and natural folds, each scene frozen sharply, no motion blur."
+  }
+]

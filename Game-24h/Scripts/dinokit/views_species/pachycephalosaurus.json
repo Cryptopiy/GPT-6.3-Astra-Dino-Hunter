@@ -1,0 +1,567 @@
+{
+ "species": "pachycephalosaurus",
+ "length_m": 4.5,
+ "animal": "adult male Pachycephalosaurus wyomingensis, 4.5 metres long, 1.5 metres high at the hips, about 420 kilograms, two legged plant eating dinosaur, natural history accurate: thick high perfectly smooth rounded bony dome above the eyes covered with smooth worn horn, a shelf of small blunt knobs in clusters around the back of the dome and rows of small bony bumps on the short narrow muzzle, small beak tip, closed lips, large forward looking round eye, short thick strong neck held in an S curve, broad deep belly that is widest at the hips, strong long hind legs with powerful thighs, four toed feet with three walking toes with blunt claws and one small inner toe, short slim arms with small five fingered hands, thick straight stiff tail that is a little more than half of the length",
+ "colours": "camouflage of an aspen slope: warm grey brown and tawny hide of small pebbled scales, darker umber along the back, rows of irregular soft cream dapples like light spots of leaves on back, flanks and thighs, cream buff belly, throat and inner legs; one memorable mark: a polished straw ivory dome above a near black mask that runs from the muzzle through the eye to the back knobs, pale knobs, dark hazel amber eye, dark horn grey claws",
+ "guide": {
+  "px_per_m": 350,
+  "origin": [
+   738,
+   790
+  ],
+  "far": [
+   [
+    [
+     0.05,
+     1.2,
+     0.24
+    ],
+    [
+     0.42,
+     0.82,
+     0.15
+    ],
+    [
+     0.24,
+     0.34,
+     0.07
+    ],
+    [
+     0.36,
+     0.1,
+     0.075
+    ]
+   ],
+   [
+    [
+     0.33,
+     0.075,
+     0.065
+    ],
+    [
+     0.66,
+     0.04,
+     0.03
+    ]
+   ],
+   [
+    [
+     1.16,
+     1.0,
+     0.09
+    ],
+    [
+     1.1,
+     0.8,
+     0.05
+    ],
+    [
+     1.24,
+     0.66,
+     0.035
+    ],
+    [
+     1.3,
+     0.52,
+     0.02
+    ]
+   ]
+  ],
+  "body": [
+   [
+    [
+     -2.55,
+     1.14,
+     0.015
+    ],
+    [
+     -1.9,
+     1.18,
+     0.075
+    ],
+    [
+     -1.2,
+     1.21,
+     0.14
+    ],
+    [
+     -0.55,
+     1.21,
+     0.25
+    ],
+    [
+     0,
+     1.18,
+     0.33
+    ],
+    [
+     0.5,
+     1.12,
+     0.36
+    ],
+    [
+     0.92,
+     1.12,
+     0.3
+    ],
+    [
+     1.18,
+     1.24,
+     0.2
+    ],
+    [
+     1.32,
+     1.4,
+     0.165
+    ],
+    [
+     1.42,
+     1.52,
+     0.16
+    ]
+   ],
+   [
+    [
+     1.44,
+     1.53,
+     0.16
+    ],
+    [
+     1.62,
+     1.49,
+     0.15
+    ],
+    [
+     1.8,
+     1.42,
+     0.095
+    ],
+    [
+     1.93,
+     1.38,
+     0.06
+    ]
+   ],
+   [
+    [
+     1.48,
+     1.575,
+     0.135
+    ],
+    [
+     1.6,
+     1.585,
+     0.12
+    ]
+   ]
+  ],
+  "near": [
+   [
+    [
+     0,
+     1.17,
+     0.29
+    ],
+    [
+     0.22,
+     0.76,
+     0.175
+    ],
+    [
+     -0.02,
+     0.32,
+     0.075
+    ],
+    [
+     0.07,
+     0.1,
+     0.08
+    ]
+   ],
+   [
+    [
+     0.04,
+     0.075,
+     0.07
+    ],
+    [
+     0.4,
+     0.04,
+     0.03
+    ]
+   ],
+   [
+    [
+     1.0,
+     1.0,
+     0.1
+    ],
+    [
+     0.9,
+     0.8,
+     0.055
+    ],
+    [
+     1.04,
+     0.66,
+     0.037
+    ],
+    [
+     1.1,
+     0.51,
+     0.02
+    ]
+   ]
+  ]
+ },
+ "pictures": {
+  "side": {
+   "stage": "side",
+   "canvas": "wide",
+   "refs": [
+    "crops/guide_side",
+    "Style/07.png"
+   ],
+   "prompt": "Scientific reference plate for a 3D scan, whole animal, exactly from the LEFT side: strict lateral profile, snout pointing LEFT, tail pointing RIGHT. {ortho}The FIRST attached picture is a crude grey mannequin that fixes only the size in the frame, the proportions, the joint positions and the pose: total length, hip height, the thickness of neck, trunk and tail, the position of every knee, ankle, elbow, foot and the head follow it closely (light grey = near legs, dark grey = far legs). Replace the crude tubes by true anatomy. The SECOND attached picture is another animal: take from it only the photographic realism of skin, scales and wrinkles, NOT its shape, head, teeth or colours.  The animal: {animal}. Colours: {colours}. Neutral quiet standing pose, weight on both feet, both feet flat on the ground on the same ground line, the far foot one short step ahead (further left) of the near foot so that both legs can be seen separately; body axis horizontal, tail held out straight behind, mouth closed. Both short arms hang free in front of the chest with grey background visible around the hands. The top of the dome is the highest point of the animal. The whole animal is inside the frame, nothing cut off, tail tip and snout tip complete. Only ONE eye is visible because the view is exactly lateral. {light}"
+  },
+  "side_nearlegs": {
+   "stage": "nearlegs",
+   "canvas": "wide",
+   "refs": [
+    "side"
+   ],
+   "prompt": "{aligned} The only change: remove the animal's FAR leg (the darker leg behind, whose foot stands further left) and the FAR arm (the one behind, further left) completely and show the plain grey background there; complete the outline of belly, chest and near thigh smoothly where they were. The near leg with its complete foot, the near arm and hand, head, body, tail and every scale or feather stay exactly as they are. Plain uniform mid grey background, no shadow, no text."
+  },
+  "top": {
+   "stage": "plan",
+   "canvas": "wide",
+   "refs": [
+    "side"
+   ],
+   "prompt": "{same}The whole animal seen exactly from ABOVE: plan view, camera looking straight down on the backbone. {ortho}Snout at the LEFT, tail tip at the RIGHT, the backbone is a perfectly straight horizontal line through the middle of the picture, perfectly mirror symmetric about it, head straight, both sides equal. The picture has exactly the same scale and the same horizontal positions as the attached side view, in pixels of this 1672 x 941 picture: {xs}. Greatest width of the trunk {tw} px, width of the head {hw} px. From left to right: short narrow muzzle with small bumps, the oval polished ivory dome, the shelf with clusters of knobs behind it, short thick neck, narrow shoulders with the slim arms, trunk that becomes steadily wider toward the back and is widest at the hips and the root of the tail (very broad gut), thick thighs, thick tail root tapering to a straight stiff tail. Cream dapples in rows on both sides of the darker backbone. Only the outer edges of the feet may peek out beside the body. {light}"
+  },
+  "bottom": {
+   "stage": "plan2",
+   "canvas": "wide",
+   "refs": [
+    "top",
+    "side"
+   ],
+   "prompt": "{same}The whole animal seen exactly from BELOW: camera looking straight UP at the belly side, as if the animal stood on a glass floor. {ortho}Exactly the same outline, size and position in the frame as the attached top view: snout at the LEFT, tail tip at the RIGHT, the body axis a perfectly straight horizontal line through the middle, mirror symmetric about it. Visible: narrow lower jaws with the small beak tip, throat, neck, slim arms with small hands, pale very broad belly, the soles of both hind feet below the hips pointing left, each with three walking toes with rounded pads and blunt claws and one small inner toe, the pale underside of the thick tail. {light}"
+  },
+  "head_side": {
+   "stage": "details",
+   "refs": [
+    "side"
+   ],
+   "prompt": "{same} Photorealistic macro wildlife photograph, sharp everywhere, very rich fine real detail. Close-up of the HEAD and upper neck in strict left profile, snout pointing left: small beak tip, closed lips, cheek, nostril, rows of small bony bumps on the muzzle, large eye in the near black mask, smooth polished ivory dome, clusters of blunt knobs at the back shelf. {light}",
+   "crop": [
+    30,
+    150,
+    350,
+    400
+   ]
+  },
+  "head_front": {
+   "stage": "details",
+   "refs": [
+    "head_side",
+    "side"
+   ],
+   "prompt": "{same} Photorealistic macro wildlife photograph, sharp everywhere, very rich fine real detail. Close-up of only the HEAD of this animal exactly from the FRONT, camera on the body axis at eye height, head level, perfectly mirror symmetric, both eyes visible at the sides, mouth closed, the neck recedes straight behind the head. The high smooth ivory dome stands above the narrow dark face like a rounded helmet, both large eyes look partly forward below it, small knobs at both sides. {light}"
+  },
+  "head_34": {
+   "stage": "details",
+   "refs": [
+    "head_side",
+    "side"
+   ],
+   "prompt": "{same} Photorealistic macro wildlife photograph, sharp everywhere, very rich fine real detail. Close-up of the HEAD and upper neck of this animal in three quarter view from the front left at eye height, mouth closed.  {light}"
+  },
+  "head_back": {
+   "stage": "details",
+   "refs": [
+    "head_side",
+    "side"
+   ],
+   "prompt": "{same} Photorealistic macro wildlife photograph, sharp everywhere, very rich fine real detail. Close-up of the HEAD exactly from BEHIND, camera on the body axis, mirror symmetric: the back shelf of the skull with clusters of blunt bony knobs in rows, the smooth ivory dome rising above it, the thick neck below. {light}"
+  },
+  "eye": {
+   "stage": "details",
+   "refs": [
+    "head_side"
+   ],
+   "prompt": "{same} Photorealistic macro wildlife photograph, sharp everywhere, very rich fine real detail. Extreme macro of the EYE exactly from the side: dark hazel amber iris with fine radial fibres, large round black pupil, moist cornea, wet dark lid line, wrinkled near black scaly eyelids. The eyeball is about one third of the picture width. {light}"
+  },
+  "dome": {
+   "stage": "details",
+   "refs": [
+    "head_side"
+   ],
+   "prompt": "{same} Photorealistic macro wildlife photograph, sharp everywhere, very rich fine real detail. Close-up of the DOME and the back knobs from the side and slightly above: thick smooth worn horn covering like an old polished cattle horn, straw ivory with fine hairline cracks, scratches, small scars from fights and faint brown growth stains, sharp border of small dark scales around it, blunt pale knobs behind. {light}"
+  },
+  "hand": {
+   "stage": "details",
+   "refs": [
+    "side"
+   ],
+   "prompt": "{same} Photorealistic macro wildlife photograph, sharp everywhere, very rich fine real detail. Close-up of the left ARM and HAND exactly from the outer side: short slim arm, small hand with five short fingers, the three inner ones with small blunt claws, small pebbled scales. {light}",
+   "crop": [
+    330,
+    410,
+    460,
+    620
+   ]
+  },
+  "foot_side": {
+   "stage": "details",
+   "refs": [
+    "side"
+   ],
+   "prompt": "{same} Photorealistic macro wildlife photograph, sharp everywhere, very rich fine real detail. Close-up of the left FOOT and lower leg exactly from the outer side, toes pointing left: ankle, metatarsus, walking toes with segmented pads and blunt dark claws, flat on the ground, one small inner toe. {light}",
+   "crop": [
+    625,
+    600,
+    810,
+    800
+   ]
+  },
+  "foot_front": {
+   "stage": "details",
+   "refs": [
+    "foot_side",
+    "side"
+   ],
+   "prompt": "{same} Photorealistic macro wildlife photograph, sharp everywhere, very rich fine real detail. Close-up of the same left FOOT and lower leg exactly from the FRONT: exactly three walking toes, the middle one longest, blunt dark claws, one small inner toe that just touches the ground, cross scales on the metatarsus. {light}"
+  },
+  "skin_flank": {
+   "stage": "details",
+   "refs": [
+    "side"
+   ],
+   "prompt": "{same} Photorealistic macro wildlife photograph, sharp everywhere, very rich fine real detail. Flat close-up of the skin, filling the whole frame edge to edge, seen straight on: the FLANK: small pebbled polygonal scales with fine dark grooves, thin wrinkles, warm grey brown with the soft border of two cream dapples. {light}",
+   "crop": [
+    450,
+    300,
+    620,
+    470
+   ]
+  },
+  "skin_neck": {
+   "stage": "details",
+   "refs": [
+    "side"
+   ],
+   "prompt": "{same} Photorealistic macro wildlife photograph, sharp everywhere, very rich fine real detail. Flat close-up of the skin, filling the whole frame edge to edge, seen straight on: the side of the NECK and shoulder: soft folded leathery skin with long curved wrinkles and tiny granular scales, tawny brown to cream buff. {light}",
+   "crop": [
+    280,
+    330,
+    450,
+    480
+   ]
+  }
+ },
+ "side_ref": "References/dinos/pachycephalosaurus/side.png",
+ "ground_px": 787,
+ "px_per_m": 352.9,
+ "sheet": {
+  "sheet": {
+   "scale": 1.38,
+   "crop_x": [
+    30,
+    500
+   ],
+   "cx_front": 930,
+   "cx_back": 1400,
+   "width_m": 0.8,
+   "heights": {
+    "top of the dome": 168,
+    "back knobs": 235,
+    "eyes": 272,
+    "nostrils": 314,
+    "beak tip": 350,
+    "highest point of the back": 236,
+    "elbows": 490,
+    "finger tips": 607,
+    "lowest point of the belly": 550,
+    "knees": 545,
+    "heels": 655,
+    "tail tip": 402
+   },
+   "extra": "Front view: the head with the high ivory dome is in the middle, below it the short neck and the narrow chest with both slim arms hanging free, behind it the much wider belly and hips, two strong legs standing a hip width apart. Back view: the thick tail comes straight toward the camera on the centre line, strongly foreshortened, tip in the middle, broad hips and thighs behind it, the ivory dome shows above the back."
+  }
+ },
+ "plan": {
+  "x": {
+   "beak tip": 45,
+   "eyes": 183,
+   "centre of the dome": 205,
+   "back knobs": 305,
+   "shoulders": 410,
+   "hip joints": 738,
+   "end of the thick tail root": 960,
+   "tail tip": 1633
+  },
+  "trunk_px": "275 at the hips, 190 at the shoulders",
+  "head_px": 118
+ },
+ "body": {
+  "hip_x": 738,
+  "res": 1200,
+  "trunk": [
+   -0.9,
+   0.5
+  ],
+  "width_front": 0.808,
+  "width_back": 0.813
+ },
+ "stations_x": [
+  1.93,
+  1.8,
+  1.69,
+  1.57,
+  1.36,
+  1.22,
+  1,
+  0.88,
+  0.66,
+  0.42,
+  0.23,
+  0.09,
+  0,
+  -0.17,
+  -0.41,
+  -0.67,
+  -0.88,
+  -1.15,
+  -1.35,
+  -1.61,
+  -2.14,
+  -2.44
+ ],
+ "stations_z": [
+  1.72,
+  1.65,
+  1.56,
+  1.51,
+  1.42,
+  1.28,
+  1.19,
+  1.12,
+  0.97,
+  0.79,
+  0.69,
+  0.52,
+  0.36,
+  0.25,
+  0.13,
+  0.06
+ ],
+ "frames": {
+  "side": {
+   "src": "References/dinos/pachycephalosaurus/side_nearlegs.png",
+   "ppm": [
+    353.333,
+    353.333
+   ],
+   "origin": [
+    738,
+    790
+   ],
+   "window": [
+    -2.099,
+    2.671,
+    -1.895,
+    0.135
+   ],
+   "px_per_m": 1200
+  },
+  "top": {
+   "src": "References/dinos/pachycephalosaurus/top.png",
+   "ppm": [
+    354.222,
+    354.222
+   ],
+   "origin": [
+    734.746,
+    470.5
+   ],
+   "window": [
+    -2.099,
+    2.671,
+    -0.674,
+    0.674
+   ],
+   "px_per_m": 1200
+  },
+  "bottom": {
+   "src": "References/dinos/pachycephalosaurus/bottom.png",
+   "ppm": [
+    354.444,
+    354.444
+   ],
+   "origin": [
+    734.182,
+    469.5
+   ],
+   "window": [
+    -2.099,
+    2.671,
+    -0.682,
+    0.682
+   ],
+   "px_per_m": 1200,
+   "weight": 0.5
+  },
+  "front": {
+   "src": "References/dinos/pachycephalosaurus/sheet.png",
+   "keep": [
+    688,
+    0,
+    1172,
+    941
+   ],
+   "ppm": [
+    404.703,
+    472.058
+   ],
+   "origin": [
+    883.0,
+    877
+   ],
+   "window": [
+    -0.539,
+    0.539,
+    -1.895,
+    0.135
+   ],
+   "px_per_m": 1200,
+   "note": "widths x1.20 to agree with the top view"
+  },
+  "back": {
+   "src": "References/dinos/pachycephalosaurus/sheet.png",
+   "keep": [
+    1158,
+    0,
+    1642,
+    941
+   ],
+   "ppm": [
+    416.974,
+    469.786
+   ],
+   "origin": [
+    1391.0,
+    874
+   ],
+   "window": [
+    -0.541,
+    0.541,
+    -1.895,
+    0.135
+   ],
+   "px_per_m": 1200,
+   "note": "widths x1.17 to agree with the top view"
+  }
+ }
+}

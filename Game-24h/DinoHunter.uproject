@@ -1,0 +1,29 @@
+{
+	"FileVersion": 3,
+	"EngineAssociation": "5.8",
+	"Category": "Games",
+	"Description": "Dino Hunter: first person dinosaur hunting in a mountain reserve",
+	"Modules": [
+		{ "Name": "DinoHunter", "Type": "Runtime", "LoadingPhase": "PostConfigInit" },
+		{ "Name": "DinoHunterEditor", "Type": "Editor", "LoadingPhase": "Default" }
+	],
+	"Plugins": [
+		{ "Name": "PythonScriptPlugin", "Enabled": true, "TargetAllowList": [ "Editor" ] },
+		{ "Name": "EditorScriptingUtilities", "Enabled": true, "TargetAllowList": [ "Editor" ] },
+		{ "Name": "GeometryScripting", "Enabled": true },
+		{ "Name": "DynamicWind", "Enabled": true },
+		{ "Name": "NaniteAssemblyEditorUtils", "Enabled": true, "TargetAllowList": [ "Editor" ] },
+		{ "Name": "ProceduralVegetationEditor", "Enabled": true },
+		{ "Name": "Niagara", "Enabled": true },
+		{ "Name": "ModelingToolsEditorMode", "Enabled": false },
+		{ "Name": "WebBrowserWidget", "Enabled": false },
+		{ "Name": "Bridge", "Enabled": false },
+		{ "Name": "MegascansPlugin", "Enabled": false },
+		{ "Name": "Fab", "Enabled": false },
+		{ "Name": "AndroidFileServer", "Enabled": false },
+		{ "Name": "AndroidPermission", "Enabled": false },
+		{ "Name": "GooglePAD", "Enabled": false },
+		{ "Name": "OnlineSubsystem", "Enabled": false },
+		{ "Name": "OnlineSubsystemUtils", "Enabled": false }
+	]
+}

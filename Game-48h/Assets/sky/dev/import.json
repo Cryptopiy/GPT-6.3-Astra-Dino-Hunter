@@ -1,0 +1,197 @@
+{
+ "assets": [
+  {
+   "type": "material",
+   "path": "/Game/Dev/sky/M_Test",
+   "model": "MSM_DefaultLit",
+   "props": {
+    "TwoSided": true
+   },
+   "usage": [
+    "Nanite"
+   ],
+   "nodes": {
+    "vc": {
+     "class": "VertexColor"
+    },
+    "g": {
+     "mpc": "EnvGround"
+    },
+    "n": {
+     "class": "VertexNormalWS"
+    },
+    "wp": {
+     "class": "WorldPosition"
+    },
+    "c": {
+     "custom": "float3 A = pow(max(C, 0), 2.2); float S = DH_SnowMask(N, P.xy, G.z, 0.5); DH_Wet(A, R, G.x, 0.7); R = lerp(R, 0.7, S); return lerp(A, float3(0.80,0.82,0.85), S);",
+     "include": [
+      "/DinoHunter/DinoCommon.ush"
+     ],
+     "out": "float3",
+     "in": {
+      "C": "vc",
+      "N": "n",
+      "P": "wp",
+      "G": "g"
+     },
+     "outs": {
+      "R": "float"
+     }
+    }
+   },
+   "pins": {
+    "BaseColor": "c",
+    "Roughness": "c.R"
+   }
+  },
+  {
+   "type": "material",
+   "path": "/Game/Dev/sky/M_TestLeaf",
+   "model": "MSM_TwoSidedFoliage",
+   "props": {
+    "TwoSided": true
+   },
+   "usage": [
+    "Nanite"
+   ],
+   "nodes": {
+    "vc": {
+     "class": "VertexColor"
+    },
+    "g": {
+     "mpc": "EnvGround"
+    },
+    "n": {
+     "class": "VertexNormalWS"
+    },
+    "wp": {
+     "class": "WorldPosition"
+    },
+    "c": {
+     "custom": "float3 A = pow(max(C, 0), 2.2); Sub = A * 0.8; float S = DH_SnowMask(N, P.xy, G.z, 0.5); Ro = 0.6; return lerp(A, float3(0.80,0.82,0.85), S);",
+     "include": [
+      "/DinoHunter/DinoCommon.ush"
+     ],
+     "out": "float3",
+     "in": {
+      "C": "vc",
+      "N": "n",
+      "P": "wp",
+      "G": "g"
+     },
+     "outs": {
+      "Ro": "float",
+      "Sub": "float3"
+     }
+    }
+   },
+   "pins": {
+    "BaseColor": "c",
+    "Roughness": "c.Ro",
+    "SubsurfaceColor": "c.Sub"
+   }
+  },
+  {
+   "type": "material",
+   "path": "/Game/Dev/sky/M_TestWater",
+   "model": "MSM_DefaultLit",
+   "nodes": {
+    "wp": {
+     "class": "WorldPosition"
+    },
+    "w": {
+     "mpc": "EnvWind"
+    },
+    "n": {
+     "custom": "float2 Q = P.xy * 0.004; float E = 0.02 * saturate(W.z / 6); float2 D = float2(DH_Fbm2(Q + float2(0.1, 0), 5) - DH_Fbm2(Q, 5), DH_Fbm2(Q + float2(0, 0.1), 5) - DH_Fbm2(Q, 5)); return normalize(float3(D * (0.15 + E * 25), 1));",
+     "include": [
+      "/DinoHunter/DinoCommon.ush"
+     ],
+     "out": "float3",
+     "in": {
+      "P": "wp",
+      "W": "w"
+     }
+    },
+    "b": {
+     "class": "Constant3Vector",
+     "props": {
+      "Constant": "(R=0.012,G=0.018,B=0.017,A=1)"
+     }
+    },
+    "r": {
+     "class": "Constant",
+     "props": {
+      "R": 0.06
+     }
+    }
+   },
+   "pins": {
+    "BaseColor": "b",
+    "Roughness": "r",
+    "Normal": "n"
+   }
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/sky/dev/near.dmesh",
+   "path": "/Game/Dev/sky/SM_near",
+   "materials": {
+    "*": "/Game/Dev/sky/M_Test"
+   },
+   "nanite": {},
+   "collision": "none",
+   "df_two_sided": false,
+   "df": 1.0
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/sky/dev/mid.dmesh",
+   "path": "/Game/Dev/sky/SM_mid",
+   "materials": {
+    "*": "/Game/Dev/sky/M_Test"
+   },
+   "nanite": {},
+   "collision": "none",
+   "df_two_sided": false,
+   "df": 1.0
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/sky/dev/far.dmesh",
+   "path": "/Game/Dev/sky/SM_far",
+   "materials": {
+    "*": "/Game/Dev/sky/M_Test"
+   },
+   "nanite": {},
+   "collision": "none",
+   "df_two_sided": false,
+   "df": 1.0
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/sky/dev/firs_far.dmesh",
+   "path": "/Game/Dev/sky/SM_firs_far",
+   "materials": {
+    "*": "/Game/Dev/sky/M_TestLeaf"
+   },
+   "nanite": {},
+   "collision": "none",
+   "df_two_sided": true,
+   "df": 1.0
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/sky/dev/firs_near.dmesh",
+   "path": "/Game/Dev/sky/SM_firs_near",
+   "materials": {
+    "*": "/Game/Dev/sky/M_TestLeaf"
+   },
+   "nanite": {},
+   "collision": "none",
+   "df_two_sided": true,
+   "df": 1.0
+  }
+ ]
+}

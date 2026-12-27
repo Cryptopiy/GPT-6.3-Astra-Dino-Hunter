@@ -1,0 +1,1332 @@
+{
+ "assets": [
+  {
+   "type": "texture",
+   "src": "Assets/build/sky/cloud_shape.png",
+   "path": "/Game/World/Sky/T_CloudShape2D",
+   "kind": "gray",
+   "nomips": true,
+   "props": {
+    "NeverStream": true
+   }
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/sky/cloud_detail.png",
+   "path": "/Game/World/Sky/T_CloudDetail2D",
+   "kind": "gray",
+   "nomips": true,
+   "props": {
+    "NeverStream": true
+   }
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/sky/cloud_weather.png",
+   "path": "/Game/World/Sky/T_CloudWeather",
+   "kind": "data",
+   "props": {
+    "NeverStream": true
+   }
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/sky/moon.png",
+   "path": "/Game/World/Sky/T_Moon",
+   "kind": "gray",
+   "wrap": "clamp",
+   "props": {
+    "NeverStream": true
+   }
+  },
+  {
+   "type": "object",
+   "class": "VolumeTexture",
+   "path": "/Game/World/Sky/VT_CloudShape",
+   "props": {
+    "Source2DTexture": "/Game/World/Sky/T_CloudShape2D.T_CloudShape2D",
+    "Source2DTileSizeX": 128,
+    "Source2DTileSizeY": 128,
+    "SRGB": false,
+    "CompressionSettings": "TC_Grayscale",
+    "MipGenSettings": "TMGS_SimpleAverage",
+    "LODGroup": "TEXTUREGROUP_World",
+    "NeverStream": true
+   }
+  },
+  {
+   "type": "object",
+   "class": "VolumeTexture",
+   "path": "/Game/World/Sky/VT_CloudDetail",
+   "props": {
+    "Source2DTexture": "/Game/World/Sky/T_CloudDetail2D.T_CloudDetail2D",
+    "Source2DTileSizeX": 64,
+    "Source2DTileSizeY": 64,
+    "SRGB": false,
+    "CompressionSettings": "TC_Grayscale",
+    "MipGenSettings": "TMGS_SimpleAverage",
+    "LODGroup": "TEXTUREGROUP_World",
+    "NeverStream": true
+   }
+  },
+  {
+   "type": "material",
+   "path": "/Game/World/Sky/M_Cloud",
+   "model": "MSM_DefaultLit",
+   "props": {
+    "MaterialDomain": "MD_Volume",
+    "BlendMode": "BLEND_Additive"
+   },
+   "usage": [
+    "VolumetricCloud"
+   ],
+   "nodes": {
+    "wp": {
+     "class": "WorldPosition"
+    },
+    "at": {
+     "class": "CloudSampleAttribute"
+    },
+    "weather": {
+     "texture": "Weather",
+     "default": "/Game/World/Sky/T_CloudWeather"
+    },
+    "shapeT": {
+     "texture": "ShapeT",
+     "default": "/Game/World/Sky/VT_CloudShape"
+    },
+    "detailT": {
+     "texture": "DetailT",
+     "default": "/Game/World/Sky/VT_CloudDetail"
+    },
+    "shape": {
+     "vector": "Shape",
+     "default": [
+      0.4,
+      1,
+      0,
+      0.35
+     ]
+    },
+    "wind": {
+     "vector": "Wind",
+     "default": [
+      0,
+      0,
+      0,
+      1
+     ]
+    },
+    "erode": {
+     "vector": "Erode",
+     "default": [
+      0.6,
+      0.3,
+      2.4,
+      0.62
+     ]
+    },
+    "look": {
+     "vector": "Look",
+     "default": [
+      0.05,
+      0.98,
+      0.45,
+      0.6
+     ]
+    },
+    "tile": {
+     "vector": "Form",
+     "default": [
+      20,
+      0.6,
+      0.12,
+      0
+     ]
+    },
+    "flash": {
+     "vector": "FlashPos",
+     "default": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "mistL": {
+     "vector": "MistLight",
+     "default": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "form": {
+     "custom": "return DS_CloudForm(P, H, W, WSampler, Shape, Wind, Form);",
+     "include": [
+      "/DinoHunter/DinoSky.ush"
+     ],
+     "out": "float",
+     "in": {
+      "P": "wp",
+      "H": "at.NormAltitudeInLayer",
+      "W": "weather",
+      "Shape": "shape.RGBA",
+      "Wind": "wind.RGBA",
+      "Form": "tile.RGBA"
+     }
+    },
+    "dens": {
+     "custom": "float D = DS_CloudDensity(P, H, W, WSampler, ST, STSampler, DT, DTSampler, Shape, Wind, Erode, Form);\nAlb = Look.y; Ao = saturate(lerp(Look.z, 1.0, saturate(H / Look.w))); Em = (DS_CloudFlash(P, Flash, D) + MistL.rgb * DS_MistShare(P, H, Form, D)) * Look.x;\nreturn D * Look.x;",
+     "include": [
+      "/DinoHunter/DinoSky.ush"
+     ],
+     "out": "float",
+     "in": {
+      "P": "wp",
+      "H": "at.NormAltitudeInLayer",
+      "W": "weather",
+      "ST": "shapeT",
+      "DT": "detailT",
+      "Shape": "shape.RGBA",
+      "Wind": "wind.RGBA",
+      "Erode": "erode.RGBA",
+      "Form": "tile.RGBA",
+      "Look": "look.RGBA",
+      "Flash": "flash.RGBA",
+      "MistL": "mistL.RGBA"
+     },
+     "outs": {
+      "Alb": "float",
+      "Ao": "float",
+      "Em": "float3"
+     }
+    },
+    "adv": {
+     "class": "VolumetricAdvancedMaterialOutput",
+     "props": {
+      "ConstPhaseG": 0.62,
+      "ConstPhaseG2": -0.18,
+      "ConstPhaseBlend": 0.42,
+      "MultiScatteringApproximationOctaveCount": 1,
+      "ConstMultiScatteringContribution": 0.62,
+      "ConstMultiScatteringOcclusion": 0.28,
+      "ConstMultiScatteringEccentricity": 0.45,
+      "bGroundContribution": false,
+      "bGrayScaleMaterial": true,
+      "bRayMarchVolumeShadow": true
+     },
+     "in": {
+      "ConservativeDensity": "form"
+     }
+    }
+   },
+   "pins": {
+    "SubsurfaceColor": "dens",
+    "BaseColor": "dens.Alb",
+    "AmbientOcclusion": "dens.Ao",
+    "EmissiveColor": "dens.Em"
+   }
+  },
+  {
+   "type": "material",
+   "path": "/Game/World/Sky/M_CloudFast",
+   "model": "MSM_DefaultLit",
+   "props": {
+    "MaterialDomain": "MD_Volume",
+    "BlendMode": "BLEND_Additive"
+   },
+   "usage": [
+    "VolumetricCloud"
+   ],
+   "nodes": {
+    "wp": {
+     "class": "WorldPosition"
+    },
+    "at": {
+     "class": "CloudSampleAttribute"
+    },
+    "weather": {
+     "texture": "Weather",
+     "default": "/Game/World/Sky/T_CloudWeather"
+    },
+    "shapeT": {
+     "texture": "ShapeT",
+     "default": "/Game/World/Sky/VT_CloudShape"
+    },
+    "detailT": {
+     "texture": "DetailT",
+     "default": "/Game/World/Sky/VT_CloudDetail"
+    },
+    "shape": {
+     "vector": "Shape",
+     "default": [
+      0.4,
+      1,
+      0,
+      0.35
+     ]
+    },
+    "wind": {
+     "vector": "Wind",
+     "default": [
+      0,
+      0,
+      0,
+      1
+     ]
+    },
+    "erode": {
+     "vector": "Erode",
+     "default": [
+      0.6,
+      0.3,
+      2.4,
+      0.62
+     ]
+    },
+    "look": {
+     "vector": "Look",
+     "default": [
+      0.05,
+      0.98,
+      0.45,
+      0.6
+     ]
+    },
+    "tile": {
+     "vector": "Form",
+     "default": [
+      20,
+      0.6,
+      0.12,
+      0
+     ]
+    },
+    "flash": {
+     "vector": "FlashPos",
+     "default": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "mistL": {
+     "vector": "MistLight",
+     "default": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "form": {
+     "custom": "return DS_CloudForm(P, H, W, WSampler, Shape, Wind, Form);",
+     "include": [
+      "/DinoHunter/DinoSky.ush"
+     ],
+     "out": "float",
+     "in": {
+      "P": "wp",
+      "H": "at.NormAltitudeInLayer",
+      "W": "weather",
+      "Shape": "shape.RGBA",
+      "Wind": "wind.RGBA",
+      "Form": "tile.RGBA"
+     }
+    },
+    "dens": {
+     "custom": "float D = DS_CloudDensity(P, H, W, WSampler, ST, STSampler, DT, DTSampler, Shape, Wind, Erode, Form);\nAlb = Look.y; Ao = saturate(lerp(Look.z, 1.0, saturate(H / Look.w))); Em = (DS_CloudFlash(P, Flash, D) + MistL.rgb * DS_MistShare(P, H, Form, D)) * Look.x;\nreturn D * Look.x;",
+     "include": [
+      "/DinoHunter/DinoSky.ush"
+     ],
+     "out": "float",
+     "in": {
+      "P": "wp",
+      "H": "at.NormAltitudeInLayer",
+      "W": "weather",
+      "ST": "shapeT",
+      "DT": "detailT",
+      "Shape": "shape.RGBA",
+      "Wind": "wind.RGBA",
+      "Erode": "erode.RGBA",
+      "Form": "tile.RGBA",
+      "Look": "look.RGBA",
+      "Flash": "flash.RGBA",
+      "MistL": "mistL.RGBA"
+     },
+     "outs": {
+      "Alb": "float",
+      "Ao": "float",
+      "Em": "float3"
+     }
+    },
+    "adv": {
+     "class": "VolumetricAdvancedMaterialOutput",
+     "props": {
+      "ConstPhaseG": 0.62,
+      "ConstPhaseG2": -0.18,
+      "ConstPhaseBlend": 0.42,
+      "MultiScatteringApproximationOctaveCount": 1,
+      "ConstMultiScatteringContribution": 0.62,
+      "ConstMultiScatteringOcclusion": 0.28,
+      "ConstMultiScatteringEccentricity": 0.45,
+      "bGroundContribution": false,
+      "bGrayScaleMaterial": true,
+      "bRayMarchVolumeShadow": false
+     },
+     "in": {
+      "ConservativeDensity": "form"
+     }
+    }
+   },
+   "pins": {
+    "SubsurfaceColor": "dens",
+    "BaseColor": "dens.Alb",
+    "AmbientOcclusion": "dens.Ao",
+    "EmissiveColor": "dens.Em"
+   }
+  },
+  {
+   "type": "material",
+   "path": "/Game/World/Sky/M_SkyDome",
+   "model": "MSM_Unlit",
+   "props": {
+    "bIsSky": true,
+    "TwoSided": true
+   },
+   "nodes": {
+    "sky": {
+     "class": "SkyAtmosphereViewLuminance"
+    },
+    "disk": {
+     "class": "SkyAtmosphereLightDiskLuminance",
+     "props": {
+      "LightIndex": 0
+     }
+    },
+    "weather": {
+     "texture": "Weather",
+     "default": "/Game/World/Sky/T_CloudWeather"
+    },
+    "moonT": {
+     "texture": "MoonT",
+     "default": "/Game/World/Sky/T_Moon"
+    },
+    "moonD": {
+     "vector": "MoonD",
+     "default": [
+      0,
+      0,
+      1,
+      0.01
+     ]
+    },
+    "night": {
+     "vector": "Night",
+     "default": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "cirrus": {
+     "vector": "Cirrus",
+     "default": [
+      0.3,
+      1,
+      0,
+      0
+     ]
+    },
+    "dome": {
+     "custom": "return DS_Dome(Parameters, Sky, Disk, W, WSampler, M, MSampler, MoonD, Night, Cirrus);",
+     "include": [
+      "/DinoHunter/DinoSky.ush"
+     ],
+     "out": "float3",
+     "in": {
+      "Sky": "sky",
+      "Disk": "disk",
+      "W": "weather",
+      "M": "moonT",
+      "MoonD": "moonD.RGBA",
+      "Night": "night.RGBA",
+      "Cirrus": "cirrus.RGBA"
+     }
+    }
+   },
+   "pins": {
+    "EmissiveColor": "dome"
+   }
+  },
+  {
+   "type": "material",
+   "path": "/Game/World/Sky/M_Rain",
+   "model": "MSM_Unlit",
+   "props": {
+    "TwoSided": true,
+    "NumCustomizedUVs": 2,
+    "BlendMode": "BLEND_Translucent",
+    "bDisableDepthTest": false,
+    "bUseTranslucencyVertexFog": true
+   },
+   "nodes": {
+    "uv0": {
+     "class": "TextureCoordinate",
+     "props": {
+      "CoordinateIndex": 0
+     }
+    },
+    "uv1": {
+     "class": "TextureCoordinate",
+     "props": {
+      "CoordinateIndex": 1
+     }
+    },
+    "uv2": {
+     "class": "TextureCoordinate",
+     "props": {
+      "CoordinateIndex": 2
+     }
+    },
+    "local": {
+     "class": "LocalPosition"
+    },
+    "cover": {
+     "texture": "Cover",
+     "default": "/Game/World/Sky/T_CloudWeather"
+    },
+    "cam": {
+     "vector": "Cam",
+     "default": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "box": {
+     "vector": "Box",
+     "default": [
+      2000,
+      2000,
+      1500,
+      0
+     ]
+    },
+    "off0": {
+     "vector": "Off0",
+     "default": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "off1": {
+     "vector": "Off1",
+     "default": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "off2": {
+     "vector": "Off2",
+     "default": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "off3": {
+     "vector": "Off3",
+     "default": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "size": {
+     "vector": "Size",
+     "default": [
+      0.3,
+      30,
+      1,
+      0
+     ]
+    },
+    "vel": {
+     "vector": "Vel",
+     "default": [
+      0,
+      0,
+      -900,
+      0
+     ]
+    },
+    "win": {
+     "vector": "Win",
+     "default": [
+      0,
+      0,
+      1,
+      0
+     ]
+    },
+    "light": {
+     "vector": "Light",
+     "default": [
+      1,
+      1,
+      1,
+      0.2
+     ]
+    },
+    "vert": {
+     "custom": "FDSAir A = DS_Air(Uv0, float4(R0, R1), Local, Cam, Box, O0, O1, O2, O3, Size, Vel, Cover, CoverSampler, Win);\nOUv = A.Uv; OFade = A.Fade; return A.Offset;",
+     "include": [
+      "/DinoHunter/DinoSky.ush"
+     ],
+     "out": "float3",
+     "in": {
+      "Uv0": "uv0",
+      "R0": "uv1",
+      "R1": "uv2",
+      "Local": "local",
+      "Cam": "cam",
+      "Box": "box",
+      "O0": "off0",
+      "O1": "off1",
+      "O2": "off2",
+      "O3": "off3",
+      "Size": "size.RGBA",
+      "Vel": "vel.RGBA",
+      "Cover": "cover",
+      "Win": "win.RGBA"
+     },
+     "outs": {
+      "OUv": "float2",
+      "OFade": "float2"
+     }
+    },
+    "px": {
+     "custom": "Op = saturate(DS_RainShape(Uv, F.y) * F.x * L.w); return L.rgb;",
+     "include": [
+      "/DinoHunter/DinoSky.ush"
+     ],
+     "out": "float3",
+     "in": {
+      "Uv": "uv0",
+      "F": "uv1",
+      "L": "light.RGBA"
+     },
+     "outs": {
+      "Op": "float"
+     }
+    }
+   },
+   "pins": {
+    "WorldPositionOffset": "vert",
+    "CustomizedUVs0": "vert.OUv",
+    "CustomizedUVs1": "vert.OFade",
+    "EmissiveColor": "px",
+    "Opacity": "px.Op"
+   }
+  },
+  {
+   "type": "material",
+   "path": "/Game/World/Sky/M_Snowfall",
+   "model": "MSM_Unlit",
+   "props": {
+    "TwoSided": true,
+    "NumCustomizedUVs": 2,
+    "BlendMode": "BLEND_Translucent",
+    "bDisableDepthTest": false,
+    "bUseTranslucencyVertexFog": true
+   },
+   "nodes": {
+    "uv0": {
+     "class": "TextureCoordinate",
+     "props": {
+      "CoordinateIndex": 0
+     }
+    },
+    "uv1": {
+     "class": "TextureCoordinate",
+     "props": {
+      "CoordinateIndex": 1
+     }
+    },
+    "uv2": {
+     "class": "TextureCoordinate",
+     "props": {
+      "CoordinateIndex": 2
+     }
+    },
+    "local": {
+     "class": "LocalPosition"
+    },
+    "cover": {
+     "texture": "Cover",
+     "default": "/Game/World/Sky/T_CloudWeather"
+    },
+    "cam": {
+     "vector": "Cam",
+     "default": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "box": {
+     "vector": "Box",
+     "default": [
+      2000,
+      2000,
+      1500,
+      0
+     ]
+    },
+    "off0": {
+     "vector": "Off0",
+     "default": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "off1": {
+     "vector": "Off1",
+     "default": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "off2": {
+     "vector": "Off2",
+     "default": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "off3": {
+     "vector": "Off3",
+     "default": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "size": {
+     "vector": "Size",
+     "default": [
+      0.3,
+      30,
+      1,
+      0
+     ]
+    },
+    "vel": {
+     "vector": "Vel",
+     "default": [
+      0,
+      0,
+      -900,
+      0
+     ]
+    },
+    "win": {
+     "vector": "Win",
+     "default": [
+      0,
+      0,
+      1,
+      0
+     ]
+    },
+    "light": {
+     "vector": "Light",
+     "default": [
+      1,
+      1,
+      1,
+      0.2
+     ]
+    },
+    "vert": {
+     "custom": "FDSAir A = DS_Air(Uv0, float4(R0, R1), Local, Cam, Box, O0, O1, O2, O3, Size, Vel, Cover, CoverSampler, Win);\nOUv = A.Uv; OFade = A.Fade; return A.Offset;",
+     "include": [
+      "/DinoHunter/DinoSky.ush"
+     ],
+     "out": "float3",
+     "in": {
+      "Uv0": "uv0",
+      "R0": "uv1",
+      "R1": "uv2",
+      "Local": "local",
+      "Cam": "cam",
+      "Box": "box",
+      "O0": "off0",
+      "O1": "off1",
+      "O2": "off2",
+      "O3": "off3",
+      "Size": "size.RGBA",
+      "Vel": "vel.RGBA",
+      "Cover": "cover",
+      "Win": "win.RGBA"
+     },
+     "outs": {
+      "OUv": "float2",
+      "OFade": "float2"
+     }
+    },
+    "px": {
+     "custom": "Op = saturate(DS_FlakeShape(Uv, F.y) * F.x * L.w); return L.rgb;",
+     "include": [
+      "/DinoHunter/DinoSky.ush"
+     ],
+     "out": "float3",
+     "in": {
+      "Uv": "uv0",
+      "F": "uv1",
+      "L": "light.RGBA"
+     },
+     "outs": {
+      "Op": "float"
+     }
+    }
+   },
+   "pins": {
+    "WorldPositionOffset": "vert",
+    "CustomizedUVs0": "vert.OUv",
+    "CustomizedUVs1": "vert.OFade",
+    "EmissiveColor": "px",
+    "Opacity": "px.Op"
+   }
+  },
+  {
+   "type": "material",
+   "path": "/Game/World/Sky/M_Splash",
+   "model": "MSM_Unlit",
+   "props": {
+    "TwoSided": true,
+    "NumCustomizedUVs": 2,
+    "BlendMode": "BLEND_Translucent",
+    "bDisableDepthTest": false,
+    "bUseTranslucencyVertexFog": true
+   },
+   "nodes": {
+    "uv0": {
+     "class": "TextureCoordinate",
+     "props": {
+      "CoordinateIndex": 0
+     }
+    },
+    "uv1": {
+     "class": "TextureCoordinate",
+     "props": {
+      "CoordinateIndex": 1
+     }
+    },
+    "uv2": {
+     "class": "TextureCoordinate",
+     "props": {
+      "CoordinateIndex": 2
+     }
+    },
+    "local": {
+     "class": "LocalPosition"
+    },
+    "cover": {
+     "texture": "Cover",
+     "default": "/Game/World/Sky/T_CloudWeather"
+    },
+    "cam": {
+     "vector": "Cam",
+     "default": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "box": {
+     "vector": "Box",
+     "default": [
+      2000,
+      2000,
+      1500,
+      0
+     ]
+    },
+    "off0": {
+     "vector": "Off0",
+     "default": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "off1": {
+     "vector": "Off1",
+     "default": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "off2": {
+     "vector": "Off2",
+     "default": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "off3": {
+     "vector": "Off3",
+     "default": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "size": {
+     "vector": "Size",
+     "default": [
+      0.3,
+      30,
+      1,
+      0
+     ]
+    },
+    "vel": {
+     "vector": "Vel",
+     "default": [
+      0,
+      0,
+      -900,
+      0
+     ]
+    },
+    "win": {
+     "vector": "Win",
+     "default": [
+      0,
+      0,
+      1,
+      0
+     ]
+    },
+    "light": {
+     "vector": "Light",
+     "default": [
+      1,
+      1,
+      1,
+      0.2
+     ]
+    },
+    "vert": {
+     "custom": "FDSAir A = DS_Air(Uv0, float4(R0, R1), Local, Cam, Box, O0, O1, O2, O3, Size, Vel, Cover, CoverSampler, Win);\nOUv = A.Uv; OFade = A.Fade; return A.Offset;",
+     "include": [
+      "/DinoHunter/DinoSky.ush"
+     ],
+     "out": "float3",
+     "in": {
+      "Uv0": "uv0",
+      "R0": "uv1",
+      "R1": "uv2",
+      "Local": "local",
+      "Cam": "cam",
+      "Box": "box",
+      "O0": "off0",
+      "O1": "off1",
+      "O2": "off2",
+      "O3": "off3",
+      "Size": "size.RGBA",
+      "Vel": "vel.RGBA",
+      "Cover": "cover",
+      "Win": "win.RGBA"
+     },
+     "outs": {
+      "OUv": "float2",
+      "OFade": "float2"
+     }
+    },
+    "scene": {
+     "class": "SceneDepth"
+    },
+    "px": {
+     "custom": "Op = saturate(DS_SplashShape(Uv, F.y) * F.x * L.w) * step(0, Z); return L.rgb;",
+     "include": [
+      "/DinoHunter/DinoSky.ush"
+     ],
+     "out": "float3",
+     "in": {
+      "Uv": "uv0",
+      "F": "uv1",
+      "L": "light.RGBA",
+      "Z": "scene"
+     },
+     "outs": {
+      "Op": "float"
+     }
+    }
+   },
+   "pins": {
+    "WorldPositionOffset": "vert",
+    "CustomizedUVs0": "vert.OUv",
+    "CustomizedUVs1": "vert.OFade",
+    "EmissiveColor": "px",
+    "Opacity": "px.Op"
+   }
+  },
+  {
+   "type": "material",
+   "path": "/Game/World/Sky/M_FallingLeaf",
+   "model": "MSM_TwoSidedFoliage",
+   "props": {
+    "TwoSided": true,
+    "NumCustomizedUVs": 2,
+    "BlendMode": "BLEND_Masked"
+   },
+   "nodes": {
+    "uv0": {
+     "class": "TextureCoordinate",
+     "props": {
+      "CoordinateIndex": 0
+     }
+    },
+    "uv1": {
+     "class": "TextureCoordinate",
+     "props": {
+      "CoordinateIndex": 1
+     }
+    },
+    "uv2": {
+     "class": "TextureCoordinate",
+     "props": {
+      "CoordinateIndex": 2
+     }
+    },
+    "local": {
+     "class": "LocalPosition"
+    },
+    "cover": {
+     "texture": "Cover",
+     "default": "/Game/World/Sky/T_CloudWeather"
+    },
+    "cam": {
+     "vector": "Cam",
+     "default": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "box": {
+     "vector": "Box",
+     "default": [
+      2000,
+      2000,
+      1500,
+      0
+     ]
+    },
+    "off0": {
+     "vector": "Off0",
+     "default": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "off1": {
+     "vector": "Off1",
+     "default": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "off2": {
+     "vector": "Off2",
+     "default": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "off3": {
+     "vector": "Off3",
+     "default": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "size": {
+     "vector": "Size",
+     "default": [
+      0.3,
+      30,
+      1,
+      0
+     ]
+    },
+    "vel": {
+     "vector": "Vel",
+     "default": [
+      0,
+      0,
+      -900,
+      0
+     ]
+    },
+    "win": {
+     "vector": "Win",
+     "default": [
+      0,
+      0,
+      1,
+      0
+     ]
+    },
+    "light": {
+     "vector": "Light",
+     "default": [
+      1,
+      1,
+      1,
+      0.2
+     ]
+    },
+    "vert": {
+     "custom": "FDSAir A = DS_Air(Uv0, float4(R0, R1), Local, Cam, Box, O0, O1, O2, O3, Size, Vel, Cover, CoverSampler, Win);\nOUv = A.Uv; OFade = A.Fade; return A.Offset;",
+     "include": [
+      "/DinoHunter/DinoSky.ush"
+     ],
+     "out": "float3",
+     "in": {
+      "Uv0": "uv0",
+      "R0": "uv1",
+      "R1": "uv2",
+      "Local": "local",
+      "Cam": "cam",
+      "Box": "box",
+      "O0": "off0",
+      "O1": "off1",
+      "O2": "off2",
+      "O3": "off3",
+      "Size": "size.RGBA",
+      "Vel": "vel.RGBA",
+      "Cover": "cover",
+      "Win": "win.RGBA"
+     },
+     "outs": {
+      "OUv": "float2",
+      "OFade": "float2"
+     }
+    },
+    "px": {
+     "custom": "Op = F.x > 0.2 ? DS_LeafShape(Uv) + 0.5 : 0; float3 C = lerp(float3(0.62, 0.30, 0.025), float3(0.36, 0.13, 0.02), saturate(F.y * 1.6 - 0.6));\nC *= 0.8 + 0.4 * abs(Uv.x * 2 - 1); Sub = C * 0.8; return C;",
+     "include": [
+      "/DinoHunter/DinoSky.ush"
+     ],
+     "out": "float3",
+     "in": {
+      "Uv": "uv0",
+      "F": "uv1"
+     },
+     "outs": {
+      "Op": "float",
+      "Sub": "float3"
+     }
+    },
+    "ro": {
+     "class": "Constant",
+     "props": {
+      "R": 0.55
+     }
+    }
+   },
+   "pins": {
+    "WorldPositionOffset": "vert",
+    "CustomizedUVs0": "vert.OUv",
+    "CustomizedUVs1": "vert.OFade",
+    "BaseColor": "px",
+    "OpacityMask": "px.Op",
+    "SubsurfaceColor": "px.Sub",
+    "Roughness": "ro"
+   }
+  },
+  {
+   "type": "material",
+   "path": "/Game/World/Sky/M_Bolt",
+   "model": "MSM_Unlit",
+   "props": {
+    "BlendMode": "BLEND_Opaque"
+   },
+   "usage": [
+    "InstancedStaticMeshes"
+   ],
+   "nodes": {
+    "col": {
+     "vector": "Color",
+     "default": [
+      0.75,
+      0.84,
+      1.0,
+      1
+     ]
+    },
+    "nits": {
+     "scalar": "Nits",
+     "default": 1000
+    },
+    "br": {
+     "class": "PerInstanceCustomData",
+     "props": {
+      "DataIndex": 0,
+      "ConstDefaultValue": 1
+     }
+    },
+    "e": {
+     "custom": "return C * N * B;",
+     "out": "float3",
+     "in": {
+      "C": "col",
+      "N": "nits",
+      "B": "br"
+     }
+    }
+   },
+   "pins": {
+    "EmissiveColor": "e"
+   }
+  },
+  {
+   "type": "material",
+   "path": "/Game/World/Sky/M_GlowMask",
+   "model": "MSM_Unlit",
+   "props": {
+    "MaterialDomain": "MD_LightFunction"
+   },
+   "nodes": {
+    "wp": {
+     "class": "WorldPosition"
+    },
+    "lo": {
+     "scalar": "Low",
+     "default": 40000
+    },
+    "hi": {
+     "scalar": "High",
+     "default": 80000
+    },
+    "e": {
+     "custom": "float N = sin(P.x * 3.1e-5 + sin(P.y * 4.7e-5) * 2) * 0.12; return smoothstep(L, H, P.z + N * (H - L));",
+     "out": "float",
+     "in": {
+      "P": "wp",
+      "L": "lo",
+      "H": "hi"
+     }
+    }
+   },
+   "pins": {
+    "EmissiveColor": "e"
+   }
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/sky/air_quads.dmesh",
+   "path": "/Game/World/Sky/SM_AirQuads",
+   "materials": {
+    "*": "/Game/World/Sky/M_Rain"
+   },
+   "full_uv": true,
+   "no_df": true,
+   "collision": "none"
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/sky/air_few.dmesh",
+   "path": "/Game/World/Sky/SM_AirFew",
+   "materials": {
+    "*": "/Game/World/Sky/M_Splash"
+   },
+   "full_uv": true,
+   "no_df": true,
+   "collision": "none"
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/sky/dome.dmesh",
+   "path": "/Game/World/Sky/SM_SkyDome",
+   "materials": {
+    "*": "/Game/World/Sky/M_SkyDome"
+   },
+   "no_df": true,
+   "collision": "none"
+  },
+  {
+   "type": "material",
+   "path": "/Game/World/Sky/M_Clean",
+   "props": {
+    "MaterialDomain": "MD_PostProcess",
+    "BlendableLocation": "BL_SceneColorBeforeBloom",
+    "BlendablePriority": -10
+   },
+   "nodes": {
+    "uv": {
+     "class": "ScreenPosition"
+    },
+    "scene": {
+     "class": "SceneTexture",
+     "props": {
+      "SceneTextureId": "PPI_PostProcessInput0"
+     }
+    },
+    "c": {
+     "custom": "return DH_Clean(Scene.rgb, GetDefaultSceneTextureUV(Parameters, 14));",
+     "include": [
+      "/DinoHunter/DinoClean.ush"
+     ],
+     "out": "float3",
+     "in": {
+      "Scene": "scene.Color"
+     }
+    }
+   },
+   "pins": {
+    "EmissiveColor": "c"
+   }
+  }
+ ]
+}

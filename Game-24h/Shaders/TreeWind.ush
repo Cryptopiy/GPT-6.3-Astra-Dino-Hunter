@@ -1,0 +1,52 @@
+// Wind for static Nanite assemblies (trees, tall bushes) by World Position Offset. Owner: foliage team, Docs/FOLIAGE_TECH.md. cm, seconds.
+// The tree is one mesh, so everything comes from the position relative to the pivot: height bends the trunk, distance from the axis moves the boughs;
+// only the last bit (twig, leaf) uses the vertex colour of the part: R = 0 at the twig foot .. 1 at the tip, B = 1 on leaves that flutter, G = random per leaf.
+#pragma once
+
+float TwHash(float2 p) { float3 q = frac(float3(p.xyx) * .1031); q += dot(q, q.yzx + 33.33); return frac((q.x + q.y) * q.z); }
+float TwNoise(float2 p) { float2 i = floor(p), f = frac(p); f = f * f * (3 - 2 * f); return lerp(lerp(TwHash(i), TwHash(i + float2(1, 0)), f.x), lerp(TwHash(i + float2(0, 1)), TwHash(i + 1), f.x), f.y); }
+// same gust fronts as the undergrowth (Plants.ush), 0..1.6
+float TwGust(float2 xy, float2 dir, float phase, float speed, float gust)
+{
+	float2 side = float2(-dir.y, dir.x), q = float2(dot(xy, dir), dot(xy, side)) * .01;
+	float t = phase * max(speed, 1.5) * 1.1;
+	return saturate(TwNoise(float2(q.x * .085 - t * .085, q.y * .045)) * 1.25 - .15) * (.75 + .85 * gust) + TwNoise(float2(q.x * .33 - t * .30, q.y * .19) + 17.3) * .45;
+}
+
+struct FTreeWind
+{
+	// P world position, Pivot foot of the tree, Up = world vector of the local z axis (its length is the scale), Col vertex colour
+	// Height, Reach (longest bough) of the mesh at scale 1; Sway (1 = conifer of 40 m), Bough, Twig, Flutter: strengths, 1 = natural
+	// On: 1, or 0 in the shadow pass (ShadowPassSwitch): the shadow map then never changes and stays cached; the snow load is kept there
+	static float3 Offset(float3 P, float3 Pivot, float3 Up, float4 Col, float2 WindDir, float WindSpeed, float WindGust, float WindPhase, float SnowCover,
+		float Height, float Reach, float Sway, float Bough, float Twig, float Flutter, float SnowLoad, float On, float3 Cam, float FadeStart, float FadeEnd)
+	{
+		float sc = max(length(Up), .01); float3 rel = P - Pivot;
+		float h = saturate(rel.z / (Height * sc)); float r = length(rel.xy); float2 rad = rel.xy / max(r, 1); float b = saturate(r / (Reach * sc)); float b2 = b * sqrt(b);
+		float3 o = float3(0, 0, -SnowCover * SnowLoad * b2 * Reach * sc * .10);
+		float fade = On * (1 - smoothstep(FadeStart, FadeEnd, distance(P, Cam)));
+#if defined(NANITE_SHADING_PASS_FORCE_VOXELS) && NANITE_SHADING_PASS_FORCE_VOXELS
+		fade = 0;   // Nanite voxels are drawn without World Position Offset; without this line their motion vectors are wrong and TSR smears them
+#endif
+		if (fade <= 0) return o;
+		float2 dir = dot(WindDir, WindDir) > .01 ? normalize(WindDir) : float2(1, 0); float2 side = float2(-dir.y, dir.x);
+		float rnd = TwHash(floor(Pivot.xy * .1)); float k = saturate(WindSpeed / 16), k2 = k * (.35 + .65 * k);
+		float g = TwGust(Pivot.xy, dir, WindPhase, WindSpeed, WindGust), T = WindPhase, a = rnd * 6.283;
+		// 1. trunk: leans with the gust, swings around that at its own slow pace; the top describes an ellipse
+		float w = 1.5 * (.85 + .4 * rnd) * sqrt(2600 / max(Height * sc, 400)); w = min(w, 4);
+		float amp = Sway * Height * sc * .030 * k2 * h * h;
+		o.xy += dir * amp * (.55 * g + (.25 + .45 * g) * sin(T * w + a)) + side * amp * (.12 + .28 * g) * sin(T * w * .83 + a * 1.7);
+		// 2. boughs: heave and swing, neighbours nearly together, opposite sides out of step
+		float ph = dot(rel, float3(.0041, .0037, .0053)) + a; float gb = TwGust(P.xy, dir, WindPhase, WindSpeed, WindGust);
+		float ab = Bough * b2 * Reach * sc * (.006 + .075 * k) * (.25 + gb);
+		float s1 = sin(T * 2.1 + ph * 1.9), s2 = sin(T * 3.3 + ph * 3.1 + 1.3);
+		o.z += ab * (.62 * s1 + .30 * s2) - ab * .25 * gb; o.xy += float2(-rad.y, rad.x) * ab * (.45 * sin(T * 1.7 + ph * 2.3 + .7) + .2 * s2) + dir * ab * .55 * gb;
+		// 3. twig tips
+		float at = Twig * Col.r * (.35 + 5.5 * k) * (.3 + gb); float pt = dot(P, float3(.031, .027, .037));
+		o += float3(sin(T * 6.1 + pt), sin(T * 5.3 + pt * 1.3 + 2), sin(T * 7.2 + pt * .9 + 4)) * at;
+		// 4. leaves
+		float al = Flutter * Col.b * (.25 + 2.6 * saturate(k * 1.8)) * (.35 + gb); float pl = Col.g * 97 + pt * 2;
+		o += float3(sin(T * (11 + 7 * Col.g) + pl), sin(T * (13 + 5 * Col.g) + pl * 1.7), sin(T * (9 + 8 * Col.g) + pl * 2.3)) * al;
+		return lerp(float3(0, 0, -SnowCover * SnowLoad * b2 * Reach * sc * .10), o, fade);
+	}
+};

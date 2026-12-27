@@ -1,0 +1,141 @@
+[
+ {
+  "out": "References/dinos/gallimimus/side.png",
+  "refs": [
+   "Style/06.png",
+   "Style/01.png"
+  ],
+  "prompt": "A neutral reference photograph for a 3D modeller, 16:9 horizontal, 2048 x 1152. One isolated subject on a plain seamless mid-grey background (about 50 percent grey), perfectly even soft shadowless light like a large overcast sky dome, very long telephoto lens so that perspective is negligible and the view feels orthographic, the whole subject inside the frame with a 5 percent margin, true-to-life natural colors, razor sharp from the nearest to the farthest part, high surface detail. Documentary realism, not an illustration, not a render look. No text, numbers, labels, arrows, scale bars, watermark, borders, collage or multiple views. An adult Gallimimus bullatus, 6 m long including the tail, 1.9 m high at the hips, 440 kg: ostrich-like running dinosaur with very long slender hind legs with bare grey-pink scaly shanks and three toes, long flexible neck, small light head with a long toothless flattened beak and very large dark amber eyes at the sides, long arms with three slender equal fingers, long tapering tail held level. Body, neck base, upper arms and tail covered by dense shaggy down like an emu or young ostrich, sandy fawn with darker brown streaks on the back, cream belly, a slate-blue bare skin patch on the face and upper throat, pale eyebrow line. No wings, no crest. Natural, scientifically accurate wild animal. Strict side view, exact profile of the LEFT side, snout pointing LEFT, tail tip RIGHT. Relaxed neutral pose, standing on both hind legs with a horizontal back, feet slightly apart one a little in front of the other so that both legs are fully visible, arms relaxed, feet flat on the same level, head level looking straight ahead, mouth closed, tail straight. The whole animal with the complete tail tip and feet is visible and fills the width.",
+  "after": []
+ },
+ {
+  "out": "References/dinos/gallimimus/front.png",
+  "refs": [
+   "References/dinos/gallimimus/side.png"
+  ],
+  "prompt": "A neutral reference photograph for a 3D modeller, 16:9 horizontal, 2048 x 1152. One isolated subject on a plain seamless mid-grey background (about 50 percent grey), perfectly even soft shadowless light like a large overcast sky dome, very long telephoto lens so that perspective is negligible and the view feels orthographic, the whole subject inside the frame with a 5 percent margin, true-to-life natural colors, razor sharp from the nearest to the farthest part, high surface detail. Documentary realism, not an illustration, not a render look. No text, numbers, labels, arrows, scale bars, watermark, borders, collage or multiple views. An adult Gallimimus bullatus, 6 m long including the tail, 1.9 m high at the hips, 440 kg: ostrich-like running dinosaur with very long slender hind legs with bare grey-pink scaly shanks and three toes, long flexible neck, small light head with a long toothless flattened beak and very large dark amber eyes at the sides, long arms with three slender equal fingers, long tapering tail held level. Body, neck base, upper arms and tail covered by dense shaggy down like an emu or young ostrich, sandy fawn with darker brown streaks on the back, cream belly, a slate-blue bare skin patch on the face and upper throat, pale eyebrow line. No wings, no crest. Natural, scientifically accurate wild animal. Strict FRONT view of the same animal from the attached side view, camera exactly on the body axis at chest height, head level, looking straight into the camera. Perfectly symmetric standing pose, feet flat, the whole animal visible.",
+  "after": [
+   "References/dinos/gallimimus/side.png"
+  ]
+ },
+ {
+  "out": "References/dinos/gallimimus/back.png",
+  "refs": [
+   "References/dinos/gallimimus/side.png"
+  ],
+  "prompt": "A neutral reference photograph for a 3D modeller, 16:9 horizontal, 2048 x 1152. One isolated subject on a plain seamless mid-grey background (about 50 percent grey), perfectly even soft shadowless light like a large overcast sky dome, very long telephoto lens so that perspective is negligible and the view feels orthographic, the whole subject inside the frame with a 5 percent margin, true-to-life natural colors, razor sharp from the nearest to the farthest part, high surface detail. Documentary realism, not an illustration, not a render look. No text, numbers, labels, arrows, scale bars, watermark, borders, collage or multiple views. An adult Gallimimus bullatus, 6 m long including the tail, 1.9 m high at the hips, 440 kg: ostrich-like running dinosaur with very long slender hind legs with bare grey-pink scaly shanks and three toes, long flexible neck, small light head with a long toothless flattened beak and very large dark amber eyes at the sides, long arms with three slender equal fingers, long tapering tail held level. Body, neck base, upper arms and tail covered by dense shaggy down like an emu or young ostrich, sandy fawn with darker brown streaks on the back, cream belly, a slate-blue bare skin patch on the face and upper throat, pale eyebrow line. No wings, no crest. Natural, scientifically accurate wild animal. Strict REAR view of the same animal from the attached side view, camera exactly behind it on the body axis at hip height, tail pointing toward the camera and slightly lowered. Seen from behind: heels and backs of the legs, no toe claws facing the camera. Symmetric standing pose.",
+  "after": [
+   "References/dinos/gallimimus/side.png"
+  ]
+ },
+ {
+  "out": "References/dinos/gallimimus/top.png",
+  "refs": [
+   "References/dinos/gallimimus/side.png"
+  ],
+  "prompt": "A neutral reference photograph for a 3D modeller, 16:9 horizontal, 2048 x 1152. One isolated subject on a plain seamless mid-grey background (about 50 percent grey), perfectly even soft shadowless light like a large overcast sky dome, very long telephoto lens so that perspective is negligible and the view feels orthographic, the whole subject inside the frame with a 5 percent margin, true-to-life natural colors, razor sharp from the nearest to the farthest part, high surface detail. Documentary realism, not an illustration, not a render look. No text, numbers, labels, arrows, scale bars, watermark, borders, collage or multiple views. An adult Gallimimus bullatus, 6 m long including the tail, 1.9 m high at the hips, 440 kg: ostrich-like running dinosaur with very long slender hind legs with bare grey-pink scaly shanks and three toes, long flexible neck, small light head with a long toothless flattened beak and very large dark amber eyes at the sides, long arms with three slender equal fingers, long tapering tail held level. Body, neck base, upper arms and tail covered by dense shaggy down like an emu or young ostrich, sandy fawn with darker brown streaks on the back, cream belly, a slate-blue bare skin patch on the face and upper throat, pale eyebrow line. No wings, no crest. Natural, scientifically accurate wild animal. Strict TOP view from directly above of the same animal from the attached side view, snout pointing LEFT, tail pointing RIGHT, spine perfectly straight and horizontal in the frame, showing the widths of head, neck, shoulders, rib cage, hips and tail and the pattern of the back.",
+  "after": [
+   "References/dinos/gallimimus/side.png"
+  ]
+ },
+ {
+  "out": "References/dinos/gallimimus/head_side.png",
+  "refs": [
+   "References/dinos/gallimimus/side.png",
+   "Style/06.png"
+  ],
+  "prompt": "A neutral reference photograph for a 3D modeller, 16:9 horizontal, 2048 x 1152. One isolated subject on a plain seamless mid-grey background (about 50 percent grey), perfectly even soft shadowless light like a large overcast sky dome, very long telephoto lens so that perspective is negligible and the view feels orthographic, the whole subject inside the frame with a 5 percent margin, true-to-life natural colors, razor sharp from the nearest to the farthest part, high surface detail. Documentary realism, not an illustration, not a render look. No text, numbers, labels, arrows, scale bars, watermark, borders, collage or multiple views. An adult Gallimimus bullatus, 6 m long including the tail, 1.9 m high at the hips, 440 kg: ostrich-like running dinosaur with very long slender hind legs with bare grey-pink scaly shanks and three toes, long flexible neck, small light head with a long toothless flattened beak and very large dark amber eyes at the sides, long arms with three slender equal fingers, long tapering tail held level. Body, neck base, upper arms and tail covered by dense shaggy down like an emu or young ostrich, sandy fawn with darker brown streaks on the back, cream belly, a slate-blue bare skin patch on the face and upper throat, pale eyebrow line. No wings, no crest. Natural, scientifically accurate wild animal. Close-up of ONLY the head and the beginning of the neck of the same animal from the attached side view, exact LEFT profile, snout LEFT, filling the frame, mouth closed. Every scale, wrinkle around the eye, nostril, ear opening and lip line visible.",
+  "after": [
+   "References/dinos/gallimimus/side.png"
+  ]
+ },
+ {
+  "out": "References/dinos/gallimimus/head_front.png",
+  "refs": [
+   "References/dinos/gallimimus/side.png",
+   "References/dinos/gallimimus/head_side.png"
+  ],
+  "prompt": "A neutral reference photograph for a 3D modeller, 16:9 horizontal, 2048 x 1152. One isolated subject on a plain seamless mid-grey background (about 50 percent grey), perfectly even soft shadowless light like a large overcast sky dome, very long telephoto lens so that perspective is negligible and the view feels orthographic, the whole subject inside the frame with a 5 percent margin, true-to-life natural colors, razor sharp from the nearest to the farthest part, high surface detail. Documentary realism, not an illustration, not a render look. No text, numbers, labels, arrows, scale bars, watermark, borders, collage or multiple views. An adult Gallimimus bullatus, 6 m long including the tail, 1.9 m high at the hips, 440 kg: ostrich-like running dinosaur with very long slender hind legs with bare grey-pink scaly shanks and three toes, long flexible neck, small light head with a long toothless flattened beak and very large dark amber eyes at the sides, long arms with three slender equal fingers, long tapering tail held level. Body, neck base, upper arms and tail covered by dense shaggy down like an emu or young ostrich, sandy fawn with darker brown streaks on the back, cream belly, a slate-blue bare skin patch on the face and upper throat, pale eyebrow line. No wings, no crest. Natural, scientifically accurate wild animal. Close-up of ONLY the head of the same animal from the attached pictures, exact FRONT view, symmetric, looking straight into the camera, filling the frame.",
+  "after": [
+   "References/dinos/gallimimus/side.png",
+   "References/dinos/gallimimus/head_side.png"
+  ]
+ },
+ {
+  "out": "References/dinos/gallimimus/head_34.png",
+  "refs": [
+   "References/dinos/gallimimus/side.png",
+   "References/dinos/gallimimus/head_side.png"
+  ],
+  "prompt": "A neutral reference photograph for a 3D modeller, 16:9 horizontal, 2048 x 1152. One isolated subject on a plain seamless mid-grey background (about 50 percent grey), perfectly even soft shadowless light like a large overcast sky dome, very long telephoto lens so that perspective is negligible and the view feels orthographic, the whole subject inside the frame with a 5 percent margin, true-to-life natural colors, razor sharp from the nearest to the farthest part, high surface detail. Documentary realism, not an illustration, not a render look. No text, numbers, labels, arrows, scale bars, watermark, borders, collage or multiple views. An adult Gallimimus bullatus, 6 m long including the tail, 1.9 m high at the hips, 440 kg: ostrich-like running dinosaur with very long slender hind legs with bare grey-pink scaly shanks and three toes, long flexible neck, small light head with a long toothless flattened beak and very large dark amber eyes at the sides, long arms with three slender equal fingers, long tapering tail held level. Body, neck base, upper arms and tail covered by dense shaggy down like an emu or young ostrich, sandy fawn with darker brown streaks on the back, cream belly, a slate-blue bare skin patch on the face and upper throat, pale eyebrow line. No wings, no crest. Natural, scientifically accurate wild animal. Close-up portrait of ONLY the head and upper neck of the same animal from the attached pictures, three-quarter front view from the left at eye level, filling the frame, mouth closed.",
+  "after": [
+   "References/dinos/gallimimus/side.png",
+   "References/dinos/gallimimus/head_side.png"
+  ]
+ },
+ {
+  "out": "References/dinos/gallimimus/feet.png",
+  "refs": [
+   "References/dinos/gallimimus/side.png"
+  ],
+  "prompt": "A neutral reference photograph for a 3D modeller, 16:9 horizontal, 2048 x 1152. One isolated subject on a plain seamless mid-grey background (about 50 percent grey), perfectly even soft shadowless light like a large overcast sky dome, very long telephoto lens so that perspective is negligible and the view feels orthographic, the whole subject inside the frame with a 5 percent margin, true-to-life natural colors, razor sharp from the nearest to the farthest part, high surface detail. Documentary realism, not an illustration, not a render look. No text, numbers, labels, arrows, scale bars, watermark, borders, collage or multiple views. An adult Gallimimus bullatus, 6 m long including the tail, 1.9 m high at the hips, 440 kg: ostrich-like running dinosaur with very long slender hind legs with bare grey-pink scaly shanks and three toes, long flexible neck, small light head with a long toothless flattened beak and very large dark amber eyes at the sides, long arms with three slender equal fingers, long tapering tail held level. Body, neck base, upper arms and tail covered by dense shaggy down like an emu or young ostrich, sandy fawn with darker brown streaks on the back, cream belly, a slate-blue bare skin patch on the face and upper throat, pale eyebrow line. No wings, no crest. Natural, scientifically accurate wild animal. Close-up of ONLY the lower legs and feet of the same animal from the attached side view, standing on flat grey ground, three-quarter front view, toes, claws or hooves, ankle folds, scales and worn skin clearly visible.",
+  "after": [
+   "References/dinos/gallimimus/side.png"
+  ]
+ },
+ {
+  "out": "References/dinos/gallimimus/eye.png",
+  "refs": [
+   "References/dinos/gallimimus/head_side.png"
+  ],
+  "prompt": "A neutral reference photograph for a 3D modeller, 16:9 horizontal, 2048 x 1152. One isolated subject on a plain seamless mid-grey background (about 50 percent grey), perfectly even soft shadowless light like a large overcast sky dome, very long telephoto lens so that perspective is negligible and the view feels orthographic, the whole subject inside the frame with a 5 percent margin, true-to-life natural colors, razor sharp from the nearest to the farthest part, high surface detail. Documentary realism, not an illustration, not a render look. No text, numbers, labels, arrows, scale bars, watermark, borders, collage or multiple views. An adult Gallimimus bullatus, 6 m long including the tail, 1.9 m high at the hips, 440 kg: ostrich-like running dinosaur with very long slender hind legs with bare grey-pink scaly shanks and three toes, long flexible neck, small light head with a long toothless flattened beak and very large dark amber eyes at the sides, long arms with three slender equal fingers, long tapering tail held level. Body, neck base, upper arms and tail covered by dense shaggy down like an emu or young ostrich, sandy fawn with darker brown streaks on the back, cream belly, a slate-blue bare skin patch on the face and upper throat, pale eyebrow line. No wings, no crest. Natural, scientifically accurate wild animal. Macro photograph of the left eye of the same animal from the attached head close-up, wet eye with a soft sky reflection, iris structure, pupil, eyelids with tiny scales or feathers.",
+  "after": [
+   "References/dinos/gallimimus/head_side.png"
+  ]
+ },
+ {
+  "out": "References/textures/gallimimus_skin_flank.png",
+  "refs": [
+   "References/dinos/gallimimus/head_side.png",
+   "References/dinos/gallimimus/side.png"
+  ],
+  "prompt": "A square 1:1 photogrammetry-style surface scan for a realistic game material. The camera looks exactly perpendicular at a flat surface that fills the whole frame edge to edge, uniform scale everywhere, seamless tileable composition without any unique large landmark, perfectly flat even diffuse light with no directional shadows, no highlights, no vignette, no perspective, razor sharp to every corner, true-to-life natural albedo colors. No text, borders, objects that do not belong to the surface, watermark or collage. Living down coat of the flank of the Gallimimus in the attached picture, an area about 60 cm wide, exactly its colors, scale structure and pattern, no folds.",
+  "after": [
+   "References/dinos/gallimimus/head_side.png",
+   "References/dinos/gallimimus/side.png"
+  ]
+ },
+ {
+  "out": "References/textures/gallimimus_skin_belly.png",
+  "refs": [
+   "References/dinos/gallimimus/head_side.png",
+   "References/dinos/gallimimus/side.png"
+  ],
+  "prompt": "A square 1:1 photogrammetry-style surface scan for a realistic game material. The camera looks exactly perpendicular at a flat surface that fills the whole frame edge to edge, uniform scale everywhere, seamless tileable composition without any unique large landmark, perfectly flat even diffuse light with no directional shadows, no highlights, no vignette, no perspective, razor sharp to every corner, true-to-life natural albedo colors. No text, borders, objects that do not belong to the surface, watermark or collage. Living skin of the belly and inner leg of the Gallimimus in the attached picture, an area about 60 cm wide, its paler colors, soft fine structure and soft parallel wrinkles.",
+  "after": [
+   "References/dinos/gallimimus/head_side.png",
+   "References/dinos/gallimimus/side.png"
+  ]
+ },
+ {
+  "out": "References/dinos/gallimimus/dead.png",
+  "refs": [
+   "References/dinos/gallimimus/side.png",
+   "Style/06.png"
+  ],
+  "prompt": "A single wide edge-to-edge 16:9 horizontal image, 2048 x 1152, for visual development of an original, exceptionally photorealistic first-person dinosaur hunting simulation. Use the realism of a wildlife documentary and the clarity of a high-end real-time game capture. Natural photographic exposure, fine material response, rich but restrained local color, deep soft shadows with detail, atmospheric depth, crisp legible silhouettes. Avoid overprocessing, painterly marks, fantasy, movie-poster staging, fake bloom, teal-orange grading or stylized concept art. No lettering, numbers, watermark, UI, logos, borders or collage. One fictional temperate mountain reserve. A glacial lake beneath a distinctive split crown of two jagged grey mountains with pale snow streaks, the left peak slightly higher, distant densely forested ridges, tall Douglas firs, cedars, small groups of white-barked aspen, silvery fallen snags, glacial boulders, lush sword ferns, moss, willow and varied wild grasses. No buildings or man-made landmarks. An adult Gallimimus bullatus, 6 m long including the tail, 1.9 m high at the hips, 440 kg: ostrich-like running dinosaur with very long slender hind legs with bare grey-pink scaly shanks and three toes, long flexible neck, small light head with a long toothless flattened beak and very large dark amber eyes at the sides, long arms with three slender equal fingers, long tapering tail held level. Body, neck base, upper arms and tail covered by dense shaggy down like an emu or young ostrich, sandy fawn with darker brown streaks on the back, cream belly, a slate-blue bare skin patch on the face and upper throat, pale eyebrow line. No wings, no crest. Natural, scientifically accurate wild animal. The same animal lies dead on its side in the grass, peaceful and respectful trophy scene without gore: relaxed limbs, weight resting on the ground, eye half closed, grass crushed around the body, one small dark wound behind the shoulder with a thin line of blood. Seen from a few metres at human eye height, soft evening light. No people, no weapon.",
+  "after": [
+   "References/dinos/gallimimus/side.png"
+  ]
+ },
+ {
+  "out": "References/dinos/gallimimus/juvenile_side.png",
+  "refs": [
+   "References/dinos/gallimimus/side.png"
+  ],
+  "prompt": "A neutral reference photograph for a 3D modeller, 16:9 horizontal, 2048 x 1152. One isolated subject on a plain seamless mid-grey background (about 50 percent grey), perfectly even soft shadowless light like a large overcast sky dome, very long telephoto lens so that perspective is negligible and the view feels orthographic, the whole subject inside the frame with a 5 percent margin, true-to-life natural colors, razor sharp from the nearest to the farthest part, high surface detail. Documentary realism, not an illustration, not a render look. No text, numbers, labels, arrows, scale bars, watermark, borders, collage or multiple views. A juvenile Gallimimus about 2.5 m long of the same flock as in the attached picture, strict LEFT side view, snout LEFT, neutral standing pose: shorter beak, huge eye, fluffier paler down with dark stripes.",
+  "after": [
+   "References/dinos/gallimimus/side.png"
+  ]
+ }
+]

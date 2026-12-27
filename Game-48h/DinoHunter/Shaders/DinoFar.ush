@@ -1,0 +1,113 @@
+// The country beyond the landscape: walls, scree, old snow, heath and forests seen from one to twelve kilometres (and through the scope).
+#pragma once
+#include "/DinoHunter/DinoCommon.ush"
+#include "/DinoHunter/DinoGroundLayers.ush"
+
+struct FDHFSample { float3 C; float3 Bump; float Ao; float Rough; float H; };
+
+/** One layer projected along an axis pair. Size: cm covered by one tile. */
+FDHFSample DHF_Layer(Texture2DArray ColorA, Texture2DArray NormalA, int Id, float2 Q, float2 Dx, float2 Dy, float3 U, float3 V, float Size)
+{
+	FDHFSample S;
+	const float3 UV = float3(Q / Size, Id);
+	const float4 C = ColorA.SampleGrad(DH_WRAP, UV, Dx / Size, Dy / Size);
+	const float4 N = NormalA.SampleGrad(DH_WRAP, UV, Dx / Size, Dy / Size);
+	S.C = C.rgb;
+	S.H = C.a;
+	S.Bump = -((N.r - 0.5) * 4 * U + (N.g - 0.5) * 4 * V);
+	S.Rough = N.b;
+	S.Ao = N.a;
+	return S;
+}
+
+FDHFSample DHF_Mix(FDHFSample A, FDHFSample B, float K)
+{
+	A.C = lerp(A.C, B.C, K); A.Bump = lerp(A.Bump, B.Bump, K); A.Ao = lerp(A.Ao, B.Ao, K); A.Rough = lerp(A.Rough, B.Rough, K); A.H = lerp(A.H, B.H, K);
+	return A;
+}
+
+float3 DHF_Surface(FMaterialPixelParameters Px, float3 P, float2 UV0, float3 Cam, float4 Env, float4 Leaf, float4 Tune, Texture2D NormalMap, Texture2D MaskMap,
+	Texture2DArray ColorA, Texture2DArray NormalA, Texture2D NoiseT, inout float3 OutN, inout float OutR, inout float OutAO, inout float OutS)
+{
+#if IS_NANITE_PASS
+	const float3 Dx = Px.WorldPosition_DDX, Dy = Px.WorldPosition_DDY;
+#else
+	const float3 Dx = DDX(P), Dy = DDY(P);
+#endif
+	const FDHGrad G = DH_UVGrad(Px, UV0, float2(1, 1));
+	const float3 N0 = normalize(DH_TexClamp(NormalMap, UV0, G).xyz * 2 - 1);
+	const float4 M = DH_TexClamp(MaskMap, UV0, G);
+	const float4 Nb = NoiseT.SampleGrad(DH_WRAP, P.xy / 163000.0, Dx.xy / 163000.0, Dy.xy / 163000.0);
+	const float4 Ns = NoiseT.SampleGrad(DH_WRAP, P.yx / 19300.0, Dx.yx / 19300.0, Dy.yx / 19300.0);
+
+	// Ground first: heath with two placements, so that the tile does not show.
+	const float3 X = float3(1, 0, 0), Y = float3(0, 1, 0), Down = float3(0, 0, -1);
+	const float Flip = smoothstep(0.42, 0.58, Nb.x * 0.7 + Ns.y * 0.3);
+	FDHFSample S;
+	if (Flip < 0.5) S = DHF_Layer(ColorA, NormalA, DHG_HEATH, P.xy, Dx.xy, Dy.xy, X, Y, 9500);
+	else S = DHF_Layer(ColorA, NormalA, DHG_HEATH, P.yx * float2(-1, 1) + 3100, Dx.yx * float2(-1, 1), Dy.yx * float2(-1, 1), -Y, X, 9500);
+	S.C = lerp(S.C, dot(S.C, float3(0.3, 0.6, 0.1)) * float3(1.35, 1.0, 0.52), saturate(Leaf.z) * 0.75);
+	S.C *= lerp(0.8, 1.25, Nb.y);
+
+	if (M.g > 0.02)
+	{
+		const FDHFSample Sc = DHF_Layer(ColorA, NormalA, DHG_SCREE, P.xy, Dx.xy, Dy.xy, X, Y, 2600);
+		S = DHF_Mix(S, Sc, smoothstep(0.25, 0.6, M.g + (Ns.x - 0.5) * 0.5));
+	}
+	if (M.r > 0.02)
+	{
+		// Walls from the side, in two sizes: beds of ten metres and the grain of single blocks.
+		const float2 An = pow(abs(N0.xy), 3) + 1e-4;
+		const bool bX = An.x > An.y * lerp(0.7, 1.4, Ns.z);
+		const float2 Q = bX ? float2(P.y, -P.z) : float2(P.x, -P.z), Qx = bX ? float2(Dx.y, -Dx.z) : float2(Dx.x, -Dx.z), Qy = bX ? float2(Dy.y, -Dy.z) : float2(Dy.x, -Dy.z);
+		const float3 Ua = bX ? Y : X;
+		FDHFSample R = DHF_Layer(ColorA, NormalA, DHG_CLIFF, Q, Qx, Qy, Ua, Down, 21000);
+		const FDHFSample R2 = DHF_Layer(ColorA, NormalA, DHG_CLIFF, Q + 700, Qx, Qy, Ua, Down, 4700);
+		R.C *= R2.C / 0.2 * 0.6 + 0.4;
+		R.Bump = R.Bump * 1.1 + R2.Bump * 0.6;
+		R.Ao *= R2.Ao;
+		R.C *= lerp(float3(0.88, 0.94, 1.05), float3(1.12, 1.02, 0.90), Nb.z) * lerp(0.75, 1.2, Ns.w);
+		S = DHF_Mix(S, R, smoothstep(0.25, 0.6, M.r + (Ns.w - 0.5) * 0.4));
+	}
+	float Forest = smoothstep(0.30, 0.55, M.a + (Ns.x - 0.5) * 0.45);
+	// Clearings: the same formula leaves out the trees in Assets/trees/far_forest.py.
+	const float Glade = smoothstep(0.60, 0.70, Nb.x * 0.55 + Ns.z * 0.45) * Forest;
+	S.C = lerp(S.C, lerp(float3(0.082, 0.102, 0.034), float3(0.19, 0.145, 0.066), saturate(Leaf.z + Ns.y * 0.3)) * lerp(0.6, 1.3, Ns.w), Glade * 0.75);
+	Forest *= 1 - 0.95 * Glade;
+	if (Forest > 0.01)
+	{
+		FDHFSample F;
+		if (Flip < 0.5) F = DHF_Layer(ColorA, NormalA, DHG_CANOPY, P.xy, Dx.xy, Dy.xy, X, Y, 11500);
+		else F = DHF_Layer(ColorA, NormalA, DHG_CANOPY, P.yx * float2(-1, 1) + 5300, Dx.yx * float2(-1, 1), Dy.yx * float2(-1, 1), -Y, X, 11500);
+		// Broadleaf crowns and whole aspen groves turn with the season.
+		const float Broad = saturate((F.C.g - max(F.C.r, F.C.b) * 1.55) * 22) * 0.8 + smoothstep(0.62, 0.70, Nb.w * 0.6 + Ns.z * 0.4) * 0.75;
+		const float3 Gold = float3(3.6, 1.55, 0.25) * F.C.g, Bare = dot(F.C, 0.4) * float3(1.5, 1.35, 1.25);
+		F.C = lerp(F.C, lerp(F.C * float3(1.2, 1.25, 0.8), Gold, saturate(Leaf.y - 1)), saturate(Broad) * Leaf.x * step(1.001, Leaf.y + 0.4));
+		F.C = lerp(F.C, Bare, saturate(Broad) * (1 - Leaf.x));
+		// The floor between the single crowns is in their shade.
+		F.C *= lerp(0.60, 1.0, Nb.y) * lerp(0.62, 1.05, Ns.w);
+		F.Bump *= 1.5;
+		S = DHF_Mix(S, F, Forest);
+	}
+	float3 N = normalize(N0 + S.Bump * lerp(0.75, 1.0, Forest) * Tune.x);
+
+	// Old snow of summer in the gullies; fresh snow lies on everything flat enough, on crowns it is broken.
+	const float Old = smoothstep(0.30, 0.55, M.b + (Ns.y - 0.5) * 0.35) * (1 - saturate(Env.z * 0.2));
+	const float High = smoothstep(18000, 52000, P.z);
+	const float Cover = saturate(Env.z * (1 + 0.5 * High));
+	const float Lies = smoothstep(lerp(0.95, 0.42, Cover), lerp(1.05, 0.66, Cover), N0.z * 0.8 + N.z * 0.2 + (Ns.w - 0.5) * 0.16);
+	const float Fresh = Lies * saturate(Cover * 2.2) * (1 - Forest * lerp(0.62, 0.25, saturate(S.H * 1.6 - 0.4)));
+	const float Snow = saturate(max(Old, Fresh));
+	const float3 Sn = lerp(float3(0.70, 0.73, 0.76), float3(0.84, 0.86, 0.89), saturate(Fresh + Ns.x * 0.5));
+	S.C = lerp(S.C, Sn * lerp(1, 0.52, smoothstep(0.45, 1.0, Env.x) * (1 - Env.z)), Snow);      // rain soaks the old snow
+	N = normalize(lerp(N, normalize(N0 + S.Bump * 0.18), Snow * (1 - Forest * 0.6)));
+
+	const float Wet = Env.x * (1 - Snow);
+	float R = lerp(S.Rough, 0.62, Snow);
+	DH_Wet(S.C, R, Wet * 0.7, 0.6);
+	OutN = N;
+	OutR = R;
+	OutAO = lerp(S.Ao, 1, Snow * 0.8);
+	OutS = 0.32;
+	return saturate(S.C);
+}

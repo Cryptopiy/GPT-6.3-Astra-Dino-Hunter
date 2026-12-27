@@ -1,0 +1,13 @@
+[
+  {
+    "out": "References/dinos/ankylosaurus/ankylosaurus_stand.png",
+    "refs": [
+      "References/dinos/ankylosaurus/side.png",
+      "References/dinos/ankylosaurus/top.png",
+      "References/dinos/ankylosaurus/head_side.png",
+      "References/dinos/ankylosaurus/feet.png",
+      "References/dinos/ankylosaurus/club.png"
+    ],
+    "prompt": "Make a high precision scientific orthographic reconstruction photograph of this exact Ankylosaurus at rest for an original natural history game. The first image has a limb duplication error. Correct the legs of this same individual without changing the perfect original head, the body proportions, the vaulted overhanging sides, rows of bony shields or the shape of the club. This is a low, extremely broad 7.15 metre armoured herbivore weighing six tonnes with a small low head. Preserve the warm grey-brown, earth and buff hide, pale oval bony plates in orderly rows, toothless dark hooked beak, two short horns swept back at the skull corners and two lower triangular cheek horns. A long rigid tapered section of tail ends in exactly one heavy, smooth, broad rounded knob made of paired coalescent scutes. No spikes on the club. Exactly FOUR short stout elephantine legs and FOUR padded feet only. Do not retain or create the spurious fifth leg that shows in the side picture. The upper legs emerge from inside the armour and the folds below each limb articulate. Keep the belly low and heavy. No plates down the soft belly, no fantasy features, no turtle shell, no gnashing or roaring. The animal is exceptionally heavy and moves deliberately. All four legs contacting the ground. Two forefeet only beneath shoulders, two hind feet only beneath the pelvis. The animal stands squarely on all four limbs. Strict broadside view facing LEFT at centre height at extremely long focal length. Near forefoot and hind foot fully visible. The far pair can be partially hidden directly behind, with a small offset. No protrusion from the middle of the belly. Feet reference determines toes. Level tail and club, no ground contact. Tight 16:9 horizontal framing of the entire animal with a slim breathing margin both ends like the first image. Repeat the flat neutral medium grey background and soft diffuse light exactly, no horizon, no reflected floor, no cast shadow, no typography, nothing else in view. Very sharp natural colour, tiny details of pitted bone, fine mineral mottling on the oval plates, fine living wrinkles under the arm and belly and around toes."
+  }
+]

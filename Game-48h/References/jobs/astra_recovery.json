@@ -1,0 +1,13 @@
+[
+  {
+    "out": "References/ui/recovery.png",
+    "refs": [
+      "References/dinos/triceratops/dead.png",
+      "References/dinos/triceratops/side.png",
+      "References/ui/track_note.png",
+      "References/camp/journal.png",
+      "References/textures/paper_old.png"
+    ],
+    "prompt": "One refined 16:9 horizontal gameplay art direction image for a realistic wildlife simulation in the mountains, dusk on a gravel river terrace. This is the quiet forensic field inspection after a successful recovery. The same Triceratops as the supplied rest portrait lies still on its side with its eyes closed in the low pressed grass. Side three-quarter composition, large shoulder and massive closed beaked head, frill's copper spots, skin scales and long pale horns fully visible. Natural gravity and support, soft late afternoon rim light, realistic close shadow under the head. No obstructions over the face. Camera 1.65 m above the ground angled slightly down, 5 m away, middle-length lens. Real animal and environment occupy left 65 percent, no people, no equipment, no weapons, no gore. On right a beautifully quiet field journal UI overlay matching the attached UI. Upright warm cream faded paper with thin worn brown leather edge, concise dark brown literary Russian serif type and numbers. Small heading 'Осмотр', bold larger 'Трицератопс', horizontal fine engraved side silhouette of the same dinosaur with a fine ochre path from entry through the chest and small circular start and end marks, like a sober scientific annotation on paper. Short, readable lines 'Масса   6 760 кг', 'Дистанция   58 м', 'Лёгкие', 'Бронза'. Small unobtrusive lower control 'E   Записать в журнал'. No modern icons or progress bars, no pops of neon, no sci-fi wireframe, no extra lettering or logos. The art should look like a high-end photorealistic PC game paused on an outdoor trophy screen."
+  }
+]

@@ -1,0 +1,206 @@
+{
+ "assets": [
+  {
+   "type": "texture",
+   "src": "References/textures/mud.png",
+   "path": "/Game/Dev/understory/T_Mud",
+   "kind": "color",
+   "max": 1024
+  },
+  {
+   "type": "texture",
+   "src": "References/textures/forest_floor.png",
+   "path": "/Game/Dev/understory/T_Floor",
+   "kind": "color",
+   "max": 1024
+  },
+  {
+   "type": "texture",
+   "src": "References/textures/bark_cedar.png",
+   "path": "/Game/Dev/understory/T_Bark",
+   "kind": "color",
+   "max": 1024
+  },
+  {
+   "type": "material",
+   "path": "/Game/Dev/understory/M_Ground",
+   "model": "MSM_DefaultLit",
+   "usage": [
+    "Nanite",
+    "InstancedStaticMeshes"
+   ],
+   "nodes": {
+    "uv": {
+     "class": "TextureCoordinate"
+    },
+    "wp": {
+     "class": "WorldPosition"
+    },
+    "ground": {
+     "mpc": "EnvGround"
+    },
+    "p": {
+     "vector": "P",
+     "default": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "Mud": {
+     "texture": "Mud",
+     "default": "/Game/Dev/understory/T_Mud"
+    },
+    "Floor": {
+     "texture": "Floor",
+     "default": "/Game/Dev/understory/T_Floor"
+    },
+    "c": {
+     "custom": "WP.y = fmod(WP.y + 30000.0, 60000.0) - 30000.0; float2 q = WP.xy / 180.0; FDHGrad G = DH_AnyGrad(q);\nfloat3 a = DH_Tex(Mud, q, G).rgb, b = DH_Tex(Floor, q * 0.9, G).rgb;\nfloat t = 12 + 0.000256 * WP.x * WP.x; float n = DH_Fbm2(WP.xy * 0.03, 3);\nfloat m = smoothstep(58, 78, abs(WP.y - t) + (n - 0.5) * 60);\nfloat3 c = lerp(a, b, m);\nfloat l1 = dot(a, 0.33), l2 = dot(DH_Tex(Mud, q + float2(0.004, 0), G).rgb, 0.33), l3 = dot(DH_Tex(Mud, q + float2(0, 0.004), G).rgb, 0.33);\nOutNormal = normalize(float3((l1 - l2) * 6, (l1 - l3) * 6, 1));\nfloat w = Ground.x; c *= lerp(1, 0.62, w); OutRough = lerp(0.85, lerp(0.35, 0.7, m), w);\nfloat s = P.x * smoothstep(0.25, 0.55, DH_Fbm2(WP.xy * 0.05, 4) + 0.25); c = lerp(c, float3(0.78, 0.82, 0.9), s); OutRough = lerp(OutRough, 0.8, s);\nif (P.y > 0.5) { c = 0.21; OutRough = 0.9; OutNormal = float3(0, 0, 1); }\nreturn c;",
+     "include": [
+      "/DinoHunter/DinoCommon.ush"
+     ],
+     "out": "float3",
+     "in": {
+      "UV": "uv",
+      "WP": "wp",
+      "Ground": "ground",
+      "P": "p.RGBA",
+      "Mud": "Mud",
+      "Floor": "Floor"
+     },
+     "outs": {
+      "OutRough": "float1",
+      "OutNormal": "float3"
+     }
+    }
+   },
+   "pins": {
+    "BaseColor": "c",
+    "Roughness": "c.OutRough",
+    "Normal": "c.OutNormal"
+   }
+  },
+  {
+   "type": "material",
+   "path": "/Game/Dev/understory/M_Trunk",
+   "model": "MSM_DefaultLit",
+   "usage": [
+    "Nanite",
+    "InstancedStaticMeshes"
+   ],
+   "nodes": {
+    "uv": {
+     "class": "TextureCoordinate"
+    },
+    "wp": {
+     "class": "WorldPosition"
+    },
+    "ground": {
+     "mpc": "EnvGround"
+    },
+    "p": {
+     "vector": "P",
+     "default": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "Bark": {
+     "texture": "Bark",
+     "default": "/Game/Dev/understory/T_Bark"
+    },
+    "c": {
+     "custom": "float2 q = float2(UV.x * 3, WP.z / 140.0); FDHGrad G = DH_AnyGrad(q); OutRough = 0.85; OutNormal = float3(0, 0, 1);\nfloat3 c = DH_Tex(Bark, q, G).rgb; float m = smoothstep(0.35, 0.6, DH_Fbm2(float2(UV.x * 14, WP.z * 0.02), 3) + saturate(1 - WP.z / 160) * 0.35);\nreturn lerp(c * 0.8, float3(0.10, 0.14, 0.03), m * 0.7);",
+     "include": [
+      "/DinoHunter/DinoCommon.ush"
+     ],
+     "out": "float3",
+     "in": {
+      "UV": "uv",
+      "WP": "wp",
+      "Ground": "ground",
+      "P": "p.RGBA",
+      "Bark": "Bark"
+     },
+     "outs": {
+      "OutRough": "float1",
+      "OutNormal": "float3"
+     }
+    }
+   },
+   "pins": {
+    "BaseColor": "c",
+    "Roughness": "c.OutRough",
+    "Normal": "c.OutNormal"
+   }
+  },
+  {
+   "type": "material",
+   "path": "/Game/Dev/understory/M_Dome",
+   "model": "MSM_Unlit",
+   "props": {
+    "TwoSided": true
+   },
+   "usage": [],
+   "pins": {
+    "EmissiveColor": "c"
+   },
+   "nodes": {
+    "wp": {
+     "class": "WorldPosition"
+    },
+    "cam": {
+     "class": "CameraPositionWS"
+    },
+    "c": {
+     "custom": "float3 d = normalize(WP - Cam); float r = round(WP.y / 60000.0); float e = saturate(d.z * 2.2); float g;\nif (r < 0.5) { g = saturate(dot(d, normalize(float3(0.95, -0.28, 0.42)))); return lerp(float3(0.10, 0.145, 0.07), float3(0.24, 0.31, 0.17), e) + float3(0.9, 0.8, 0.45) * pow(g, 10) * 0.5; }\nif (r < 1.5) { g = saturate(dot(d, normalize(float3(0.98, -0.13, 0.10)))); return lerp(float3(0.62, 0.36, 0.20), float3(0.22, 0.25, 0.34), saturate(e * 1.6)) + float3(1.6, 0.75, 0.25) * pow(g, 14); }\nreturn lerp(float3(0.34, 0.30, 0.42), float3(0.13, 0.18, 0.34), e);",
+     "out": "float3",
+     "in": {
+      "WP": "wp",
+      "Cam": "cam"
+     }
+    }
+   }
+  },
+  {
+   "type": "instance",
+   "path": "/Game/Dev/understory/MI_Ground",
+   "parent": "/Game/Dev/understory/M_Ground"
+  },
+  {
+   "type": "instance",
+   "path": "/Game/Dev/understory/MI_GroundSnow",
+   "parent": "/Game/Dev/understory/M_Ground",
+   "vectors": {
+    "P": [
+     1,
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "type": "instance",
+   "path": "/Game/Dev/understory/MI_Grey",
+   "parent": "/Game/Dev/understory/M_Ground",
+   "vectors": {
+    "P": [
+     0,
+     1,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "type": "instance",
+   "path": "/Game/Dev/understory/MI_Trunk",
+   "parent": "/Game/Dev/understory/M_Trunk"
+  }
+ ]
+}

@@ -1,0 +1,59 @@
+// Frame converter of the recorder (Source/DinoHunter/Capture). One thread packs 4 x 2 pixels.
+// NV12=1: Y plane then interleaved UV, BT.709 limited range, chroma sited left (H.264 default). NV12=0: RGBA8.
+#include "/Engine/Public/Platform.ush"
+
+Texture2D<float4> Source;
+uint2 Size;
+RWByteAddressBuffer Out;
+
+float3 Px(int2 P) { return saturate(Source.Load(int3(clamp(P, 0, int2(Size) - 1), 0)).rgb); }
+
+// ordered dither, fixed in the picture: hides 8 bit steps in skies and costs the encoder almost nothing
+float Noise(uint2 P) { return frac(52.9829189f * frac(dot(float2(P) + 0.5f, float2(0.06711056f, 0.00583715f)))); }
+
+uint Code(float V, uint2 P) { return uint(clamp(floor(V + Noise(P)), 0.0f, 255.0f)); }
+
+[numthreads(8, 8, 1)]
+void MainCS(uint3 Id : SV_DispatchThreadID)
+{
+	const uint2 P = Id.xy * uint2(4, 2);
+	if (any(P >= Size)) return;
+
+#if NV12
+	const float3 KY = float3(0.2126f, 0.7152f, 0.0722f);
+	const uint UVBase = Size.x * Size.y;
+	float3 C[2][6]; // x - 1 .. x + 4
+	for (uint r = 0; r < 2; ++r)
+		for (int c = 0; c < 6; ++c)
+			C[r][c] = Px(int2(P) + int2(c - 1, r));
+
+	for (uint y = 0; y < 2; ++y)
+	{
+		uint W = 0;
+		for (uint x = 0; x < 4; ++x)
+			W |= Code(16.0f + 219.0f * dot(C[y][x + 1], KY), P + uint2(x, y)) << (8 * x);
+		Out.Store((P.y + y) * Size.x + P.x, W);
+	}
+	uint UV = 0;
+	for (uint k = 0; k < 2; ++k)
+	{
+		const uint x = 1 + 2 * k;
+		const float3 A = (C[0][x - 1] + C[1][x - 1] + 2.0f * (C[0][x] + C[1][x]) + C[0][x + 1] + C[1][x + 1]) / 8.0f;
+		const float L = dot(A, KY);
+		const uint2 N = P + uint2(2 * k, 0);
+		UV |= (Code(128.0f + 224.0f * (A.b - L) / 1.8556f, N) | (Code(128.0f + 224.0f * (A.r - L) / 1.5748f, N + uint2(37, 17)) << 8)) << (16 * k);
+	}
+	Out.Store(UVBase + (P.y / 2) * Size.x + P.x, UV);
+#else
+	for (uint y = 0; y < 2; ++y)
+	{
+		uint4 W;
+		for (uint x = 0; x < 4; ++x)
+		{
+			const uint3 V = uint3(round(Px(int2(P) + int2(x, y)) * 255.0f));
+			W[x] = V.r | (V.g << 8) | (V.b << 16) | 0xFF000000u;
+		}
+		Out.Store4(((P.y + y) * Size.x + P.x) * 4, W);
+	}
+#endif
+}

@@ -1,0 +1,98 @@
+// Undergrowth plants (M_Plant). Vertex data: see Scripts/plants/plantkit.py. Lengths in cm, world float precision is enough for our 3 km map.
+#pragma once
+#include "/Dino/Nature.ush"
+
+float  PlHash1(float p) { p = frac(p * .1031); p *= p + 33.33; p *= p + p; return frac(p); }
+float  PlHash2(float2 p) { float3 q = frac(float3(p.xyx) * .1031); q += dot(q, q.yzx + 33.33); return frac((q.x + q.y) * q.z); }
+float3 PlHash23(float2 p) { float3 q = frac(float3(p.xyx) * float3(.1031, .1030, .0973)); q += dot(q, q.yxz + 33.33); return frac((q.xxy + q.yzz) * q.zyx); }
+float  PlNoise(float2 p) { float2 i = floor(p), f = frac(p); f = f * f * (3 - 2 * f); return lerp(lerp(PlHash2(i), PlHash2(i + float2(1, 0)), f.x), lerp(PlHash2(i + float2(0, 1)), PlHash2(i + 1), f.x), f.y); }
+float3 PlRotate(float3 v, float3 k, float a) { float s, c; sincos(a, s, c); return v * c + cross(k, v) * s + k * dot(k, v) * (1 - c); }
+
+struct FPlants
+{
+	// returns the world position offset
+	static float3 Offset(float3 P, float3 Base, float3 Pivot, float4 Col, float LeafFlag, float InstRnd, float2 WindDir, float WindSpeed, float WindGust, float WindPhase,
+		float SnowCover, float Drop, float Bend, float Flutter, float Trample, float SnowBend, Texture2D TrampleTex, SamplerState TrampleSamp, float2 TrampleOrigin, float TrampleSize)
+	{
+		float2 dir = dot(WindDir, WindDir) > .01 ? normalize(WindDir) : float2(1, 0);
+		float rnd = frac(Col.g + InstRnd * 7.13), w = Col.r;
+		if (LeafFlag > .5 && PlHash1(rnd * 91.7 + 3.1) < Drop) return Pivot - P;            // fallen leaf: collapses to its foot
+		float3 up = float3(0, 0, 1), rel = P - Base;
+		// 1. leaf flutter around its own foot
+		float k = WindSpeed > .01 ? saturate(DnWindStrength(Base.xy, dir, WindSpeed, WindGust, WindPhase) / 13) : 0, still = step(.01, WindSpeed);   // local wind 0..1, 1 = storm gust
+		float ph = WindPhase * (5.5 + 5 * rnd) + rnd * 41 + InstRnd * 17;
+		float fl = Flutter * Col.b * (.05 * still + k * .75);
+		float3 l = P - Pivot; float ll = length(l);
+		if (ll > .05)
+		{
+			float3 ax = normalize(cross(up, l / ll + .001)); 
+			l = PlRotate(l, ax, fl * sin(ph) * .8 + SnowCover * SnowBend * Col.b * .5);
+			l = PlRotate(l, normalize(cross(ax, l)), fl * sin(ph * 1.37 + 1.7) * .9);
+			rel += (l - (P - Pivot)) * saturate(Col.b * 1.6);
+		}
+		// 2. the whole plant leans with the wind and swings back, every stem a little out of step
+		float sw = sin(WindPhase * (1.55 + .7 * rnd) + rnd * 6.28 + dot(Base.xy, dir) * -.012);
+		float ang = Bend * w * (k * .95 + (.018 * still + .20 * k) * sw);
+		float side = Bend * w * (.012 * still + .14 * k) * sin(WindPhase * (1.13 + .5 * rnd) + rnd * 19);
+		float3 axW = float3(-dir.y, dir.x, 0);
+		// 3. feet that went through here
+		float3 axT = axW; float at = 0;
+		if (Trample > 0)
+		{
+			float2 uv = (Base.xy - TrampleOrigin) / max(TrampleSize, 1) + .5;
+			if (all(uv > .002) && all(uv < .998))
+			{
+				float4 t = TrampleTex.SampleLevel(TrampleSamp, uv, 0); float2 d = dot(t.xy, t.xy) > 1e-4 ? normalize(t.xy) : float2(cos(InstRnd * 6.28), sin(InstRnd * 6.28));
+				axT = float3(-d.y, d.x, 0); at = saturate(t.z) * Trample * (1.15 + .3 * rnd) * saturate(w * 2.2 + .1);
+			}
+		}
+		rel = PlRotate(rel, axW, ang); rel = PlRotate(rel, float3(dir, 0), side);
+		// 4. snow load presses everything down and outwards
+		float2 o = normalize(rel.xy + .01); rel = PlRotate(rel, float3(-o.y, o.x, 0), SnowCover * SnowBend * w * (.35 + .35 * rnd));
+		if (at > .001) rel = PlRotate(rel, axT, at);
+		return Base + rel - P;
+	}
+
+	// Mode weights x: AutumnTint, y: FernDead, z: GrassDry
+	static float3 Shade(float2 UV, float2 LeafUV, float4 C, float3 A, float4 Col, float LeafFlag, float InstRnd, float3 P, float3 Nws, float Side, float3 Seas, float Spring, float Snow, float Frost, float Wet, float Rain,
+		float3 Mode, float3 Tint, float Vary, float Rough, float BackPale, float SnowAmt, float3 CamPos, float Drops, out float3 Sub, out float Roughness, out float Spec, out float AO, out float3 DropN, out float SnowMask)
+	{
+		float rnd = frac(Col.g + InstRnd * 7.13), leaf = LeafFlag, thin = C.a; float3 g = C.rgb;
+		float patch = PlNoise(P.xy * .004), lum = dot(g, float3(.3, .55, .15));
+		// every plant and leaf a little different
+		float3 v = float3(1 + .16 * (rnd - .5), 1 + .08 * (InstRnd - .5), 1 - .1 * (rnd - .5));
+		g *= lerp(1, v * (1 + .32 * (InstRnd - .5) + .22 * (rnd - .5) + .25 * (patch - .5)), Vary) * Tint;
+		g *= lerp(1, lerp(float3(1.24, 1.04, .78), float3(.78, .92, .92), smoothstep(.2, .8, PlNoise(P.xy * .0013 + 7.3) * .65 + PlNoise(P.xy * .0052) * .35)), .85 * saturate(Vary));     // sunny and damp patches of 3 - 8 m
+		g = lerp(g, lum * float3(1.05, 1.42, .30) * 1.18, thin * leaf * Spring * (.30 + .45 * rnd) * Vary);
+		// season: each leaf turns at its own moment, tips first
+		float s = saturate(dot(Seas, Mode)); float tip = Col.b * .22 + (Mode.z > .5 ? Col.r * .25 : 0);
+		float th = .82 * PlHash1(rnd * 57.3 + .7) * .75 + .82 * .25 * InstRnd; float t = smoothstep(th, th + .24, s * 1.12 + tip * step(.01, s)); t *= saturate(s * 8);
+		g = lerp(g, A * lerp(1, 1 + .5 * (rnd - .5), Vary), t);
+		thin *= 1 - .55 * t * max(Mode.y, Mode.z);
+		float back = saturate(-Side) * leaf; g = lerp(g, lerp(dot(g, float3(.3, .6, .1)).xxx, g, .72) * 1.22, back * BackPale);
+		// water
+		float w = saturate(max(Wet, Rain)); float up = saturate(Nws.z * Side);
+		Roughness = lerp(Rough * (1.12 - .35 * lum), .80, t * .6); Roughness = lerp(Roughness, .9, back * .4); Spec = lerp(.42, .28, back);
+		g *= 1 - .16 * w * (1 - thin * .4); Roughness = lerp(Roughness, max(.17, Roughness * .42), w * (.55 + .45 * up)); Spec = lerp(Spec, .5, w);
+		// standing drops
+		DropN = 0; float dm = 0; float dist = length(P - CamPos);
+		if (w > .02 && Drops > 0 && dist < 900)
+		{
+			[unroll] for (int k = 0; k < 2; k++)
+			{
+				float2 q = LeafUV * (k ? 95 : 48) + k * 3.7, i = floor(q), f = frac(q) - .5; float3 h = PlHash23(i + floor(rnd * 50) * 7); float r = (.10 + .24 * h.z * h.z); 
+				float2 d = f - (h.xy - .5) * .5; float m = length(d) / r; float on = step(1 - .62 * w, PlHash2(i + 31.7)); float in1 = on * saturate((1 - m) * 6);
+				DropN.xy += d / r * in1 * .85; dm = max(dm, in1);
+			}
+			float fade = saturate(1.6 - dist / 560) * up * leaf * Drops; dm *= fade; DropN *= fade; g *= 1 - .22 * dm; Roughness = lerp(Roughness, .06, dm); Spec = lerp(Spec, .55, dm);
+		}
+		// snow and rime lie on what looks at the sky
+		float n1 = PlNoise(P.xy * .11 + P.z * .07), n2 = PlNoise(P.xy * .55 + 9.1);
+		float open = lerp(.35, 1, Col.a); SnowMask = smoothstep(.0, .22, up * open * (1.0 + .5 * SnowAmt) - (1.18 - 1.12 * Snow * SnowAmt) + .42 * (n1 - .5) + .22 * (n2 - .5)) * step(.004, Snow);
+		float rime = Frost * (.25 + .55 * up) * (.4 + .6 * PlNoise(LeafUV * 260)) * .55; float cover = saturate(max(SnowMask, rime));
+		FDnSnow sn = DnSnowSurface(P); g = lerp(g, sn.Color, cover); Roughness = lerp(Roughness, sn.Rough, cover); thin *= 1 - .8 * SnowMask;
+		AO = Col.a; g *= lerp(.72, 1, saturate(AO * 1.15));
+		Sub = saturate(g * lerp(float3(1.08, 1.06, .48), float3(1.25, 1.05, .6), t)) * thin * .85 * lerp(.55, 1, AO);
+		return saturate(g);
+	}
+};

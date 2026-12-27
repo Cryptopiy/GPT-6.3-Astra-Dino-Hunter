@@ -1,0 +1,238 @@
+// Shared nature functions for every outdoor material. Include as /Dino/Nature.ush. Documentation: Docs/IMPORT.md, part "Nature.ush".
+// Everything is plain HLSL, usable in vertex and pixel shaders unless a comment says "pixel only".
+// Units: world centimetres, Z up. "P" = absolute world position. Parameters with MPC names are the values of MPC_Nature.
+#pragma once
+
+// Screen derivatives exist in pixel shaders and in Nanite's compute base pass (threads are laid out in 2x2 quads), not in vertex, ray hit and Nanite raster shaders.
+#if PIXELSHADER || COMPUTE_SHADED
+	#define DN_DERIV 1
+#else
+	#define DN_DERIV 0
+#endif
+
+// ---------------------------------------------------------------- hashes and noise
+float DnHash11(float n) { return frac(sin(n * 12.9898) * 43758.5453); }
+uint3 DnPcg3(uint3 v) { v = v * 1664525u + 1013904223u; v.x += v.y * v.z; v.y += v.z * v.x; v.z += v.x * v.y; v ^= v >> 16u; v.x += v.y * v.z; v.y += v.z * v.x; v.z += v.x * v.y; return v; }
+float3 DnHash33(float3 p) { uint3 h = DnPcg3(uint3(int3(floor(p)) + 1048576)); return float3(h) * (1.0 / 4294967295.0); }  // per integer cell
+float DnHash31(float3 p) { return DnHash33(p).x; }
+float2 DnHash22(float2 p) { return DnHash33(float3(p, 17)).xy; }
+float DnHash21(float2 p) { return DnHash33(float3(p, 5)).x; }
+
+float DnNoise2(float2 p)  // smooth value noise, 0..1
+{
+	float2 i = floor(p), f = p - i; f = f * f * f * (f * (f * 6 - 15) + 10);
+	return lerp(lerp(DnHash21(i), DnHash21(i + float2(1, 0)), f.x), lerp(DnHash21(i + float2(0, 1)), DnHash21(i + float2(1, 1)), f.x), f.y);
+}
+float DnNoise3(float3 p)
+{
+	float3 i = floor(p), f = p - i; f = f * f * f * (f * (f * 6 - 15) + 10);
+	float4 a = float4(DnHash31(i), DnHash31(i + float3(1, 0, 0)), DnHash31(i + float3(0, 1, 0)), DnHash31(i + float3(1, 1, 0)));
+	float4 b = float4(DnHash31(i + float3(0, 0, 1)), DnHash31(i + float3(1, 0, 1)), DnHash31(i + float3(0, 1, 1)), DnHash31(i + float3(1, 1, 1)));
+	float4 c = lerp(a, b, f.z); float2 d = lerp(c.xz, c.yw, f.x); return lerp(d.x, d.y, f.y);
+}
+float DnFbm2(float2 p, int oct) { float s = 0, a = .5, w = 0; [loop] for (int i = 0; i < oct; i++) { s += a * DnNoise2(p); w += a; a *= .5; p = float2(p.x * 1.6 - p.y * 1.2, p.x * 1.2 + p.y * 1.6) + 19.7; } return s / w; }
+float DnFbm3(float3 p, int oct) { float s = 0, a = .5, w = 0; [loop] for (int i = 0; i < oct; i++) { s += a * DnNoise3(p); w += a; a *= .5; p = p.yzx * 2.03 + 11.3; } return s / w; }
+
+// ---------------------------------------------------------------- small helpers
+float DnRemap(float x, float a, float b) { return saturate((x - a) / (b - a)); }
+float3 DnHueSat(float3 c, float sat, float value) { float l = dot(c, float3(.2126, .7152, .0722)); return max(0, lerp(l.xxx, c, sat)) * value; }
+float3 DnRotate(float3 v, float3 axis, float ang) { float s, c; sincos(ang, s, c); return v * c + cross(axis, v) * s + axis * dot(axis, v) * (1 - c); }
+// Height blend: w 0..1 is the wanted amount of B, ha/hb heights 0..1, sharp = width of the soft zone (0.05 crisp .. 0.5 soft). Returns the amount of B.
+float DnHeightBlend(float w, float ha, float hb, float sharp)
+{
+	float a = ha + (1 - w) * (1 + sharp) - (1 + sharp) * .5, b = hb + w * (1 + sharp) - (1 + sharp) * .5;  // w=0 -> only A, w=1 -> only B
+	float r = saturate((b - a) / max(sharp, 1e-3) * .5 + .5);
+	return w <= 0 ? 0 : (w >= 1 ? 1 : r);
+}
+float3 DnBlendNormals(float3 n1, float3 n2) { n1.z += 1; n2.xy = -n2.xy; return normalize(n1 * dot(n1, n2) / n1.z - n2); }  // reoriented, tangent space, n2 = detail
+float3 DnNormalStrength(float3 n, float s) { return normalize(float3(n.xy * s, max(n.z, 1e-3))); }
+
+// ---------------------------------------------------------------- triplanar (pixel only: uses derivatives)
+float3 DnTriWeights(float3 n, float sharp) { float3 w = pow(abs(n) + 1e-4, sharp); return w / (w.x + w.y + w.z); }
+float4 DnTriplanar(Texture2D T, SamplerState S, float3 p, float3 n, float sharp)  // p = world position / tile size
+{
+#if DN_DERIV
+	float3 w = DnTriWeights(n, sharp), dx = ddx(p), dy = ddy(p); float4 r = 0;
+	[branch] if (w.x > .01) r += w.x * T.SampleGrad(S, float2(p.y * sign(n.x), -p.z), float2(dx.y * sign(n.x), -dx.z), float2(dy.y * sign(n.x), -dy.z));
+	[branch] if (w.y > .01) r += w.y * T.SampleGrad(S, float2(-p.x * sign(n.y), -p.z), float2(-dx.x * sign(n.y), -dx.z), float2(-dy.x * sign(n.y), -dy.z));
+	[branch] if (w.z > .01) r += w.z * T.SampleGrad(S, p.xy, dx.xy, dy.xy);
+	return r;
+#else
+	float3 w = DnTriWeights(n, sharp);
+	return w.x * T.SampleLevel(S, float2(p.y * sign(n.x), -p.z), 3) + w.y * T.SampleLevel(S, float2(-p.x * sign(n.y), -p.z), 3) + w.z * T.SampleLevel(S, p.xy, 3);
+#endif
+}
+float3 DnUnpackN(float2 rg, float strength) { float2 xy = (rg * 2 - 1) * strength; return normalize(float3(xy, sqrt(saturate(1 - dot(xy, xy))) + 1e-3)); }
+// World space normal of a triplanar normal map (DirectX, as imported by texlib). Use with "tangent_normal": False or turn it back with DnWorldToTangent.
+float3 DnTriplanarNormal(Texture2D T, SamplerState S, float3 p, float3 n, float sharp, float strength)
+{
+#if DN_DERIV
+	float3 w = DnTriWeights(n, sharp), dx = ddx(p), dy = ddy(p), s = sign(n), r = 0;
+	[branch] if (w.x > .01) { float3 t = DnUnpackN(T.SampleGrad(S, float2(p.y * s.x, -p.z), float2(dx.y * s.x, -dx.z), float2(dy.y * s.x, -dy.z)).rg, strength); r += w.x * normalize(float3(n.x, n.y + t.x * s.x, n.z - t.y)); }
+	[branch] if (w.y > .01) { float3 t = DnUnpackN(T.SampleGrad(S, float2(-p.x * s.y, -p.z), float2(-dx.x * s.y, -dx.z), float2(-dy.x * s.y, -dy.z)).rg, strength); r += w.y * normalize(float3(n.x - t.x * s.y, n.y, n.z - t.y)); }
+	[branch] if (w.z > .01) { float3 t = DnUnpackN(T.SampleGrad(S, p.xy, dx.xy, dy.xy).rg, strength); r += w.z * normalize(float3(n.x + t.x, n.y + t.y, n.z)); }
+	return normalize(r);
+#else
+	return n;
+#endif
+}
+// Tangent frame from derivatives (pixel only), for detail on surfaces without uvs
+float3 DnBumpNormal(float3 P, float3 N, float height)  // world normal from a height in cm given per pixel
+{
+#if DN_DERIV
+	float3 px = ddx(P), py = ddy(P); float hx = ddx(height), hy = ddy(height);
+	float3 r1 = cross(py, N), r2 = cross(N, px); float d = dot(px, r1);
+	return normalize(abs(d) * N - sign(d) * (hx * r1 + hy * r2));
+#else
+	return N;
+#endif
+}
+
+// ---------------------------------------------------------------- season
+float DnSeasonSpring(float Season) { float s = frac(Season / 4) * 4; return saturate(1 - abs(s - .5) * 1.25); }  // helper if a material wants its own curve
+// Leaf colour through the year. rnd = 0..1 per leaf or per plant, kind: 0 = yellow (aspen, birch, willow), 1 = orange-red (vine maple, huckleberry), between = mixed.
+float3 DnLeafSeason(float3 albedo, float rnd, float kind, float SpringTint, float AutumnTint)
+{
+	float lum = dot(albedo, float3(.2126, .7152, .0722));
+	float3 spring = lum * float3(1.02, 1.42, .28);
+	float3 c = lerp(albedo, spring, SpringTint * .55);
+	float turn = saturate(AutumnTint * 1.6 - rnd * .6);              // leaves turn one after another
+	float3 yellow = lum * float3(3.1, 1.95, .12), orange = lum * float3(4.0, 1.25, .10), red = lum * float3(3.4, .42, .12), brown = lum * float3(1.25, .74, .34);
+	float h = saturate(kind + (frac(rnd * 7.31) - .5) * .55);
+	float3 autumn = h < .5 ? lerp(yellow, orange, h * 2) : lerp(orange, red, h * 2 - 1);
+	autumn = lerp(autumn, brown, saturate(AutumnTint * 1.5 - 1 + (frac(rnd * 3.77) - .5) * .7) * .75);
+	return lerp(c, autumn, smoothstep(0, 1, turn));
+}
+float3 DnGrassSeason(float3 albedo, float rnd, float along, float GrassDry)  // along 0 root .. 1 tip; straw starts at the tip
+{
+	float lum = dot(albedo, float3(.2126, .7152, .0722)); float3 straw = (lum * 1.25 + .05) * float3(1.35, 1.02, .50);
+	return lerp(albedo, straw, smoothstep(0, 1, saturate(GrassDry * 1.9 - rnd * .5 - (1 - along) * .4)));
+}
+float3 DnFernSeason(float3 albedo, float rnd, float along, float FernDead)
+{
+	float lum = dot(albedo, float3(.2126, .7152, .0722)); float3 rust = (lum * 1.1 + .03) * float3(1.85, .82, .26);
+	return lerp(albedo, rust, smoothstep(0, 1, saturate(FernDead * 1.7 - rnd * .5 - (1 - along) * .2)));
+}
+
+// ---------------------------------------------------------------- snow
+// Amount of snow 0..1. N = world normal (with the bump), P world position, SnowCover, small = 0..1 height of the surface detail (cracks fill first).
+float DnSnowMask(float3 P, float3 N, float SnowCover, float small)
+{
+	if (SnowCover <= 0.001) return 0;
+	float noise = DnFbm3(P / 34.0, 3) * .62 + DnNoise3(P / 5.5) * .38;
+	float up = N.z;
+	float limit = lerp(.93, .18, saturate(SnowCover * 1.15));        // steeper surfaces hold snow only when there is a lot of it
+	float slope = smoothstep(limit - .16, limit + .13, up + (noise - .5) * .42);
+	float fill = saturate(SnowCover * 2.2 - noise * .9 - small * .35);
+	return slope * smoothstep(0, .32, fill);
+}
+// Same for thin leaves and needles: patchy caps on upward facing parts, never full
+float DnSnowMaskLeaf(float3 P, float3 N, float SnowCover) { return SnowCover <= .001 ? 0 : smoothstep(.42, .72, saturate(N.z * .75 + .25) * .62 + DnNoise3(P / 9.0) * .52 + SnowCover * .42 - .42) * saturate(SnowCover * 1.6); }
+float DnSnowHeight(float mask, float SnowCover) { return mask * mask * SnowCover * 6.0; }  // cm, for vertex offset or displacement
+struct FDnSnow { float3 Color; float Rough; float Height; };
+FDnSnow DnSnowSurface(float3 P)  // grain, wind crust, soft hollows; Height in cm feeds DnBumpNormal
+{
+	FDnSnow s; float big = DnFbm2(P.xy / 46.0, 3), fine = DnNoise3(P / 1.1), grain = DnNoise3(P / .32);
+	s.Color = float3(.80, .835, .885) * lerp(.93, 1.04, big) * lerp(.96, 1.02, fine);
+	s.Rough = lerp(.62, .86, fine) - .12 * step(.93, grain);
+	s.Height = big * 2.4 + fine * .10 + grain * .025;
+	return s;
+}
+float3 DnFrost(float3 albedo, float3 P, float3 N, float Frost) { float m = Frost * saturate(.55 + .45 * N.z) * smoothstep(.25, .75, DnNoise3(P / 1.7) * .6 + DnNoise3(P / 14.0) * .4 + Frost * .25); return lerp(albedo, float3(.72, .76, .80), m * .72); }
+
+// ---------------------------------------------------------------- water on surfaces
+struct FDnWet { float3 Color; float Rough; float3 N; float AO; float Puddle; };
+// Raindrop rings: world XY / size of a cell in cm. Returns the slope (xy) to add to the normal of the water.
+float2 DnRainRings(float2 xy, float t, float Rain)
+{
+	float2 sl = 0;
+	[unroll] for (int k = 0; k < 3; k++)
+	{
+		float2 q = xy / (9.0 + k * 5.0) + k * 37.7, c = floor(q); float2 rn = DnHash22(c + k * 101.0);
+		float life = frac(t * (1.05 - k * .12) + rn.x * 7.0), id = floor(t * (1.05 - k * .12) + rn.x * 7.0);
+		float2 o = DnHash22(c + id * 3.7) * .5 + .25, d = frac(q) - o; float r = length(d) + 1e-4, front = life * .62;
+		float w = (r - front) * 26.0, on = step(DnHash21(c + id * 9.1), Rain) * (1 - life) * (1 - life) * saturate(1 - r * 2.2);
+		sl += d / r * cos(w) * exp(-w * w * .16) * on * .9;
+	}
+	return sl;
+}
+// Wet surface. porosity 0 (polished stone, metal) .. 1 (bark, soil). cavity 0..1 = height of the detail, 0 in the cracks. N world normal, NG geometric world normal.
+FDnWet DnWetSurface(float3 albedo, float rough, float3 N, float3 NG, float ao, float cavity, float3 P, float porosity, float Wetness, float Puddles, float Rain, float t)
+{
+	FDnWet w; w.Color = albedo; w.Rough = rough; w.N = N; w.AO = ao; w.Puddle = 0;
+	float any = Wetness + Puddles; [branch] if (any <= .001) return w;
+	float pat = DnNoise3(P / 63.0) * .5 + DnNoise3(P / 17.0) * .3 + (1 - cavity) * .2;
+	float wet = saturate(Wetness * 1.55 - (1 - pat) * .55 * (1 - Wetness));
+	float3 sat = pow(max(albedo, 0), 1.0 + .38 * porosity);                         // water between the pores: darker and more saturated
+	w.Color = lerp(albedo, sat * lerp(.92, .60, porosity), wet);
+	w.Rough = lerp(rough, max(.09, rough * lerp(.30, .48, porosity)), wet);
+	float film = saturate(wet * 1.8 - .9) * (1 - cavity) * (1 - cavity);            // cracks full of water
+	float pud = 0; float flat = smoothstep(.955, .992, NG.z);
+	if (Puddles > .001) { float level = DnFbm2(P.xy / 170.0, 3) * .72 + cavity * .28; pud = flat * smoothstep(0, .055, Puddles * .78 - level); }
+	w.Puddle = max(pud, film * .7);
+	float3 wn = float3(0, 0, 1); if (Rain > .01 && pud > .01) { float2 r = DnRainRings(P.xy, t, Rain); wn = normalize(float3(-r, 1)); }
+	w.N = normalize(lerp(N, pud > film ? wn : NG, w.Puddle * .96));
+	w.Rough = lerp(w.Rough, .045, w.Puddle); w.Color = lerp(w.Color, w.Color * .62, pud); w.AO = lerp(ao, 1, w.Puddle * .6);
+	return w;
+}
+
+// ---------------------------------------------------------------- wind
+// Wind at a place, m/s: gust fronts travel along WindDir. WindPhase = integrated wind time in seconds.
+float DnWindStrength(float2 xy, float2 WindDir, float WindSpeed, float WindGust, float WindPhase)
+{
+	float2 side = float2(-WindDir.y, WindDir.x); float a = dot(xy, WindDir) / 100.0, b = dot(xy, side) / 100.0;  // metres
+	float front = DnNoise2(float2(a / 19.0 - WindPhase * .42, b / 34.0)), small = DnNoise2(float2(a / 4.6 - WindPhase * 1.15, b / 6.0 + 7.3));
+	return WindSpeed * (.34 + front * front * (1.05 + 1.1 * WindGust) + small * (.28 + .25 * WindGust));
+}
+// Bends a point of a plant around its root and keeps the distance to the root (blades do not stretch). H = height of the point above the root (cm), Len = height of the plant,
+// Offset = vector root -> point (world, cm). lean = angle at the tip in radians, dir = horizontal unit direction. Returns the world offset (WPO).
+float3 DnBend(float3 Offset, float H, float Len, float2 dir, float lean)
+{
+	float u = saturate(H / max(Len, 1)); float ang = lean * u;             // constant curvature: the angle grows along the stem
+	float k = max(abs(ang), 1e-3), s, c; sincos(k, s, c); float sg = lean < 0 ? -1 : 1;
+	float3 stem = float3(dir * (H * (1 - c) / k) * sg, H * s / k);         // where the stem point goes
+	float3 rest = Offset - float3(0, 0, H); float3 axis = float3(-dir.y, dir.x, 0);
+	return stem + DnRotate(rest, axis, ang) - Offset;
+}
+// Everything for grass, ferns and small plants. Root = world position of the plant's base (object position), P = world position without offsets, Len = plant height in cm,
+// rnd 0..1 per plant, stiff 0 (soft grass) .. 1 (stiff shrub), flutter = leaf tip tremble in cm. Trample texture: RG push direction, B flattening.
+float3 DnGrassWind(float3 P, float3 Root, float Len, float rnd, float stiff, float flutter, float2 WindDir, float WindSpeed, float WindGust, float WindPhase,
+	Texture2D Trample, SamplerState TrampleS, float2 TrampleOrigin, float TrampleSize)
+{
+	float3 O = P - Root; float H = max(O.z, 0);
+	float w = DnWindStrength(Root.xy, WindDir, WindSpeed, WindGust, WindPhase);
+	float f = lerp(2.6, 1.3, saturate(Len / 160.0)) * (.85 + .3 * rnd);     // own swing, taller = slower
+	float sway = sin(WindPhase * f * 2.2 + rnd * 6.283 + dot(Root.xy, float2(.013, .017))), sway2 = sin(WindPhase * f * 3.7 + rnd * 19.1);
+	float lean = w * lerp(.105, .022, stiff) * (.80 + .20 * rnd) * (1 + .22 * sway); lean = 1.25 * lean / (1 + .75 * lean);   // saturates, never lies flat
+	float a = sway2 * .16 * saturate(w * .22) * (1 - .6 * stiff) + (rnd - .5) * .5; float2 dir = float2(WindDir.x * cos(a) - WindDir.y * sin(a), WindDir.x * sin(a) + WindDir.y * cos(a));
+	float2 bend = dir * lean;
+	if (TrampleSize > 1)
+	{
+		float2 uv = (Root.xy - TrampleOrigin) / TrampleSize + .5;
+		if (all(uv > .005) && all(uv < .995))
+		{
+			float4 t = Trample.SampleLevel(TrampleS, uv, 0); float l = length(t.rg); float2 pd = l > .02 ? t.rg / l : float2(cos(rnd * 6.283), sin(rnd * 6.283));
+			bend = lerp(bend, pd * lerp(1.0, 1.52, t.b) * lerp(1, .8, stiff) * (.9 + .15 * rnd), saturate(max(t.b, l) * 1.2));
+		}
+	}
+	float L = length(bend); float3 r = DnBend(O, H, Len, L > 1e-4 ? bend / L : float2(1, 0), L);
+	float u = saturate(H / max(Len, 1)); float ph = WindPhase * 9.0 + dot(P, float3(.21, .17, .13)) + rnd * 30;
+	return r + float3(sin(ph), sin(ph * 1.21 + 2), .6 * sin(ph * .83 + 4)) * flutter * u * u * saturate(w * .14);
+}
+// Leaves on a shrub or tree that is moved as a whole elsewhere (or not at all). weight 0 at the twig .. 1 at the leaf tip, branch = 0..1 amount of branch sway.
+float3 DnLeafWind(float3 P, float3 N, float weight, float branch, float rnd, float2 WindDir, float WindSpeed, float WindGust, float WindPhase, float amp)
+{
+	float w = DnWindStrength(P.xy, WindDir, WindSpeed, WindGust, WindPhase), g = saturate(w * .09);
+	float ph = rnd * 6.283 + dot(P, float3(.011, .013, .009));
+	float3 br = float3(WindDir * (.55 + .45 * sin(WindPhase * 1.7 + ph)), .28 * sin(WindPhase * 2.3 + ph * 1.7)) * branch * w * 1.1;
+	float t = WindPhase * lerp(6, 15, g) + rnd * 41 + dot(P, float3(.09, .07, .11));
+	return br + (N * sin(t) + float3(WindDir, 0) * .6 * sin(t * .73 + 1.3) + float3(0, 0, .4) * sin(t * 1.31)) * weight * amp * (g * .9 + .1 * saturate(WindSpeed));
+}
+// Trunk and crown sway of a whole tree or bush: Root = object position, Len height in cm
+float3 DnTreeSway(float3 P, float3 Root, float Len, float rnd, float stiff, float2 WindDir, float WindSpeed, float WindGust, float WindPhase)
+{
+	float3 O = P - Root; float w = DnWindStrength(Root.xy, WindDir, WindSpeed, WindGust, WindPhase), f = 6.283 * lerp(.55, .16, saturate(Len / 4000.0));
+	float lean = w * lerp(.010, .0016, stiff) * (1 + .55 * sin(WindPhase * f + rnd * 6.283)), cross_ = w * lerp(.0035, .0006, stiff) * sin(WindPhase * f * 1.31 + rnd * 17);
+	float2 b = WindDir * lean + float2(-WindDir.y, WindDir.x) * cross_; float L = length(b);
+	return DnBend(O, max(O.z, 0), Len, L > 1e-5 ? b / L : float2(1, 0), L);
+}

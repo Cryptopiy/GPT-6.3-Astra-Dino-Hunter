@@ -1,0 +1,77 @@
+// Instanced quads drawn into the footprint window and into the force map of the ripple field.
+#include "/Engine/Private/Common.ush"
+
+struct FDinoStamp
+{
+	float4 A;     // centre xy and half size xy, in window units 0..1
+	float4 B;     // cos, sin, atlas cell, kind (0 print, 1 trample, 2 blood, 3 ripple)
+	float4 C;     // values, see the kinds
+};
+StructuredBuffer<FDinoStamp> Stamps;
+Texture2D<float4> Atlas;
+SamplerState AtlasSampler;
+float AtlasGrid;
+
+void StampVS(uint V : SV_VertexID, uint I : SV_InstanceID, out float4 Pos : SV_POSITION, out float2 Uv : TEXCOORD0, out nointerpolation uint Index : TEXCOORD1)
+{
+	static const float2 Corner[6] = { float2(-1, -1), float2(1, -1), float2(1, 1), float2(-1, -1), float2(1, 1), float2(-1, 1) };
+	FDinoStamp S = Stamps[I];
+	float2 C = Corner[V];
+	float2 L = C * S.A.zw;
+	float2 P = S.A.xy + float2(L.x * S.B.x - L.y * S.B.y, L.x * S.B.y + L.y * S.B.x);
+	Pos = float4(P.x * 2 - 1, 1 - P.y * 2, 0.5, 1);
+	Uv = C;
+	Index = I;
+}
+
+float Hash(float2 P) { float3 Q = frac(float3(P.xyx) * 0.1031); Q += dot(Q, Q.yzx + 33.33); return frac((Q.x + Q.y) * Q.z); }
+float Noise(float2 P)
+{
+	float2 I = floor(P), F = frac(P);
+	F = F * F * (3 - 2 * F);
+	return lerp(lerp(Hash(I), Hash(I + float2(1, 0)), F.x), lerp(Hash(I + float2(0, 1)), Hash(I + 1), F.x), F.y);
+}
+
+// The atlas is drawn with the toes up; the local X axis of a stamp is the walking direction.
+float4 SampleAtlas(float2 Uv, float Cell)
+{
+	float2 T = float2(Uv.y * 0.5 + 0.5, 0.5 - Uv.x * 0.5);
+	T = clamp(T, 0.004, 0.996);
+	float2 C = float2(fmod(Cell, AtlasGrid), floor(Cell / AtlasGrid));
+	return Atlas.SampleLevel(AtlasSampler, (C + T) / AtlasGrid, 0);
+}
+
+void TrackPS(float4 SvPos : SV_POSITION, float2 Uv : TEXCOORD0, nointerpolation uint Index : TEXCOORD1, out float4 Out : SV_Target0)
+{
+	FDinoStamp S = Stamps[Index];
+	Out = 0;
+	if (S.B.w < 0.5)
+	{
+		float4 T = SampleAtlas(Uv, S.B.z);
+		// Old prints lose their crisp walls: depth fades to a shallow dent.
+		float D = lerp(smoothstep(0, 0.9, T.r) * 0.75, T.r, S.C.z);
+		Out = float4(D * S.C.x, T.g * S.C.y, saturate(T.r * 3) * S.C.w, 0);
+	}
+	else if (S.B.w < 1.5)
+	{
+		float R = length(Uv);
+		float N = Noise(Uv * 3.1 + S.C.y * 17) * 0.45;
+		Out.b = S.C.x * smoothstep(1, 0.45, R + N * R);
+	}
+	else
+	{
+		float4 T = SampleAtlas(Uv, S.B.z);
+		Out.a = T.r * S.C.x;
+	}
+}
+
+// Zero-mean dent: rings appear without adding water. C: height impulse, velocity impulse, foam.
+void RipplePS(float4 SvPos : SV_POSITION, float2 Uv : TEXCOORD0, nointerpolation uint Index : TEXCOORD1, out float4 Out : SV_Target0)
+{
+	FDinoStamp S = Stamps[Index];
+	float R2 = dot(Uv, Uv) * 7.0;
+	float G = exp(-R2);
+	float W = (1 - R2) * G;
+	float Foam = S.C.z * saturate(G * 1.6 * (0.35 + Noise(SvPos.xy * 0.21 + S.C.w * 31) * 0.5 + Noise(SvPos.xy * 0.63 + S.C.w * 7) * 0.4));
+	Out = float4(S.C.x * W, S.C.y * W, Foam, 0);
+}

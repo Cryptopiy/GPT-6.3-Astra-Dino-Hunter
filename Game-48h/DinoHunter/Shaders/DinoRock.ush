@@ -1,0 +1,326 @@
+// Stones, dead wood, their moss and snow caps, camp props. Vertex data is described in Assets/rocks/lib.py.
+// "Straight space": metres; object space for stones, a space with the grain along X for wood. Textures are projected from its three axes.
+#pragma once
+#include "/DinoHunter/DinoCommon.ush"
+
+struct FDRSurf
+{
+	float3 P, PX, PY;   // straight space position and its screen derivatives, metres
+	float3 WX, WY;      // world position derivatives, cm
+	float3 S;           // straight space geometric normal (sign does not matter)
+	float3 N;           // world vertex normal
+	float3 W;           // projection weights
+};
+
+FDRSurf DR_Setup(FMaterialPixelParameters M, float2 U0, float2 U1, float2 U2, float Sharp)
+{
+	FDRSurf F;
+	F.P = float3(U0, U1.x);
+#if IS_NANITE_PASS && NUM_TEX_COORD_INTERPOLATORS > 1
+	F.PX = float3(M.TexCoords_DDX[0], M.TexCoords_DDX[1].x);
+	F.PY = float3(M.TexCoords_DDY[0], M.TexCoords_DDY[1].x);
+	F.WX = M.WorldPosition_DDX;
+	F.WY = M.WorldPosition_DDY;
+#else
+	F.PX = DDX(F.P);
+	F.PY = DDY(F.P);
+	const float3 Wp = WSHackToFloat(GetWorldPosition(M));
+	F.WX = DDX(Wp);
+	F.WY = DDY(Wp);
+#endif
+	F.S = cross(F.PX, F.PY);
+	F.S = dot(F.S, F.S) > 1e-20 ? normalize(F.S) : float3(U2, sqrt(saturate(1 - dot(U2, U2))));
+	F.N = normalize(M.TangentToWorld[2]);
+	float3 A = float3(abs(U2), sqrt(saturate(1 - dot(U2, U2))));
+	F.W = pow(max(A, 1e-3), Sharp);
+	F.W /= F.W.x + F.W.y + F.W.z;
+	F.W = max(F.W - 0.06, 0);
+	F.W /= F.W.x + F.W.y + F.W.z;
+	return F;
+}
+
+/** One texture set from three sides. Tiles: repeats per metre. G: slope of the height in straight space. */
+void DR_Tri(Texture2D TA, Texture2D TN, FDRSurf F, float Tiles, float3 Shift, out float4 Col, out float3 G)
+{
+	Col = 0;
+	G = 0;
+	const float3 P = F.P * Tiles, X = F.PX * Tiles, Y = F.PY * Tiles;
+	FDHGrad D;
+	BRANCH if (F.W.x > 0)
+	{
+		D.X = float2(X.y, -X.z); D.Y = float2(Y.y, -Y.z);
+		const float2 U = float2(P.y, -P.z) + Shift.x;
+		const float3 N = DH_Nrm(TN, U, D);
+		Col += F.W.x * DH_Tex(TA, U, D);
+		G += F.W.x * float3(0, -N.x, N.y) / max(N.z, 0.2);
+	}
+	BRANCH if (F.W.y > 0)
+	{
+		D.X = float2(X.x, -X.z); D.Y = float2(Y.x, -Y.z);
+		const float2 U = float2(P.x, -P.z) + Shift.y;
+		const float3 N = DH_Nrm(TN, U, D);
+		Col += F.W.y * DH_Tex(TA, U, D);
+		G += F.W.y * float3(-N.x, 0, N.y) / max(N.z, 0.2);
+	}
+	BRANCH if (F.W.z > 0)
+	{
+		D.X = X.xy; D.Y = Y.xy;
+		const float2 U = P.xy + Shift.z;
+		const float3 N = DH_Nrm(TN, U, D);
+		Col += F.W.z * DH_Tex(TA, U, D);
+		G += F.W.z * float3(-N.x, -N.y, 0) / max(N.z, 0.2);
+	}
+}
+
+/** World normal from a slope in straight space: the slope is expressed through the screen derivatives, so no tangents are needed. */
+float3 DR_Normal(FDRSurf F, float3 G, float Strength)
+{
+	const float3 T = G - F.S * dot(G, F.S);
+	const float A = dot(F.PX, F.PX), B = dot(F.PX, F.PY), C = dot(F.PY, F.PY);
+	const float Det = A * C - B * B;
+	const float L = length(T);
+	if (Det < 1e-6 * A * C || L < 1e-4) return F.N;
+	const float2 R = float2(dot(T, F.PX), dot(T, F.PY));
+	float3 W = F.WX * ((C * R.x - B * R.y) / Det) + F.WY * ((A * R.y - B * R.x) / Det);
+	W -= F.N * dot(W, F.N);
+	const float Lw = length(W);
+	if (Lw < 1e-6) return F.N;
+	return normalize(F.N - W * (min(L, 2.5) / Lw * Strength));
+}
+
+float DR_Noise3(float3 P)
+{
+	const float3 I = floor(P), F = frac(P), U = F * F * (3 - 2 * F);
+	const float2 O = float2(37.0, 17.0);
+	const float2 A = I.xy + O * I.z, B = A + O;
+	const float Lo = lerp(lerp(DH_Hash21(A), DH_Hash21(A + float2(1, 0)), U.x), lerp(DH_Hash21(A + float2(0, 1)), DH_Hash21(A + 1), U.x), U.y);
+	const float Hi = lerp(lerp(DH_Hash21(B), DH_Hash21(B + float2(1, 0)), U.x), lerp(DH_Hash21(B + float2(0, 1)), DH_Hash21(B + 1), U.x), U.y);
+	return lerp(Lo, Hi, U.z);
+}
+
+/** Snow, the last layer of everything here. */
+void DR_Snow(FDRSurf F, float2 WorldXY, float Cover, float Height, float Hold, inout float3 Alb, inout float3 N, inout float Rough, inout float Ao)
+{
+	BRANCH if (Cover > 0.01)
+	{
+		const float S = DH_SnowMask(normalize(lerp(F.N, N, 0.35)), WorldXY, Cover * Hold, Height);
+		Alb = lerp(Alb, float3(0.80, 0.83, 0.87), S);
+		N = normalize(lerp(N, F.N, S * 0.85));
+		Rough = lerp(Rough, 0.62, S);
+		Ao = lerp(Ao, 1, S * 0.6);
+	}
+}
+
+float3 DR_MossTone(float3 Alb, float Tone, float Season)
+{
+	// Tone 0 deep olive .. 1 yellow green; late in the year the moss gets browner.
+	const float3 T = lerp(float3(0.72, 0.80, 0.55), float3(1.35, 1.28, 0.75), Tone);
+	return Alb * lerp(T, T * float3(1.0, 0.86, 0.8), saturate(Season - 1.4));
+}
+
+/** Stone. A: tiles per metre rock, moss; normal strength; moss amount. B: tint rgb, sharpness of the projection. C: brightness spread, stain, roughness, soot */
+float3 DR_Rock(FMaterialPixelParameters M, float2 U0, float2 U1, float2 U2, float4 VC, float Rnd, float2 WorldXY, float4 Ground, float4 Leaf,
+	float4 A, float4 B, float4 C, Texture2D RockA, Texture2D RockN, Texture2D MossA, Texture2D MossN,
+	inout float3 OutN, inout float OutRough, inout float OutAo)
+{
+	const FDRSurf F = DR_Setup(M, U0, U1, U2, B.w);
+	const float3 Off = Rnd * float3(3.17, 7.31, 5.77);
+	float4 R; float3 G;
+	DR_Tri(RockA, RockN, F, A.x, float3(0.13, 0.57, 0.31) + Off, R, G);
+	const float Mac = DR_Noise3(F.P * 1.7 + Off) * 0.6 + DR_Noise3(F.P * 4.1 + Off * 2) * 0.4;
+	const float Streak = DR_Noise3(F.P * float3(9, 9, 0.9) + Off);
+	float3 Alb = R.rgb * B.rgb;
+	Alb *= 1 + (Mac - 0.5) * C.x + (Rnd - 0.5) * 0.25;
+	Alb = lerp(Alb, Alb * float3(0.62, 0.60, 0.52), saturate((Streak * 0.6 + Mac * 0.6 - 0.62) * 3) * C.y * saturate(1.3 - F.N.z));
+	Alb *= lerp(0.35, 1, smoothstep(0.0, 0.75, VC.g));
+	float Rough = lerp(C.z + 0.08, C.z - 0.10, R.a);
+	float Por = 0.55;
+	float3 N = DR_Normal(F, G, A.z);
+
+	// Soot (fire ring) or fresh broken faces
+	Alb = lerp(Alb, C.w > 0 ? float3(0.018, 0.017, 0.016) : Alb * float3(1.25, 1.16, 1.02), saturate(VC.b * 1.3 - R.a * 0.35));
+
+	// Soil and algae at the foot
+	const float Soil = saturate((VC.a * 1.5 - R.a * 0.55 - Mac * 0.35) * 1.6);
+	Alb = lerp(Alb, lerp(float3(0.060, 0.050, 0.030), float3(0.055, 0.041, 0.028), Mac), Soil * 0.85);
+	Rough = lerp(Rough, 0.92, Soil);
+
+	float Ho = R.a;
+	const float Mw = VC.r * A.w;
+	BRANCH if (Mw > 0.02)
+	{
+		float4 Mo; float3 Mg;
+		DR_Tri(MossA, MossN, F, A.y, float3(0.7, 0.2, 0.4) + Off, Mo, Mg);
+		const float K = smoothstep(0.42, 0.58, Mw + (Mo.a - 0.5) * 0.45 - (R.a - 0.5) * 0.15);
+		// a dark film of short moss runs ahead of the cushions
+		const float Film = smoothstep(0.12, 0.55, Mw + (0.5 - R.a) * 0.4) * 0.75;
+		const float Tone = DR_Noise3(F.P * 6.0 + 3.1) * 0.65 + DR_Noise3(F.P * 23.0) * 0.35;
+		Alb = lerp(Alb, Alb * 0.35 + float3(0.030, 0.034, 0.008), Film);
+		Alb = lerp(Alb, DR_MossTone(Mo.rgb, Tone, Leaf.y), K);
+		N = normalize(lerp(N, DR_Normal(F, Mg, 1.0), K));
+		Rough = lerp(Rough, 0.93, K);
+		Por = lerp(Por, 0.45, K);
+		Ho = lerp(Ho, Mo.a, K);
+	}
+	const float Wet = saturate(Ground.x * (0.75 + 0.5 * Mac));
+	Alb *= 1 - 0.30 * smoothstep(0.35, 0.9, Wet);
+	DH_Wet(Alb, Rough, Wet, Por);
+	float Ao = saturate(VC.g * 1.1);
+	DR_Snow(F, WorldXY, Ground.z, Ho, 1.0, Alb, N, Rough, Ao);
+	OutN = N * M.TwoSidedSign;
+	OutRough = Rough;
+	OutAo = Ao;
+	return Alb;
+}
+
+/** Dead wood. Layers in VC.b: 0 bark, 0.5 bare silver wood, 1 rotten or fresh split wood.
+    A: tiles per metre bark, bare, rotten, moss. B: tint of the bare wood, normal strength. C: brightness spread, moss amount, bark tint, rotten tint */
+float3 DR_Wood(FMaterialPixelParameters M, float2 U0, float2 U1, float2 U2, float4 VC, float Rnd, float2 WorldXY, float4 Ground, float4 Leaf,
+	float4 A, float4 B, float4 C, Texture2D BarkA, Texture2D BarkN, Texture2D BareA, Texture2D BareN, Texture2D RotA, Texture2D RotN,
+	Texture2D MossA, Texture2D MossN, inout float3 OutN, inout float OutRough, inout float OutAo)
+{
+	const FDRSurf F = DR_Setup(M, U0, U1, U2, 6);
+	const float3 Off = Rnd * float3(3.17, 7.31, 5.77);
+	const float Mac = DR_Noise3(F.P * float3(0.9, 5, 5) + Off) * 0.55 + DR_Noise3(F.P * float3(3.0, 14, 14) + Off) * 0.45;
+	float3 W = float3(saturate(1 - VC.b * 2), 1 - abs(VC.b * 2 - 1), saturate(VC.b * 2 - 1));
+	float4 T[3]; float3 G[3];
+	T[0] = T[1] = T[2] = 0; G[0] = G[1] = G[2] = 0;
+	BRANCH if (W.x > 0.02) DR_Tri(BarkA, BarkN, F, A.x, float3(0.1, 0.5, 0.3) + Off, T[0], G[0]);
+	BRANCH if (W.y > 0.02) DR_Tri(BareA, BareN, F, A.y, float3(0.6, 0.2, 0.9) + Off, T[1], G[1]);
+	BRANCH if (W.z > 0.02) DR_Tri(RotA, RotN, F, A.z, float3(0.4, 0.8, 0.7) + Off, T[2], G[2]);
+	float3 H = float3(T[0].a, T[1].a, T[2].a) * 0.5 + W;
+	const float Mx = max(H.x, max(H.y, H.z)) - 0.2;
+	H = max(H - Mx, 0) * step(0.02, W);
+	H /= max(H.x + H.y + H.z, 1e-4);
+	T[0].rgb *= C.z;
+	T[1].rgb *= B.rgb;
+	T[2].rgb *= C.w;
+	const float4 R = T[0] * H.x + T[1] * H.y + T[2] * H.z;
+	const float3 Gs = G[0] * H.x + G[1] * H.y + G[2] * H.z;
+	float3 Alb = R.rgb * (1 + (Mac - 0.5) * C.x + (Rnd - 0.5) * 0.2);
+	Alb *= lerp(0.28, 1, smoothstep(0.0, 0.8, VC.g));
+	float Rough = lerp(0.95, 0.76, R.a);
+	float Por = 0.75;
+	float3 N = DR_Normal(F, Gs, B.w);
+
+	const float Soil = saturate((VC.a * 1.5 - R.a * 0.5 - Mac * 0.4) * 1.6);
+	Alb = lerp(Alb, float3(0.050, 0.036, 0.024), Soil * 0.8);
+
+	float Ho = R.a;
+	const float Mw = VC.r * C.y;
+	BRANCH if (Mw > 0.02)
+	{
+		float4 Mo; float3 Mg;
+		DR_Tri(MossA, MossN, F, A.w, float3(0.7, 0.2, 0.4) + Off, Mo, Mg);
+		const float K = smoothstep(0.42, 0.58, Mw + (Mo.a - 0.5) * 0.45 - (R.a - 0.5) * 0.2);
+		const float Film = smoothstep(0.15, 0.6, Mw + (0.5 - R.a) * 0.4) * 0.65;
+		const float Tone = DR_Noise3(F.P * 6.0 + 3.1) * 0.65 + DR_Noise3(F.P * 23.0) * 0.35;
+		Alb = lerp(Alb, Alb * 0.4 + float3(0.028, 0.032, 0.008), Film);
+		Alb = lerp(Alb, DR_MossTone(Mo.rgb, Tone, Leaf.y), K);
+		N = normalize(lerp(N, DR_Normal(F, Mg, 1.0), K));
+		Rough = lerp(Rough, 0.93, K);
+		Por = lerp(Por, 0.45, K);
+		Ho = lerp(Ho, Mo.a, K);
+	}
+	DH_Wet(Alb, Rough, saturate(Ground.x * (0.8 + 0.4 * Mac)), Por);
+	float Ao = saturate(VC.g * 1.1);
+	DR_Snow(F, WorldXY, Ground.z, Ho, 1.0, Alb, N, Rough, Ao);
+	OutN = N * M.TwoSidedSign;
+	OutRough = Rough;
+	OutAo = Ao;
+	return Alb;
+}
+
+/** Moss shoots. VC: R 0 root .. 1 tip, G occlusion, B tone, A random. */
+float3 DR_Shoot(FMaterialPixelParameters M, float4 VC, float2 WorldXY, float4 Ground, float4 Leaf, float3 Tip, float3 Mid, float3 Deep,
+	inout float3 OutN, inout float OutRough, inout float OutAo, inout float3 OutSub)
+{
+	const float H = saturate(VC.r * 0.80 + (VC.b - 0.5) * 0.85 + (VC.a - 0.5) * 0.25);
+	float3 Alb = H < 0.5 ? lerp(Deep, Mid, H * 2) : lerp(Mid, Tip, H * 2 - 1);
+	Alb = lerp(Alb, Alb * float3(1.02, 0.80, 0.75), saturate(Leaf.y - 1.4) * 0.8);
+	Alb = lerp(Alb, float3(0.16, 0.10, 0.035), step(0.955, VC.a) * 0.7);           // single dead shoots
+	const float3 N = normalize(M.TangentToWorld[2]);
+	float Rough = 0.72;
+	DH_Wet(Alb, Rough, Ground.x, 0.35);
+	OutSub = Alb * float3(0.9, 1.0, 0.45) * 0.40 * VC.r;
+	OutAo = saturate(VC.g * lerp(0.45, 1.05, VC.r));
+	BRANCH if (Ground.z > 0.01)
+	{
+		const float S = DH_SnowMask(N, WorldXY, Ground.z, VC.a) * smoothstep(0.35, 0.7, VC.r);
+		Alb = lerp(Alb, float3(0.80, 0.83, 0.87), S);
+		OutSub *= 1 - S;
+	}
+	OutN = N * M.TwoSidedSign;
+	OutRough = Rough;
+	return Alb;
+}
+
+/** Snow caps rise out of the stone with the snow cover. Thick: metres. */
+float3 DR_CapOffset(float Thick, float Cover)
+{
+	const float G = saturate((Cover - 0.12) / 0.63);
+	return float3(0, 0, -100 * (Thick * (1 - G) + 0.05 * (1 - smoothstep(0.0, 0.12, G))));
+}
+
+float3 DR_Cap(FMaterialPixelParameters M, float2 U0, float2 U1, float2 WorldXY, inout float3 OutN, inout float OutRough)
+{
+	const float3 N = normalize(M.TangentToWorld[2]);
+	const float2 Q = float2(U0.x, U0.y) * 38;
+	const float A = DH_Fbm2(Q, 3), Bx = DH_Fbm2(Q + float2(0.35, 0), 3), By = DH_Fbm2(Q + float2(0, 0.35), 3);
+	OutN = normalize(N + float3(A - Bx, A - By, 0) * 0.55);
+	OutRough = 0.6;
+	return float3(0.80, 0.83, 0.87) * lerp(0.94, 1.0, A);
+}
+
+/** Camp props with ordinary UVs (metres). VC: R wear of edges, G occlusion, B variant (0..1 darker or burnt), A soil.
+    A: tiles per metre, normal strength, roughness of low and high texture parts. B: tint, metal (rust keeps itself rough and not metallic). C: wear gain, stain, clamp UV, thinness */
+float3 DR_Prop(FMaterialPixelParameters M, float2 U0, float2 U1, float4 VC, float2 WorldXY, float4 Ground, float4 A, float4 B, float4 C,
+	Texture2D TA, Texture2D TN, inout float3 OutN, inout float OutRough, inout float OutAo, inout float OutMetal, inout float3 OutSub)
+{
+	const FDHGrad G = DH_UVGrad(M, U0 * A.x, float2(A.x, A.x));
+	const float4 R = DH_Tex(TA, U0 * A.x, G);
+	float3 T = DH_Nrm(TN, U0 * A.x, G);
+	T = normalize(float3(T.xy * A.y, max(T.z, 0.05)));
+	float3 N = normalize(mul(T, M.TangentToWorld));
+	const float3 Nv = normalize(M.TangentToWorld[2]);
+	const float Mac = DH_Fbm2(U0 * 4.3 + 7, 3) * 0.6 + DH_Fbm2(U0 * 17.0, 3) * 0.4;
+	float3 Alb = R.rgb * B.rgb;
+	const float Rust = saturate((R.r - R.b) / max(R.r, 0.01) * 2.6 - 0.75) * step(0.01, B.w);
+	Alb *= 1 + (Mac - 0.45) * C.y;
+	Alb = lerp(Alb, Alb * C.x, saturate(VC.r * 1.4 - (1 - R.a) * 0.5));
+	Alb *= lerp(1, 0.30, VC.b);
+	Alb *= lerp(0.35, 1, smoothstep(0, 0.8, VC.g));
+	float Rough = lerp(A.z, A.w, R.a);
+	Rough = lerp(Rough, 0.88, Rust);
+	const float Soil = saturate((VC.a * 1.4 - R.a * 0.4 - Mac * 0.4) * 1.5);
+	Alb = lerp(Alb, float3(0.055, 0.041, 0.028), Soil * 0.75);
+	OutMetal = B.w * (1 - Rust) * (1 - Soil);
+	DH_Wet(Alb, Rough, Ground.x, B.w > 0.5 ? 0.0 : 0.6);
+	float Ao = saturate(VC.g * 1.1);
+	OutSub = Alb * C.w;
+	BRANCH if (Ground.z > 0.01)
+	{
+		const float S = DH_SnowMask(normalize(lerp(Nv, N, 0.3)), WorldXY, Ground.z, R.a);
+		Alb = lerp(Alb, float3(0.80, 0.83, 0.87), S);
+		N = normalize(lerp(N, Nv, S * 0.8));
+		Rough = lerp(Rough, 0.62, S);
+		OutMetal *= 1 - S;
+		OutSub = lerp(OutSub, 0, S);
+	}
+	OutN = N * M.TwoSidedSign;
+	OutRough = Rough;
+	OutAo = Ao;
+	return Alb;
+}
+
+/** Embers in the cracks of charred wood. Glow comes from custom primitive data 0 of the logs and the ash. */
+float3 DR_Ember(FMaterialPixelParameters M, float2 U0, float2 U1, float2 U2, float4 VC, Texture2D RotA, Texture2D RotN, float Tiles, float Glow, float Time)
+{
+	if (Glow < 0.001) return 0;
+	const FDRSurf F = DR_Setup(M, U0, U1, U2, 6);
+	float4 R; float3 G;
+	DR_Tri(RotA, RotN, F, Tiles, float3(0.6, 0.2, 0.9), R, G);
+	const float Breath = 0.75 + 0.5 * DR_Noise3(F.P * 9 + float3(0, 0, Time * 0.35));
+	const float K = pow(saturate(1.15 - R.a * 1.55), 2.0) * saturate(VC.a) * Breath;
+	return float3(1.0, 0.20, 0.025) * K * Glow * 14.0;
+}

@@ -1,0 +1,12 @@
+[
+  {
+    "out": "References/dinos/pachycephalosaurus/pachycephalosaurus_aspen.png",
+    "refs": [
+      "References/dinos/pachycephalosaurus/side.png",
+      "References/dinos/pachycephalosaurus/head_34.png",
+      "References/world/aspen_summer.png",
+      "Style/01.png"
+    ],
+    "prompt": "One 16:9 horizontal detailed natural-light reference image for an original game, like a sharp frame from a field documentary. A solitary adult male Pachycephalosaurus from references 1 and 2, the same individual on a gentle slope in the aspens from reference 3. Use the high-end realistic landscape style of 4 for the overlapping undergrowth, distant depth, radiance and mixed forest. Only a single animal in frame, unarmed camera. The complete animal is in the image from the very tip of its long straight tapering tail at right to the end of its small beak pointing left. A slightly front three quarter side view of the individual, roughly 68 degrees from his head-on. Portrait-length lens from low shoulder height, the subject occupies about 76% of the width, the far leg taking a small surveying step. Tall sturdy hind legs and accurate clawed toes. The very short arms hang relaxed in front of the chest, closed beak, vivid small amber eye focused on a sound to the left, orange ochre crown with a weathered ring of bony nodules exactly like reference 2. Ash brown and muted olive pebbled hide, interrupted coffee bands like reference 1. Subtle reddish neck line. Sparse stiff keratin quills on top of the tail, details readable against green. Late summer afternoon at 16:40, pale green aspens, diagonal silver-white trunks with dark scars, high dark firs beyond and soft green grassy foreground tufts around bits of dirt trail and small weathered pebbles. Dappled sunlight crosses the forehead and side, shadow on the ground behind him. Natural atmospheric perspective to the far alpine valley. Cinematic but sincere animal observation. Do not copy any of the other species. No foliage hiding the subject, no blurry subject, no extra animals, no orange autumn, no people, no interface or words, no weapon, no logo."
+  }
+]

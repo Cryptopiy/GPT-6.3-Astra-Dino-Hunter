@@ -1,0 +1,383 @@
+// Sky, clouds, rain, snow, falling leaves. Owner: sky. Used by the materials in Assets/sky/import.json, driven by ADinoSky.
+#pragma once
+
+float DS_Hash1(float3 P) { P = frac(P * 0.1031); P += dot(P, P.zyx + 31.32); return frac((P.x + P.y) * P.z); }
+float3 DS_Hash3(float3 P) { P = frac(P * float3(0.1031, 0.1030, 0.0973)); P += dot(P, P.yxz + 33.33); return frac((P.xxy + P.yxx) * P.zyx); }
+float DS_Remap(float V, float A, float B) { return saturate((V - A) / (B - A)); }
+
+float DS_Noise3(float3 P)
+{
+	float3 I = floor(P), F = frac(P);
+	F = F * F * (3 - 2 * F);
+	float4 A = float4(DS_Hash1(I), DS_Hash1(I + float3(1, 0, 0)), DS_Hash1(I + float3(0, 1, 0)), DS_Hash1(I + float3(1, 1, 0)));
+	float4 B = float4(DS_Hash1(I + float3(0, 0, 1)), DS_Hash1(I + float3(1, 0, 1)), DS_Hash1(I + float3(0, 1, 1)), DS_Hash1(I + 1));
+	A = lerp(A, B, F.z);
+	A.xy = lerp(A.xy, A.zw, F.y);
+	return lerp(A.x, A.y, F.x);
+}
+
+// ---------------------------------------------------------------------------------------------------------------- clouds
+// Shape: x cover 0..1, y cumulus 0..1 (0 = layer cloud), z storm deck 0..1, w edge softness
+// Wind: xy offset km, z slow evolution km, w lean of the tops
+// Form: x size of the weather tile km, y how far the storm base hangs, z density of the thin places of the storm deck,
+//       w where the deck begins inside the cloud layer (0..1); the room below it belongs to torn scud and mist between the ridges
+
+/** Rags of cloud below the storm deck: mist in the valleys and torn scud on the flanks of the peaks. Only beyond the hunting ground. */
+float DS_Scud(float3 PosCm, Texture2D Weather, SamplerState WeatherSampler, float4 Wind, float4 Form)
+{
+	float2 K = abs(PosCm.xy) * 1e-5;
+	float Out = smoothstep(1.75, 2.5, max(K.x, K.y)) * saturate(Form.w * 7);
+	if (Out <= 0.001) return 0;
+	float Z = PosCm.z * 1e-5;
+	float2 Q = PosCm.xy * 1e-5 + Wind.xy * 0.5;
+	float4 A = Texture2DSampleLevel(Weather, WeatherSampler, Q / 2.6 + 0.17, 0);
+	float4 B = Texture2DSampleLevel(Weather, WeatherSampler, Q / 7.0 + 0.61, 0);
+	float Low = (Z - 0.12 - 0.20 * B.g) / 0.075, High = (Z - 0.42 - 0.34 * A.b) / 0.13;
+	float V = exp(-Low * Low) * smoothstep(0.30, 0.62, A.g) + 0.9 * exp(-High * High) * smoothstep(0.40, 0.72, B.r * 0.5 + A.r * 0.5);
+	return saturate(V) * Out;
+}
+
+float DS_CloudDeck(float3 PosCm, float H, Texture2D Weather, SamplerState WeatherSampler, float4 Shape, float4 Wind, float4 Form)
+{
+	float2 Q = PosCm.xy * 1e-5 + Wind.xy - float2(0.35, 0.2) * H * Wind.w;
+	Q /= Form.x;
+	float4 W = Texture2DSampleLevel(Weather, WeatherSampler, Q, 0);
+	H = saturate((H - Form.w) / (1 - Form.w));
+	float Sig = lerp(W.g, W.r, Shape.y);
+	float C = DS_Remap(Sig, 1 - Shape.x, 1 - Shape.x + Shape.w);
+	// Heaped cloud: a flat base and domes that are highest where the cell is strongest.
+	float Heap = saturate((C * lerp(0.62, 1.12, W.b) - H * 0.95) * 2.6) * smoothstep(0.0, 0.045, H);
+	// Layer cloud: thin, thicker in the middle of each patch.
+	float Lay = C * smoothstep(0.0, 0.16 + 0.22 * W.b, H) * (1 - smoothstep(0.40 + 0.25 * C, 0.98, H));
+	if (Shape.z <= 0.001) return lerp(Lay, Heap, Shape.y);
+	// Closed deck: rolls hang from it, thin places between them let light through.
+	float Roll = Texture2DSampleLevel(Weather, WeatherSampler, Q * 2.3 + 0.37, 0).g;
+	float Hang = Form.y * saturate(W.g * 0.65 + Roll * 0.35);
+	float Deck = smoothstep(Hang, Hang + 0.12, H) * (1 - smoothstep(0.75, 1.0, H)) * lerp(Form.z, 1.0, smoothstep(0.15, 0.75, 1 - W.g * 0.6 - Roll * 0.4 + 0.25 * C));
+	return lerp(lerp(Lay, Heap, Shape.y), Deck, Shape.z);
+}
+
+/** Large form from few 2D samples. This is also the conservative density: 0 means nothing can be here. */
+float DS_CloudForm(float3 PosCm, float H, Texture2D Weather, SamplerState WeatherSampler, float4 Shape, float4 Wind, float4 Form)
+{
+	float D = DS_CloudDeck(PosCm, H, Weather, WeatherSampler, Shape, Wind, Form);
+	return Form.w > 0.001 ? max(D, DS_Scud(PosCm, Weather, WeatherSampler, Wind, Form)) : D;
+}
+
+float DS_CloudDensity(float3 PosCm, float H, Texture2D Weather, SamplerState WeatherSampler, Texture3D ShapeT, SamplerState ShapeTSampler,
+	Texture3D DetailT, SamplerState DetailTSampler, float4 Shape, float4 Wind, float4 Erode, float4 Form)
+{
+	float D = DS_CloudDeck(PosCm, H, Weather, WeatherSampler, Shape, Wind, Form);
+	if (D <= 0.001 && Form.w > 0.001)
+	{
+		float Sc = DS_Scud(PosCm, Weather, WeatherSampler, Wind, Form);
+		if (Sc <= 0.001) return 0;
+		float3 Ps = PosCm * 1e-5 * float3(1, 1, 1.8) + float3(Wind.xy * 0.5, -Wind.z);
+		float Ns = Texture3DSampleLevel(ShapeT, ShapeTSampler, Ps / 1.3, 0).r * 0.65 + Texture3DSampleLevel(DetailT, DetailTSampler, Ps / 0.45, 0).r * 0.35;
+		return 0.075 * smoothstep(0.0, 1.0, (Sc - (1 - Ns) * 0.6) * 1.7);
+	}
+	if (D <= 0.001) return 0;
+	H = saturate((H - Form.w) / (1 - Form.w));
+	float3 P = PosCm * 1e-5 + float3(Wind.xy, -Wind.z);
+	float N = Texture3DSampleLevel(ShapeT, ShapeTSampler, P / Erode.z, 0).r;
+	float E = (1 - N) * Erode.x;
+	D = saturate((D - E) / max(1 - E, 0.05));
+	if (D <= 0.001) return 0;
+	float M = Texture3DSampleLevel(DetailT, DetailTSampler, P / Erode.w + float3(0, 0, Wind.z * 0.7), 0).r;
+	// Wisps at the base, cauliflower at the top.
+	M = lerp(M, 1 - M, saturate(H * 5));
+	E = M * Erode.y * (1 - D * 0.7);
+	return saturate((D - E) / max(1 - E, 0.05));
+}
+
+/** Mist low in the valley is lit by the whole horizon, which the ray march does not know: brightest below, dark where it meets the deck. */
+float DS_MistShare(float3 PosCm, float H, float4 Form, float Density)
+{
+	return Form.w > 0.001 && H < Form.w + 0.05 && View.RenderingReflectionCaptureMask == 0 ? Density * saturate(1.15 - PosCm.z * 1e-5 * 1.15) : 0;
+}
+
+/** Light of a lightning stroke inside the cloud. Flash: xyz position cm, w nits. */
+float3 DS_CloudFlash(float3 PosCm, float4 Flash, float Density)
+{
+	if (Flash.w <= 0 || View.RenderingReflectionCaptureMask > 0) return 0;
+	float3 D = (PosCm - Flash.xyz) * 1e-5;
+	D.z *= 0.6;
+	float R2 = dot(D, D);
+	return float3(0.72, 0.82, 1.0) * (Flash.w * (exp(-R2 * 1.1) + 0.12 * exp(-R2 * 0.12)) * saturate(Density * 3));
+}
+
+// ------------------------------------------------------------------------------------------------------------------ dome
+float DS_PixelAngle() { return 2.0 * View.ViewSizeAndInvSize.z / View.ViewToClip[0][0]; }
+
+float3 DS_StarLayer(float3 D, float Cells, float Prob, float Power, float Radius)
+{
+	float3 A = abs(D);
+	float M = max(A.x, max(A.y, A.z));
+	float Face;
+	float2 UV;
+	if (M == A.x) { Face = D.x > 0 ? 0 : 1; UV = D.yz / A.x; }
+	else if (M == A.y) { Face = D.y > 0 ? 2 : 3; UV = D.xz / A.y; }
+	else { Face = D.z > 0 ? 4 : 5; UV = D.xy / A.z; }
+	UV = atan(UV) * (4.0 / PI);
+	float2 G = (UV * 0.5 + 0.5) * Cells;
+	float2 I = floor(G);
+	float3 H = DS_Hash3(float3(I, Face * 17.3 + Cells));
+	float3 K = DS_Hash3(float3(I.yx + 91.7, Face * 5.1 + Cells * 0.37));
+	if (K.z > Prob) return 0;
+	float2 C = I + 0.15 + 0.7 * H.xy;
+	float Dist = length(G - C) * (1.5708 / Cells);
+	float Mag = pow(H.z, Power);
+	float R = max(Radius, DS_PixelAngle() * 0.75);
+	float S = exp(-Dist * Dist / (R * R) * 1.6) * Mag;
+	float3 Tint = lerp(float3(1.0, 0.82, 0.64), float3(0.72, 0.84, 1.0), smoothstep(0.1, 0.9, K.x));
+	return S * lerp(1, Tint, 0.75);
+}
+
+float3 DS_Rot(float3 V, float3 Axis, float Angle)
+{
+	float S, C;
+	sincos(Angle, S, C);
+	return V * C + cross(Axis, V) * S + Axis * dot(Axis, V) * (1 - C);
+}
+
+float3 DS_MilkyWay(float3 D)
+{
+	float3 N = normalize(float3(0.46, 0.80, 0.38));
+	float B = dot(D, N);
+	float Along = atan2(dot(D, normalize(cross(N, float3(0, 0, 1)))), dot(D, normalize(cross(N, cross(N, float3(0, 0, 1))))));
+	float Core = 0.55 + 0.45 * cos(Along - 0.6);
+	float N1 = DS_Noise3(D * 5) * 0.5 + DS_Noise3(D * 11) * 0.28 + DS_Noise3(D * 24) * 0.15 + DS_Noise3(D * 51) * 0.07;
+	float Wide = exp(-B * B / 0.045) * (0.35 + 0.9 * N1);
+	float Lane = exp(-pow((B + 0.05 * (N1 - 0.5) * 2) / 0.05, 2));
+	Lane *= smoothstep(0.38, 0.66, DS_Noise3(D * 7 + 4.7) * 0.6 + DS_Noise3(D * 19) * 0.4);
+	float V = Wide * Core * (1 - 0.72 * Lane) ;
+	return V * V * lerp(float3(0.62, 0.74, 1.0), float3(1.0, 0.88, 0.74), saturate(Core * 1.3 - 0.35));
+}
+
+// Night: x star nits, y milky way nits, z moon nits, w sidereal angle. MoonD: xyz direction, w radius rad. Cirrus: x amount, y gain, zw wind km.
+float3 DS_Dome(FMaterialPixelParameters Parameters, float3 Sky, float3 Disk, Texture2D Weather, SamplerState WeatherSampler,
+	Texture2D MoonT, SamplerState MoonTSampler, float4 MoonD, float4 Night, float4 Cirrus)
+{
+	float3 D = -Parameters.CameraVector;
+	float3 Out = Sky + Disk;
+#if MATERIAL_SKY_ATMOSPHERE && PROJECT_SUPPORT_SKY_ATMOSPHERE
+	bool bCapture = View.RenderingReflectionCaptureMask > 0;
+	float3 PlanetPos = (ResolvedView.SkyCameraTranslatedWorldOrigin - ResolvedView.SkyPlanetTranslatedWorldCenterAndViewHeight.xyz) * CM_TO_SKY_UNIT;
+	float3 Night3 = 0;
+	if (!bCapture && Night.x + Night.z > 0 && D.z > -0.03)
+	{
+		float3 T = GetAtmosphereTransmittance(PlanetPos, D, ResolvedView.SkyAtmosphereBottomRadiusKm, ResolvedView.SkyAtmosphereTopRadiusKm, View.TransmittanceLutTexture, View.TransmittanceLutTextureSampler);
+		float3 S = DS_Rot(D, normalize(float3(0.62, 0.25, 0.74)), Night.w);
+		if (Night.x > 0)
+		{
+			Night3 += Night.x * (DS_StarLayer(S, 26, 0.55, 5.0, 0.00055) * 3.2 + DS_StarLayer(S, 74, 0.75, 4.5, 0.00042) + DS_StarLayer(S, 170, 0.8, 3.0, 0.00035) * 0.22);
+			Night3 += Night.y * DS_MilkyWay(S);
+		}
+		float3 R = normalize(cross(float3(0, 0, 1), MoonD.xyz)), U = cross(MoonD.xyz, R);
+		float2 M = float2(dot(D, R), dot(D, U)) / MoonD.w;
+		float Rr = length(M);
+		if (dot(D, MoonD.xyz) > 0 && Rr < 1.15)
+		{
+			float2 Mr = float2(M.x * 0.92 - M.y * 0.39, M.x * 0.39 + M.y * 0.92);
+			float Tex = Texture2DSampleLevel(MoonT, MoonTSampler, float2(Mr.x, -Mr.y) * 0.478 + 0.5, 0).r;
+			float Edge = 1 - smoothstep(1 - DS_PixelAngle() / MoonD.w, 1 + DS_PixelAngle() / MoonD.w, Rr);
+			Night3 = lerp(Night3, Night.z * (0.12 + Tex * 1.1) * float3(1.0, 0.965, 0.90), Edge);
+		}
+		Out += Night3 * T;
+	}
+	if (Cirrus.x > 0.001 && D.z > 0.005)
+	{
+		// A thin sheet of ice cloud 9 km up, lit with the light that reaches that height.
+		float Km = 9.0 / (D.z + 0.045);
+		float2 Q = D.xy * Km;
+		float A = Texture2DSampleLevel(Weather, WeatherSampler, (Q + Cirrus.zw) / 95.0, 0).a;
+		float A2 = Texture2DSampleLevel(Weather, WeatherSampler, (Q * float2(1, 1.2) + Cirrus.zw * 1.1) / 31.0 + 0.31, 0).a;
+		float G = Texture2DSampleLevel(Weather, WeatherSampler, (Q + Cirrus.zw) / 140.0 + 0.13, 0).b;
+		float V = saturate(A * 0.62 + A2 * 0.38);
+		V = DS_Remap(V * 0.6 + G * 0.4, 1.0 - Cirrus.x * 0.75, 1.18 - Cirrus.x * 0.4);
+		V = V * V * (3 - 2 * V) * smoothstep(0.01, 0.12, D.z);
+		float3 At = float3(Q, 9.0) * 1e5;
+		float3 L = MaterialExpressionSkyAtmosphereLightIlluminance(Parameters, At + ResolvedView.TranslatedWorldCameraOrigin, 0);
+		float Cs = dot(D, ResolvedView.AtmosphereLightDirection[0].xyz);
+		float Ph = 0.055 + 0.55 * (1 - 0.72 * 0.72) / (4 * PI * pow(max(1 + 0.72 * 0.72 - 2 * 0.72 * Cs, 0.02), 1.5));
+		Out = Out * (1 - 0.35 * V) + L * (Ph * Cirrus.y * V);
+	}
+#endif
+	return max(Out, 0);
+}
+
+// ------------------------------------------------------------------------------------------------ things that fall in the air
+// One mesh of loose quads. UV0 corner 0..1, UV1 + UV2 random numbers. The component sits at the camera; Cam is its place in cm.
+// Off0..3 are the integrated fall offsets of four speed classes, already wrapped to the box, so that wind changes never make drops jump.
+// Win: xy origin of the cover texture cm, z 1/size, w 1 = valid. Cover: r ground cm, g canopy, b leaves, a water depth cm.
+
+struct FDSAir { float3 Offset; float2 Uv; float2 Fade; };
+
+float4 DS_Cover(Texture2D Cover, SamplerState CoverSampler, float2 XY, float4 Win)
+{
+	float2 T = (XY - Win.xy) * Win.z;
+	if (Win.w < 0.5 || any(T < 0.002) || any(T > 0.998)) return float4(-1e6, 0, 0, 0);
+	return Texture2DSampleLevel(Cover, CoverSampler, T, 0);
+}
+
+/** Puts a point of the ground on whatever the camera sees in its place: a leaf, a stone, a log. Returns 0 where the surface is steep. */
+float DS_OnSurface(inout float3 P)
+{
+#if SCENE_TEXTURES_DISABLED || !NEEDS_SCENE_TEXTURES
+	return 1;
+#else
+	const float3 Eye = ResolvedView.TranslatedWorldCameraOrigin;
+	const float4 C = mul(float4(Eye + P, 1), ResolvedView.TranslatedWorldToClip);
+	if (C.w < 40) return 0;
+	const float2 S = C.xy / C.w;
+	if (any(abs(S) > 0.98)) return 0;
+	const float2 Px = ResolvedView.ViewSizeAndInvSize.zw * 6;
+	const float2 S1 = S + float2(Px.x, 0), S2 = S + float2(0, Px.y);
+	const float D0 = CalcSceneDepth(S * ResolvedView.ScreenPositionScaleBias.xy + ResolvedView.ScreenPositionScaleBias.wz);
+	const float D1 = CalcSceneDepth(S1 * ResolvedView.ScreenPositionScaleBias.xy + ResolvedView.ScreenPositionScaleBias.wz);
+	const float D2 = CalcSceneDepth(S2 * ResolvedView.ScreenPositionScaleBias.xy + ResolvedView.ScreenPositionScaleBias.wz);
+	if (D0 > C.w * 1.35) return 0;
+	const float3 W0 = mul(float4(S * D0, D0, 1), ResolvedView.ScreenToTranslatedWorld).xyz;
+	const float3 W1 = mul(float4(S1 * D1, D1, 1), ResolvedView.ScreenToTranslatedWorld).xyz;
+	const float3 W2 = mul(float4(S2 * D2, D2, 1), ResolvedView.ScreenToTranslatedWorld).xyz;
+	const float3 N = normalize(cross(W1 - W0, W2 - W0) + 1e-6);
+	P = W0 - Eye;
+	P -= normalize(P) * 1.5;
+	return smoothstep(0.25, 0.6, abs(N.z));
+#endif
+}
+
+/** Size: x width cm, y length cm, z amount 0..1, w mode (0 rain, 1 snow, 2 leaves, 3 splash, 4 drips from the crowns, 5 cards with many far streaks). */
+FDSAir DS_Air(float2 Corner, float4 R, float3 Local, float3 Cam, float3 Box, float3 Off0, float3 Off1, float3 Off2, float3 Off3, float4 Size, float4 Vel,
+	Texture2D Cover, SamplerState CoverSampler, float4 Win)
+{
+	FDSAir O;
+	O.Offset = -Local;
+	O.Uv = Corner;
+	O.Fade = 0;
+	if (frac(R.w * 7.31) >= Size.z) return O;
+	float Class = floor(R.w * 4);
+	float3 Off = Class < 1 ? Off0 : Class < 2 ? Off1 : Class < 3 ? Off2 : Off3;
+	float Time = Vel.w;
+	float3 Seed = float3(R.x, R.y, R.z);
+	const bool bSplash = Size.w > 2.5 && Size.w < 3.5, bRain = Size.w < 0.5 || Size.w > 3.5;
+	if (bSplash) { Off = 0; Seed.z = 0; }
+	float3 Q = frac((Seed * Box + Off - Cam) / Box + 0.5) - 0.5;
+	float3 P = Q * Box;                                     // relative to the component
+	float EdgeFade = saturate((0.5 - max(abs(Q.x), abs(Q.y))) * 8);
+	float3 Cr = Cam + P;
+	float A1 = R.x * 6.283 + Time * (0.7 + 1.1 * R.y), A2 = R.z * 6.283 + Time * (0.5 + 0.9 * R.x);
+	if (Size.w > 0.5 && Size.w < 2.5) P.xy += float2(sin(A1), cos(A2)) * (Size.w > 1.5 ? 45 : 14) * (0.4 + R.y);
+	float4 C = DS_Cover(Cover, CoverSampler, Cr.xy, Win);
+	float3 ToEye = normalize(-P + 1e-3);
+	float Dist = length(P);
+	float Pix = Dist * 2.0 * View.ViewSizeAndInvSize.z / View.ViewToClip[0][0];
+	float2 K = Corner - 0.5;
+
+	if (bSplash)
+	{
+		// Splash: a small crown that jumps up and dies. The life runs per quad, the place changes with each life.
+		float Life = Time * (2.6 + 1.6 * R.z) + R.w * 37;
+		float N = floor(Life), F = frac(Life);
+		float2 J = frac(R.xy + float2(N * 0.754877, N * 0.569840));
+		Q.xy = frac((J * Box.xy - Cam.xy) / Box.xy + 0.5) - 0.5;
+		P.xy = Q.xy * Box.xy;
+		C = DS_Cover(Cover, CoverSampler, Cam.xy + P.xy, Win);
+		if (C.r < -9e5) return O;
+		P.z = C.r + C.a - Cam.z;
+		float Lies = DS_OnSurface(P);
+		Dist = length(P);
+		float Sz = Size.x * (0.5 + 0.9 * R.w) * (0.35 + 0.9 * F);
+		float3 Rt = normalize(cross(float3(0, 0, 1), float3(-P.xy, 0) + 1e-3));
+		O.Offset = P + Rt * K.x * Sz * 1.7 + float3(0, 0, Corner.y * Sz * (1.2 - 0.7 * F)) - Local;
+		O.Fade = float2((1 - F) * (1 - F) * saturate((0.5 - max(abs(Q.x), abs(Q.y))) * 6) * (1 - 0.45 * C.g) * saturate(Dist / 90 - 0.6) * Lies, F);
+		return O;
+	}
+
+	// Under a dense crown only a little comes through; above the crowns everything falls.
+	float Under = C.g * (1 - smoothstep(1500, 2600, Cr.z - C.r));
+	float Keep = Size.w > 3.5 && Size.w < 4.5 ? smoothstep(0.2, 0.7, Under) : Size.w > 1.5 && !bRain ? saturate(C.b * 1.3) : 1 - 0.55 * smoothstep(0.25, 0.8, Under);
+	if (frac(R.z * 13.7 + R.x * 3.1) > Keep) return O;
+
+	float3 Out3 = P;
+	float Alpha = EdgeFade * smoothstep(50, 130, Dist);
+	if (bRain)
+	{
+		const bool bCard = Size.w > 4.5;
+		// A drop right before the eye is a blur, not a white scratch across the picture.
+		Alpha = EdgeFade * (bCard ? smoothstep(2600, 4600, Dist) : smoothstep(190, 520, Dist));
+		float3 V = Vel.xyz * (0.85 + 0.1 * Class);
+		float3 Ax = normalize(V);
+		float3 Sd = normalize(cross(Ax, ToEye));
+		float W = Size.x * (0.6 + 0.8 * R.y);
+		float Wp = max(W, Pix * 1.1);
+		Alpha *= W / Wp;
+		// A drop that points at the eye must not become a dot.
+		Out3 += Sd * K.x * Wp + Ax * K.y * Size.y * (0.7 + 0.6 * R.x);
+		O.Offset = Out3 - Local;
+		O.Fade = float2(Alpha, bCard ? 2 + R.x : R.x);
+		return O;
+	}
+	else if (Size.w < 1.5)
+	{
+		float S = Size.x * (0.35 + 1.3 * R.y * R.y);
+		float Sp = max(S, Pix * 1.5);
+		Alpha *= (S / Sp) * (S / Sp) * 0.5 + (S / Sp) * 0.5;
+		float3 Sd = normalize(cross(ToEye, float3(0, 0, 1)));
+		float3 Up = cross(Sd, ToEye);
+		// Slight stretch along the fall: the shutter is open for a while.
+		Out3 += Sd * K.x * Sp + Up * K.y * Sp + Vel.xyz * K.y * 0.006;
+	}
+	else
+	{
+		float Sp = Size.x * (0.6 + 0.8 * R.y);
+		float3 N = normalize(float3(sin(A1 * 2.3), cos(A2 * 1.9), 0.9 + sin(A2 * 1.3)));
+		float3 X = normalize(cross(N, float3(cos(A1), sin(A1), 0.2)));
+		float3 Y = cross(N, X);
+		Out3 += (X * K.x + Y * K.y) * Sp;
+		Alpha = EdgeFade * saturate(Dist / 60 - 0.5);
+	}
+	O.Offset = Out3 - Local;
+	O.Fade = float2(Alpha, R.x);
+	return O;
+}
+
+float DS_StreakShape(float2 Uv) { float X = Uv.x * 2 - 1, Y = Uv.y; return saturate(1 - X * X) * smoothstep(0, 0.35, Y) * smoothstep(0, 0.25, 1 - Y); }
+/** One drop, or a card with thirty fine drops for the rain further away. */
+float DS_RainShape(float2 Uv, float F)
+{
+	if (F < 1.5) return DS_StreakShape(Uv);
+	const float X = Uv.x * 15, W = max(0.07, 0.8 * fwidth(X));
+	const float I = floor(X);
+	float A = 0;
+	for (int k = 0; k < 2; ++k)
+	{
+		const float3 H = DS_Hash3(float3(I + 3.1, k * 7.7 + 1.3, F * 91.7));
+		const float Len = 0.10 + 0.13 * H.z, Y0 = H.y * (1 - Len);
+		const float T = (Uv.y - Y0) / Len;
+		const float D = abs(frac(X) - (0.2 + 0.6 * H.x)) / W;
+		A += saturate(1 - D) * step(0, T) * step(T, 1) * smoothstep(0, 0.4, T) * smoothstep(1, 0.7, T);
+	}
+	return A * 0.07 / W;
+}
+float DS_FlakeShape(float2 Uv, float R)
+{
+	float2 P = Uv * 2 - 1;
+	float A = atan2(P.y, P.x);
+	float L = length(P) * (1 + 0.16 * sin(A * 3 + R * 40) + 0.10 * sin(A * 7 + R * 90));
+	return 1 - smoothstep(0.35, 0.95, L);
+}
+float DS_SplashShape(float2 Uv, float F)
+{
+	float X = abs(Uv.x * 2 - 1);
+	float Crown = exp(-pow((X - 0.25 - 0.6 * Uv.y) * 7, 2)) * (1 - Uv.y);
+	float Mid = exp(-X * X * 60) * smoothstep(1.0 - F * 0.4, 0.1, Uv.y);
+	float Foot = exp(-Uv.y * 9) * (1 - X) * 0.7;
+	return saturate(Crown + Mid * 0.6 + Foot);
+}
+float DS_LeafShape(float2 Uv)
+{
+	float2 P = Uv * 2 - 1;
+	float W = 0.86 * sqrt(saturate(1 - P.y * P.y)) * (1 - 0.32 * P.y);
+	return W - abs(P.x);
+}

@@ -1,0 +1,218 @@
+{
+  "source": "DinoMindTest -Mode=Species -Seeds=10",
+  "species": "Gallimimus",
+  "style": "stalk",
+  "runs": [
+    {
+      "seed": 1,
+      "animals": 8,
+      "alarm_s": 22.6,
+      "alarm_m": 89.82,
+      "reason": "sight:hunter",
+      "chain": "look_back > flee > look_back > withdraw > look_back > flee > look_back > withdraw > flee > withdraw > flee > withdraw",
+      "closest_m": 89.17,
+      "moved_m": 842.62,
+      "hunter_dead": false,
+      "hunter_hurt": 0,
+      "shots": 0,
+      "dead": 0,
+      "count": {
+        "look_back": 4,
+        "alarm": 6,
+        "flee": 7,
+        "call": 1,
+        "withdraw": 5
+      }
+    },
+    {
+      "seed": 2,
+      "animals": 15,
+      "alarm_s": 0.5,
+      "alarm_m": 414.27,
+      "reason": "hearing:something",
+      "chain": "flee > withdraw > alarm_call > flee > alarm_call > flee > withdraw > look_back > withdraw > look_back > flee > alarm_call > withdraw > alarm_call",
+      "closest_m": 102.57,
+      "moved_m": 536.92,
+      "hunter_dead": false,
+      "hunter_hurt": 0,
+      "shots": 0,
+      "dead": 0,
+      "count": {
+        "alarm": 6,
+        "flee": 7,
+        "withdraw": 14,
+        "alarm_call": 5,
+        "look_back": 4
+      }
+    },
+    {
+      "seed": 3,
+      "animals": 13,
+      "alarm_s": 21.4,
+      "alarm_m": 189.9,
+      "reason": "sight:hunter",
+      "chain": "withdraw > look_back > withdraw > flee > look_back > withdraw > look_back > flee > look_back > flee > look_back > withdraw > flee > withdraw",
+      "closest_m": 75.3,
+      "moved_m": 460.08,
+      "hunter_dead": false,
+      "hunter_hurt": 0,
+      "shots": 0,
+      "dead": 0,
+      "count": {
+        "call": 1,
+        "withdraw": 9,
+        "alarm": 9,
+        "look_back": 6,
+        "flee": 7
+      }
+    },
+    {
+      "seed": 4,
+      "animals": 11,
+      "alarm_s": 11.8,
+      "alarm_m": 174.74,
+      "reason": "sight:hunter",
+      "chain": "freeze > flee > look_back > withdraw > flee > look_back > withdraw > look_back > flee > look_back > flee > withdraw",
+      "closest_m": 106.42,
+      "moved_m": 292.56,
+      "hunter_dead": false,
+      "hunter_hurt": 0,
+      "shots": 0,
+      "dead": 0,
+      "count": {
+        "alarm": 5,
+        "freeze": 1,
+        "flee": 4,
+        "look_back": 4,
+        "withdraw": 11
+      }
+    },
+    {
+      "seed": 5,
+      "animals": 8,
+      "alarm_s": 104.7,
+      "alarm_m": 126.4,
+      "reason": "sight:hunter",
+      "chain": "withdraw > look_back > withdraw > alarm_call > freeze > flee > look_back > freeze > flee > withdraw > look_back > alarm_call > withdraw > flee",
+      "closest_m": 114.67,
+      "moved_m": 639.35,
+      "hunter_dead": false,
+      "hunter_hurt": 0,
+      "shots": 0,
+      "dead": 0,
+      "count": {
+        "withdraw": 6,
+        "look_back": 6,
+        "alarm_call": 2,
+        "alarm": 6,
+        "freeze": 2,
+        "flee": 6
+      }
+    },
+    {
+      "seed": 6,
+      "animals": 6,
+      "alarm_s": 5.2,
+      "alarm_m": 194.43,
+      "reason": "hearing:something",
+      "chain": "flee > look_back > flee > look_back > withdraw > look_back > withdraw > look_back > withdraw > look_back > withdraw > look_back",
+      "closest_m": 177.38,
+      "moved_m": 420.89,
+      "hunter_dead": false,
+      "hunter_hurt": 0,
+      "shots": 0,
+      "dead": 0,
+      "count": {
+        "alarm": 4,
+        "flee": 3,
+        "look_back": 6,
+        "withdraw": 5,
+        "call": 1
+      }
+    },
+    {
+      "seed": 7,
+      "animals": 13,
+      "alarm_s": 60.1,
+      "alarm_m": 146.29,
+      "reason": "hearing:something",
+      "chain": "withdraw > look_back > withdraw > flee > alarm_call > freeze > look_back > freeze > flee > look_back > withdraw > flee > alarm_call > flee",
+      "closest_m": 5.25,
+      "moved_m": 412.97,
+      "hunter_dead": false,
+      "hunter_hurt": 0,
+      "shots": 0,
+      "dead": 0,
+      "count": {
+        "withdraw": 10,
+        "look_back": 5,
+        "alarm": 4,
+        "flee": 7,
+        "alarm_call": 3,
+        "freeze": 3
+      }
+    },
+    {
+      "seed": 8,
+      "animals": 11,
+      "alarm_s": 18.9,
+      "alarm_m": 187.14,
+      "reason": "sight:hunter",
+      "chain": "freeze > flee > withdraw > flee > withdraw > look_back > withdraw > look_back > withdraw > flee > withdraw > flee > withdraw > flee",
+      "closest_m": 5.29,
+      "moved_m": 312.42,
+      "hunter_dead": false,
+      "hunter_hurt": 0,
+      "shots": 0,
+      "dead": 0,
+      "count": {
+        "alarm": 6,
+        "freeze": 1,
+        "flee": 6,
+        "withdraw": 12,
+        "look_back": 3,
+        "call": 1
+      }
+    },
+    {
+      "seed": 9,
+      "animals": 9,
+      "alarm_s": 11.4,
+      "alarm_m": 97.97,
+      "reason": "sight:hunter",
+      "chain": "withdraw > flee > alarm_call > flee > look_back > flee > withdraw > look_back > withdraw > look_back > withdraw > look_back > withdraw > look_back",
+      "closest_m": 92.7,
+      "moved_m": 582.52,
+      "hunter_dead": false,
+      "hunter_hurt": 0,
+      "shots": 0,
+      "dead": 0,
+      "count": {
+        "alarm": 8,
+        "withdraw": 9,
+        "flee": 4,
+        "alarm_call": 1,
+        "look_back": 5
+      }
+    },
+    {
+      "seed": 10,
+      "animals": 6,
+      "alarm_s": 67.8,
+      "alarm_m": 142.6,
+      "reason": "sight:hunter",
+      "chain": "withdraw > look_back > withdraw > look_back",
+      "closest_m": 142.46,
+      "moved_m": 511.57,
+      "hunter_dead": false,
+      "hunter_hurt": 0,
+      "shots": 0,
+      "dead": 0,
+      "count": {
+        "withdraw": 2,
+        "alarm": 2,
+        "look_back": 2
+      }
+    }
+  ]
+}

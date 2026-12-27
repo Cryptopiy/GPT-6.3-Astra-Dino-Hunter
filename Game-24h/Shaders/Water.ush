@@ -1,0 +1,445 @@
+#pragma once
+// Look of all water surfaces: called by one Custom node of /Game/Water/M_Water (Scripts/ue/water/make_water_material.py).
+// Metres, world axes (x north, y east, z up). Sizes of the tiles are the ones in Source/DinoHunter/Water/WaterShaders.h.
+#define DW_TILE0 17.3
+#define DW_TILE1 3.07
+#define DW_TILER 4.1
+#define DW_RIPPLE 51.2
+
+float DWHash1(float2 p) { float3 q = frac(float3(p.xyx) * 0.1031); q += dot(q, q.yzx + 33.33); return frac((q.x + q.y) * q.z); }
+float2 DWHash2(float2 p) { float3 q = frac(float3(p.xyx) * float3(0.1031, 0.1030, 0.0973)); q += dot(q, q.yzx + 33.33); return frac((q.xx + q.yz) * q.zy); }
+float DWNoise(float2 p)
+{
+	float2 i = floor(p), f = p - i; f = f * f * (3 - 2 * f);
+	return lerp(lerp(DWHash1(i), DWHash1(i + float2(1, 0)), f.x), lerp(DWHash1(i + float2(0, 1)), DWHash1(i + 1), f.x), f.y);
+}
+float DWFbm(float2 p) { return DWNoise(p) * 0.55 + DWNoise(p * 2.13 + 7.7) * 0.29 + DWNoise(p * 4.41 + 3.1) * 0.16; }
+
+struct FDWater
+{
+	float3 Normal; float Roughness; float Specular; float3 BaseColor; float Opacity;
+	float3 Scatter; float3 Absorb; float3 Behind; float2 Refract;
+};
+
+struct FDWSlope { float2 S; float V; float H; };   // slope, the slope variance that the pixel cannot show, height m
+
+// one wave texture: rg slope, b height, a slope^2; mips keep the variance
+FDWSlope DWWave(Texture2D T, SamplerState Smp, float2 p, float2x2 R, float tile, float2 dx, float2 dy)
+{
+	const float2 uv = mul(R, p) / tile;
+	const float4 t = T.SampleGrad(Smp, uv, mul(R, dx) / tile, mul(R, dy) / tile);
+	FDWSlope o;
+	o.S = mul(t.xy, R);                       // back to world axes (R is a rotation)
+	o.V = max(0, t.w - dot(t.xy, t.xy)); o.H = t.z;
+	return o;
+}
+
+float2x2 DWRot(float2 d) { return float2x2(d.x, d.y, -d.y, d.x); }
+
+// Current without repeating or pulsing: the surface is cut in soft cells, each cell drifts steadily with its own current.
+// OutFoam = foam texture (r) seen in the same moving frame
+FDWSlope DWFlow(Texture2D T, SamplerState Smp, Texture2D Foam, SamplerState FoamS, Texture2D MapA, SamplerState MapS, float2 MapO, float MapI,
+	float2 P, float2 dx, float2 dy, float Time, float Cell, float Seed, float Stretch, float Scale, bool bFoam, out float2 OutFoam)
+{
+	FDWSlope o; o.S = 0; o.V = 0; o.H = 0; OutFoam = 0;
+	const float2 g = P / Cell + Seed * 0.37;
+	const float2 b = floor(g), f = g - b;
+	const float2 w1 = f * f * f * (f * (f * 6 - 15) + 10);
+	float sw = 0, sw2 = 0;
+	[unroll] for (int k = 0; k < 4; ++k)
+	{
+		const float2 c = float2(k & 1, k >> 1);
+		const float w = (c.x > 0 ? w1.x : 1 - w1.x) * (c.y > 0 ? w1.y : 1 - w1.y);
+		const float2 id = b + c, wc = (id - Seed * 0.37) * Cell;                 // world position of the cell point
+		const float2 fl = MapA.SampleLevel(MapS, (wc - MapO) * MapI, 0).xy;
+		const float sp = max(length(fl), 0.02);
+		const float2 h = DWHash2(id + Seed * 13.0);
+		const float2 dir = normalize(fl + float2(1e-4, 0));
+		const float2x2 R = DWRot(dir);
+		float2 q = mul(R, P - wc);
+		const float turn = frac(sp * Time / (DW_TILER * 8.0)) * DW_TILER * 8.0;    // 8 tiles: whole number for the 1, 1/2, 1/4 scales below
+		q.x -= turn;
+		const float2 sc = float2(1.0 / Stretch, 1.0) / (DW_TILER * Scale);      // Scale 1 or 2: larger waves of the same steepness
+		const float2 uv = q * sc + h * 7.0;
+		const float2 gx = mul(R, dx) * sc, gy = mul(R, dy) * sc;
+		const float4 t = T.SampleGrad(Smp, uv, gx, gy);
+		const float2 s = t.xy * float2(1.0 / Stretch, 1.0);
+		o.S += w * mul(s, R); o.V += w * w * max(0, t.w - dot(t.xy, t.xy)); o.H += w * t.z * Scale;
+		[branch] if (bFoam) OutFoam += w * Foam.SampleGrad(FoamS, (q * float2(0.625, 1.0)) / 2.05 + h.yx * 5.0, mul(R, dx) * float2(0.625, 1) / 2.05, mul(R, dy) * float2(0.625, 1) / 2.05).xy;
+		sw += w; sw2 += w * w;
+	}
+	const float n = 1.0 / sqrt(max(sw2, 1e-3));                                   // keep the strength where four cells mix
+	o.S *= n; o.V *= n * n; o.H *= n;
+	OutFoam = saturate(OutFoam * lerp(1, n, 0.5));
+	return o;
+}
+
+// rings of rain drops: every cell of a jittered grid owns one drop after another
+float2 DWRain(float2 P, float Time, float Rain, float Foot, out float Crown)
+{
+	float2 s = 0; Crown = 0;
+	const float cells[4] = { 0.62, 0.41, 0.27, 0.19 };
+	[unroll] for (int k = 0; k < 4; ++k)
+	{
+		const float c = cells[k], per = 0.55 + c * 1.5;
+		const float2 g = mul(DWRot(float2(cos(k * 1.3 + 0.4), sin(k * 1.3 + 0.4))), P) / c + k * 17.3;
+		const float2 id = floor(g);
+		const float ph = Time / per + DWHash1(id + k * 5.1);
+		const float n = floor(ph), a = ph - n;                                    // age 0..1
+		const float2 r2 = DWHash2(id + n * 1.618 + k * 3.7);
+		const float on = step(DWHash1(id * 1.7 + n * 0.731), saturate(Rain * 1.15));
+		const float big = 0.45 + 0.55 * r2.x;
+		const float rmax = 0.46 * big;
+		const float2 d = (g - id - 0.5 - (r2 - 0.5) * (0.98 - 2 * rmax)) * c;      // m
+		const float r = length(d), R = a * rmax * c * 1.02;
+		const float lam = 0.016 + 0.022 * R / 0.2 + 0.006 * k;
+		const float x = (r - R + lam) / lam;
+		const float env = exp(-x * x * 0.30) * smoothstep(0, 0.02, r) * (1 - a) * smoothstep(0, 0.08, a);
+		const float amp = 0.95 * env * on * saturate(1.4 - Foot / (lam * 0.7));
+		s += mul(d / max(r, 1e-4) * (amp * sin(x * 6.283)), DWRot(float2(cos(k * 1.3 + 0.4), sin(k * 1.3 + 0.4))));
+		Crown = max(Crown, on * exp(-r * r / 0.00012) * smoothstep(0.12, 0.0, a) * saturate(1.3 - Foot / 0.02));
+	}
+	return s;
+}
+
+// strength of the fast small waves (A) and of the large standing ones (B)
+void DWRiverAmp(float speed, float riffle, float depth, out float A, out float B)
+{
+	const float d = lerp(0.35, 1, saturate(depth / 0.12)), v = smoothstep(0.15, 1.3, speed);
+	riffle *= lerp(0.30, 1.0, smoothstep(0.25, 1.0, speed));                        // shallow but slow water stays flat
+	A = (0.30 + 0.80 * v + 0.9 * riffle) * d;
+	B = (0.18 + 0.75 * v + 1.25 * riffle) * d * saturate(depth / 0.22 + 0.15);
+}
+
+void DWLakeAmp(float2 P, float2 WindDir, float Time, float Wind, float depth, out float a0, out float a1, out float storm)
+{
+	storm = smoothstep(4.0, 9.0, Wind);
+	const float2 pw = float2(dot(P, WindDir), dot(P, float2(-WindDir.y, WindDir.x)) * 1.9);
+	float patch = DWFbm(pw / 46.0 - float2(Time * 0.022, 0)) * 0.62 + DWFbm(pw / 13.0 - float2(Time * 0.05, 3.0)) * 0.38;
+	patch = smoothstep(0.40, 0.62, patch);
+	const float lee = saturate(depth / 0.25 + 0.15);                                // waves die on the shallowest edge
+	a0 = lerp(lerp(0.55, 1.0, patch), 1.0, storm) * lee;
+	a1 = lerp(lerp(0.10, 1.0, patch), 1.0, storm) * lerp(0.4, 1, lee);
+}
+
+// height of the surface above its rest level, m. For the vertices of the fine sheet round the camera (M_WaterNear); same waves as the shading below
+float DWaterHeight(float2 P, float Spacing, float Time, float Wind, float2 WindDir, float3 RippleC, float4 Map, float Ice,
+	Texture2D W0, SamplerState S0, Texture2D WR, SamplerState SR, Texture2D RP, SamplerState SRP, Texture2D MA, SamplerState SMA, Texture2D MB, SamplerState SMB)
+{
+	const float2 uv = (P - Map.x) * Map.y;
+	const float4 A = MA.SampleLevel(SMA, uv, 0), B = MB.SampleLevel(SMB, uv, 0);
+	const float river = B.y, depth = max(A.z, 0), speed = length(A.xy), l0 = log2(max(Spacing * 1.2, 1e-3));
+	float h = 0;
+	if (river < 0.996)
+	{
+		float a0, a1, storm; DWLakeAmp(P, WindDir, Time, Wind, depth, a0, a1, storm);
+		const float lod = max(0, l0 - log2(DW_TILE0 / 256.0));
+		h += (1 - river) * a0 * (W0.SampleLevel(S0, P / DW_TILE0, lod).z + 0.7 / 0.83 * W0.SampleLevel(S0, mul(DWRot(float2(0.906, 0.423)), P * 0.83 + 5.3) / DW_TILE0, lod).z);
+	}
+	if (river > 0.004)
+	{
+		float ampA, ampB; DWRiverAmp(speed, B.x * (0.75 + 0.5 * DWNoise(P * 0.9 + 3.0)), depth, ampA, ampB);
+		const float cell[2] = { 2.7, 4.3 }, seed[2] = { 1.0, 5.0 }, st[2] = { 1.33333, 0.8 }, scl[2] = { 1.0, 2.0 }, tm[2] = { 1.0, 0.22 };
+		[unroll] for (int m = 0; m < 2; ++m)
+		{
+			const float2 g = P / cell[m] + seed[m] * 0.37, b = floor(g), f = g - b, w1 = f * f * f * (f * (f * 6 - 15) + 10);
+			float o = 0, sw2 = 0;
+			[unroll] for (int k = 0; k < 4; ++k)
+			{
+				const float2 c = float2(k & 1, k >> 1), id = b + c, wc = (id - seed[m] * 0.37) * cell[m];
+				const float w = (c.x > 0 ? w1.x : 1 - w1.x) * (c.y > 0 ? w1.y : 1 - w1.y);
+				const float2 fl = MA.SampleLevel(SMA, (wc - Map.x) * Map.y, 0).xy; const float sp = max(length(fl), 0.02);
+				float2 q = mul(DWRot(normalize(fl + float2(1e-4, 0))), P - wc);
+				q.x -= frac(sp * Time * tm[m] / (DW_TILER * 8.0)) * DW_TILER * 8.0;
+				o += w * scl[m] * WR.SampleLevel(SR, q * float2(1.0 / st[m], 1.0) / (DW_TILER * scl[m]) + DWHash2(id + seed[m] * 13.0) * 7.0, max(0, l0 - log2(DW_TILER * scl[m] / 256.0))).z; sw2 += w * w;
+			}
+			h += river * (m == 0 ? ampA : ampB) * o / sqrt(max(sw2, 1e-3));
+		}
+	}
+	if (RippleC.z > 0.001)
+	{
+		const float2 cd = abs(P - RippleC.xy) / (DW_RIPPLE * 0.5);
+		h += (1 - smoothstep(0.85, 0.97, max(cd.x, cd.y))) * saturate(RippleC.z) * RP.SampleLevel(SRP, P / DW_RIPPLE, max(0, l0 - log2(DW_RIPPLE / 1024.0))).x;
+	}
+	return h * (1 - smoothstep(0.0, 0.2, Ice * step(max(-A.w, 0), Ice * 13.0)) * (1 - river));
+}
+
+// Where the refracted view ray meets the bed. S = surface point, d = refracted direction (z < 0), both in translated metres.
+// Reads the scene depth without water a few times: starts from the depth in the water map, at flat angles stays with it (one pixel is many metres of bed there).
+struct FDWBed { float Depth; float2 UV; float ViewZ; float3 P; };     // depth under the surface m, buffer uv, view depth m, translated m
+FDWBed DWBed(float3 S, float3 d, float g, float trust)
+{
+	FDWBed o; o.UV = 0; o.ViewZ = 0;
+	const float3 Cam = PrimaryView.TranslatedWorldCameraOrigin * 0.01;
+	[unroll] for (int i = 0; i < 3; ++i)
+	{
+		const float3 T = S + d * (g / max(-d.z, 0.05));
+		const float4 c = mul(float4(T * 100, 1), PrimaryView.TranslatedWorldToClip);
+		o.UV = c.xy / max(c.w, 1) * PrimaryView.ScreenPositionScaleBias.xy + PrimaryView.ScreenPositionScaleBias.wz;
+		o.ViewZ = c.w * 0.01; o.P = T;
+		if (i == 2) break;
+		[branch] if (trust > 0.01)
+		{
+		const float z = MaterialExpressionSceneDepthWithoutWater(o.UV, c.w);
+		const float3 Q = Cam + (T - Cam) * (z / max(c.w, 1));
+		const float h = S.z - Q.z;
+		const float2 e = abs((o.UV * PrimaryView.BufferSizeAndInvSize.xy - PrimaryView.ViewRectMin.xy) * PrimaryView.ViewSizeAndInvSize.zw - 0.5);
+		if (h > 0.0 && h < 60 && max(e.x, e.y) < 0.499) g = lerp(g, h, trust);
+		}
+	}
+	o.Depth = g;
+	return o;
+}
+float DWFresnel(float c) { const float a = 1 - saturate(c), b = a * a; return 0.0204 + 0.9796 * b * b * a; }
+
+struct FDWIn
+{
+	float3 WPos;        // m
+	float3 V;           // to the camera
+	float2 Dx, Dy;      // m per pixel, horizontal
+	float ViewPath;     // m of water along the view ray
+	float3 Bed;         // m, ground seen through the water (straight line)
+	float PixelDepth;   // m
+	float Time, Wind, Rain, Snow, Ice, Wet, Daylight, Frost;
+	float2 WindDir;
+	float3 Sun;
+	float3 RippleC;     // xy m, z on
+	float4 Map;         // origin, 1/size, N, on
+	float3 ST;          // surface point, translated m
+	float2 UV;          // of the pixel in the buffer
+	float ViewZ;        // view depth of the ground seen straight through the water, m
+};
+
+FDWater DWaterShade(FDWIn I, Texture2D W0, SamplerState S0, Texture2D W1, SamplerState S1, Texture2D WR, SamplerState SR, Texture2D CL, SamplerState SCL, Texture2D CR, SamplerState SCR,
+	Texture2D RP, SamplerState SRP, Texture2D MA, SamplerState SMA, Texture2D MB, SamplerState SMB, Texture2D FoamT, SamplerState SF, Texture2D IceT, SamplerState SI, Texture2D BedT, SamplerState SB, float4 LakeAbs, float4 LakeSca, float4 RivAbs, float4 RivSca)
+{
+	const float2 P = I.WPos.xy;
+	const float2 dx = I.Dx, dy = I.Dy;
+	const float foot = max(length(dx), length(dy)), footMin = min(length(dx), length(dy));
+	float4 A = float4(0, 0, 3, -60), B = 0;
+	if (I.Map.w > 0.5) { const float2 uv = (P - I.Map.x) * I.Map.y; A = MA.SampleLevel(SMA, uv, 0); B = MB.SampleLevel(SMB, uv, 0); }
+	const float speed = length(A.xy), river = B.y, dist = max(-A.w, 0);
+	const float depth = max(I.WPos.z - I.Bed.z, 0);                                // m, straight down, from the scene
+	const float vz = saturate(I.V.z);
+	const float2 vh = I.V.xy / max(length(I.V.xy), 1e-3);
+
+	// --- rings, wakes and foam made by animals and the hunter
+	float foamDyn = 0, lens = 0; float2 sRing = 0;
+	[branch] if (I.RippleC.z > 0.001)
+	{
+		const float2 cd = abs(P - I.RippleC.xy) / (DW_RIPPLE * 0.5);
+		const float win = (1 - smoothstep(0.85, 0.97, max(cd.x, cd.y))) * saturate(I.RippleC.z);
+		if (win > 0)
+		{
+			const float4 r = RP.SampleGrad(SRP, P / DW_RIPPLE, dx / DW_RIPPLE, dy / DW_RIPPLE);
+			sRing = r.yz * win; foamDyn = r.w * win;
+			const float e = 0.05;
+			const float2 pb = P / DW_RIPPLE;
+			lens = (RP.SampleLevel(SRP, pb + float2(e, 0) / DW_RIPPLE, 0).y - RP.SampleLevel(SRP, pb - float2(e, 0) / DW_RIPPLE, 0).y
+				+ RP.SampleLevel(SRP, pb + float2(0, e) / DW_RIPPLE, 0).z - RP.SampleLevel(SRP, pb - float2(0, e) / DW_RIPPLE, 0).z) / (2 * e) * win;
+		}
+	}
+	// --- wind waves: streets and calm patches wander with the wind
+	float a0, a1, storm; DWLakeAmp(P, I.WindDir, I.Time, I.Wind, depth, a0, a1, storm);
+	const float2 drift = I.WindDir * I.Time;
+	float2 sLake = 0; float vLake = 0, crest = 0;
+	const float lakeW = 1 - river;
+	[branch] if (lakeW > 0.004)
+	{
+		FDWSlope q = DWWave(W0, S0, P, float2x2(1, 0, 0, 1), DW_TILE0, dx, dy); sLake += q.S * a0; vLake += q.V * a0 * a0; crest = length(q.S);
+		q = DWWave(W0, S0, P * 0.83 + 5.3, DWRot(float2(0.906, 0.423)), DW_TILE0, dx * 0.83, dy * 0.83); sLake += q.S * a0 * 0.7; vLake += q.V * a0 * a0 * 0.5;
+		q = DWWave(W1, S1, P, float2x2(1, 0, 0, 1), DW_TILE1, dx, dy); sLake += q.S * a1 * 0.8; vLake += q.V * a1 * a1 * 0.64;
+		q = DWWave(W1, S1, P * 0.71 + 1.9, DWRot(float2(0.866, -0.5)), DW_TILE1, dx * 0.71, dy * 0.71); sLake += q.S * a1 * 0.8; vLake += q.V * a1 * a1 * 0.64;
+	}
+	// --- current
+	float2 sRiv = 0; float vRiv = 0, crestR = 0; float2 foamR = 0;
+	const float riffle = B.x * (0.75 + 0.5 * DWNoise(P * 0.9 + 3.0));
+	const float brk = riffle * smoothstep(0.30, 1.05, speed);
+	const bool bFoam = brk > 0.01 || foamDyn > 0.01 || depth < 0.11;              // most of a river has none: eight texture reads less
+	[branch] if (river > 0.004)
+	{
+		float2 f1, f2;
+		FDWSlope q = DWFlow(WR, SR, FoamT, SF, MA, SMA, I.Map.xx, I.Map.y, P, dx, dy, I.Time, 2.7, 1.0, 1.33333, 1.0, bFoam, f1);
+		FDWSlope r = DWFlow(WR, SR, FoamT, SF, MA, SMA, I.Map.xx, I.Map.y, P, dx, dy, I.Time * 0.22, 4.3, 5.0, 0.8, 2.0, bFoam, f2);      // larger and slower: standing waves hold their place while the water runs through
+		float ampA, ampB; DWRiverAmp(speed, riffle, depth, ampA, ampB);
+		sRiv = q.S * ampA + r.S * ampB; vRiv = q.V * ampA * ampA + r.V * ampB * ampB; crestR = r.H * ampB;
+		foamR = max(f1, f2.yx * 0.9);
+		// wind roughens the river too
+		q = DWWave(W1, S1, P - A.xy * 0, float2x2(1, 0, 0, 1), DW_TILE1, dx, dy);
+		sRiv += q.S * 0.45 * a1; vRiv += q.V * 0.2 * a1 * a1;
+	}
+	float2 s = sLake * lakeW + sRiv * river;
+	float var = vLake * lakeW + vRiv * river;
+
+	s += sRing;
+	// --- rain
+	float crown = 0;
+	[branch] if (I.Rain > 0.01)
+	{
+		if (footMin < 0.03) s += DWRain(P, I.Time, I.Rain, sqrt(foot * footMin), crown) * 1.9;
+		var += 0.010 * I.Rain * saturate(sqrt(foot * footMin) / 0.02);
+	}
+
+	// --- foam: broken water of riffles, thin lace at the edges, trails behind legs, whitecaps
+	const float ft = foamR.x;
+	// it breaks on the backs of the standing waves, tongues between them stay dark and clear
+	float cov = saturate(brk * (0.05 + 10.0 * crestR)) * river;
+	const float edge = 1 - smoothstep(0.0, 0.05 + 0.05 * saturate(speed), depth);
+	cov = max(cov, edge * river * smoothstep(0.25, 0.9, speed) * 0.62);
+	float2 fL = 0;
+	const bool bStillFoam = river < 0.996 && (foamDyn > 0.01 || edge > 0 || storm > 0);
+	if (bStillFoam) fL = FoamT.SampleGrad(SF, (P + sLake * 0.6 - drift * 0.03) / 1.9, dx / 1.9, dy / 1.9).xy;
+	const float tex = lerp(fL.x, ft, river), lace = lerp(fL.y, foamR.y, river);
+	// the lace of the photograph stays lace: more foam closes its threads, never a sheet of white paint
+	#define DW_FOAM(c) (smoothstep(0.02, 0.35, c) * saturate(pow(max(tex, 1e-3), lerp(2.4, 0.9, c)) * lerp(0.6, 1.35, c) + 0.10 * c * c))
+	float foam = DW_FOAM(cov);
+	foam = max(foam, DW_FOAM(saturate(foamDyn)));
+	foam = max(foam, edge * smoothstep(0.05, 0.4, lace) * (0.16 + 0.35 * storm) * smoothstep(0.0, 0.01, depth) * (1 - 0.6 * river));
+	foam = max(foam, storm * smoothstep(0.16, 0.34, crest * a0) * smoothstep(0.35, 0.8, tex + 0.2) * lakeW * 0.75);
+	foam = max(foam, crown * 0.7);
+	foam = saturate(foam) * (1 - 0.65 * smoothstep(0.02, 0.4, foot));
+
+	// --- ice from the shore: plates of the ice picture, more and more open water between them outwards
+	float ice = 0, snow = 0, rimIce = 0; float4 it = 0;
+	[branch] if (I.Ice > 0.01)
+	{
+		const float n = DWFbm(P * 0.11) * 0.7 + DWFbm(P * 0.55 + 9.0) * 0.3;
+		const float reach = (I.Ice * 13.0 + smoothstep(0.75, 1.0, I.Ice) * 900.0) * (0.25 + 1.5 * n);
+		const float still = 1 - smoothstep(0.12, 0.45, speed);
+		it = IceT.SampleGrad(SI, P / 6.3, dx / 6.3, dy / 6.3);                         // rgb plates, a = plate mask (1 in the middle of a plate .. 0 open lead)
+		const float g = (reach * lerp(0.12, 1, still) - max(dist, 0)) / max(1.2 + reach * 0.35, 0.4);
+		ice = smoothstep(0.0, 0.05, it.a - saturate(0.72 - g * 1.1) - 0.02) * step(0.0, g);
+		snow = ice * saturate(I.Snow * 1.3) * smoothstep(0.42, 0.62, DWFbm(P * 0.9 + 4.0) * 0.55 + DWFbm(P * 3.7) * 0.2 + 0.32 * saturate(1 - dist / max(reach * 0.55, 0.3)));
+		const float inner = it.a - saturate(0.72 - g * 1.1) - 0.02;                    // 0 at the broken edge of a plate
+		rimIce = ice * (1 - smoothstep(0.03, 0.22, inner));
+		snow *= smoothstep(0.05, 0.26, inner + 0.10 * (DWFbm(P * 5.0 + 2.0) - 0.5));  // wind and water keep the edge bare
+		s *= 1 - ice * 0.985; var *= 1 - ice; foam *= 1 - ice;
+	}
+
+	const float2 sWave = s;
+	// --- what the pixel cannot resolve: roughness, and the facets that lean towards the eye at flat angles
+	var = min(var, 0.09);
+	s += vh * var / max(vz, 1.2 * sqrt(var) + 0.03) * 0.55;
+	float3 N = normalize(float3(-s, 1));
+	// no reflection may dive under the surface
+	float3 R = reflect(-I.V, N);
+	const float lim = 0.012 + 0.25 * vz * 0.2;
+	if (R.z < lim) { R = normalize(float3(R.xy, lim)); N = normalize(I.V + R); }
+
+	FDWater o;
+	o.Normal = N;
+	float m2 = 0.00006 + var * 0.80;                                               // GGX alpha^2 of the facets smaller than the pixel
+	{
+		// Facets of water lean like a bell curve; the tail of GGX is far too long: at flat view it turned half the lake into a white lamp under the sun.
+		// Where the bell curve has almost no facet that mirrors the sun, take only so much roughness that GGX does not invent them.
+		const float ch = saturate(dot(N, normalize(I.V + I.Sun))), t2 = (1 - ch * ch) / max(ch * ch, 1e-3);
+		const float bell = exp(-t2 / m2) / (3.1416 * m2);
+		const float vis = Square(vz / (vz + 0.9 * sqrt(m2)));                        // at flat view the waves hide most of each other's bright slopes
+		m2 = min(m2, max((bell * vis + 0.004) * 3.1416 * t2 * t2, 0.00002) + 4.0 * vis * m2 * exp(-t2 / m2));
+	}
+	o.Roughness = clamp(pow(m2, 0.25), 0.045, 0.42);
+	o.Specular = 0.255 * smoothstep(0.0, 0.012, depth);
+	o.BaseColor = 0.60; o.Opacity = foam * 0.80 * smoothstep(0.0, 0.006, depth);      // wet foam: bubbles with dark water between them, not paper
+	o.Roughness = lerp(o.Roughness, 0.55, o.Opacity);
+	if (ice > 0)
+	{
+		const float lum = dot(it.rgb, 0.333);
+		float3 ic = lerp(float3(0.10, 0.125, 0.145), float3(0.55, 0.60, 0.64), smoothstep(0.03, 0.42, lum));
+		o.BaseColor = lerp(o.BaseColor, ic, ice);
+		o.Opacity = lerp(o.Opacity, 0.38 + 0.5 * smoothstep(0.02, 0.35, lum) + 0.15 * I.Frost, ice);
+		o.Roughness = lerp(o.Roughness, 0.14 + 0.30 * smoothstep(0.05, 0.4, lum), ice);
+		o.BaseColor = lerp(o.BaseColor, float3(0.07, 0.11, 0.135), rimIce * 0.75);   // the thickness of the plate, wet and dark
+		[branch] if (snow > 0.003)
+		{   // drifted snow, not a sheet of paper: soft bumps, thinner places where the ice shows through
+			const float e = 0.07, b0 = DWFbm(P * 2.1), bx = DWFbm((P + float2(e, 0)) * 2.1), by = DWFbm((P + float2(0, e)) * 2.1), fine = DWFbm(P * 11.0);
+			const float3 sc = lerp(float3(0.50, 0.57, 0.64), float3(0.76, 0.78, 0.80), saturate(0.35 + 1.1 * (b0 - 0.35) + 0.35 * (fine - 0.5))) * lerp(float3(0.55, 0.57, 0.52), 1, lakeW);   // streams lie under the trees, the sheet of water does not know their shade
+			o.BaseColor = lerp(o.BaseColor, sc, snow); o.Opacity = lerp(o.Opacity, 1, snow); o.Roughness = lerp(o.Roughness, 0.85, snow);
+			o.Normal = normalize(o.Normal + float3(-(bx - b0), -(by - b0), 0) / e * 0.16 * snow);
+		}
+		o.Specular = lerp(o.Specular, 0.3, ice);
+	}
+
+	// --- the bed: the ray bends into the water, so the bed is seen where it really is, and nobody looks along kilometres of shallow water
+	const float mapDepth = max(A.z, 0);
+	const float trust = smoothstep(0.07, 0.22, vz);
+	const float3 Nw = normalize(float3(-clamp(sWave, -0.35, 0.35) * (1 - ice), 1));
+	float3 rd = refract(-I.V, Nw, 1.0 / 1.333); rd.z = min(rd.z, -0.5); rd = normalize(rd);
+	const FDWBed bed = DWBed(I.ST, rd, lerp(I.Map.w > 0.5 ? mapDepth : depth, min(depth, mapDepth + 1.0), trust), trust);
+	const float2 Pb = P + (bed.P.xy - I.ST.xy);
+	const float db = bed.Depth;
+	const float path = db / -rd.z, muS = sqrt(1 - (1 - I.Sun.z * I.Sun.z) * 0.5625), sun = db / max(muS, 0.66);
+	// the engine moves the sight by at most this much, and less where the water is thin; then it reads its own depth there
+	const float straight = max(I.ViewZ - I.PixelDepth, 0.0);
+	const float2 lo = PrimaryView.ViewRectMin.xy * PrimaryView.BufferSizeAndInvSize.zw, hi = lo + PrimaryView.ViewSizeAndInvSize.xy * PrimaryView.BufferSizeAndInvSize.zw;
+	float2 ofs = clamp(bed.UV - I.UV, max(-0.16, (lo - I.UV) * 0.5), min(0.16, (hi - I.UV) * 0.5));      // never past the edge of the picture: it would smear
+	const float thin = saturate(straight / 0.30);
+	float eng = MaterialExpressionSceneDepthWithoutWater(I.UV + ofs * thin, 100) * 0.01 - I.PixelDepth;
+	// a blade of grass or a stone in front of the water stands there: bend less
+	[branch] if (eng <= 0.01)
+	{
+		ofs *= 0.5; eng = MaterialExpressionSceneDepthWithoutWater(I.UV + ofs * thin, 100) * 0.01 - I.PixelDepth;
+		if (eng <= 0.01) { ofs *= 0.4; eng = MaterialExpressionSceneDepthWithoutWater(I.UV + ofs * thin, 100) * 0.01 - I.PixelDepth; }
+		if (eng <= 0.01) { ofs = 0; eng = straight; }
+	}
+	eng = max(eng, 0.004);
+	const float tot = eng * (1 + vz);                                               // its way through the water: to the eye, and up to the surface
+	const float2 du = ofs * PrimaryView.BufferSizeAndInvSize.xy * PrimaryView.ViewSizeAndInvSize.zw;       // to the part of the viewport
+	o.Refract = du * float2(1, -1) / (PrimaryView.ViewSizeAndInvSize.x * PrimaryView.ResolutionFractionAndInv.y * 0.00023 * 4.0 * PrimaryView.ViewToClip[0][0]);
+
+	// --- body of the water, 1/m
+	const float mud = saturate((I.Wet - 0.45) * 1.6 * saturate(0.35 + I.Rain)) * river + B.z * 0.06;
+	float3 ab = lerp(LakeAbs.rgb, RivAbs.rgb, river), sc = lerp(LakeSca.rgb, RivSca.rgb, river);
+	ab = lerp(ab, float3(0.9, 1.3, 2.2), mud); sc = lerp(sc, float3(0.8, 0.6, 0.38), mud);
+	// white water is full of air
+	const float air = saturate(foamDyn * 0.6 + brk * river * saturate(crestR * 9.0)) * (1 - ice);
+	sc += air * float3(0.55, 0.60, 0.60);
+	const float3 ex = ab + sc;
+
+	const float Fv = DWFresnel(dot(N, I.V));
+	const float bedSeen = (1 - Fv) * exp(-min(ex.g, ex.b) * (path + sun));          // nothing below is worth its price where the bed drowns in the dark or in the mirror
+	// --- light nets on the bed
+	const float2 toSun = I.Sun.xy / max(I.Sun.z, 0.25);
+	const float cs = saturate(db / 0.10) * exp(-db * 0.45) * smoothstep(0.03, 0.30, I.Sun.z) * I.Daylight * (1 - ice) * (1 - mud);
+	const float ring = clamp(-lens * db * 0.35, -0.55, 1.6) * I.Daylight * (1 - ice);
+	float cz = 1;
+	[branch] if (cs * bedSeen > 0.02)
+	{
+		const float2 pb = Pb + toSun * db * 0.75;
+		const float lod = abs(log2(max(db, 0.04) / 0.45)) * 0.9 + 0.4;
+		const float fl = log2(max(foot, 1e-4) / (DW_TILE1 / 512.0));
+		const float cl = CL.SampleLevel(SCL, pb / DW_TILE1, max(lod, fl)).x, cl2 = CL.SampleLevel(SCL, mul(DWRot(float2(0.866, -0.5)), pb * 0.71 + 1.9) / DW_TILE1, max(lod, fl)).x;
+		cz = min(cl, cl2) * 0.8 + 0.2 * (cl + cl2) * 0.5 + 0.12;
+		if (river > 0.02) cz = lerp(cz, CR.SampleLevel(SCR, pb / DW_TILER, max(lod, fl)).x, river);
+	}
+	const float net = max(0.12, 1 + (cz - 1) * cs * 0.75 + ring);
+
+	// --- stones, sand and brown algae: photographs of the bed lie over the ground under the water (not over legs and boulders: they stand out of the depth map)
+	float3 bedC = lerp(float3(0.30, 0.29, 0.22), float3(0.60, 0.52, 0.40), river);
+	[branch] if (bedSeen > 0.015)
+	{
+		const float onBed = 1 - smoothstep(0.18, 0.45, abs(db - mapDepth) - 0.10 * mapDepth);
+		const float n0 = DWNoise(Pb * 0.19 + 3.0), n1 = DWNoise(Pb * 0.061 + 11.0), lp = log2(max(sqrt(foot * footMin), 1e-5) * 2048.0);
+		const float2x2 R2 = DWRot(float2(0.8, 0.6)); const float2 q1 = Pb / 3.4, q2 = mul(R2, Pb) / 5.3;
+		const float mix2 = smoothstep(0.42, 0.58, n0); float3 t1 = 0, t2 = 0;
+		[branch] if (mix2 < 0.99) t1 = BedT.SampleLevel(SB, q1, max(lp - 1.77, 0)).rgb;
+		[branch] if (mix2 > 0.01) t2 = BedT.SampleLevel(SB, q2, max(lp - 2.41, 0)).rgb;
+		float3 st = lerp(t1, t2, mix2) / float3(0.248, 0.216, 0.182);                        // mean near 0.65: darker than the dry gravel
+		st = lerp(st, float3(0.68, 0.60, 0.46), 0.30); st /= 1 + max(dot(st, 0.333) - 0.75, 0);                    // softer cracks, no white stones
+		const float stones = lerp(lerp(1.0, 0.18, smoothstep(2.0, 16.0, dist) * smoothstep(0.62, 0.38, n1)), 0.92, river);
+		const float3 silt = lerp(float3(0.62, 0.54, 0.41), float3(0.30, 0.29, 0.22), smoothstep(1.5, 12.0, dist)) * (0.75 + 0.5 * n0);
+		bedC = lerp(1, lerp(silt, st, stones), onBed) * lerp(1, float3(0.97, 0.98, 1.16), river);
+	}
+
+	// --- light that reaches the bed and comes back: lost by reflection on both ways, 1/n^2 of the radiance, more bounces under the surface
+	const float Fs = lerp(0.066, DWFresnel(I.Sun.z), 0.7 * I.Daylight);
+	// All of it goes into the absorption: the engine's own colour scale fades out in water thinner than half a metre and leaves the bed white there
+	const float film = smoothstep(0.0, 0.05, db);                                   // the last centimetres run out as a wet film, no line
+	const float3 want = lerp(lerp(1, bedC, 0.6), bedC * net * 0.62, film) * (1 - Fv * saturate(straight * 2.0)) * (1 - Fs * film) * exp(-min(ex * (path + sun), 40.0));
+	const float3 T = clamp(want, 1e-6, 0.96);
+	const float3 c1 = -log(T) / tot;                                                // extinction that gives this
+	const float3 body = sc / ex * (1 - exp(-ex * path));                            // light scattered in the real path
+	const float3 b1 = min(body * c1 / max(1 - exp(-c1 * eng), 1e-4), c1);
+	o.Scatter = b1 * 0.01; o.Absorb = (c1 - b1) * 0.01;
+	o.Behind = 1 + (max(want / T, 1) - 1) / saturate(eng * 2.0 + 0.02);
+	return o;
+}

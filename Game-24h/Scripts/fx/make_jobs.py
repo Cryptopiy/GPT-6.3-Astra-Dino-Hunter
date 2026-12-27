@@ -1,0 +1,46 @@
+"""Astra pictures the fx team orders itself (the rest is in Scripts/refs_objects/prompts.py batches d*, g*).
+    python Scripts/fx/make_jobs.py      writes Work/jobs/fx_*.json      python Tools/ref.py --jobs Work/jobs/fx_a.json
+"""
+import json, sys
+from pathlib import Path
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "Scripts/refs_objects"))
+import prompts as P
+S, R, SQ, WIDE, CLEAN, PHOTO, MUD, NOT, TILE = P.S, "References/fxteam/", P.SQ, P.WIDE, P.CLEAN, P.PHOTO, P.MUD, P.NOT, P.TILE
+J = {}
+def add(b, out, refs, *t): J.setdefault(b, []).append({"out": R + out + ".png", "refs": refs, "prompt": "\n\n".join(t)})
+def height(b, src, what):
+    add(b, src + "_H", [R + src + ".png"], "Convert the attached picture into its exact HEIGHT MAP (displacement map), as exported from a 3D scanner. Same crop, same size, pixel-aligned with the input: every contour stays exactly in the same place. Pure greyscale, no colour. "
+        + what + " Smooth continuous 16-bit-like gradients, no shading, no lighting, no shadows, no reflections, no outlines; dark or bright COLOUR in the photograph must not influence the height, only the real relief. No text, only the height map.")
+TH = "The undisturbed mud surface around the footprint is flat uniform MID GREY (128). The impression is DARKER, the deepest places nearly black. The pushed-up rim, clods and pebbles are LIGHTER than mid grey. Water film and wet glints are not relief."
+# prints that are missing
+add("a", "parasaurolophus_fore", S(2), SQ, MUD, "Which footprint: the small FORE foot (hand) of a Parasaurolophus walking on all fours, 16 cm wide and 13 cm long: one single compact, padded, mitten-like hoof print: a rounded crescent, wider than long, three fused short blunt finger tips just visible as three soft lobes along the front edge, slightly concave rear edge. No separate toes, no claws.", NOT); height("a", "parasaurolophus_fore", TH)
+add("a", "ankylosaurus_fore", S(2), SQ, MUD, "Which footprint: the FORE foot of an Ankylosaurus, 34 cm wide and 28 cm long: a wide deep crescent with exactly FIVE short, broad, blunt toes with rounded hoof nails, spread like a fan along the front in a half circle; concave rear edge.", NOT); height("a", "ankylosaurus_fore", TH)
+# materials of disturbed ground
+def tile(n, refs, what, size, hw):
+    add("b", n, refs, f"A seamless tileable photographic albedo texture, square: {what} The picture covers a real area of about {size}.", TILE, "Real photograph, fine sharp detail, natural colour as in the attached picture, no footprints with a recognisable outline, no people, not painted.")
+    height("b", n, "WHITE = highest points, BLACK = deepest places, full range. " + hw + " It still tiles seamlessly.")
+tile("grass_pressed", S(3, 2), "mountain meadow grass that a heavy animal has just pressed flat: long green blades and some straw-coloured stems lying down, crushed against the soil, mostly combed in ONE direction (towards the top of the picture) with some crossing blades, a few broken stems showing pale fibres, bits of dark damp soil visible between them.", "0.8 x 0.8 m", "Blades on top light, soil dark.")
+tile("mud_trodden", S(2, 3), "a game trail beaten by a herd: dark brown wet mud completely kneaded and churned by many overlapping heavy feet, irregular bowls, ridges, clods, smeared slippery patches, a few crushed grass blades and needles worked into the mud.", "3 x 3 m", "Ridges and clods light, bowls black.")
+tile("mud_smooth", S(2), "dark brown wet clay pressed smooth by a heavy foot: smeared compact surface with fine grit, faint wrinkles and skin-like creases, tiny pores and small stones pressed level with the surface. Damp but no reflections.", "0.5 x 0.5 m", "Nearly flat mid grey with fine creases, pores darker, grit lighter.")
+tile("snow_pressed", S(4), "snow compressed by a heavy foot: compact slightly icy grey-white surface with small crumbs and broken lumps of snow, thin cracks, some dark fir needles and a little brown earth showing through in a few spots. About 80 percent brightness, not overexposed.", "0.6 x 0.6 m", "Lumps light, cracks dark.")
+tile("gravel_turned", S(7, 3), "river gravel that a heavy foot has just turned over: rounded pebbles 1-6 cm tilted and heaped, many showing their dark damp undersides, coarse damp brown sand pushed up between them.", "0.8 x 0.8 m", "Every pebble is a separate dome whatever its colour, sand is dark.")
+# blood, debris
+add("c", "blood_sheet", S(2), SQ, "Reference sheet of blood traces for a wildlife tracking documentary, dark crimson natural blood on a completely uniform pure WHITE surface, photographed from straight above in even light without reflections or shadows: a tidy grid of 4 columns and 4 rows, each cell holds ONE separate trace, clear empty white gaps between the cells. "
+    "Row 1: four single round drops with small irregular crown-like spiky edges and a few satellites, of different size. Row 2: four elongated drops from a moving animal, teardrop shaped with their thin tail and little satellites pointing to the TOP of the picture. "
+    "Row 3: four groups: fine spatter of about forty tiny droplets, a cluster of 6 merged drops, a thin dripped line of droplets, a brushed thin smear with streaky dry-brush end pointing to the top. Row 4: four small pools with smooth lobed natural outlines, thicker and darker in the middle, thinner and more transparent red at the edge.", "Restrained, scientific, no gore, no body parts. " + CLEAN)
+add("c", "clods_sheet", S(2), SQ, "Reference sheet for a game: about twenty separate crumbs and clods of dark brown damp forest earth and mud, from 0.5 to 6 cm, irregular broken shapes with fine rootlets and grit, arranged with clear gaps on a plain uniform mid-grey background, photographed from above in even shadowless light.", PHOTO, CLEAN)
+add("c", "grass_pinch", S(1, 9), WIDE, PHOTO, "First-person view of the hunter testing the wind: his left hand in the worn brown leather glove and olive sleeve is held out in front at chest height, fingers just opened, and lets a pinch of short dry grass bits and seeds fall; about thirty light straw-coloured pieces drift down and are carried away to the right by the breeze in a thin slanting veil. Morning lake and forest softly blurred behind, low sunlight on the pieces. Exactly four fingers and a thumb. No rifle visible.", CLEAN)
+add("c", "flies", S(7), WIDE, PHOTO, "Macro wildlife photograph: seven ordinary blowflies and house flies, dark grey-black with faint metallic green, translucent veined wings, sitting on and hovering above rough grey-brown reptile-like leathery skin, two of them in flight with blurred wings. Soft overcast light, shallow depth of field.", CLEAN)
+add("c", "needles_fall", S(2, 6), WIDE, PHOTO, "Forest trail in an old conifer forest at the moment when a heavy step nearby has shaken the trees: dozens of brown fir needles, tiny twigs and bits of lichen and a few drops of water fall through a soft shaft of light, natural random density, some blurred by motion, dark trunks behind.", "No animals, no people. " + CLEAN)
+# one print on every ground, seen like the player sees it
+W = "One single fresh footprint of an adult Tyrannosaurus, 80 cm long, exactly three long strong toes pointing away from the camera and a V-shaped heel, seen from standing height at 1.5 m distance, camera tilted down 50 degrees. "
+for n, s, t in (("on_moss", (2, 6), "The ground is a thick bright green moss carpet of the old forest: the moss is pressed down 5 cm, darker, wet and matted at the bottom, torn at the claw tips where black humus shows, soft rounded edges that have partly sprung back."),
+                ("on_forestfloor", (2,), "The ground is dry conifer litter: rust-brown needles on humus: a shallow print 3-4 cm deep, needles pressed into dark damp humus at the bottom, needles pushed up as a low loose rim, claw marks cut into black soil."),
+                ("on_grass", (3, 2), "The ground is a mountain meadow with 25 cm high green grass: NO clean print but a three-toed patch of grass crushed flat, blades combed forward and outward, shiny lighter undersides, dark damp soil visible only in the toe tips, upright grass around it."),
+                ("on_gravel", (7, 3), "The ground is a dry river gravel bar of rounded grey pebbles: a shallow hollow of three toes, stones pushed aside into a low rim, some turned over with their dark wet side up, damp sand at the bottom. The outline is only suggested."),
+                ("on_snow", (4,), "The ground is 14 cm of fresh snow at the frozen lake: a deep print with steep clean walls, bluish shade inside, compressed snow at the bottom with some dark needles and earth, crumbly lumps of snow thrown forward at the toe tips."),
+                ("on_wetsand", (1, 10), "The ground is the wet grey-brown silt and sand of the lake shore, some small pebbles: a crisp clean print with fine skin texture, a low smooth bulging rim, clear water standing in the deepest parts and reflecting the sky, a paler drained halo around.")):
+    add("d", n, S(*s), WIDE, PHOTO, W + t, "Soft natural daylight from the upper left, relief clearly readable.", "Only one footprint, no animals, no people. " + CLEAN)
+for k, v in J.items():
+    (ROOT / f"Work/jobs/fx_{k}.json").write_text(json.dumps(v, indent=1), encoding="utf-8"); print(k, len(v))

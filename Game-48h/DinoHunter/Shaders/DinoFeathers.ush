@@ -1,0 +1,53 @@
+// The RGBA reference contains the fine barbs. Curvature, overlap and the
+// trailing edge are geometry. UV1.x follows each shaft from base to tip.
+#pragma once
+#include "/DinoHunter/DinoSkin.ush"
+
+float3 DV_Color(FMaterialPixelParameters P, float2 UV, float2 Flow, float3 Ref, Texture2D Vanes,
+	float4 Var1, float4 Var2, float4 Var3, float Variant, float Shift, float Age,
+	float WetLine, float RainWet, float MudLine, float Snow, float Dust, float Count,
+	float4 W0, float4 B0, float4 W1, float4 B1, float4 W2, float4 B2, float4 W3, float4 B3,
+	float4 W4, float4 B4, float4 W5, float4 B5, float4 W6, float4 B6, float4 W7, float4 B7,
+	inout float3 Trans, inout float Rough, inout float Spec, inout float Ao)
+{
+	float3 N = normalize(P.TangentToWorld[2]);
+	float3 Color = DH_TexClamp(Vanes, UV, DH_UVGrad(P,UV,1)).rgb;
+	float Root = saturate(Flow.x);
+	Color *= Flow.y * lerp(.58,1.,Root);
+	float4 Tint = Variant < .5 ? 1 : Variant < 1.5 ? Var1 : Variant < 2.5 ? Var2 : Var3;
+	Color *= lerp(1, Tint.rgb, .74) * Tint.a;
+	Color *= 1 + Shift * float3(.16,.06,-.08);
+	float Grey = dot(Color,float3(.3,.59,.11));
+	Color = lerp(Color,Grey * float3(1.05,1.,.92),saturate(Age-1.)*1.35);
+	Color *= lerp(1,float3(1.14,1.015,.84),saturate(.72-Age));
+	float Grain = DS_Noise3(Ref*.63);
+	float Wet = saturate(RainWet * (.88 + .47 * N.z + .45 * Grain));
+	if (WetLine > .5) Wet = max(Wet,1-smoothstep(WetLine-4,WetLine+3,Ref.z+(Grain-.5)*8));
+	float Mud = MudLine > .5 ? 1-smoothstep(MudLine-6,MudLine+4,Ref.z+(Grain-.5)*13) : 0;
+	Rough = .62 + .12 * (1.-Root);
+	Spec = .235 + .12*Root;
+	Ao = lerp(.56,1.,smoothstep(.05,.92,Root));
+	Color = lerp(Color,float3(.225,.167,.105),saturate(Dust*Grain*(1.-Root)*.72));
+	Color = lerp(Color,float3(.105,.077,.054),Mud*.8);
+	DH_Wet(Color,Rough,Wet,.48);
+	float Sn = Snow > .02 ? DH_SnowMask(N,Ref.xy,Snow,Grain)*(1-.66*Wet) : 0;
+	Color = lerp(Color,float3(.80,.83,.88),Sn);
+	Rough = lerp(Rough,.79,Sn);
+	if (Count>.5)
+	{
+		FDSWound W = (FDSWound)0;
+		float A = DS_Noise3(Ref*1.7);
+		DS_AddWound(W,Ref,W0,B0,A,Grain);
+		if (Count>1.5) DS_AddWound(W,Ref,W1,B1,A,Grain);
+		if (Count>2.5) DS_AddWound(W,Ref,W2,B2,A,Grain);
+		if (Count>3.5) DS_AddWound(W,Ref,W3,B3,A,Grain);
+		if (Count>4.5) DS_AddWound(W,Ref,W4,B4,A,Grain);
+		if (Count>5.5) DS_AddWound(W,Ref,W5,B5,A,Grain);
+		if (Count>6.5) DS_AddWound(W,Ref,W6,B6,A,Grain);
+		if (Count>7.5) DS_AddWound(W,Ref,W7,B7,A,Grain);
+		Color = lerp(Color,lerp(float3(.035,.01,.007),float3(.12,.006,.004),W.Fresh),W.Blood*.91);
+		Rough = lerp(Rough,.27,W.Fresh*W.Blood);
+	}
+	Trans = Color * (.14 + .26*Root) * (1.-.77*Sn);
+	return Color;
+}

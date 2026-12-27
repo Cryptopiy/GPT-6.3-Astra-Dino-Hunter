@@ -1,0 +1,558 @@
+{
+ "species": "parasaurolophus",
+ "length_m": 9.0,
+ "animal": "adult Parasaurolophus walkeri, a 9 metre plant eating hadrosaur standing on all four legs, natural history accurate: long tubular bony crest swept back from the forehead far behind the head in one gentle even curve with a rounded end, a small thin skin web between the crest base and the nape, narrow long face with a flat broad toothless grey horn beak and full fleshy cheeks, closed lips, large calm brown eye with wrinkled lids, S shaped muscular neck, high narrow trunk deepest behind the shoulders with a high back, deep laterally flattened straight stiff tail that is almost half of the length, column like hind legs with massive thighs and three blunt hoofed toes, slimmer straight fore legs a little shorter than the hind legs, each ending in one compact mitten like hand of three merged fingers with small blunt hooves and one tiny separate little finger, no thumb, a low even row of small soft pointed scales along the backbone",
+ "colours": "crest burnt sienna with a darker umber upper edge and faint dark cross bands, the same rust tone running down the forehead, pale greyish buff face, dark slate beak, grey olive hide with a darker brown grey back, broken ragged ivory vertical marks on neck side, back, hips and upper flank, fading on the tail, belly and inner legs pale buff olive, rust tips on the backbone scales, fine pebbled scales with thin wrinkles",
+ "guide": {
+  "px_per_m": 178,
+  "origin": [
+   762,
+   815
+  ],
+  "far": [
+   [
+    [
+     0.05,
+     2.2,
+     0.45
+    ],
+    [
+     0.75,
+     1.45,
+     0.24
+    ],
+    [
+     0.42,
+     0.55,
+     0.13
+    ],
+    [
+     0.62,
+     0.15,
+     0.14
+    ]
+   ],
+   [
+    [
+     0.62,
+     0.1,
+     0.1
+    ],
+    [
+     1.0,
+     0.06,
+     0.05
+    ]
+   ],
+   [
+    [
+     2.2,
+     1.45,
+     0.2
+    ],
+    [
+     2.2,
+     0.95,
+     0.13
+    ],
+    [
+     2.42,
+     0.42,
+     0.095
+    ],
+    [
+     2.5,
+     0.07,
+     0.09
+    ]
+   ]
+  ],
+  "body": [
+   [
+    [
+     -4.95,
+     1.95,
+     0.03
+    ],
+    [
+     -3.6,
+     2.08,
+     0.19
+    ],
+    [
+     -2.4,
+     2.17,
+     0.32
+    ],
+    [
+     -1.1,
+     2.22,
+     0.5
+    ],
+    [
+     0,
+     2.2,
+     0.68
+    ],
+    [
+     0.9,
+     2.0,
+     0.76
+    ],
+    [
+     1.7,
+     1.72,
+     0.64
+    ],
+    [
+     2.2,
+     1.72,
+     0.46
+    ],
+    [
+     2.62,
+     1.98,
+     0.34
+    ],
+    [
+     2.92,
+     2.42,
+     0.28
+    ],
+    [
+     3.08,
+     2.76,
+     0.24
+    ]
+   ],
+   [
+    [
+     3.05,
+     2.8,
+     0.23
+    ],
+    [
+     3.4,
+     2.72,
+     0.21
+    ],
+    [
+     3.75,
+     2.58,
+     0.13
+    ],
+    [
+     4.0,
+     2.48,
+     0.09
+    ]
+   ],
+   [
+    [
+     3.8,
+     2.66,
+     0.07
+    ],
+    [
+     3.45,
+     2.92,
+     0.09
+    ],
+    [
+     3.0,
+     3.16,
+     0.09
+    ],
+    [
+     2.5,
+     3.24,
+     0.09
+    ],
+    [
+     2.1,
+     3.17,
+     0.075
+    ]
+   ]
+  ],
+  "near": [
+   [
+    [
+     -0.02,
+     2.15,
+     0.5
+    ],
+    [
+     0.32,
+     1.42,
+     0.28
+    ],
+    [
+     -0.05,
+     0.52,
+     0.14
+    ],
+    [
+     0.07,
+     0.16,
+     0.15
+    ]
+   ],
+   [
+    [
+     0.07,
+     0.12,
+     0.11
+    ],
+    [
+     0.45,
+     0.06,
+     0.05
+    ]
+   ],
+   [
+    [
+     2.05,
+     1.42,
+     0.22
+    ],
+    [
+     1.76,
+     0.95,
+     0.15
+    ],
+    [
+     1.92,
+     0.42,
+     0.1
+    ],
+    [
+     1.98,
+     0.07,
+     0.1
+    ]
+   ]
+  ]
+ },
+ "pictures": {
+  "side": {
+   "stage": "side",
+   "canvas": "wide",
+   "refs": [
+    "crops/guide_side",
+    "Style/10.png",
+    "Style/01.png"
+   ],
+   "prompt": "Scientific reference plate for a 3D scan, whole animal, exactly from the LEFT side: strict lateral profile, snout pointing LEFT, tail pointing RIGHT. {ortho}The FIRST attached picture is a crude grey mannequin that fixes only the size in the frame, the proportions, the joint positions and the pose: total length, hip height, the thickness of neck, trunk and tail, the position of every knee, ankle, elbow, foot and the head follow it closely (light grey = near legs, dark grey = far legs). Replace the crude tubes by true anatomy. The SECOND and THIRD attached pictures show the design of this animal (head, crest, colours, ivory marks, backbone scales); it faces right there, here it must face left. Keep that design.  The animal: {animal}. Colours: {colours}. Neutral quiet standing pose on all four legs, all four feet flat on the same ground line, near legs and far legs a little apart so that every leg can be seen separately, head level at the height shown by the mannequin, tail straight and level. The whole animal is inside the frame, nothing cut off, tail tip and snout tip complete. Only ONE eye is visible because the view is exactly lateral. {light}"
+  },
+  "side_nearlegs": {
+   "stage": "nearlegs",
+   "canvas": "wide",
+   "refs": [
+    "side"
+   ],
+   "prompt": "{aligned} The only change: remove the two FAR legs (the darker ones behind the near ones, whose feet stand further left) completely and show the plain grey background there; complete the outline of chest and belly smoothly where they were. The two near legs with their complete feet, head, body, tail and every scale stay exactly as they are. Plain uniform mid grey background, no shadow, no text."
+  },
+  "top": {
+   "stage": "plan",
+   "canvas": "wide",
+   "refs": [
+    "side"
+   ],
+   "prompt": "{same}The whole animal seen exactly from ABOVE: plan view, camera looking straight down on the backbone. {ortho}Snout at the LEFT, tail tip at the RIGHT, the backbone is a perfectly straight horizontal line through the middle of the picture, perfectly mirror symmetric about it, head straight, both sides equal. The picture has exactly the same scale and the same horizontal positions as the attached side view, in pixels of this 1672 x 941 picture: {xs}. Greatest width of the trunk {tw} px, width of the head {hw} px. From left to right: flat rounded beak like a duck's spoon, narrow muzzle, wider cheeks, the slim crest running back on the centre line over the neck, slim neck, shoulders, long oval trunk widest in the middle, hips and thighs, tail that is NARROW from above (it is flattened from side to side) and tapers evenly. Backbone scales with rust tips on the centre line, ivory marks on both flanks. Only the outer edges of the feet may peek out beside the body. {light}"
+  },
+  "bottom": {
+   "stage": "plan2",
+   "canvas": "wide",
+   "refs": [
+    "top",
+    "side"
+   ],
+   "prompt": "{same}The whole animal seen exactly from BELOW: camera looking straight UP at the belly side, as if the animal stood on a glass floor. {ortho}Exactly the same outline, size and position in the frame as the attached top view: snout at the LEFT, tail tip at the RIGHT, the body axis a perfectly straight horizontal line through the middle, mirror symmetric about it. Visible: underside of the beak and lower jaws, throat, neck, chest, the soles of the two small mitten like hands (one common oval pad with small hooves in front), pale wrinkled belly, the soles of the two large hind feet with exactly three thick blunt toes each, each with one oval pad and a hoof tip pointing left, and a big heel pad, the narrow pale underside of the tail. {light}"
+  },
+  "head_side": {
+   "stage": "details",
+   "refs": [
+    "side"
+   ],
+   "prompt": "{same} Photorealistic macro wildlife photograph, sharp everywhere, very rich fine real detail. Close-up of the HEAD with the complete crest in strict left profile, snout pointing left: dark beak, nostril, closed mouth line, cheek, eye, crest with its darker upper edge, skin web, upper neck. {light}",
+   "crop": [
+    22,
+    195,
+    432,
+    456
+   ]
+  },
+  "head_front": {
+   "stage": "details",
+   "refs": [
+    "head_side",
+    "side"
+   ],
+   "prompt": "{same} Photorealistic macro wildlife photograph, sharp everywhere, very rich fine real detail. Close-up of only the HEAD of this animal exactly from the FRONT, camera on the body axis at eye height, head level, perfectly mirror symmetric, both eyes visible at the sides, mouth closed, the neck recedes straight behind the head. The flat wide beak is in front, narrow face above it, the crest rises behind the forehead on the centre line and is strongly foreshortened, as a slim rounded ridge. {light}"
+  },
+  "head_34": {
+   "stage": "details",
+   "refs": [
+    "head_side",
+    "side"
+   ],
+   "prompt": "{same} Photorealistic macro wildlife photograph, sharp everywhere, very rich fine real detail. Close-up of the HEAD and upper neck of this animal in three quarter view from the front left at eye height, mouth closed. The complete crest is inside the frame. {light}"
+  },
+  "eye": {
+   "stage": "details",
+   "refs": [
+    "head_side"
+   ],
+   "prompt": "{same} Photorealistic macro wildlife photograph, sharp everywhere, very rich fine real detail. Extreme macro of the EYE exactly from the side: dark warm brown iris with fine radial fibres, round black pupil, moist cornea, wet dark lid line, thick wrinkled upper and lower eyelids with rings of tiny scales. The eyeball is about one third of the picture width. {light}"
+  },
+  "crest_skin": {
+   "stage": "details",
+   "refs": [
+    "head_side"
+   ],
+   "prompt": "{same} Photorealistic macro wildlife photograph, sharp everywhere, very rich fine real detail. Flat close-up of the skin, filling the whole frame edge to edge, seen straight on: the CREST in the middle of its length, slightly longer than high, smooth tough skin with a fine mosaic of very small flat scales, thin blood vessel grooves running along the crest, a few scratches; burnt sienna, darker umber upper edge, faint dark cross bands. {light}"
+  },
+  "hand_side": {
+   "stage": "details",
+   "refs": [
+    "side"
+   ],
+   "prompt": "{same} Photorealistic macro wildlife photograph, sharp everywhere, very rich fine real detail. Close-up of the left FORE FOOT (hand) and lower fore leg exactly from the outer side, toes pointing left: one compact mitten of three merged fingers with small blunt dark hooves and one tiny separate little finger behind and above, no thumb, standing flat on the ground. {light}",
+   "crop": [
+    337,
+    625,
+    494,
+    851
+   ]
+  },
+  "hand_front": {
+   "stage": "details",
+   "refs": [
+    "hand_side",
+    "side"
+   ],
+   "prompt": "{same} Photorealistic macro wildlife photograph, sharp everywhere, very rich fine real detail. Close-up of the same left FORE FOOT (hand) and lower fore leg exactly from the FRONT: one compact mitten of three merged fingers, two or three small blunt dark hooves side by side, slim wrist, the tiny little finger at the outer side. {light}"
+  },
+  "foot_side": {
+   "stage": "details",
+   "refs": [
+    "side"
+   ],
+   "prompt": "{same} Photorealistic macro wildlife photograph, sharp everywhere, very rich fine real detail. Close-up of the left HIND FOOT and lower hind leg exactly from the outer side, toes pointing left: thick blunt hoofed toes, big heel pad, ankle, cross wrinkles, small pebbled scales, standing flat on the ground. {light}",
+   "crop": [
+    642,
+    656,
+    815,
+    838
+   ]
+  },
+  "foot_front": {
+   "stage": "details",
+   "refs": [
+    "foot_side",
+    "side"
+   ],
+   "prompt": "{same} Photorealistic macro wildlife photograph, sharp everywhere, very rich fine real detail. Close-up of the same left HIND FOOT and lower hind leg exactly from the FRONT: exactly three thick toes side by side, the middle one longest and widest, each with one broad blunt dark hoof, no fourth toe. {light}"
+  },
+  "skin_flank": {
+   "stage": "details",
+   "refs": [
+    "side"
+   ],
+   "prompt": "{same} Photorealistic macro wildlife photograph, sharp everywhere, very rich fine real detail. Flat close-up of the skin, filling the whole frame edge to edge, seen straight on: the UPPER FLANK: uniform small tubercle like polygonal scales between fine dark grooves, thin vertical wrinkles, the ragged border of one broken ivory mark on grey olive hide. {light}",
+   "crop": [
+    461,
+    388,
+    623,
+    555
+   ]
+  },
+  "skin_neck": {
+   "stage": "details",
+   "refs": [
+    "side"
+   ],
+   "prompt": "{same} Photorealistic macro wildlife photograph, sharp everywhere, very rich fine real detail. Flat close-up of the skin, filling the whole frame edge to edge, seen straight on: the side of the lower NECK and the fold in front of the shoulder: soft leathery skin with long curved folds, fine criss cross wrinkles and tiny flat granular scales, grey olive to buff. {light}",
+   "crop": [
+    210,
+    348,
+    286,
+    428
+   ]
+  },
+  "back_crest": {
+   "stage": "details",
+   "refs": [
+    "side"
+   ],
+   "prompt": "{same} Photorealistic macro wildlife photograph, sharp everywhere, very rich fine real detail. Close-up of the BACK LINE above the hips in strict left profile: the low even row of small soft pointed scales with rust tips on the backbone, small pebbled scales and one ivory mark below it, plain grey background above. {light}",
+   "crop": [
+    585,
+    277,
+    821,
+    373
+   ]
+  }
+ },
+ "side_ref": "References/dinos/parasaurolophus/side.png",
+ "ground_px": 815,
+ "px_per_m": 179.45,
+ "plan": {
+  "x": {
+   "beak tip": 32,
+   "nostril": 56,
+   "eyes": 161,
+   "base of crest": 204,
+   "tip of crest": 398,
+   "deepest part of neck": 331,
+   "shoulder": 395,
+   "outer thigh": 693,
+   "hip": 760,
+   "end of tail root": 997,
+   "tail tip": 1647
+  },
+  "trunk_px": "250 across the belly, 281 at the thighs, 183 at shoulders",
+  "head_px": 79
+ },
+ "body": {
+  "hip_x": 760,
+  "res": 640,
+  "trunk": [
+   -1.6,
+   1.97
+  ]
+ },
+ "sheet": {
+  "sheet": {
+   "scale": 1.38,
+   "crop_x": [
+    19,
+    470
+   ],
+   "cx_front": 918,
+   "cx_back": 1410,
+   "width_m": 1.63,
+   "heights": {
+    "top of rust tubular crest": 221,
+    "crest tip": 251,
+    "eyes": 303,
+    "nostrils": 357,
+    "beak": 379,
+    "highest point on back": 303,
+    "deepest part of belly": 616,
+    "elbows": 644,
+    "front wrists": 744,
+    "hind knees": 555,
+    "hocks": 700,
+    "tip of tail": 469
+   },
+   "extra": "One central tube crest seen end-on as a narrow curved upright strip. Ducklike grey horn bill, olive and dark brown cheeks. Narrow neck, muscular shoulders and fleshy barrel. Quadrupedal, FOUR legs on the floor, feet of BOTH forelimbs close together on the inside, each a compact mitten-shaped pad with a small side digit. Hind legs wider set and heavier with three large hoofed toes each. Rear view shows the flattened tapering tail in the middle and two long heavy hind legs at the sides, dorsal ridge dotted with small orange triangular scales. Never crop the legs."
+  }
+ },
+ "frames": {
+  "side": {
+   "src": "References/dinos/parasaurolophus/side_nearlegs.png",
+   "ppm": [
+    179.444,
+    179.444
+   ],
+   "origin": [
+    760,
+    817
+   ],
+   "window": [
+    -4.327,
+    5.213,
+    -3.591,
+    0.27
+   ],
+   "px_per_m": 640
+  },
+  "top": {
+   "src": "References/dinos/parasaurolophus/top.png",
+   "ppm": [
+    179.889,
+    179.889
+   ],
+   "origin": [
+    757.803,
+    470.0
+   ],
+   "window": [
+    -4.327,
+    5.213,
+    -1.273,
+    1.273
+   ],
+   "px_per_m": 640
+  },
+  "bottom": {
+   "src": "References/dinos/parasaurolophus/bottom.png",
+   "ppm": [
+    180.778,
+    180.778
+   ],
+   "origin": [
+    756.409,
+    470.5
+   ],
+   "window": [
+    -4.327,
+    5.213,
+    -1.321,
+    1.321
+   ],
+   "px_per_m": 640,
+   "weight": 0.5
+  },
+  "front": {
+   "src": "References/dinos/parasaurolophus/sheet.png",
+   "keep": [
+    668,
+    0,
+    1168,
+    941
+   ],
+   "ppm": [
+    248.091,
+    248.091
+   ],
+   "origin": [
+    860.0,
+    906
+   ],
+   "window": [
+    -1.078,
+    1.078,
+    -3.591,
+    0.27
+   ],
+   "px_per_m": 640
+  },
+  "back": {
+   "src": "References/dinos/parasaurolophus/sheet.png",
+   "keep": [
+    1160,
+    0,
+    1660,
+    941
+   ],
+   "ppm": [
+    248.091,
+    248.091
+   ],
+   "origin": [
+    1368.5,
+    906
+   ],
+   "window": [
+    -1.084,
+    1.084,
+    -3.591,
+    0.27
+   ],
+   "px_per_m": 640
+  }
+ }
+}

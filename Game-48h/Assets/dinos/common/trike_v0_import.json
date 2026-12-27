@@ -1,0 +1,6 @@
+{"assets":[
+ {"type":"texture","src":"Assets/build/dinos/triceratops/T_Trike_v0_D.png","path":"/Game/Dev/body/T_TrikeV0_D","kind":"color"},
+ {"type":"instance","path":"/Game/Dev/body/MI_TrikeV0","parent":"/Game/Dinos/Common/M_DinoSkin","textures":{"Color":"/Game/Dev/body/T_TrikeV0_D"},"vectors":{"Look":[24,0,0.72,0.2]}},
+ {"type":"skeletal","src":"Assets/build/dinos/triceratops/SK_Triceratops_LOD0.dmesh","lods":["Assets/build/dinos/triceratops/SK_Triceratops_LOD1.dmesh","Assets/build/dinos/triceratops/SK_Triceratops_LOD2.dmesh"],
+  "path":"/Game/Dev/body/SK_TrikeV0","mass":7800,"materials":{"*":"/Game/Dev/body/MI_TrikeV0"}}
+]}

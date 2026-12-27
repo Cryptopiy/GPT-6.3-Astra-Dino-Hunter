@@ -1,0 +1,261 @@
+// Ground, rocks, dead wood. Owner: ground team, see Docs/GROUND.md. World units: cm.
+// All textures live in two arrays: CH = colour (sRGB) + height, NRO = normal xy (green = image up), roughness, occlusion.
+#pragma once
+#define G_FLOOR 0
+#define G_MUD 1
+#define G_MOSS 2
+#define G_SOIL 3
+#define G_GRAVEL 4
+#define G_CLIFF 5
+#define G_SILT 6
+#define G_BED 7
+#define G_GRANITE 8
+#define G_LITTER 9
+#define G_THATCH 10
+#define G_SNOW 11
+#define G_CRUST 12
+#define G_WSILVER 13
+#define G_WROT 14
+#define G_BARK 15
+#define G_MOUNT 16
+#define G_FOREST 17
+#define G_ALP 18
+// tile size cm, relief cm, porosity (how much it darkens when wet)
+static const float3 GSet[19] = { float3(128,1.3,.8), float3(125,2.0,.75), float3(54,1.8,.6), float3(125,1.8,.8), float3(150,6.0,.55), float3(600,26,.6), float3(130,2.0,.8), float3(200,8.5,.5), float3(115,1.4,.6),
+	float3(66,1.6,.6), float3(110,2.0,.7), float3(150,2,0), float3(120,1.4,0), float3(60,1,.8), float3(60,4,.8), float3(100,5,.8), float3(40000,4500,.4), float3(12000,900,.3), float3(10000,200,.4) };
+
+// ground layers 0..10 seen from eye height: mean albedo of the slice (linear), brightness, contrast round the mean, strength of the normal map
+static const float4 GTone[11] = { float4(.062,.92,1.50,.45), float4(.070,.88,1.45,.55), float4(.105,.60,1.35,1), float4(.095,.75,1.50,.65), float4(.26,.78,1.25,1), float4(.23,.9,1.1,1), float4(.20,.62,1.35,1), float4(.17,.9,1.2,1), float4(.24,.85,1,1), float4(.17,.65,1.25,1), float4(.20,.62,1.35,.75) };
+
+uint gH(int2 p) { uint h = uint(p.x) * 374761393u + uint(p.y) * 668265263u; h = (h ^ (h >> 13)) * 1274126177u; return h ^ (h >> 16); }
+float gR(int2 p) { return float(gH(p) & 0xffffff) / 16777215.0; }
+float gN(float2 p) { float2 i = floor(p), f = p - i; f = f * f * f * (f * (f * 6 - 15) + 10); int2 k = int2(i); return lerp(lerp(gR(k), gR(k + int2(1, 0)), f.x), lerp(gR(k + int2(0, 1)), gR(k + 1), f.x), f.y); }
+float gFbm(float2 p) { return gN(p) * .5 + gN(p * 2.07 + 13.1) * .27 + gN(p * 4.31 + 7.7) * .15 + gN(p * 8.9 + 3.3) * .08; }
+float gN3(float3 p) { float z = floor(p.z), f = p.z - z; f = f * f * (3 - 2 * f); return lerp(gN(p.xy + z * 37.13), gN(p.xy + (z + 1) * 37.13), f); }
+float gFbm3(float3 p) { return gN3(p) * .55 + gN3(p * 2.1 + 5.1) * .28 + gN3(p * 4.4 + 9.7) * .17; }
+float gStep(float a, float b, float x) { float t = saturate((x - a) / (b - a)); return t * t * (3 - 2 * t); }
+
+struct GTex { Texture2DArray CH; Texture2DArray NRO; SamplerState S; };
+struct GSurf { float3 C; float2 N; float R; float AO; float H; };     // N: slope along texture u and along image up
+// Lod < 0: use gradients, otherwise explicit mip (displacement pass)
+float4 gCH(GTex T, float2 t, float2 dx, float2 dy, int l, float Lod) { return Lod >= 0 ? T.CH.SampleLevel(T.S, float3(t, l), Lod) : T.CH.SampleGrad(T.S, float3(t, l), dx, dy); }
+GSurf gUnpack(float4 c, float4 n) { GSurf s; float2 q = n.xy * 2 - 1; float z = sqrt(max(.06, 1 - dot(q, q))); s.N = q / z; s.C = c.rgb; s.H = c.a; s.R = n.z; s.AO = n.w; return s; }
+float2 gRot(float2 p, float a) { float s, c; sincos(a, s, c); return float2(c * p.x - s * p.y, s * p.x + c * p.y); }
+
+// planar sampling that never repeats: two randomly turned and shifted copies chosen by smooth noise, joined by height
+struct GVar { float a0, a1, f; float2 o0, o1; };
+GVar gVar(float2 uv, bool turn) {
+	float k = gN(uv * .37 + 3.7) * 9.0 + gN(uv * 1.9) * .8; float l = floor(k); GVar v; v.f = k - l;
+	float h0 = gR(int2(l, 7)), h1 = gR(int2(l + 1, 7)); v.a0 = turn ? h0 * 6.2831853 : 0; v.a1 = turn ? h1 * 6.2831853 : 0;
+	v.o0 = float2(gR(int2(l, 11)), gR(int2(l, 13))); v.o1 = float2(gR(int2(l + 1, 11)), gR(int2(l + 1, 13))); return v; }
+float gHeight(GTex T, float2 P, int l, float Lod) {
+	float2 uv = P / GSet[l].x; GVar v = gVar(uv, true); float a = gCH(T, gRot(uv, v.a0) + v.o0, 0, 0, l, Lod).a, b = gCH(T, gRot(uv, v.a1) + v.o1, 0, 0, l, Lod).a;
+	return lerp(a, b, gStep(.3, .7, v.f + (b - a) * .35)); }
+GSurf gPlanar(GTex T, float2 P, float2 dPx, float2 dPy, int l) {
+	float s = 1 / GSet[l].x; float2 uv = P * s; dPx *= s; dPy *= s; GVar v = gVar(uv, true);
+	float2 t0 = gRot(uv, v.a0) + v.o0, t1 = gRot(uv, v.a1) + v.o1, x0 = gRot(dPx, v.a0), y0 = gRot(dPy, v.a0), x1 = gRot(dPx, v.a1), y1 = gRot(dPy, v.a1);
+	float4 c0 = T.CH.SampleGrad(T.S, float3(t0, l), x0, y0), c1 = T.CH.SampleGrad(T.S, float3(t1, l), x1, y1); float w = gStep(.3, .7, v.f + (c1.a - c0.a) * .35);
+	GSurf A = (GSurf)0, B = (GSurf)0;
+	[branch] if (w < .995) { A = gUnpack(c0, T.NRO.SampleGrad(T.S, float3(t0, l), x0, y0)); A.N = gRot(float2(A.N.x, -A.N.y), -v.a0); }
+	[branch] if (w > .005) { B = gUnpack(c1, T.NRO.SampleGrad(T.S, float3(t1, l), x1, y1)); B.N = gRot(float2(B.N.x, -B.N.y), -v.a1); }
+	A.C = lerp(A.C, B.C, w); 
+	[branch] if (l < 11) { float4 k = GTone[l]; float y = max(dot(A.C, float3(.2126, .7152, .0722)), 1e-3); float h = lerp(c0.a, c1.a, w); A.C *= k.y * pow(y / k.x, k.z - 1) * lerp(.42, 1.16, gStep(.08, .72, h)); A.C = lerp(dot(A.C, float3(.3, .6, .1)).xxx, A.C, l < 2 ? 1.30 : 1.06) * (l == 0 ? float3(1.18, .98, .74) : l == 1 ? float3(1.18, .98, .72) : l == 3 ? float3(1.05, 1, .88) : 1); A.C = max(A.C, 0); A.N *= k.w; B.N *= k.w; }
+	A.N = lerp(A.N, B.N, w); A.R = lerp(A.R, B.R, w); A.AO = lerp(A.AO, B.AO, w); A.H = lerp(c0.a, c1.a, w); return A; }   // N = slope along world x, y
+
+// triplanar: returns colour etc., D = slope vector in world space to add to the normal
+GSurf gTri(GTex T, float3 P, float3 N, float3 dPx, float3 dPy, int l, float size, out float3 D) {
+	float s = 1 / size; float3 w = pow(abs(N), 6); w /= w.x + w.y + w.z; w = max(0, w - .03); w /= w.x + w.y + w.z; GSurf r = (GSurf)0; D = 0; P *= s; dPx *= s; dPy *= s; GSurf q;
+	float2 t; 
+	[branch] if (w.x > 0) { t = float2(P.y, -P.z); q = gUnpack(T.CH.SampleGrad(T.S, float3(t, l), float2(dPx.y, -dPx.z), float2(dPy.y, -dPy.z)), T.NRO.SampleGrad(T.S, float3(t, l), float2(dPx.y, -dPx.z), float2(dPy.y, -dPy.z)));
+		r.C += q.C * w.x; r.R += q.R * w.x; r.AO += q.AO * w.x; r.H += q.H * w.x; D += float3(0, q.N.x, q.N.y) * w.x; }
+	[branch] if (w.y > 0) { t = float2(P.x + .37, -P.z); q = gUnpack(T.CH.SampleGrad(T.S, float3(t, l), float2(dPx.x, -dPx.z), float2(dPy.x, -dPy.z)), T.NRO.SampleGrad(T.S, float3(t, l), float2(dPx.x, -dPx.z), float2(dPy.x, -dPy.z)));
+		r.C += q.C * w.y; r.R += q.R * w.y; r.AO += q.AO * w.y; r.H += q.H * w.y; D += float3(q.N.x, 0, q.N.y) * w.y; }
+	[branch] if (w.z > 0) { t = P.xy + .71; q = gUnpack(T.CH.SampleGrad(T.S, float3(t, l), dPx.xy, dPy.xy), T.NRO.SampleGrad(T.S, float3(t, l), dPx.xy, dPy.xy));
+		r.C += q.C * w.z; r.R += q.R * w.z; r.AO += q.AO * w.z; r.H += q.H * w.z; D += float3(q.N.x, -q.N.y, 0) * w.z; }
+	return r; }
+float gTriH(GTex T, float3 P, float3 N, int l, float size, float Lod) {
+	float3 w = pow(abs(N), 6); w /= w.x + w.y + w.z; P /= size;
+	return T.CH.SampleLevel(T.S, float3(P.y, -P.z, l), Lod).a * w.x + T.CH.SampleLevel(T.S, float3(P.x + .37, -P.z, l), Lod).a * w.y + T.CH.SampleLevel(T.S, float3(P.xy + .71, l), Lod).a * w.z; }
+float3 gBend(float3 N, float3 D) { D -= N * dot(D, N); return normalize(N + D); }
+
+// keep pixel derivatives sane on tiny Nanite triangles
+void gDeriv(float3 P, float3 N, float3 Cam, out float3 dx, out float3 dy) {
+	float3 V = Cam - P; float d = length(V); float lim = d * .0016 / max(.06, abs(dot(N, V / max(d, 1)))); dx = ddx(P); dy = ddy(P); dx *= min(1, lim / max(length(dx), 1e-4)); dy *= min(1, lim / max(length(dy), 1e-4)); }
+
+// ---------------------------------------------------------------- weather on any surface
+struct GNat { float Snow, Frost, Wet, Pud, Rain, Autumn, LeafFall, GrassDry, Time; };
+GNat gNat(float4 A, float4 B, float t) { GNat n; n.Snow = A.x; n.Frost = A.y; n.Wet = A.z; n.Pud = A.w; n.Rain = B.x; n.Autumn = B.y; n.LeafFall = B.z; n.GrassDry = B.w; n.Time = t; return n; }
+void gWet(inout float3 C, inout float R, float wet, float por, float h) {
+	float l = dot(C, float3(.2126, .7152, .0722)); C = max(0, lerp(l.xxx, C, 1 + .22 * wet * por)); C *= lerp(1, .42, wet * por); float film = saturate(wet * 1.35 - h * .45);
+	R = lerp(R, lerp(.30, .50, por), saturate(wet * .55 + film * .45)); }
+// rain rings on still water: slope xy
+float2 gRain(float2 P, float t, float rain) {
+	float2 r = 0; [loop] for (int k = 0; k < 3; k++) { float2 q = P / (9.0 + k * 4) + k * 17.3; int2 i = int2(floor(q)); float2 f = q - i - .5; float h = gR(i + k * 31), tt = t * (1.1 + .5 * h) + h * 7; float ph = frac(tt); int cyc = int(floor(tt));
+		float2 o = (float2(gR(i + cyc * 13), gR(i - cyc * 29)) - .5) * .4; float2 d = f - o; float l = length(d); float w = sin((l - ph * .5) * 60) * exp(-abs(l - ph * .5) * 22) * (1 - ph) * step(gR(i + cyc * 7), rain * 1.2) * step(l, .5); r += d / max(l, .02) * w; } return r * .35; }
+// snow lying on rocks, logs: how much (0..1) by up-facing, noise and edge breakup; h = local height 0..1
+float gSnowOn(float3 P, float3 Nm, float3 Nv, float snow, float h, float ao) {
+	float up = lerp(Nv.z, Nm.z, .35); float n = gFbm3(P / 34) - .5 + (gN3(P / 5) - .5) * .28; float t = snow * 1.55 - .30; return gStep(0, .13, up - (1.0 - t) - n * .55 * (1.15 - snow) - (h - .5) * .22 + (1 - ao) * .1) * saturate(snow * 12); }
+
+// ---------------------------------------------------------------- the ground
+struct GIn { float3 P, N, Cam; float W[7]; float Shore, Canopy, Moist, Aspen, Trail, River; GNat K; };
+struct GOut { float3 C, N; float R, AO, Sp, Disp; };
+struct GMix { int id[3]; float b[3]; float h[3]; float disp; float moss, mud; };
+float gMound(float2 P, float moss, float mud, float grass) { // forms made of noise, cm
+	return moss * (gN(P / 41 + 3) * 4.4 + gN(P / 17) * 3.6 + gN(P / 6.3 + 9) * 1.5 - 4.2) + mud * ((gN(P / 31 + 4) - .5) * 3.2 + (gN(P / 9.5) - .5) * 1.5) + (gN(P / 63 + 7) - .5) * 2.5; }
+GMix gMixLayers(GTex T, GIn I, float Lod, float3 dx, float3 dy, out GSurf S[3], out float3 D[3], bool surf) {
+	float w[11]; float2 P = I.P.xy; float n1 = gFbm(P / 85), n2 = gFbm(P / 21 + 31); float br = (n1 - .5) * .9 + (n2 - .5) * .55;
+	float lit = saturate(I.Aspen * (.30 + .9 * saturate(I.K.Autumn * .35 + I.K.LeafFall)) + br * .5 * I.Aspen); float dry = saturate(I.K.GrassDry * 1.1 - .1 + br * .4 * I.K.GrassDry);
+	float steep = gStep(.80, .66, I.N.z + br * .06); float bed = saturate(I.River + br * .3 * I.River);
+	w[0] = I.W[0] * (1 - lit); w[1] = I.W[1]; w[2] = I.W[2]; w[3] = I.W[3] * (1 - lit) * (1 - dry); w[4] = I.W[4]; w[5] = I.W[5] * steep; w[6] = I.W[6] * (1 - bed); w[7] = I.W[6] * bed; w[8] = I.W[5] * (1 - steep); w[9] = (I.W[0] + I.W[3]) * lit; w[10] = I.W[3] * (1 - lit) * dry;
+	// Life between the painted layers. Trail: cm to the middle of the path, the middle is trodden mud, the rim is litter.
+	{
+		float worn = 1 - gStep(24, 74, I.Trail + br * 52), rim = (1 - gStep(80, 210, I.Trail + br * 90)) * (1 - worn); float open_ = 1 - saturate(w[4] + w[5] + w[6] + w[7] + w[8]);
+		float g0 = w[3] + w[10], m0 = w[0]; float p1 = gFbm(P / 118 + 51), p2 = gN(P / 57 + 83) * .6 + .2, p3 = gFbm(P / 164 + 17);
+		float creep = gStep(.475, .585, p1 + (I.Moist - .3) * .30 + (I.Canopy - .5) * .05) * (1 - rim) * (1 - worn); w[2] += m0 * creep * .95; w[0] -= m0 * creep * .8;
+		float leaves_ = gStep(.56, .66, p2) * (.35 + .65 * I.K.LeafFall); w[9] += m0 * leaves_ * .42 * (1 - I.Aspen) * (I.K.Autumn + .55); 
+		float old = gStep(.52, .64, p3) * .62; w[10] += w[3] * old * (1 - .5 * I.Moist); w[3] *= 1 - old * .8; w[2] += w[3] * gStep(.6, .68, p1) * .5 * I.Moist;
+		float k = worn * open_; w[1] += k * 1.1; w[0] = w[0] * (1 - k * .75) + rim * open_ * .7 + k * .12; w[2] *= 1 - k * .95; w[3] *= 1 - max(k * .95, rim * .5); w[9] *= 1 - k * .8; w[10] *= 1 - k * .85;
+	}
+	// Foot traffic round the hearth, grass and moss towards the trees. Units are cm.
+	float2 hearth=(P+float2(12000,47000))*.01;
+	[branch] if(dot(hearth,hearth)<310) {
+		float r=length(hearth), u=dot(hearth,float2(-.939693,-.342020)), v=dot(hearth,float2(.342020,-.939693));
+		float spread=1-gStep(11,16,r+br*3.1);
+		float scuff=max(1-gStep(.70,1.97,r+br*.43),.66*(1-gStep(.10,.71,abs(v+.94*sin(.64*u)+br*.26))));
+		float cover=gStep(.10,.84,gFbm(P/189+4)+br*.38+.45*gStep(1.7,3.8,abs(v))-.71*scuff);
+		for(int j=0;j<11;j++) w[j]*=1-spread;
+		w[G_FLOOR]+=spread*(.27+.54*scuff);
+		w[G_MOSS]+=spread*cover*.85;
+		w[G_SOIL]+=spread*(.38-.24*scuff)*(1-dry);
+		w[10]+=spread*(.38-.24*scuff)*dry;
+	}
+	float s = 1e-3; int i, k; for (i = 0; i < 11; i++) { w[i] = max(w[i], 0); s += w[i]; } for (i = 0; i < 11; i++) w[i] /= s; s = 0;
+	for (i = 0; i < 11; i++) { float x = w[i]; w[i] = max(0, x + br * 3.2 * x * (1 - x) * ((i & 1) ? 1 : -1)); s += w[i]; } 
+	GMix M; M.moss = w[2] / max(s, 1e-3); M.mud = w[1] / max(s, 1e-3);
+	for (k = 0; k < 3; k++) { int m = 0; for (i = 1; i < 11; i++) if (w[i] > w[m]) m = i; M.id[k] = m; M.b[k] = w[m] / max(s, 1e-3); w[m] = -1; S[k] = (GSurf)0; D[k] = 0; M.h[k] = .5; }
+	float top = 0; float sc[3]; 
+	for (k = 0; k < 3; k++) { sc[k] = -9; [branch] if (M.b[k] > .02) { int l = M.id[k];
+			if (surf) { [branch] if (l == G_CLIFF) S[k] = gTri(T, I.P, I.N, dx, dy, l, GSet[l].x, D[k]); else { S[k] = gPlanar(T, P, dx.xy, dy.xy, l); D[k] = float3(S[k].N, 0); } M.h[k] = S[k].H; }
+			else { [branch] if (l == G_CLIFF) M.h[k] = gTriH(T, I.P, I.N, l, GSet[l].x, Lod); else M.h[k] = gHeight(T, P, l, Lod); }
+			sc[k] = M.b[k] + (M.h[k] - .5) * .75 * saturate(M.b[k] * 5); } top = max(top, sc[k]); }
+	s = 0; for (k = 0; k < 3; k++) { M.b[k] = max(0, sc[k] - top + .16); s += M.b[k]; }
+	M.disp = 0; for (k = 0; k < 3; k++) { M.b[k] /= max(s, 1e-4); M.disp += M.b[k] * (M.h[k] - .5) * GSet[M.id[k]].y; }
+	M.disp += gMound(P, M.moss, M.mud, 0) - 2.6 * (1 - gStep(25, 105, I.Trail)) * saturate(1 - I.W[4] - I.W[6]); return M; }
+// levels in cm relative to the undisplaced ground: standing water and top of the snow
+float gPuddleLevel(GIn I, float mud) { float flat_ = gStep(.965, .992, I.N.z); float hol = gFbm(I.P.xy / 130 + 5); return -9 + flat_ * (I.K.Pud * 9.5 + (hol - .5) * 9 + mud * 1.6 * saturate(I.K.Pud * 2)) - (I.Shore < 0 ? 50 : 0); }
+float gSnowTop(GIn I) { float s = I.K.Snow; float n = gFbm(I.P.xy / 150 + 77); float melt = gStep(45, 0, I.Shore); return -3.6 + (s * 15 * (1 - .5 * I.Canopy) * (.55 + .9 * n) - 2.2 * (1 - s) * (1 + (gN(I.P.xy / 40) - .5) * 1.4)) * gStep(.45, .72, I.N.z) - melt * 8 - (s < .005 ? 30 : 0); }
+
+float GroundDisp(GTex T, GIn I) { // cm
+	GSurf S[3]; float3 D[3]; float d = distance(I.Cam, I.P); float Lod = clamp(log2(max(d, 60) * .0011 * 2048 / 130), 0, 8);
+	GMix M = gMixLayers(T, I, Lod, 0, 0, S, D, false); float z = M.disp; float pl = gPuddleLevel(I, M.mud); z = max(z, pl); float sn = gSnowTop(I); float k = saturate((sn - z) / 3 + .5); return lerp(z, max(z, sn), k); }
+
+GOut GroundSurf(GTex T, GIn I) {
+	float3 dx, dy; gDeriv(I.P, I.N, I.Cam, dx, dy); GSurf S[3]; float3 D[3]; GMix M = gMixLayers(T, I, -1, dx, dy, S, D, true); float2 P = I.P.xy; GOut O; O.C = 0; O.R = 0; O.AO = 0; float3 d = 0; float por = 0, h = 0;
+	[unroll] for (int k = 0; k < 3; k++) { float b = M.b[k]; O.C += S[k].C * b; O.R += S[k].R * b; O.AO += S[k].AO * b; d += D[k] * b; por += GSet[M.id[k]].z * b; h += S[k].H * b; }
+	O.C *= lerp(1, float3(1.22, .99, .74), M.mud);      // brown forest mud, the same tone as FX_MUD of FxDecals.ush (Style/02)
+	float e = .7; float g0 = gMound(P, M.moss, M.mud, 0); d.xy -= float2(gMound(P + float2(e, 0), M.moss, M.mud, 0) - g0, gMound(P + float2(0, e), M.moss, M.mud, 0) - g0) / e;
+	O.AO *= lerp(1, saturate(.55 + .16 * (g0 + 2.6)), M.moss);
+	// large scale variation of tone and hue
+	float m1 = gFbm(P / 730 + 2), m2 = gFbm(P / 260 + 40); O.C *= lerp(.70, 1.30, saturate(m1 * .6 + m2 * .4)); 
+	float m3 = gFbm(P / 74 + 19), m4 = gN(P / 23 + 61) * .6 + .2; float hard = saturate(I.W[5]); O.C *= lerp(lerp(.58, 1.30, gStep(.34, .66, m3)) * lerp(.80, 1.16, gStep(.35, .65, m4)), 1, max(hard, saturate(I.W[4] + I.W[6]) * .7)); O.C *= lerp(float3(1.05, 1, .92), float3(.95, 1.01, 1.04), gN(P / 1900)); O.C = lerp(O.C, O.C * lerp(float3(.72, .72, .75), float3(1.3, .97, .6), gStep(.35, .7, m2)), M.moss);
+	// under closed grass little light reaches the soil; far away, where no blades are drawn, the ground takes the colour of the sward
+	float sward = saturate(I.W[3] * 1.25 + I.Aspen * I.W[0] * .8) * gStep(70, 170, I.Trail) * (1 - saturate(I.W[4] + I.W[5] + I.W[6])); float cam = distance(I.Cam, I.P);
+	O.AO *= lerp(1, .62, sward * (1 - I.K.Snow)); O.C *= lerp(1, .80, sward);
+	[branch] if (sward > .01 && cam > 2400) { GSurf a = gPlanar(T, P, dx.xy, dy.xy, G_ALP); float t = gFbm(P / 1150 + 71), l = dot(a.C, float3(.3, .6, .1)) / .085; float3 gr = lerp(float3(.074, .092, .026), float3(.120, .122, .046), saturate(t * 1.5 - .25)); float3 st = lerp(float3(.215, .150, .068), float3(.30, .215, .105), t);
+		gr = lerp(gr, st, saturate(I.K.GrassDry * 1.15 - .1 + .35 * (t - .5) * I.K.GrassDry)) * lerp(1, saturate(l), .55) * lerp(.8, 1.15, m2); float k = sward * gStep(2600, 7600, cam + (m2 - .5) * 1800); O.C = lerp(O.C, gr, k); O.R = lerp(O.R, .95, k); O.AO = lerp(O.AO, .9, k); d = lerp(d, float3((float2(m4, m3) - .5) * .5, 0), k); }
+	float wood = saturate(I.W[0] + I.W[2]) * (1 - sward) * (1 - saturate(I.W[4] + I.W[5] + I.W[6])) * gStep(60, 200, I.Trail);
+	[branch] if (wood > .01 && cam > 3000) { float t = gFbm(P / 420 + 33); float3 un = lerp(lerp(float3(.034, .046, .015), float3(.062, .070, .022), t), lerp(float3(.075, .048, .022), float3(.12, .085, .040), t), I.K.GrassDry * .8) * lerp(.7, 1.2, m4); float k = wood * gStep(3000, 7000, cam) * lerp(.55, .85, m2); O.C = lerp(O.C, un, k); O.R = lerp(O.R, .95, k); }
+	// wetness: rain, the band above the water line, muddy ground stays damp
+	float band = gStep(36, 4, I.Shore + (gN(P / 60) - .5) * 24); float wet = saturate(max(I.K.Wet, band * lerp(.55, 1, saturate(I.W[4] + I.W[6]))) + (1 - h) * .15 * I.K.Wet), damp = M.mud * (.35 + .5 * gN(P / 70));
+	float hollow = gStep(.52, .30, h) * gStep(.45, .62, gFbm(P / 95 + 27)) * M.mud; wet = max(wet, hollow * .85); gWet(O.C, O.R, wet, por, h); O.C *= lerp(1, .68, damp * (1 - wet)); O.Sp = lerp(.07, .5, wet * wet);
+	// frost on the high points
+	float fr = I.K.Frost * (1 - .7 * I.Canopy) * gStep(.35, .75, h + (gN(P / 1.7) - .5) * .5); O.C = lerp(O.C, .62, fr * .55); O.R = lerp(O.R, .7, fr * .5);
+	O.N = gBend(I.N, d);
+	// puddles
+	float pl = gPuddleLevel(I, M.mud); float dep = pl - M.disp; float pw = gStep(0, .35, dep); 
+	[branch] if (pw > 0) { float3 a = exp(-max(dep, 0) * float3(.30, .42, .62)); float3 mudc = float3(.085, .062, .040); float3 wc = lerp(mudc, O.C, a); O.C = lerp(O.C, wc, pw); O.R = lerp(O.R, .035, pw); O.Sp = lerp(O.Sp, .255, pw); O.AO = lerp(O.AO, 1, pw);
+		float2 rp = gRain(P, I.K.Time, I.K.Rain); O.N = normalize(lerp(O.N, normalize(float3(-rp, 1)), pw)); }
+	// snow
+	float sn = gSnowTop(I); float ds = sn - max(M.disp, pl); float sw = gStep(-.15, .9, ds + (gN(P / 2.3) - .5) * .7);
+	[branch] if (sw > 0) { GSurf q = gPlanar(T, P, dx.xy, dy.xy, I.Canopy > .35 ? G_CRUST : G_SNOW); float t = saturate(ds / 5); float2 sl = 0; float s0 = sn; GIn J = I; J.P.x += 2; float sx = gSnowTop(J); J = I; J.P.y += 2; float sy = gSnowTop(J); sl = -float2(sx - s0, sy - s0) / 2;
+		float3 sc = q.C * lerp(float3(.93, .96, 1.0), 1, t); O.C = lerp(O.C, sc, sw); O.R = lerp(O.R, lerp(.42, q.R, t), sw); O.AO = lerp(O.AO, lerp(1, q.AO, .6), sw); O.Sp = lerp(O.Sp, .3, sw); O.N = normalize(lerp(O.N, gBend(I.N, float3(sl + q.N * .55, 0)), sw)); }
+	O.Disp = M.disp; return O; }
+
+// ---------------------------------------------------------------- rocks and dead wood (vertex colour: R cavity, G moss, B blend/tone, A random)
+struct ROut { float3 C, N; float R, AO, Sp; };
+void gMossOn(inout ROut O, GTex T, float3 P, float3 N, float3 dx, float3 dy, float m, inout float por, float h, float rnd) {
+	[branch] if (m > .01) { float3 D; GSurf q = gTri(T, P, N, dx, dy, G_MOSS, 38, D); float b = gStep(.38, .62, m + (q.H - h) * .45); float v = gFbm3(P / 45 + rnd * 9); float3 c = q.C * lerp(float3(.72, .72, .75), float3(1.30, .95, .60), v); O.C = lerp(O.C, c, b); O.R = lerp(O.R, q.R, b); O.AO *= lerp(1, q.AO, b); O.Sp = lerp(O.Sp, .3, b); O.N = normalize(lerp(O.N, gBend(N, D * .8), b)); por = lerp(por, .55, b); } }
+void gWeather(inout ROut O, GTex T, float3 P, float3 N, float3 dx, float3 dy, GNat K, float por, float h, float WaterZ, float SnowMul) {
+	float band = gStep(34, 6, P.z - WaterZ + (gFbm3(P / 30) - .5) * 22); float up = saturate(N.z * .6 + .55); float wet = max(K.Wet * lerp(.45, 1, up), band); gWet(O.C, O.R, wet, por, h);
+	float fr = K.Frost * saturate(N.z + .35) * gStep(.3, .8, h + (gN3(P / 1.6) - .5) * .6); O.C = lerp(O.C, .62, fr * .5); O.R = lerp(O.R, .7, fr * .5);
+	float s = gSnowOn(P, O.N, N, K.Snow * SnowMul, h, O.AO) * gStep(4, 14, P.z - WaterZ); [branch] if (s > .003) { float3 D; GSurf q = gTri(T, P, N, dx, dy, G_SNOW, 150, D); O.C = lerp(O.C, q.C, s); O.R = lerp(O.R, q.R, s); O.AO = lerp(O.AO, 1, s * .8); O.Sp = lerp(O.Sp, .3, s); O.N = normalize(lerp(O.N, gBend(N, D * .5), s)); } }
+
+// Kind: 0 granite boulder, 1 layered cliff piece, 2 river cobbles (tone per stone)
+ROut RockSurf(GTex T, float3 P, float3 N, float3 Cam, float4 V, GNat K, int Kind, float MossUp, float WaterZ, float Rnd, float Under) {
+	float3 dx, dy; gDeriv(P, N, Cam, dx, dy); ROut O; float3 D, D2; float por = .6; float3 Q = P + Rnd * 977.0; GSurf g;
+	[branch] if (Kind == 1) { g = gTri(T, Q, N, dx, dy, G_CLIFF, 600, D); GSurf f = gTri(T, Q, N, dx, dy, G_GRANITE, 100, D2); g.C = g.C * lerp(1, f.C / .24, .75); D = D * .55 + D2 * .9; g.R = f.R; g.AO = lerp(1, g.AO, .6) * f.AO; g.H = f.H; }
+	else if (Kind == 0) { g = gTri(T, Q, N, dx, dy, G_GRANITE, 115, D); GSurf f = gTri(T, Q * 1.0 + 31, N, dx, dy, G_GRANITE, 47, D2); g.C *= lerp(1, f.C / .24, .30); D += D2 * .45; }
+	else if (Kind == 3) { g = gTri(T, Q, N, dx, dy, G_MUD, 120, D); g.C *= 1.25; por = .75; }
+	else { float3 q = P + V.a * 400 + V.b * 170; g = gTri(T, q, N, dx, dy, G_GRANITE, 70, D); D *= .32; float l = dot(g.C, float3(.2126, .7152, .0722)); float3 tone; float r = frac(V.b * 7.13), t = V.a;
+		tone = t < .42 ? lerp(float3(.30, .295, .28), float3(.44, .43, .40), r) : t < .66 ? lerp(float3(.15, .158, .165), float3(.23, .24, .245), r) : t < .86 ? lerp(float3(.31, .26, .19), float3(.42, .36, .27), r) : t < .91 ? lerp(float3(.24, .175, .145), float3(.29, .22, .185), r) : float3(.52, .50, .47);
+		float sp = lerp(1, l / .22, lerp(.12, .45, frac(V.b * 3.7))); float st = gStep(.62, .7, gN3(q / 9)) * step(.7, frac(V.b * 11.3)); g.C = tone * clamp(sp, .45, 1.8); g.C = lerp(g.C, .5, st * .5); g.R = lerp(.55, .75, r); g.AO = 1; por = .5; }
+	[branch] if (Kind < 2) { float3 dl; GSurf q = gTri(T, Q + 411, N, dx, dy, G_GRANITE, 290, dl); float lq = dot(q.C, float3(.3, .6, .1)); float li = gStep(.27, .36, lq + (q.C.g - q.C.r) * 1.5) * gStep(.42, .6, gFbm3(Q / 95 + 61)) * saturate(N.z + 1.0); float3 lc = lerp(float3(.40, .43, .34), float3(.52, .53, .47), saturate(lq * 2)) * lerp(.75, 1.1, g.H); g.C = lerp(g.C, lc, li * .85); g.R = lerp(g.R, .85, li); }
+	float big = gFbm3(Q / 120), str = gFbm3(Q / float3(40, 40, 160)); O.C = g.C; if (Kind != 2) { O.C *= lerp(.68, 1.28, big); O.C = lerp(O.C, O.C * float3(1.12, .98, .82), gStep(.5, .8, str) * .6); O.C *= lerp(float3(.62, .60, .56), 1, saturate(V.r * 1.15)); }
+	O.R = g.R; O.AO = g.AO * V.r; O.Sp = .45; O.N = gBend(N, D);
+	// dirt, damp and needles low down and in hollows are carried by the cavity value; moss: painted + by world normal
+	float mw = max(V.g, MossUp > 0 ? gStep(0, .35, N.z * .9 + (gFbm3(P / 38 + 3) - .5) * 1.7 + (1 - V.r) * .35 - 1.35 + MossUp) : 0); // Exposed granite on river bars, a broken cap of moss on sheltered stones.
+	float dewLine = gStep(9,43,P.z-WaterZ+12*(str-.5));
+	mw = Kind == 2 ? 0 : saturate(mw*(.35+.64*gStep(-.2,.51,N.z)) + .61*(big-.51) + .36*(str-.5) - .18) * dewLine;
+	gMossOn(O, T, P, N, dx, dy, mw, por, g.H, Rnd);
+	gWeather(O, T, P, N, dx, dy, K, por, g.H, WaterZ, 1); return O; }
+
+// moss sprigs: V.g = 0 at the foot .. 1 at the tip
+ROut SprigSurf(float3 P, float3 N, float4 V, GNat K, float WaterZ) {
+	ROut O; float v = gFbm3(P / 45 + 1), r = V.a; float3 tip = lerp(float3(.085, .110, .010), float3(.215, .195, .018), saturate(v * .9 + r * .35 - .15)), foot = float3(.030, .042, .006); float t = V.g; O.C = lerp(foot, tip, t * t * .6 + t * .4); O.C *= lerp(.8, 1.2, frac(r * 7.7)); O.C = lerp(O.C, float3(.10, .06, .02), step(.955, frac(r * 13.1)) * .7);
+	O.N = N; O.R = .82; O.AO = lerp(.30, 1, saturate(t * 1.2)) * lerp(.7, 1, V.r); O.Sp = .3; gWet(O.C, O.R, K.Wet * .8, .35, .3); float s = gSnowOn(P, N, N, K.Snow, .5 - t * .5, 1) * gStep(.1, .5, t + K.Snow * .4); O.C = lerp(O.C, .82, s); float fr = K.Frost * t * .5; O.C = lerp(O.C, .6, fr); return O; }
+
+// Kind: 0 bark + wood (V.b), 1 silver wood, 2 rotten wood, 3 twigs and thin branches. uv in tiles
+ROut WoodSurf(GTex T, float2 uv, float3 P, float3 N, float3 Tu, float3 Tv, float3 Cam, float4 V, GNat K, int Kind, float MossUp, float WaterZ, float Rnd) {
+	float3 dx, dy; gDeriv(P, N, Cam, dx, dy); float2 ux = ddx(uv), uy = ddy(uv); float lim = distance(Cam, P) * .00006; ux *= min(1, lim / max(length(ux), 1e-6)); uy *= min(1, lim / max(length(uy), 1e-6)); ROut O; float por = .8; float2 t = float2(uv.x, -uv.y);
+	int la = (Kind == 0 || Kind == 3) ? G_BARK : Kind == 1 ? G_WSILVER : G_WROT; float2 fx = float2(ux.x, -ux.y), fy = float2(uy.x, -uy.y);
+	GSurf g = gUnpack(T.CH.SampleGrad(T.S, float3(t, la), fx, fy), T.NRO.SampleGrad(T.S, float3(t, la), fx, fy));
+	[branch] if (Kind != 1 && V.b > .01) { int lb = Kind == 0 ? G_WROT : G_WSILVER; float2 t2 = t * 1.6 + .3; GSurf q = gUnpack(T.CH.SampleGrad(T.S, float3(t2, lb), fx * 1.6, fy * 1.6), T.NRO.SampleGrad(T.S, float3(t2, lb), fx * 1.6, fy * 1.6)); float b = gStep(.4, .6, V.b + (q.H - g.H) * .35);
+		if (Kind == 2) q.C *= .75; g.C = lerp(g.C, q.C, b); g.N = lerp(g.N, q.N, b); g.R = lerp(g.R, q.R, b); g.AO = lerp(g.AO, q.AO, b); g.H = lerp(g.H, q.H, b); }
+	float big = gFbm3((P + Rnd * 777) / 70), sm = gFbm3((P + Rnd * 333) / 18); O.C = g.C * lerp(.65, 1.35, big); 
+	if (Kind == 3) { float l = clamp(dot(g.C, float3(.3, .6, .1)) / .085, .3, 1.9); O.C = lerp(float3(.070, .050, .036), float3(.150, .125, .100), saturate(V.a * .7 + sm * .5 - .1)) * lerp(1, l, .45); g.N *= .4; g.AO = lerp(1, g.AO, .4); por = .7; }
+	if (Kind == 1) { O.C *= lerp(float3(1.0, .90, .76), float3(1.02, 1.02, 1.02), gStep(.3, .6, sm * .5 + V.r * .4)); O.C *= lerp(.38, 1, saturate(V.r * 1.1)); }
+	else if (Kind == 2) { O.C = lerp(O.C * float3(1.28, .92, .72), O.C * float3(.55, .5, .5), gStep(.45, .75, sm)) * lerp(.4, 1.1, V.r); }
+	else O.C *= lerp(.5, 1, V.r);
+	O.R = g.R; O.AO = g.AO * V.r; O.Sp = .35; O.N = gBend(N, Tu * g.N.x + Tv * g.N.y);
+	float mw = max(V.g, MossUp > 0 ? gStep(0, .35, N.z * .8 + (gFbm3(P / 30 + 3) - .5) * 1.9 + (1 - V.r) * .3 - 1.35 + MossUp) : 0); gMossOn(O, T, P, N, dx, dy, mw, por, g.H, Rnd);
+	gWeather(O, T, P, N, dx, dy, K, por, g.H, WaterZ, 1); return O; }
+
+// ---------------------------------------------------------------- far mountains. V: R summer snow (couloirs, aprons), G forest, B bare rock, A occlusion (terrain team)
+ROut BackdropSurf(GTex T, float3 P, float3 N, float3 Cam, float4 V, GNat K, float TreeLine) {
+	float3 dx, dy; gDeriv(P, N, Cam, dx, dy); float3 D, D2, D3; ROut O; float n2 = gFbm(P.xy / 5200 + 9), n3 = gFbm(P.xy / 1300 + 21), n4 = gFbm3(P / 420); float up = N.z;
+	// rock: big face texture broken by bedding at 60 m and 14 m
+	GSurf r = gTri(T, P, N, dx, dy, G_MOUNT, 43000, D); GSurf r2 = gTri(T, P, N, dx, dy, G_CLIFF, 6100, D2); GSurf r3 = gTri(T, P + 900, N, dx, dy, G_CLIFF, 21000, D3); float3 bed = r2.C / .23, bed3 = r3.C / .23;
+	O.C = .20 * lerp(1, r.C / .21, .55) * lerp(1, bed, .5) * lerp(1, bed3, .6); O.C = lerp(dot(O.C, .333).xxx, O.C, .75) * lerp(float3(1.05, 1, .94), float3(.95, .99, 1.05), n2); O.C *= lerp(.8, 1.15, n3); D = D * .5 + D2 * .45 + D3 * .6; O.AO = lerp(1, r.AO * r3.AO, .7) * V.a; O.R = .88; O.Sp = .4; float h = r2.H * .4 + r3.H * .6;
+	// alpine meadow, heath
+	float md = saturate((1 - V.b) * 1.5 + (n3 - .5) * .8 - .2) * gStep(.50, .72, up + (n4 - .5) * .2); GSurf a = gPlanar(T, P.xy, dx.xy, dy.xy, G_ALP); float3 ac = a.C * lerp(1, float3(1.5, 1.05, .6), saturate(K.GrassDry * .8)) * lerp(.8, 1.2, n2); O.C = lerp(O.C, ac, md); D = lerp(D, float3(a.N * .6, 0), md); h = lerp(h, a.H, md);
+	// forest carpet in the colour of the far trees
+	float fo = gStep(.35, .6, V.g + (n4 - .5) * .5); GSurf f = gPlanar(T, P.xy, dx.xy, dy.xy, G_FOREST); float asp = gStep(.62, .70, n2 + (n4 - .5) * .1) * gStep(TreeLine, TreeLine - 25000, P.z); float3 fc = f.C * lerp(.75, 1.25, n3);
+	fc = lerp(fc, f.C * float3(2.6, 2.7, 1.6), asp * .7); fc = lerp(fc, f.C * float3(9, 5.2, .9), asp * K.Autumn * (1 - K.LeafFall)); fc = lerp(fc, f.C * float3(2.4, 2.2, 2.3), asp * K.LeafFall); O.C = lerp(O.C, fc, fo); O.R = lerp(O.R, .95, fo); D = lerp(D, float3(f.N * 1.1, 0), fo); O.AO = lerp(O.AO, f.AO * V.a, fo); O.Sp = lerp(O.Sp, .2, fo); h = lerp(h, f.H, fo);
+	// snow: couloirs and aprons in summer, down to the lake in winter; more on ledges, less on faces and on crowns
+	// Snow collects on shelves and in the lee of diagonal rock spurs. At this
+	// distance the low frequency vertex mask is only a shelter probability.
+	float3 mp = P * .01;
+	float drift = gFbm3(mp/float3(164,178,132)+7.63) - .5;
+	float2 grain = float2(mp.x*.74 + mp.y*.36 + mp.z*.53, mp.y - mp.x*.5 - mp.z*.64);
+	float seams = gFbm(grain/float2(94,24) + float2(drift*1.6, drift*4.1)) - .5;
+	float flake = gN3(mp/12.5) - .5;
+	float top = gStep(1070,1410,mp.z);
+	float bedrock = gStep(675,856,mp.z + 185*drift + 63*seams);
+	float shelf = up + .056*(V.r-.5) + .105*(.86-V.a) - .060*(h-.5);
+	float hold = shelf + drift*.55 + seams*.43 + flake*.112 + (n4-.5)*.11
+	             - (.724 + .119*top + .36*(1-bedrock));
+	float chips = .55*seams + .36*flake + .46*drift;
+	O.C *= lerp(1,clamp(.866 + chips*1.57, .33, 1.62),gStep(613,790,mp.z)*(1-fo));
+	D += float3(chips, drift*.64 - seams*.58, seams)*.55*V.b;
+	float line_ = saturate((P.z - lerp(140000, -30000, K.Snow)) / 60000) * K.Snow; float win = line_ * (up * 1.3 + .15) * 1.25 + (h - .5) * -.5 + (n4 - .5) * .35; float s0 = gStep(.006, .053, hold) * (1 - fo) * bedrock; float s1 = gStep(.42, .58, win) * lerp(1, gStep(.35, .8, f.H + K.Snow * .25), fo) * step(.01, K.Snow);
+	float s = max(s0, s1); O.C = lerp(O.C, float3(.82, .86, .92) * lerp(.93, 1.04, n4), s); O.R = lerp(O.R, .7, s); O.AO = lerp(O.AO, 1, s * .5); O.N = gBend(N, D * lerp(1, .3, s)); O.C *= lerp(1, .72, K.Wet * (1 - s) * .6); return O; }

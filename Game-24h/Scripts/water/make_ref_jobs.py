@@ -1,0 +1,34 @@
+"""Astra jobs of the Water area -> Work/jobs/water_tex.json, water_look.json (run with Tools/ref.py --jobs)"""
+import json
+ROOT = "References/water/"
+FLAT = ("Square game texture, camera looks exactly straight down (orthographic top view), the pattern covers the whole square evenly and continues seamlessly over all four edges "
+        "(tileable), even diffuse light, no perspective, no vignette, no horizon, no objects, no text. ")
+tex = [
+ ("foam_white", [], FLAT + "Photograph of white water foam of a shallow mountain river riffle isolated on PURE BLACK: broken torn patches, strings and lacy nets of white bubbles "
+  "with sharp fine detail, dense white clumps about 20 percent of the area, thinner bubble lace around them, 45 percent of the square is pure black with nothing in it. Physical size of the square: 2 by 2 metres. "
+  "Only white and grey foam on pure black, no water visible, no colour tint, no reflections."),
+ ("foam_lace", [], FLAT + "Photograph of thin old foam drifting on calm river water isolated on PURE BLACK: delicate lace of tiny bubbles, thin curved filaments, stretched rings and holes, "
+  "small bubble clusters, very light coverage about 30 percent, soft grey to white, the rest pure black. Physical size of the square: 1.2 by 1.2 metres. Only foam on pure black."),
+ ("ice_plates", ["Style/04.png"], FLAT + "Photograph from straight above of the first thin ice of early winter at the shore of a mountain lake, the same ice as at the shore in the attached picture: large irregular flat plates 0.5 to 2 metres wide with "
+  "wavy and angular outlines, partly overlapping, pale blue-grey translucent, with thin whitish refrozen seams, fine cracks, trapped bubbles and faint frost feathers, dark open water showing as nearly BLACK gaps and leads between plates (about 20 percent of the area). "
+  "No snow heaps, no stones, no plants, no sun glare, no reflections. Physical size of the square: 6 by 6 metres."),
+ ("splash_sheet", [], "Technical sprite sheet, square image divided in an exact 4 by 4 grid of equal cells on a PURE BLACK background, no grid lines, no text. Each cell contains ONE separate frozen high speed photograph of river water thrown up by a heavy foot, "
+  "backlit white and grey water, completely inside its cell with black margin around. Row 1: four ragged spray crowns with upward fingers and droplets, seen from the side. Row 2: four thin torn water sheets with holes breaking into drops, seen from the side. "
+  "Row 3: four loose clusters of flying droplets of many sizes. Row 4: four soft fine spray mist puffs with tiny droplets. Real water, crisp, no colour, pure black behind."),
+ ("droplets", [], "Technical sprite sheet, square image divided in an exact 4 by 4 grid of equal cells on a PURE BLACK background, no grid lines, no text. Each cell contains ONE single flying water drop or short water strand in frozen high speed macro photography: "
+  "round beads, slightly wobbling blobs, elongated drops, dumbbell strands, two joined drops, centred and filling about 70 percent of its cell. Bright rim and small sharp highlights, clear dark centre with a pale inverted sky, neutral grey, no colour."),
+]
+BASE = ("A single wide edge-to-edge 16:9 photograph, exceptionally photorealistic, wildlife documentary realism, natural photographic exposure, restrained local colour, the same temperate mountain reserve as in the attached picture. No people, no text, no buildings. ")
+look = [
+ ("look_lake_shallows", ["Style/01.png"], BASE + "Late spring early morning, at the edge of the glacial lake, eye height 1.6 m, camera tilted down about 25 degrees over the shallow water: crystal clear water a hand deep over rounded brown, grey and ochre pebbles and a few stones breaking the surface, "
+  "caustic light nets on the bed, transparent close to us and turning into a mirror of dark conifers and pale sky further out, tiny wind ripples in some patches and glassy calm in others, a dark wet band on the shore stones."),
+ ("look_river_riffle", ["Style/03.png"], BASE + "Low evening sun ahead, standing in the ford of the broad shallow river, eye height 1.6 m, looking upstream across a riffle: brownish clear water over cobbles, long streaks of golden glitter, chattering small standing waves, broken white water behind and around stones, foam strings drifting on smooth dark tongues, gravel bar on the right."),
+ ("look_wade_splash", ["Style/03.png"], BASE + "Close view, telephoto, of the thick grey scaly pillar-like lower legs of a large Triceratops walking through a knee-deep river in low side light: bow wave in front of each leg, V shaped wake, torn sheets of water and many droplets thrown forward and up, white foam trail downstream, rings spreading on the calmer water. Only the legs from the belly down are visible."),
+ ("look_leg_rings", ["Style/01.png"], BASE + "Still morning lake, telephoto close view of the lower legs of a standing Parasaurolophus in shin deep water, seen from 1.6 m height: many thin concentric rings around each leg spreading 3 to 5 metres and crossing each other, the mirror reflection of the legs and of dark conifers broken into horizontal stripes by the rings, pebbles visible in the near shallows."),
+ ("look_rain_stream", ["Style/06.png"], BASE + "Steady rain on a dark shallow forest stream, eye height about 1 m, looking down 30 degrees: dozens of thin concentric rain rings of different ages and sizes 5 to 40 cm crossing each other, tiny crown splashes at the freshest hits, dark brown clear water with dim stones below, soft reflections of green forest and grey sky."),
+ ("look_ice_shore", ["Style/04.png"], BASE + "Early winter blue hour, eye height 1.6 m looking down 20 degrees at the lake shore: thin broken grey ice plates grown from the shore, partly overlapping, pale edges, patches of fine snow on the plates near land, dark mirror of open water beyond them with conifers and a pink peak reflected, frozen reeds and two snowy boulders with ice collars."),
+ ("look_puddle_tremor", ["Style/02.png"], BASE + "Macro of a small dark rain puddle on a muddy forest trail with needles, camera 40 cm above: the water trembles from a heavy far step, fine perfectly concentric ripples from the edge to the centre distort the reflection of tree crowns and pale sky."),
+ ("look_storm_lake", ["Style/01.png"], BASE + "Afternoon storm, strong wind and rain over the same lake, eye height 1.6 m from the shore: grey green steep short waves 20 to 30 cm high with small whitecaps, dark gust patches, rain haze, waves lapping on boulders."),
+]
+json.dump([{"out": f"{ROOT}{n}.png", "refs": r, "prompt": p} for n, r, p in tex], open("Work/jobs/water_tex.json", "w"), indent=1)
+json.dump([{"out": f"{ROOT}{n}.png", "refs": r, "prompt": p} for n, r, p in look], open("Work/jobs/water_look.json", "w"), indent=1)

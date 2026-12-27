@@ -1,0 +1,12 @@
+[
+  {
+    "out": "References/dinos/parasaurolophus/parasaurolophus_lake_showcase.png",
+    "refs": [
+      "References/world/lake_morning_clear.png",
+      "References/dinos/parasaurolophus/side.png",
+      "References/dinos/parasaurolophus/rear_up.png",
+      "References/dinos/parasaurolophus/juvenile_side.png"
+    ],
+    "prompt": "Make a 2 by 2 storyboard of four photorealistic 16:9 natural history film frames set at the shallow shoreline clearing of the alpine lake of image 1 in early morning. No words, no people, no symbols, no graphic border, no UI. The creature must be the same scientifically plausible animal shown in the side elevation of image 2 with intricate sandy olive scales, broken cream stripes and backward red-brown tube crest. Keep all four scenes at a real lakeside clearing, margin of conifers, low ground cover, distant alpine forest and glacier, low raking sun. TOP LEFT whole side-on bright rim-lit adult walking on all fours, full silhouette with clear negative space, unobstructed feet, tail and crest, from a camera about 1.4 metres above the lakeshore. TOP RIGHT tight low front three quarter portrait of alert adult including complete beak and long crest, wet amber eye, lifelike small scales and folds. BOTTOM LEFT adult standing high on two legs, both tiny forelimbs lifted and folded, tail as counterbalance as in third reference, feet on the pebbled slope in an open stretch of the clearing with water behind, clear space around. BOTTOM RIGHT close to water level, frame a juvenile from image 4 drinking at the shallow edge, characteristic low dome, no long adult crest, muzzle touching water causing rings, wet reflected light on its throat. The effect is a single wildlife camera choosing a clear viewpoint for each behaviour, with branches only as subtle framing elements at corners. No rendered graphics or synthetic plastic gloss."
+  }
+]

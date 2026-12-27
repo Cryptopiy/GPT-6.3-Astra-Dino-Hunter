@@ -1,0 +1,233 @@
+{
+ "assets": [
+  {
+   "type": "texture",
+   "src": "Assets/build/ground/T_GroundNoise.png",
+   "path": "/Game/World/T_GroundNoise",
+   "kind": "masksbc7"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/ground/T_GroundHum.png",
+   "path": "/Game/World/T_GroundHum",
+   "kind": "masksbc7"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/ground/T_SplatA.png",
+   "path": "/Game/World/T_SplatA",
+   "kind": "masksbc7",
+   "wrap": "clamp"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/ground/T_SplatB.png",
+   "path": "/Game/World/T_SplatB",
+   "kind": "masksbc7",
+   "wrap": "clamp"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/ground/T_SplatC.png",
+   "path": "/Game/World/T_SplatC",
+   "kind": "masksbc7",
+   "wrap": "clamp"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/ground/T_SplatD.png",
+   "path": "/Game/World/T_SplatD",
+   "kind": "masksbc7",
+   "wrap": "clamp"
+  },
+  {
+   "type": "material",
+   "path": "/Game/World/M_Ground",
+   "usage": [
+    "Nanite"
+   ],
+   "props": {
+    "bTangentSpaceNormal": false,
+    "bEnableTessellation": true,
+    "DisplacementScaling.Magnitude": 0.36,
+    "DisplacementScaling.Center": 0.444444,
+    "bEnableDisplacementFade": true,
+    "DisplacementFadeRange.StartSizePixels": 16.0,
+    "DisplacementFadeRange.EndSizePixels": 7.0
+   },
+   "nodes": {
+    "wpos": {
+     "class": "WorldPosition"
+    },
+    "vn": {
+     "class": "VertexNormalWS"
+    },
+    "cam": {
+     "class": "CameraPositionWS"
+    },
+    "time": {
+     "class": "Time"
+    },
+    "map": {
+     "vector": "SplatMap",
+     "default": [
+      -203250.0,
+      -203250.0,
+      2.44140625e-06,
+      0
+     ]
+    },
+    "tune": {
+     "vector": "Tune",
+     "default": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "tune2": {
+     "vector": "Tune2",
+     "default": [
+      4500,
+      1,
+      47159.0,
+      -8715.0
+     ]
+    },
+    "env": {
+     "mpc": "EnvGround"
+    },
+    "leaf": {
+     "mpc": "EnvLeaf"
+    },
+    "misc": {
+     "mpc": "EnvMisc"
+    },
+    "win": {
+     "mpc": "TrackWin"
+    },
+    "rwin": {
+     "mpc": "RippleWin"
+    },
+    "sa": {
+     "texture": "SplatA",
+     "default": "/Game/World/T_SplatA"
+    },
+    "sb": {
+     "texture": "SplatB",
+     "default": "/Game/World/T_SplatB"
+    },
+    "sc": {
+     "texture": "SplatC",
+     "default": "/Game/World/T_SplatC"
+    },
+    "sd": {
+     "texture": "SplatD",
+     "default": "/Game/World/T_SplatD"
+    },
+    "noise": {
+     "texture": "NoiseT",
+     "default": "/Game/World/T_GroundNoise"
+    },
+    "hum": {
+     "texture": "HumT",
+     "default": "/Game/World/T_GroundHum"
+    },
+    "ca": {
+     "texture": "ColorA",
+     "default": "/Game/World/TA_GroundColor"
+    },
+    "na": {
+     "texture": "NormalA",
+     "default": "/Game/World/TA_GroundNormal"
+    },
+    "ha": {
+     "texture": "HeightA",
+     "default": "/Game/World/TA_GroundHeight"
+    },
+    "rt": {
+     "texture": "Tracks",
+     "default": "/Game/World/RT_Tracks"
+    },
+    "rip": {
+     "texture": "Ripples",
+     "default": "/Game/World/RT_Ripples"
+    },
+    "surface": {
+     "custom": "return DHG_Surface(Parameters, P, VN, Cam, Map, Env, Leaf, Misc, Win, SplatA, SplatB, SplatC, SplatD, NoiseT, HumT, HeightA, Tracks, Tune, Tune2, ColorA, NormalA, Rip, RipWin, Time, OutN, OutR, OutAO, OutS);",
+     "include": [
+      "/DinoHunter/DinoGround.ush"
+     ],
+     "out": "float3",
+     "in": {
+      "P": "wpos",
+      "VN": "vn",
+      "Cam": "cam",
+      "Map": "map.RGBA",
+      "Env": "env",
+      "Leaf": "leaf",
+      "Misc": "misc",
+      "Win": "win",
+      "SplatA": "sa",
+      "SplatB": "sb",
+      "SplatC": "sc",
+      "SplatD": "sd",
+      "NoiseT": "noise",
+      "HumT": "hum",
+      "HeightA": "ha",
+      "Tracks": "rt",
+      "Tune": "tune.RGBA",
+      "Tune2": "tune2.RGBA",
+      "Rip": "rip",
+      "RipWin": "rwin",
+      "ColorA": "ca",
+      "NormalA": "na",
+      "Time": "time"
+     },
+     "outs": {
+      "OutN": "float3",
+      "OutR": "float",
+      "OutAO": "float",
+      "OutS": "float"
+     }
+    },
+    "disp": {
+     "custom": "return DHG_Displacement(P, VN, Cam, Map, Env, Leaf, Misc, Win, SplatA, SplatB, SplatC, SplatD, NoiseT, HumT, HeightA, Tracks, Tune, Tune2);",
+     "include": [
+      "/DinoHunter/DinoGround.ush"
+     ],
+     "out": "float",
+     "in": {
+      "P": "wpos",
+      "VN": "vn",
+      "Cam": "cam",
+      "Map": "map.RGBA",
+      "Env": "env",
+      "Leaf": "leaf",
+      "Misc": "misc",
+      "Win": "win",
+      "SplatA": "sa",
+      "SplatB": "sb",
+      "SplatC": "sc",
+      "SplatD": "sd",
+      "NoiseT": "noise",
+      "HumT": "hum",
+      "HeightA": "ha",
+      "Tracks": "rt",
+      "Tune": "tune.RGBA",
+      "Tune2": "tune2.RGBA"
+     }
+    }
+   },
+   "pins": {
+    "BaseColor": "surface",
+    "Normal": "surface.OutN",
+    "Roughness": "surface.OutR",
+    "AmbientOcclusion": "surface.OutAO",
+    "Specular": "surface.OutS",
+    "Displacement": "disp"
+   }
+  }
+ ]
+}

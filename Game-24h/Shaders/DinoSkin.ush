@@ -1,0 +1,236 @@
+// Living skin of the dinosaurs: coat variants, close-up scales, dust, mud, water line, rain, scars, bullet wounds with running blood.
+// Used by /Game/Dinos/Core/M_DinoSkin (Scripts/ue/dino_materials.py). Documentation: Docs/DINO_BODY.md. Pixel shader only.
+// Q = position in the bind pose (cm, model space, X forward, Y right, Z up, ground at 0), NB = bind pose normal. All parameters are per animal.
+#pragma once
+#include "/Dino/Nature.ush"
+
+struct FDinoSkinOut { float3 Color; float3 Normal; float Rough; float Spec; float AO; float SSS; };
+
+float3 DsHsvShift(float3 c, float hue, float sat, float val)
+{
+	// hue rotation around the grey axis, cheap and without banding
+	float a = hue * 6.2831853, s, k; sincos(a, s, k); const float3 g = float3(.57735, .57735, .57735);
+	c = c * k + cross(g, c) * s + g * dot(g, c) * (1 - k); return DnHueSat(max(c, 0), sat, val);
+}
+
+// contrast of the coat round its mean brightness: a gain per pixel, so the hue stays (a lerp from the mean colour turned charcoal bands blue)
+float3 DsContrast(float3 c, float3 mean, float k) { const float3 L = float3(.2126, .7152, .0722); return c * clamp(pow(max(dot(c, L), 1e-4) / max(dot(mean, L), 1e-3), k - 1), .25, 3); }
+
+// normal from a height in cm by screen derivatives, kept calm at grazing angles
+float3 DsBump(float3 P, float3 N, float h) { return DnBumpNormal(P, N, h); }
+
+// distance to a wandering line that runs down from the wound: x = sideways cm, s = way down cm. Returns half width minus distance (cm), positive inside.
+float DsRivulet(float x, float s, float s0, float len, float w, float seed, float amp, float H)
+{
+	float t = s - s0; if (t < 0 || t > len) return -1;
+	float mid = (DnNoise2(float2(s * .13 + seed * 7.1, seed)) - .5) * amp * smoothstep(0, 9, t) + (DnNoise2(float2(s * .55 + seed * 3.7, seed + 4)) - .5) * amp * .28 * smoothstep(0, 3, t);
+	float e = t / max(len, .01), taper = lerp(1, .55, e) * smoothstep(0, .6, len - t + .35);           // round front
+	float bead = exp(-pow((len - t - w * 1.2) / (w * 1.3), 2)) * .7;                                  // the drop at the front is thicker
+	float wid = w * (taper + bead) * lerp(1.75, .40, smoothstep(.25, .75, H)) * (.75 + .5 * DnNoise2(float2(s * .9, seed + 9)));   // widens in the grooves, thin over the scales
+	return wid - abs(x - mid);
+}
+
+struct FDsBlood { float Thick; float Dry; float Hole; float Rim; float Smear; float Froth; };
+
+// one wound: WP = xyz, radius; WN = normal, flow 0..1; WD = run cm, age s, froth, exit
+void DsWound(float3 Q, float3 NB, float4 WP, float4 WN, float4 WD, float Seed, float H, inout FDsBlood B)
+{
+	float3 d = Q - WP.xyz; float R = max(WP.w, .1), run = WD.x, flow = WN.w;
+	float reach = run + 12 * R;
+	if (abs(d.z) > reach + 5 || dot(d, d) > reach * reach * 1.6) return;
+	float3 up = float3(0, 0, 1), n = normalize(WN.xyz), nh = normalize(float3(n.xy, 0) + float3(1e-4, 0, 0)), t = normalize(cross(up, nh));
+	float s = -d.z, x = dot(d, t), dep = dot(d, nh);
+	// only on the side of the body that was hit
+	float side = saturate(dot(NB, n) * 1.6 + .75) * step(abs(dep), 14 * R + 6 + max(0, s) * .9);
+	if (side <= 0) return;
+	// ragged round hole
+	float3 td = d - n * dot(d, n); float a = atan2(dot(td, t), td.z), r = length(d);
+	float rag = WD.w > .5 ? .42 : .14, rr = r / (R * (1 - rag * .5 + rag * (DnNoise2(float2(a * 2.2 + 9, Seed * 5)) + .5 * DnNoise2(float2(a * 6 + 3, Seed * 9)))));
+	B.Hole = max(B.Hole, (1 - smoothstep(.72, 1.02, rr)) * side);
+	B.Rim = max(B.Rim, smoothstep(.85, 1.05, rr) * (1 - smoothstep(1.1, 2.1, rr)) * side);
+	if (flow <= .001) return;
+	float age = WD.y, dry = saturate((age - 60) / 900);
+	// blood round the hole, pushed into the grooves
+	float edge = R * (1.7 + 2.6 * flow) * (.7 + .6 * DnNoise2(float2(a * 1.7, Seed * 3 + 1))) * smoothstep(0, 1.5, age + .4);
+	float ring = saturate((edge - r) / (R * .8) + (.5 - H) * .9);
+	float th = ring * .8;
+	// main stream and side streams
+	float w = R * lerp(.34, .95, flow);
+	float v = DsRivulet(x, s, 0, run, w, Seed * 13 + 1, 5 + 7 * flow, H);
+	v = max(v, DsRivulet(x - R * .5, s, run * .10 + R, run * .62, w * .55, Seed * 13 + 2.7, 9 + 9 * flow, H));
+	v = max(v, DsRivulet(x + R * .7, s, run * .05 + R, run * .38 * step(.25, flow), w * .5, Seed * 13 + 5.3, 11 + 9 * flow, H));
+	v = max(v, DsRivulet(x + R * .2, s, run * .33, run * .50 * step(.5, flow), w * .42, Seed * 13 + 8.9, 16, H));
+	float str = saturate(v / (w * .30) + .35) * step(0, v + w * .10);
+	th = max(th, str * lerp(.75, 1, saturate(v / w)));
+	// separate small drops thrown round the hole
+	float2 g = float2(x, d.z) / 2.4, ci = floor(g), cf = frac(g) - .5; float2 h2 = DnHash22(ci + Seed * 31); float far = exp(-r / (R * (7 + 14 * WD.w)));
+	float drop = step(1 - .55 * flow * far, DnHash21(ci + Seed * 17)) * (1 - smoothstep(.05 + .12 * h2.y, .08 + .14 * h2.y, length(cf - (h2 - .5) * .6)));
+	th = max(th, drop * .8);
+	th *= side; if (th > B.Thick) { B.Thick = th; B.Dry = dry * lerp(1, .55, saturate(v / w)); }
+	B.Smear = max(B.Smear, side * flow * exp(-max(0, r - edge) / (R * 2.2)) * .55);
+	B.Froth = max(B.Froth, WD.z * side * saturate((R * 4.5 - r) / (R * 1.5)) * ring * (1 - dry));
+}
+
+// Q scaled so that the hips are 240 cm high (Triceratops): the same places on every species
+float DsScars(float3 Q, float3 NB, float Amount, float Rnd, out float Relief)
+{
+	float m = 0; Relief = 0; if (Amount <= .02) return 0;
+	[loop] for (int i = 0; i < 9; i++)
+	{
+		float3 h = DnHash33(float3(i, Rnd * 977, 3)), k = DnHash33(float3(i, Rnd * 977, 8));
+		if (k.z > Amount) continue;
+		float sd = h.x < .5 ? -1 : 1; if (NB.y * sd < .1) continue;
+		// flank, shoulder, ham, neck: places along the body
+		float2 c = float2(lerp(-60, 330, h.y), lerp(110, 270, h.z)), q = float2(Q.x, Q.z) - c; float an = (k.x - .5) * 2.2, len = lerp(12, 46, k.y); float2 dir = float2(cos(an), sin(an));
+		float al = dot(q, dir), ac = dot(q, float2(-dir.y, dir.x)) + (DnNoise2(float2(al * .12, i)) - .5) * 7 + al * al * .006 * (k.x - .5);
+		[branch] if (abs(al) < len && abs(ac) < 5)
+		{
+			// two or three parallel furrows, as from teeth or horns
+			float w = lerp(.5, 1.5, h.x) * saturate((len - abs(al)) / 12), l = 1 - smoothstep(w * .5, w, abs(ac)); l = max(l, (1 - smoothstep(w * .3, w * .7, abs(ac - 3.4))) * step(.5, k.y));
+			m = max(m, l * (.6 + .4 * DnNoise2(q * .7))); Relief = max(Relief, l);
+		}
+	}
+	return m;
+}
+
+struct FDinoSkinIn
+{
+	float3 Q, NB, P, NW;                      // bind position, bind normal, world position, world vertex normal
+	float3x3 T2W; float2 UV;
+	float Kind;                               // 0 skin, 1 horn, claw, beak, 2 mouth
+	float Keratin;                            // 0..1 horn, claw or beak inside a slot of skin (mask texture)
+	float DetailTile, DetailAmount, WrinkleMix, NormalAmount;
+	float3 CoatMean; float4 CoatTint; float CoatHue, CoatSat, CoatVal, CoatContrast; float Pattern, PatternScale;
+	float Dirt; float3 DustColor, MudColor; float Wet, WetLine, WetLineAmount; float Scars, Individual, BodyScale;
+	float4 Nostril; float SnowOnBack, Time;
+	int WoundCount; float4 W[24];
+	float Hip;                                // hip height in the bind pose, cm: mud, scars and markings scale with the animal
+	float Sheen, Dust;                        // specular of dry skin on top of the scales, strength of dust on the back
+};
+
+// Two detail textures: RGB = normal xy (0..1), height; triplanar in the bind pose, so they stick to the skin while it moves.
+float3 DsTri(Texture2D T, SamplerState S, float3 p, float3 n, float3 dx, float3 dy, float3 w)
+{
+	float3 r = 0;
+	[branch] if (w.x > .02) r += w.x * T.SampleGrad(S, p.yz, dx.yz, dy.yz).xyz;
+	[branch] if (w.y > .02) r += w.y * T.SampleGrad(S, p.xz, dx.xz, dy.xz).xyz;
+	[branch] if (w.z > .02) r += w.z * T.SampleGrad(S, p.xy, dx.xy, dy.xy).xyz;
+	return r;
+}
+
+FDinoSkinOut DinoSkin(FDinoSkinIn I, float3 C, float3 Nt, float3 Orm, float SculptH, Texture2D TPeb, SamplerState SPeb, Texture2D TWri, SamplerState SWri)
+{
+	FDinoSkinOut O; float3 Q = I.Q, NB = normalize(I.NB);
+	const float3 dx = ddx(Q), dy = ddy(Q); const float px = max(length(dx), length(dy));   // cm of skin per pixel
+	const float horn = abs(I.Kind - 1) < .5 ? 1 : saturate(I.Keratin), skin = I.Kind < .5 ? 1 - horn : 0;
+	const float close = saturate(1.5 - px / .24);                                             // close-up detail: full below 1.2 mm per pixel, gone at 3.6 mm (about 4.5 m with the naked eye)
+	const float hip = max(I.Hip, 40), sc = 240 / hip; const float3 Qs = Q * sc;
+	// ---- shape
+	float3 Ns = DnNormalStrength(Nt, I.NormalAmount);
+	float Hd = .5; float3 w = DnTriWeights(NB, 5);
+	[branch] if (close > 0)
+	{
+		// big plates on the flank carry coarser pebbles, feet, face and belly finer ones; creases where the skin bends
+		float region = smoothstep(150, 215, Qs.z) * smoothstep(-60, 20, Qs.x) * (1 - smoothstep(230, 300, Qs.x));
+		float wr = saturate(I.WrinkleMix + (DnNoise3(Q / 34) - .5) * 1.5 - region * .35);
+		const float t = I.DetailTile;
+		float3 a = DsTri(TPeb, SPeb, Q / t, NB, dx / t, dy / t, w), b = DsTri(TWri, SWri, Q / (t * 1.45), NB, dx / (t * 1.45), dy / (t * 1.45), w);
+		float m = smoothstep(.35, .65, wr + (b.z - a.z) * .35); float3 dN = lerp(a, b, m); Hd = lerp(.5, dN.z, close);
+		float2 dxy = (dN.xy * 2 - 1) * I.DetailAmount * close * (I.Kind < .5 ? 1 - .8 * horn : 1); Ns = DnBlendNormals(Ns, normalize(float3(dxy, 1)));
+	}
+	float H = saturate(SculptH * .55 + Hd * .45);
+	float3 N = normalize(mul(Ns, I.T2W));
+	O.AO = Orm.r * lerp(1, .72 + .28 * smoothstep(.15, .55, Hd), close);
+	// ---- coat of this animal: the sculpted colour is the normal one
+	float3 c = C; const float lum = dot(c, float3(.2126, .7152, .0722));
+	[branch] if (skin > 0)
+	{
+		float3 k = DsContrast(c, I.CoatMean, I.CoatContrast); k = DsHsvShift(k, I.CoatHue, I.CoatSat, I.CoatVal);
+		k = lerp(k, k * I.CoatTint.rgb * 1.25, I.CoatTint.a * (1 - .85 * smoothstep(.20, .40, lum)));   // pale marks, stripes and the bare dome keep their colour
+		// dark bands over back and tail of a rare one (References/dino_body/coats_tri.png), never on head and throat
+		[branch] if (I.Pattern > .01)
+		{
+			float s = I.PatternScale; float3 q = Q / s, wq = q + (float3(DnNoise3(q * .9 + I.Individual * 53), DnNoise3(q * .9 + 17), 0) - .5) * 1.6;
+			float v = DnFbm3(wq * float3(1.25, .8, .45) + I.Individual * 29, 3) * .72 + (sin(wq.x * 3.1 + I.Individual * 9) * .5 + .5) * .28;
+			float up = smoothstep(-.35, .45, NB.z) * smoothstep(110, 200, Qs.z), m = smoothstep(.46, .60, v + (H - .5) * .12) * up;
+			if (I.Nostril.w > 0) m *= smoothstep(.75, 1.15, length(Q - I.Nostril.xyz * float3(1, 0, 1)) / hip);
+			k = lerp(k, k * float3(.34, .29, .28), m * I.Pattern * .9);
+		}
+		// every animal is mottled in its own way
+		k *= 1 + (DnFbm3(Q / 46 + I.Individual * 91, 3) - .5) * .30; k *= 1 + (DnNoise3(Q / 5.5 + I.Individual * 37) - .5) * .10; c = lerp(c, k, skin);
+	}
+	c *= lerp(1, .70 + .60 * Hd, close * .75);                                               // tops worn lighter, grooves darker
+	// Dry hide: a soft sheen only on top of the scales, none in the grooves. A flat .42 laid 3 % of white sky over an albedo of 9 %: chalk.
+	float rough = Orm.g, sss = .55, spec = I.Sheen * lerp(.30, 1.15, smoothstep(.25, .72, H)) * lerp(.4, 1, O.AO);
+	sss = lerp(sss, .12, I.Kind > .5 ? 1 : horn); spec = lerp(spec, .42, I.Kind > .5 ? 1 : horn); rough = saturate(rough - (Hd - .35) * .20 * close * skin);
+	// ---- scars
+	[branch] if (skin > 0 && I.Scars > .02) { float rel, sc = DsScars(Qs, NB, I.Scars, I.Individual, rel) * skin; c = lerp(c, lerp(c, float3(.40, .31, .27), .55) * 1.12, sc * .75); rough = lerp(rough, .52, sc * .6); N = normalize(lerp(N, I.NW, sc * .35)); }
+	// ---- dust on the back and dried mud on legs and belly
+	const float noiseA = DnFbm3(Q / 19 + 3.1, 4), noiseB = DnFbm3(Q / 6.3 + 8.7, 3);
+	const float leg = min(hip, 260); float low = 1 - smoothstep(.08, .52, Q.z / leg + (noiseA - .5) * .40);
+	float mud = smoothstep(.40, .62, low * (.35 + I.Dirt * .75) + (noiseA - .5) * .55 + (.5 - H) * .28) * saturate(I.Dirt * 1.6);
+	float flakes = smoothstep(.45, .60, noiseB + (H - .5) * .3); mud *= lerp(.55, 1, flakes);
+	float dust = saturate(saturate(NB.z * 1.05 - .05) * I.Dirt * smoothstep(.32, .78, noiseA * .6 + (1 - H) * .5)) * I.Dust;
+	const float soak = saturate(I.Wet);                                                        // wet dust goes dark and slick with the skin
+	c = lerp(c, lerp(I.DustColor, c * 1.5, .3) * (.85 + .3 * noiseB), dust * (1 - soak * .7)); c = lerp(c, I.MudColor * (.75 + .5 * noiseB), mud * .88);
+	rough = lerp(rough, .93, max(dust, mud)); sss *= 1 - max(dust * .6, mud * .9);
+	N = normalize(lerp(N, normalize(lerp(N, I.NW, .5)), mud * .7));
+	// ---- wetness: rain from above, a line after wading, runs of drops
+	const float WL = I.WetLine > 1 ? I.WetLine + .12 * hip : 0;                                // splashes wet the skin well above the deepest water (References/anim/tri_ford.png)
+	float line_ = I.WetLine > 1 ? I.WetLineAmount * (1 - smoothstep(-.02 * hip, .03 * hip, Q.z - WL - (noiseA - .5) * .16 * hip - (DnNoise2(float2(atan2(Q.y, Q.x - 100) * 9, 1)) - .5) * 9)) : 0;
+	float runs = 0; { float ang = dot(w, float3(Q.y, Q.x, Q.x)); float ln = DnNoise2(float2(ang / 2.3, Q.z / 46 + 4)); runs = smoothstep(.62, .80, ln) * (1 - smoothstep(0, .24 * hip, Q.z - WL)) * step(WL, Q.z) * I.WetLineAmount * step(1, I.WetLine) * .7; }
+	float rain = saturate(I.Wet * 1.5 - .45 + saturate(I.NW.z * .6 + .45) * .55 - (1 - I.Wet) * noiseA * .9) * step(.01, I.Wet);
+	float wet = saturate(max(max(line_, runs), rain)); const float fresh = lerp(.7, 1, soak);
+	{
+		// measured on References/dino_body/wet_skin.png: wet hide keeps 32, 23, 18 % of the dry red, green, blue
+		c = lerp(c, c * lerp(float3(.44, .355, .30), float3(.84, .81, .78), horn), wet);
+		float film = wet * fresh * lerp(1, smoothstep(.75, .35, H), .45); rough = lerp(rough, lerp(.42, .17, film), wet * .92); spec = lerp(spec, .5, wet);
+		N = normalize(lerp(N, I.NW, film * .28)); sss *= 1 - .3 * wet;
+	}
+	// ---- nostril and lips stay moist, breath by breath
+	{ float3 q = float3(Q.x, abs(Q.y), Q.z) - I.Nostril.xyz; float m = I.Nostril.w > 0 ? saturate(1.15 - length(q) / I.Nostril.w) : 0; m *= .8 + .2 * sin(I.Time * 1.7 + I.Individual * 40); if (I.Kind > 1.5) m = 1; rough = lerp(rough, .20, m * .8); c *= 1 - .30 * m * (I.Kind < 1.5); }
+	// ---- snow that lies on the back of a calm animal
+	{ float s = smoothstep(.52, .70, saturate(I.NW.z) * .62 + noiseB * .34 + I.SnowOnBack * .42 - .28) * saturate(I.SnowOnBack * 2); c = lerp(c, float3(.82, .85, .90), s); rough = lerp(rough, .75, s); N = normalize(lerp(N, I.NW, s * .6)); }
+	// ---- wounds
+	[branch] if (I.WoundCount > 0 )
+	{
+		FDsBlood B = (FDsBlood)0;
+		[loop] for (int i = 0; i < min(I.WoundCount, 8); i++) DsWound(Q, NB, I.W[i * 3], I.W[i * 3 + 1], I.W[i * 3 + 2], frac(dot(I.W[i * 3].xyz, float3(.137, .311, .173))) + i * .01, H, B);
+		[branch] if (max(max(B.Thick, B.Hole), max(B.Rim, B.Smear)) > .003)
+		{
+			c = lerp(c, c * float3(.52, .16, .12), saturate(B.Smear) * .8);                         // soaked skin around
+			float th = saturate(B.Thick); float3 fresh3 = lerp(c * float3(.42, .022, .016), float3(.066, .0028, .0022), smoothstep(.15, .85, th)), old3 = lerp(c * float3(.30, .085, .06), float3(.028, .0085, .0060), smoothstep(.1, .8, th));
+			float cover = smoothstep(.02, .35, th); c = lerp(c, lerp(fresh3, old3, B.Dry), cover);
+			rough = lerp(rough, lerp(.13, .58, B.Dry), cover); spec = lerp(spec, .5, cover); sss = lerp(sss, .25, cover);
+			N = normalize(lerp(N, I.NW, cover * lerp(.55, .2, B.Dry))); N = DsBump(I.P, N, th * .16 * close);
+			// pink foam from the lungs
+			if (B.Froth > .01) { float3 g = Q / .34; float f = DnHash31(g), e = length(frac(g) - .5); float bub = smoothstep(.62, .2, e) * (.6 + .4 * f); float k = saturate(B.Froth * 1.3) * smoothstep(.25, .5, DnNoise3(Q / 1.3)); c = lerp(c, float3(.62, .20, .19) * (.7 + .5 * bub), k * .8); rough = lerp(rough, .22, k); }
+			// torn rim, dark hole
+			c = lerp(c, float3(.10, .022, .018), B.Rim * .55); rough = lerp(rough, .32, B.Rim * .7);
+			c = lerp(c, float3(.010, .0016, .0014), B.Hole); rough = lerp(rough, .20, B.Hole); O.AO *= 1 - .8 * B.Hole; spec *= 1 - .6 * B.Hole;
+			N = DsBump(I.P, N, (B.Rim * .22 - B.Hole * 1.1) * min(1, I.BodyScale));
+		}
+	}
+	O.Color = saturate(c); O.Normal = N; O.Rough = clamp(rough, .06, 1); O.Spec = spec; O.SSS = saturate(sss);
+	return O;
+}
+
+// ---------------------------------------------------------------- eye
+// The ball is one mesh. Q = bind position, Ct = centre of the eyeball, Ax = direction the pupil looks (bind), R = radius (cm).
+// Cornea: the view ray is bent at the surface and meets the iris plane inside.
+struct FDinoEyeOut { float3 Color; float Rough; float3 Normal; float Iris; };
+FDinoEyeOut DinoEye(float3 Q, float3 Ct, float3 Ax, float R, float3 Vb /*view, bind space, towards the camera*/, float3 Nb, Texture2D TI, SamplerState SI, float IrisSize, float Pupil, float Slit, float3 Tint, float Shade)
+{
+	FDinoEyeOut O; Ax = normalize(Ax); float3 up = abs(Ax.z) > .9 ? float3(1, 0, 0) : float3(0, 0, 1), U = normalize(cross(up, Ax)), V = cross(Ax, U);
+	float3 q = (Q - Ct) / R; float ir = IrisSize, zI = sqrt(max(0, 1 - ir * ir)) * .93;             // iris disc a little behind the limbus
+	float3 rd = refract(-normalize(Vb), normalize(Nb), 1 / 1.336); if (dot(rd, rd) < .01) rd = -normalize(Vb);
+	float3 h = q; float den = dot(rd, Ax), above = dot(q, Ax) - zI; if (above > 0 && den < -.05) h = q + rd * (above / -den);
+	float2 e = float2(dot(h, U), dot(h, V)) / ir; float r = length(e);
+	// the pupil opens and closes: radial remap keeps the fibres
+	float2 pe = float2(e.x * lerp(1, 1.0 / max(Slit, .1), saturate(1 - r)), e.y); float rp = length(pe), base = .34, k = rp < Pupil ? rp / max(Pupil, .02) * base : base + (rp - Pupil) / max(1 - Pupil, .05) * (1 - base);
+	float2 uv = r > 1e-3 ? e / r * k * .46 + .5 : float2(.5, .5); float3 iris = Texture2DSampleGrad(TI, SI, uv, ddx(e) * .46, ddy(e) * .46).rgb * Tint;
+	float limb = smoothstep(.86, 1.04, r); float3 sclera = float3(.035, .021, .014) * (1 + .6 * DnNoise3(q * 9));
+	O.Color = lerp(iris, sclera, limb); O.Color *= lerp(1, .35, smoothstep(.62, 1.0, r) * (1 - limb) * .8);
+	O.Color *= Shade; O.Iris = 1 - limb; O.Rough = lerp(.035, .09, limb);
+	O.Normal = Nb; return O;
+}

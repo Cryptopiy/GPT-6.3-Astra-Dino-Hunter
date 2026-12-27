@@ -1,0 +1,59 @@
+// Lit soft sprites: dust, smoke, steam, flames, sparks. Vertex data from UDinoSpriteComponent. Owner: fx team, Docs/FX.md
+#pragma once
+#include "/Dino/Nature.ush"
+
+struct FFxSprite { float3 Color; float3 Emissive; float Alpha; };
+
+// one frame pair of an 8 x 8 sheet
+void FxSheet(Texture2D A, Texture2D B, SamplerState S, float2 uv, float2 dx, float2 dy, float frame, out float4 a, out float4 b)
+{
+	float f0 = floor(frame), k = frame - f0; float2 c0 = float2(fmod(f0, 8), floor(f0 / 8)), c1 = float2(fmod(min(f0 + 1, 63), 8), floor(min(f0 + 1, 63) / 8)); uv = clamp(uv, .004, .996);
+	a = lerp(A.SampleGrad(S, (c0 + uv) / 8, dx / 8, dy / 8), A.SampleGrad(S, (c1 + uv) / 8, dx / 8, dy / 8), k); b = lerp(B.SampleGrad(S, (c0 + uv) / 8, dx / 8, dy / 8), B.SampleGrad(S, (c1 + uv) / 8, dx / 8, dy / 8), k);
+}
+float3 FxBlackbody(float t)   // 0 dark red .. 1 yellow white, linear, peak 1
+{
+	return float3(saturate(t * 2.2), pow(saturate(t), 1.55) * .62, pow(saturate(t), 3.6) * .30);
+}
+float FxPhase(float c, float g) { return (1 - g * g) / pow(max(1 + g * g - 2 * g * c, 1e-3), 1.5); }
+
+// R,U,N: sprite axes in the world (right, up, to the camera). Sun: towards the sun. V: to the camera.
+FFxSprite FxSpriteShade(float2 uv, float2 FrameSheet, float2 HeatSeed, float4 VC, float3 R, float3 U, float3 V, float3 Sun, float Daylight,
+	Texture2D BurstA, Texture2D BurstB, Texture2D PuffA, Texture2D PuffB, Texture2D BreathA, Texture2D BreathB, Texture2D MuzzleA, Texture2D MuzzleB, Texture2D Flame, SamplerState S, float FlameNits)
+{
+	FFxSprite O; O.Color = 0; O.Emissive = 0; O.Alpha = 0; int sheet = (int)(FrameSheet.y + .5); float frame = max(FrameSheet.x, 0);
+#if PIXELSHADER
+	float2 dx = ddx(uv), dy = ddy(uv);
+	// The sky is calibrated in physical lux. Keep coals warm after auto-exposure adapts to dusk.
+	FlameNits *= lerp(44.0, 5200.0, saturate(Daylight * Daylight));
+#else
+	float2 dx = 0, dy = 0;
+#endif
+	[branch] if (sheet >= 5)
+	{
+		float2 q = uv * 2 - 1; float r = sheet == 5 ? length(q) : max(abs(q.x) * 1.0, 0); float a = sheet == 5 ? saturate(1 - r) : (1 - q.y * q.y) * saturate((1 - abs(q.x)) * 2.2);
+		a = sheet == 5 ? a * a * (3 - 2 * a) : max(a, 0) * lerp(.25, 1, uv.x); O.Alpha = saturate(a * 1.3) * VC.a; O.Color = VC.rgb;
+		if (HeatSeed.x > .001) { O.Emissive = FxBlackbody(HeatSeed.x) * FlameNits * a * VC.a * lerp(.7, 2.2, HeatSeed.x); O.Color = 0; O.Alpha *= .15; }
+		return O;
+	}
+	[branch] if (sheet == 4)
+	{
+		float f0 = floor(frame), k = frame - f0; float2 c0 = float2(fmod(f0, 8), floor(f0 / 8)), c1 = float2(fmod(fmod(f0 + 1, 64), 8), floor(fmod(f0 + 1, 64) / 8)); float2 w = HeatSeed.y > .5 ? float2(1 - uv.x, uv.y) : uv; w = clamp(w, .004, .996);
+		float2 m = lerp(Flame.SampleGrad(S, (c0 + w) / 8, dx / 8, dy / 8).rg, Flame.SampleGrad(S, (c1 + w) / 8, dx / 8, dy / 8).rg, k); m *= m;     // stored as square root
+		float h = m.x * VC.a; float up = 1 - uv.y; float core = pow(saturate(h * 1.9), .52);
+		float t = core * lerp(1.0, .74, saturate(up * 1.5)); float3 e = FxBlackbody(t) * smoothstep(0, .30, core) * (.30 + 1.5 * core * core);
+		e += float3(.03, .09, .42) * m.y * smoothstep(.17, .05, up) * VC.a * .30 * (1 - core); O.Emissive = e * FlameNits; O.Alpha = saturate(core * .28) * VC.a; return O;
+	}
+	float4 a, b; a = 0; b = 0;
+	[branch] if (sheet == 0) FxSheet(BurstA, BurstB, S, uv, dx, dy, frame, a, b);
+	else if (sheet == 1) FxSheet(PuffA, PuffB, S, uv, dx, dy, frame, a, b);
+	else if (sheet == 2) FxSheet(BreathA, BreathB, S, uv, dx, dy, frame, a, b);
+	else FxSheet(MuzzleA, MuzzleB, S, uv, dx, dy, frame, a, b);
+	// six way light: right, top, behind / left, below, front
+	float3 l = float3(dot(Sun, R), dot(Sun, U), dot(Sun, V)); float3 w = l * l;
+	float sun = (l.x > 0 ? a.r : b.r) * w.x + (l.y > 0 ? a.g : b.g) * w.y + (l.z > 0 ? b.b : a.b) * w.z;
+	float amb = a.g * .42 + (a.r + b.r + b.b + a.b) * .115 + b.g * .12;
+	float ph = .55 + .45 * FxPhase(-dot(Sun, V), .45);                                  // looks into the light: bright rim
+	float day = saturate(Daylight * 1.5);
+	float L = lerp(amb * 1.15, amb * .45 + sun * ph * .82, day);
+	O.Color = VC.rgb * L; O.Alpha = saturate(a.a * VC.a); return O;
+}

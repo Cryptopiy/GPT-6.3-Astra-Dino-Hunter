@@ -1,0 +1,426 @@
+// Materials of the rifle (owner: rifle_model). Everything is computed from the rest position of the part (rifle space, cm), so the
+// wood grain and the machining marks stay where they are when a part moves. Normals come in and go out in local space of the mesh,
+// which has the same axes as rifle space; the material turns them into world space.
+#pragma once
+#include "/DinoHunter/DinoCommon.ush"
+#include "/DinoHunter/DinoClean.ush"
+
+struct FRifleIn
+{
+	float3 P;        // rest position, cm
+	float3 N;        // local vertex normal
+	float3 Up;       // world up in local space
+	float Wear;      // 1 on worn convex edges
+	float Ao;
+	float4 Ground;   // EnvGround: wetness, puddles, snow, ice
+	float4 Misc;     // EnvMisc: bloom, leaves, rain, snowfall
+	float WorldUpN;  // world normal z
+};
+
+float3 DHR_Weights(float3 N, float Sharp)
+{
+	float3 W = pow(abs(N) + 1e-3, Sharp);
+	return W / (W.x + W.y + W.z);
+}
+
+float DHR_Hash31(float3 P) { P = frac(P * 0.1031); P += dot(P, P.zyx + 31.32); return frac((P.x + P.y) * P.z); }
+float3 DHR_Hash33(float3 P) { P = frac(P * float3(0.1031, 0.1030, 0.0973)); P += dot(P, P.yxz + 33.33); return frac((P.xxy + P.yxx) * P.zyx); }
+float DHR_Noise3(float3 P)
+{
+	float3 I = floor(P), F = frac(P);
+	F = F * F * (3 - 2 * F);
+	float4 A = float4(DHR_Hash31(I), DHR_Hash31(I + float3(1, 0, 0)), DHR_Hash31(I + float3(0, 1, 0)), DHR_Hash31(I + float3(1, 1, 0)));
+	float4 B = float4(DHR_Hash31(I + float3(0, 0, 1)), DHR_Hash31(I + float3(1, 0, 1)), DHR_Hash31(I + float3(0, 1, 1)), DHR_Hash31(I + 1));
+	float4 C = lerp(A, B, F.z);
+	float2 D = lerp(C.xy, C.zw, F.y);
+	return lerp(D.x, D.y, F.x);
+}
+
+/** Water beads: spheres scattered in space, cut by the surface. Returns coverage; tilts the normal like a small lens. */
+float DHR_Drops(float3 P, float Cell, float Amount, inout float3 Tilt, float Pixel)
+{
+	float Cover = 0;
+	float3 Q = P / Cell, I = floor(Q);
+	float3 F = Q - I;
+	float3 S = step(0.5, F) * 2 - 1;
+	UNROLL for (int k = 0; k < 8; ++k)
+	{
+		float3 O = float3(k & 1, (k >> 1) & 1, (k >> 2) & 1) * S;
+		float3 H = DHR_Hash33(I + O + 7.3);
+		if (H.x > Amount) continue;
+		float R = lerp(0.16, 0.46, H.y * H.y);
+		float3 D = Q - (I + O + 0.28 + 0.44 * DHR_Hash33(I + O + 91.7));
+		float L = length(D);
+		float C = 1 - smoothstep(R - max(0.06, Pixel / Cell), R + 0.02, L);
+		Tilt += D / max(R, 1e-3) * C;
+		Cover = max(Cover, C);
+	}
+	return Cover;
+}
+
+/** Rain film and beads, then snow crystals and lying snow, on any rifle surface. Hydrophobic: oiled wood and waxed steel hold beads. */
+void DHR_Weather(FRifleIn In, float Bead, inout float3 Color, inout float Metal, inout float Rough, inout float3 N, inout float Aniso, inout float Coat, inout float CoatRough)
+{
+	float Wet = saturate(In.Ground.x);
+	float Beads = smoothstep(0.12, 0.45, Wet);          // damp air alone leaves no drops
+	float Pixel = length(fwidth(In.P)) * 0.7;
+	float Open = smoothstep(-0.35, 0.45, In.WorldUpN);
+	if (Wet > 0.01)
+	{
+		float3 Tilt = 0;
+		float Fade = saturate(1.6 - Pixel / 0.10);
+		float C = 0;
+		if (Fade > 0)
+		{
+			float Amount = (0.10 + 0.55 * Wet) * Beads * lerp(0.25, 1, Open);
+			C = DHR_Drops(In.P, 0.62, Amount * 0.75, Tilt, Pixel);
+			C = max(C, DHR_Drops(In.P + 9.1, 0.34, Amount, Tilt, Pixel));
+			C = max(C, DHR_Drops(In.P + 3.7, 0.15, Amount * 0.9, Tilt, Pixel));
+			C *= Fade * Bead * Beads;
+			Tilt *= Fade * Bead * Beads;
+		}
+		float Film = Wet * Beads * (0.35 + 0.45 * Open);
+		Rough = lerp(Rough, min(Rough, 0.22), Film);
+		CoatRough = lerp(CoatRough, 0.06, Film);
+		Color *= lerp(1, 0.86, Film * (1 - Metal));
+		// a drop: smooth, bends the reflection
+		N = normalize(N + (Tilt - N * dot(Tilt, N)) * 0.85 * saturate(C));
+		Rough = lerp(Rough, 0.035, C);
+		CoatRough = lerp(CoatRough, 0.03, C);
+		Coat = max(Coat, C);
+		Aniso *= 1 - C;
+		// A bead is a lens: dark where it faces the sky, the light gathers in a bright crescent at its lower edge.
+		float Low = -dot(Tilt, In.Up);
+		float Glow = C * smoothstep(0.25, 0.85, Low), Dark = C * smoothstep(-0.1, 0.6, -Low);
+		Color *= 1 - 0.45 * Dark;
+		Metal = lerp(Metal, Metal * 0.75, C) * (1 - 0.8 * Glow);
+		Color = lerp(Color, float3(0.46, 0.49, 0.52), 0.75 * Glow);
+	}
+	float Snow = saturate(In.Ground.z);
+	float Fall = saturate(In.Misc.w);
+	float Any = max(Snow * 0.75, Fall * 0.8);
+	if (Any > 0.01)
+	{
+		// single crystals first, then a thin broken layer; the hunter carries the rifle, so it never gets a full blanket
+		float3 Tilt = 0;
+		float A = DHR_Drops(In.P * 1.0 + 11.1, 0.16, Any * 0.55 * Open, Tilt, Pixel);
+		A = max(A, DHR_Drops(In.P + 23.9, 0.07, Any * 0.5 * Open, Tilt, Pixel) * 0.9);
+		float Nse = DHR_Noise3(In.P * 1.7) * 0.6 + DHR_Noise3(In.P * 6.1) * 0.3 + DHR_Noise3(In.P * 19.0) * 0.2;
+		// Style/04: a dusting that thickens to small clumps along the top, never a clean white sheet
+		float Bed = saturate(In.WorldUpN) * (0.45 + Nse) - 1.05 + 0.34 * Any;
+		float Grain = DHR_Hash31(floor(In.P * 55));
+		float Crumb = DHR_Noise3(In.P * 9.0) * 0.55 + DHR_Noise3(In.P * 23.0) * 0.45;
+		float Lay = smoothstep(0.34, 0.66, saturate(0.5 + Bed * 2.6) * 0.72 + (Crumb - 0.5) * 0.95);
+		Lay *= smoothstep(-0.16, 0.06, Bed);
+		float M = saturate(max(A * Open, Lay * 0.94));
+		Color = lerp(Color, float3(0.80, 0.84, 0.90) * (0.86 + 0.14 * Grain), M);
+		Metal *= 1 - M;
+		Rough = lerp(Rough, 0.62, M);
+		Coat *= 1 - M;
+		Aniso *= 1 - M;
+		N = normalize(N + (Tilt * 0.35 + (Grain - 0.5) * 0.35) * M);
+	}
+}
+
+/**
+ * Oiled walnut, satin finish. Kind 0 = finished wood under the coat, 1 = cut checkering (no film, darker valleys, tops polished by the glove).
+ * Out: base colour; normals of coat and wood; roughness of the wood; coat strength and roughness.
+ */
+float3 DHR_Wood(FMaterialPixelParameters Parameters, float3 P, float3 N, float3 Up, float WorldUpN, float2 WearAo, float4 Ground, float4 Misc, float Kind, float3 Tint,
+	Texture2D ColT, Texture2D MskT, Texture2D NrmT, Texture2D MetT,
+	inout float3 OutNormal, inout float3 OutBottom, inout float OutRough, inout float OutCoat, inout float OutCoatRough, inout float OutSpec, inout float OutAO)
+{
+	N = normalize(N);
+	FRifleIn In;
+	In.P = P; In.N = N; In.Up = Up; In.Wear = WearAo.x; In.Ao = WearAo.y; In.Ground = Ground; In.Misc = Misc; In.WorldUpN = WorldUpN;
+	const float2 Size = float2(1 / 40.0, 1 / 40.0);
+	// the two sides of a blank never look alike
+	float Side = N.y > 0 ? 0 : 0.43;
+	float Bend = 0.55 * sin(P.x * 0.045 + 0.7);                      // the grain follows the drop of the butt
+	float Zg = P.z + Bend - 0.10 * min(P.x - 2, 0) * -1.0;
+	float2 UvS = float2(P.x, -Zg) * Size + float2(Side, Side * 0.77);
+	float2 UvT = float2(P.x, P.y * 1.15 + 5.3) * Size;
+	FDHGrad Gs = DH_AnyGrad(float2(P.x, -Zg) * Size), Gt = DH_AnyGrad(UvT);
+	float3 W = DHR_Weights(N, 5);
+	float Wt = W.z / max(W.y + W.z, 1e-3), We = smoothstep(0.55, 0.8, abs(N.x));
+	float4 Ms = DH_Tex(MskT, UvS, Gs), Mt = DH_Tex(MskT, UvT, Gt);
+	float3 Cs = DH_Tex(ColT, UvS, Gs).rgb, Ct = DH_Tex(ColT, UvT, Gt).rgb;
+	float3 Ns = DH_Nrm(NrmT, UvS, Gs), Nt = DH_Nrm(NrmT, UvT, Gt);
+	float4 M = lerp(Ms, Mt, Wt);
+	float3 C = lerp(Cs, Ct, Wt);
+	// surface gradients of both planes, texture V runs down (-Z) and to +Y
+	float3 Gr = lerp(float3(Ns.x, 0, -Ns.y) / max(Ns.z, 0.2), float3(Nt.x, Nt.y, 0) / max(Nt.z, 0.2), Wt);
+	// end grain: growth rings seen on faces that cut across the fibres
+	{
+		float2 R2 = float2(P.y * 1.1, P.z + 9.0);
+		float R = length(R2) + 0.25 * DH_Noise2(R2 * 0.9);
+		float Ring = frac(R * 2.6);
+		float Line = smoothstep(0.55, 0.98, Ring) * (1 - smoothstep(0.98, 1.0, Ring));
+		float Por = smoothstep(0.62, 0.85, DH_Noise2(P.yz * 38)) * (0.4 + 0.6 * Line);
+		float3 E = float3(0.115, 0.048, 0.020) * (1.15 - 0.55 * Line) * (1 - 0.6 * Por);
+		C = lerp(C, E, We);
+		M.y = lerp(M.y, 0.75 - 0.5 * Por, We);
+		Gr *= 1 - We;
+	}
+	C *= Tint;
+	// crotch walnut (Style/01, 09): short dark clouds that stand across the grain, long pigment streaks along it, oil that makes the light parts glow
+	float3 Pw = P + 0.8 * float3(DHR_Noise3(P * 0.8), DHR_Noise3(P * 0.8 + 17.3), DHR_Noise3(P * 0.8 + 41.1));
+	float Cloud = DHR_Noise3(Pw * float3(1.55, 0.42, 0.42)) * 0.55 + DHR_Noise3(Pw * float3(4.1, 0.95, 0.95) + 5.0) * 0.45;
+	float Streak = DHR_Noise3(float3(P.x * 0.075, P.y * 1.7, Zg * 1.7) + 3.0) * 0.6 + DHR_Noise3(float3(P.x * 0.16, P.y * 4.6, Zg * 4.6)) * 0.4;
+	float Deep = lerp(0.46, 1.34, smoothstep(0.24, 0.76, Cloud)) * lerp(0.58, 1.16, smoothstep(0.22, 0.60, Streak));
+	Deep = lerp(Deep, 1, We);
+	C *= Deep * lerp(float3(0.86, 0.94, 1.02), float3(1.05, 1.0, 0.90), saturate(Deep));
+	// chatoyance: the fibres dip in and out of the surface, so the stripes swap with the direction of the light
+	float Fig = (M.x - 0.5) * 1.5 + (Cloud - 0.5) * 1.1;
+	float3 Fibre = float3(1, 0, 0);
+	float3 Bottom = N - Fibre * Fig * 0.13 * (1 - We);
+	Bottom = normalize(Bottom - Gr * 0.8);
+	float3 Coat = normalize(N - Gr * 0.10);
+
+	float4 Met = lerp(DH_Tex(MetT, P.xz / 10.0, DH_AnyGrad(P.xz / 10.0)), DH_Tex(MetT, P.xy / 10.0 + 0.37, DH_AnyGrad(P.xy / 10.0)), Wt);
+	float Smear = Met.g, Scr = Met.r;
+	float Handled = saturate(1 - length((P - float3(-0.5, 0, 0.5)) / float3(6, 4, 6)) * 0.8) + saturate(1 - abs(P.x - 35) / 14) * 0.6;
+
+	OutSpec = 0.5;
+	OutRough = saturate(0.50 + 0.22 * (M.z - 0.5) + 0.25 * (0.75 - M.y));
+	OutCoat = 0.72 * (1 - 0.35 * saturate((0.6 - M.y) * 2));
+	OutCoatRough = saturate(0.235 + 0.07 * (Smear - 0.5) - 0.06 * Handled + 0.25 * Scr * 0.5 + 0.05 * M.z);
+	OutAO = In.Ao;
+	// scratches break the oil, edges are rubbed lighter
+	float Dry = saturate(Scr * 1.2 - 0.35) * 0.35;
+	C = lerp(C, C * 1.5 + 0.012, Dry);
+	C = lerp(C, C * 1.22 + 0.004, In.Wear * 0.32 * (0.5 + M.z));
+	if (Kind > 0.5)
+	{
+		// cut diamonds: bare oiled wood, dirt and old oil in the valleys, tops rubbed
+		float Top = In.Wear;
+		C *= lerp(0.30, 0.74, smoothstep(0.05, 0.85, Top)) * (0.85 + 0.3 * M.z);
+		OutRough = lerp(0.70, 0.36, smoothstep(0.55, 1.0, Top));
+		OutCoat = 0.35 * smoothstep(0.7, 1.0, Top);
+		OutCoatRough = 0.34;
+		Coat = N;
+		Bottom = N;
+		OutAO = lerp(0.42, 1, smoothstep(0.0, 0.9, Top));
+	}
+	float Metal = 0, Aniso = 0;
+	DHR_Weather(In, Kind > 0.5 ? 0.35 : 1.0, C, Metal, OutRough, Coat, Aniso, OutCoat, OutCoatRough);
+	OutNormal = Coat;
+	OutBottom = Bottom;
+	return C;
+}
+
+/**
+ * Metals and other hard parts. Kind: 0 blued steel, 1 matte anodised, 2 bright steel, 3 bolt (blued body, polished knob), 4 brass, 5 copper, 6 lead,
+ * 7 rubber, 8 dark inside, 9 fired brass, 10 plastic spacer, 11 bore.
+ */
+float3 DHR_Metal(FMaterialPixelParameters Parameters, float3 P, float3 N, float3 Up, float WorldUpN, float2 WearAo, float4 Ground, float4 Misc, float Kind, float3 Tint, float RoughScale,
+	Texture2D MetT,
+	inout float3 OutNormal, inout float OutMetal, inout float OutRough, inout float OutAniso, inout float OutSpec, inout float OutAO)
+{
+	N = normalize(N);
+	FRifleIn In;
+	In.P = P; In.N = N; In.Up = Up; In.Wear = WearAo.x; In.Ao = WearAo.y; In.Ground = Ground; In.Misc = Misc; In.WorldUpN = WorldUpN;
+	float3 W = DHR_Weights(N, 6);
+	const float S = 1 / 10.0;
+	float2 Ux = P.yz * S + 0.31, Uy = P.xz * S + 0.17, Uz = P.xy * S;
+	float4 M = DH_Tex(MetT, Uy, DH_AnyGrad(Uy)) * W.y + DH_Tex(MetT, Uz, DH_AnyGrad(Uz)) * W.z + DH_Tex(MetT, Ux, DH_AnyGrad(Ux)) * W.x;
+	float Scr = M.r, Smear = M.g, Brush = M.b - 0.5, Pit = M.a - 0.5;
+	float Pixel = length(fwidth(P));
+	float Near = saturate(1.5 - Pixel / 0.06);
+	float Edge = saturate(In.Wear * 1.15 + Pit * 0.7 * In.Wear + (Smear - 0.5) * 0.35 * In.Wear);
+	float Big = DHR_Noise3(P * 0.55);
+	float3 C;
+	OutMetal = 1; OutAniso = 0; OutSpec = 0.5; OutAO = In.Ao;
+	float3 Bump = 0;
+	int K = (int)(Kind + 0.5);
+	if (K == 0 || K == 3)
+	{
+		// hot blued carbon steel: near black with a cold blue cast, satin, brushed; bare steel where the edges are rubbed
+		float3 Blue = lerp(float3(0.066, 0.071, 0.081), float3(0.088, 0.090, 0.096), Big);
+		float3 Bare = float3(0.42, 0.41, 0.40);
+		float Rub = smoothstep(0.42, 1.05, Edge) * 0.62;
+		OutRough = 0.345 + 0.09 * (Smear - 0.5) + 0.05 * Brush * Near + 0.04 * Pit * Near;
+		OutAniso = 0.55;
+		if (K == 3)
+		{
+			// the glove has polished the ball and the bolt body shows bright tracks of the raceway
+			float Knob = saturate(1 - (length(P - float3(7.45, 4.05, 2.25)) - 1.0) / 0.7);
+			float Pol = Knob * smoothstep(0.30, 0.75, DHR_Noise3(P * 0.9 + 4) * 0.6 + 0.55 * saturate(N.y * 0.7 - N.z * 0.2 + 0.3));
+			float Body = step(length(P.yz - float2(0, 5.6)), 1.03) * step(8.5, P.x);
+			Blue = lerp(Blue, float3(0.125, 0.128, 0.135), Body * 0.85);
+			Blue = lerp(Blue, float3(0.17, 0.172, 0.18), Pol * 0.75);
+			OutRough = lerp(OutRough, 0.20 + 0.10 * (Smear - 0.5), max(Knob * 0.55, Pol));
+			OutRough = lerp(OutRough, 0.26 + 0.10 * Brush, Body);
+			OutAniso = lerp(OutAniso, 0.0, Knob);
+			float Track = Body * smoothstep(0.80, 0.98, DH_Noise2(float2(P.x * 0.5, atan2(P.y, P.z - 5.6) * 9)));
+			Rub = max(Rub, Track * 0.35);
+		}
+		C = lerp(Blue, Bare, Rub);
+		OutRough = lerp(OutRough, 0.27, Rub);
+		float Sc = Scr * Near;
+		C = lerp(C, Bare * 0.7, saturate(Sc * 0.55 - 0.12));
+		Bump = (Brush * 0.014 + Pit * 0.02) * Near;
+	}
+	else if (K == 1)
+	{
+		// hard anodised aluminium: black, dry, very fine grain
+		OutMetal = 0;
+		C = float3(0.0165, 0.0168, 0.0178) * (0.9 + 0.35 * Big + 0.25 * Pit * Near);
+		OutRough = 0.43 + 0.12 * (Smear - 0.5) + 0.10 * Pit * Near;
+		OutSpec = 0.32;
+		float Rub = smoothstep(0.55, 1.15, Edge);
+		C = lerp(C, float3(0.155, 0.158, 0.165), Rub * 0.55);
+		OutMetal = Rub * 0.45;
+		OutRough = lerp(OutRough, 0.36, Rub * 0.6);
+		C = lerp(C, 0.055, saturate(Scr * Near * 0.6 - 0.15));
+		Bump = Pit * 0.12 * Near;
+	}
+	else if (K == 2)
+	{
+		C = float3(0.46, 0.45, 0.44) * (0.85 + 0.25 * Smear);
+		OutRough = 0.28 + 0.12 * (Smear - 0.5) + 0.12 * Brush * Near;
+		OutAniso = 0.4;
+		Bump = Brush * 0.05 * Near;
+	}
+	else if (K == 4 || K == 9)
+	{
+		C = lerp(float3(0.66, 0.485, 0.185), float3(0.58, 0.41, 0.15), Big);
+		float Tar = smoothstep(0.45, 0.8, Smear * 0.6 + 0.4 * DHR_Noise3(P * 3.1));
+		C = lerp(C, float3(0.33, 0.22, 0.085), Tar * 0.22);
+		OutRough = 0.22 + 0.14 * Tar + 0.08 * Brush * Near;
+		OutAniso = 0.3;
+		if (K == 9)
+		{
+			// powder soot around the neck, heat colours on the shoulder
+			float Soot = smoothstep(4.9, 6.4, P.x + 0.7 * (DHR_Noise3(P * float3(2.2, 5, 5)) - 0.5));
+			C = lerp(C, float3(0.40, 0.24, 0.20), smoothstep(4.2, 5.2, P.x) * 0.45);
+			C = lerp(C, float3(0.035, 0.030, 0.027), Soot * 0.82);
+			OutRough = lerp(OutRough, 0.62, Soot * 0.85);
+			OutMetal = 1 - 0.7 * Soot;
+		}
+		C = lerp(C, C * 1.15, saturate(Scr * Near - 0.3));
+	}
+	else if (K == 5)
+	{
+		C = lerp(float3(0.70, 0.33, 0.19), float3(0.52, 0.22, 0.12), Smear * 0.6);
+		OutRough = 0.24 + 0.12 * Smear;
+	}
+	else if (K == 6)
+	{
+		C = float3(0.20, 0.20, 0.215) * (0.8 + 0.4 * Smear);
+		OutRough = 0.48;
+		Bump = Pit * 0.1 * Near;
+	}
+	else if (K == 7)
+	{
+		OutMetal = 0;
+		C = float3(0.0155, 0.0150, 0.0145) * (0.9 + 0.5 * Big) + 0.006 * saturate(Smear - 0.5);
+		C += 0.02 * In.Wear * Smear;
+		OutRough = 0.66 + 0.10 * Pit;
+		OutSpec = 0.42;
+		Bump = Pit * 0.18 * Near;
+	}
+	else if (K == 8)
+	{
+		OutMetal = 0; C = 0.004; OutRough = 0.75; OutSpec = 0.25;
+	}
+	else if (K == 10)
+	{
+		OutMetal = 0; C = float3(0.012, 0.012, 0.013); OutRough = 0.35;
+	}
+	else
+	{
+		C = float3(0.16, 0.16, 0.165);
+		OutRough = 0.22;
+		OutAniso = 0.5;
+	}
+	C *= Tint;
+	OutRough = clamp(OutRough * RoughScale, 0.08, 1);
+	N = normalize(N + float3(Bump.x, Bump.y * -0.7, Bump.z * 0.6) * 0.5);
+	// where the micro relief is smaller than a pixel it turns into roughness
+	OutRough = saturate(OutRough + 0.03 * (1 - Near));
+	float Coat = 0, CoatRough = 0.1;
+	if (K != 8 && K != 11) DHR_Weather(In, K == 7 ? 0.5 : 1.0, C, OutMetal, OutRough, N, OutAniso, Coat, CoatRough);
+	OutNormal = N;
+	return C;
+}
+
+/**
+ * Coated lens as a dark mirror: almost no light comes back from inside, the coating tints what is reflected (blue-green straight on, amber at the rim).
+ * On: brightness of the picture through the scope (0 when nobody looks through it); the game sets ScopeOn and ScopePicture.
+ */
+float3 DHR_Lens(FMaterialPixelParameters Parameters, float3 P, float3 N, float3 LocalV, float3 Tint0, float3 Tint1, float Radius, float AxisZ, float4 Ground, float On, float Gain,
+	Texture2D PicT, Texture2D MetT, inout float3 OutNormal, inout float OutRough, inout float3 OutEmissive)
+{
+	N = normalize(N);
+	float2 Q = float2(P.y, P.z - AxisZ) / Radius;
+	float Rr = length(Q);
+	float NoV = saturate(abs(dot(N, normalize(LocalV))));
+	float4 M = DH_Tex(MetT, P.yz * 0.13, DH_AnyGrad(P.yz * 0.13));
+	float3 F0 = lerp(Tint1, Tint0, smoothstep(0.35, 0.95, NoV)) * (1 - 0.25 * Rr);
+	F0 += pow(1 - NoV, 5) * 0.5;
+	OutRough = 0.022 + 0.05 * saturate(M.g - 0.55) + 0.05 * saturate(M.r - 0.6);
+	float3 Tilt = 0;
+	float C = Ground.x > 0.12 ? DHR_Drops(P + 5.1, 0.34, 0.22 * Ground.x * smoothstep(0.12, 0.45, Ground.x), Tilt, length(fwidth(P))) : 0;
+	OutNormal = normalize(N + Tilt * 0.6 * C);
+	float2 Uv = float2(0.5 + 0.5 * Q.x, 0.5 - 0.5 * Q.y);
+	float2 Foot = max(fwidth(Q), 0.00001);
+	float2 Fine = 1 - smoothstep(0.0016 - 0.5 * Foot, 0.0016 + 0.5 * Foot, abs(Q));
+	float2 Post = 1 - smoothstep(0.007 - 0.5 * Foot, 0.007 + 0.5 * Foot, abs(Q));
+	float Hair = max(max(Fine.x, Fine.y), max(Post.y * smoothstep(0.27, 0.32, abs(Q.x)), Post.x * smoothstep(0.27, 0.32, -Q.y)));
+	float Field = (1 - smoothstep(0.93, 1.0, Rr)) * (1 - 0.22 * Rr * Rr);
+	OutEmissive = On > 0.001 ? DH_TexClamp(PicT, Uv, DH_AnyGrad(Uv)).rgb * On * Gain * Field * (1 - Hair) : 0;
+	return F0 * (1 - 0.98 * On);
+}
+
+/**
+ * The eye behind the scope (Style/10): the magnified world is the main view itself, this paints the reticle, the rim and the soft surroundings over it.
+ * Lens: centre of the glass in screen UV, its radius in picture heights, aspect. Mix: x surroundings 0..1, y picture of the lens capture instead of the main view,
+ * z gain of that picture, w 1 = the glass is painted. Eye: place of the glass beside the axis of the eye, cm.
+ */
+float3 DHR_Through(float3 Scene, float Depth, float2 Uv, Texture2D Around, Texture2D Pic, float4 Lens, float4 Mix, float4 Eye)
+{
+	const float2 P = (Uv - Lens.xy) * float2(Lens.w, 1) / max(Lens.z, 0.001);
+	const float R = length(P);
+	const float Px = max(fwidth(R), 0.0005);
+	// Weight zero does not remove an invalid number: clean the picture before anything is mixed with it.
+	if (!DH_Sane(Scene)) Scene = 0;
+	float3 Out = Scene;
+	if (Mix.x > 0.001 && R > 0.97 * Mix.w)
+	{
+		float3 Soft = 0;
+		float Sum = 0;
+		for (int i = 0; i < 20; ++i)
+		{
+			const float T = (i + 0.5) / 20.0, A = i * 2.39996;
+			const float2 D = float2(cos(A) / Lens.w, sin(A)) * sqrt(T) * 0.021;
+			const float3 C = min(Around.SampleLevel(DH_CLAMP, Uv + D, 2.5).rgb, 60000.0);
+			const float W = 1.0 / (1.0 + dot(C, 0.333) * 0.00004);
+			Soft += C * W;
+			Sum += W;
+		}
+		// Rifle and gloves stay sharp when the head has left the glass.
+		Out = lerp(Out, Soft / Sum * (Eye.z > 0 ? Eye.z : 1), Mix.x * (Mix.w > 0.5 ? 1 : smoothstep(110, 170, Depth)));
+	}
+	if (Mix.w < 0.5) return Out;
+	float3 In = Scene;
+	if (Mix.y > 0.001) In = lerp(In, Pic.SampleLevel(DH_CLAMP, 0.5 + 0.5 * P, 0).rgb * Mix.z, Mix.y);
+	const float2 Foot = max(fwidth(P), 0.00001);
+	const float2 Fine = 1 - smoothstep(0.0013 - 0.5 * Foot, 0.0013 + 0.5 * Foot, abs(P));
+	const float2 Post = 1 - smoothstep(0.0062 - 0.5 * Foot, 0.0062 + 0.5 * Foot, abs(P));
+	const float Hair = max(max(Fine.x, Fine.y), max(Post.y * smoothstep(0.55, 0.57, abs(P.x)), Post.x * smoothstep(0.55, 0.57, abs(P.y))));
+	// The coated edge of the glass keeps a thin blue arc on the side of the sky and an amber one opposite.
+	const float Arc = smoothstep(0.945, 0.972, R) * (1 - smoothstep(0.972, 0.992, R));
+	const float Lum = dot(In, float3(0.3, 0.59, 0.11));
+	In += Lum * Arc * (float3(0.10, 0.22, 0.75) * saturate(dot(P, float2(-0.80, -0.60)) * 2.6 - 1.55) + float3(0.70, 0.30, 0.08) * saturate(dot(P, float2(0.76, -0.65)) * 2.6 - 1.65));
+	In *= (1 - 0.13 * R * R * R * R) * (1 - 0.75 * smoothstep(0.965, 1.0, R));
+	const float Off = length(Eye.xy);
+	In *= 1 - saturate(Off * 1.6 - 0.35) * smoothstep(0.62, 1.02, length(P + Eye.xy / max(Off, 0.01) * min(Off * 0.42, 1.2)));
+	In *= 1 - Hair;
+	// Rim: matt black metal with a narrow light edge, a soft shadow on what lies behind.
+	const float Rim = 1.036;
+	const float3 Metal = Lum * (0.018 + 0.10 * exp(-pow((R - 1.027) / 0.0055, 2)) * saturate(0.55 - 0.45 * P.y / max(R, 0.01)));
+	Out *= 1 - 0.45 * exp(-max(R - Rim, 0) * 26.0);
+	Out = lerp(Metal, Out, smoothstep(Rim - 0.5 * Px, Rim + 0.5 * Px, R));
+	return lerp(In, Out, smoothstep(1 - 0.6 * Px, 1 + 0.6 * Px, R));
+}

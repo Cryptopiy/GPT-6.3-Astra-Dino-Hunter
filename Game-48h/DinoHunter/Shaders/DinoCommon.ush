@@ -1,0 +1,86 @@
+// Shared helpers for custom nodes in materials. Keep this file stable: every material depends on it.
+// Texture rules: Docs/engine/materials.md section 4. All samples use explicit gradients and the shared samplers.
+#pragma once
+
+struct FDHGrad { float2 X; float2 Y; };
+
+#define DH_WRAP  View.MaterialTextureBilinearWrapedSampler
+#define DH_CLAMP View.MaterialTextureBilinearClampedSampler
+
+/** Gradients of texcoord Index times Scale. The material needs a TextureCoordinate node. */
+FDHGrad DH_UVGrad(FMaterialPixelParameters P, float2 UV, float2 Scale)
+{
+	FDHGrad G;
+#if IS_NANITE_PASS && NUM_TEX_COORD_INTERPOLATORS > 0
+	G.X = P.TexCoords_DDX[0] * Scale;
+	G.Y = P.TexCoords_DDY[0] * Scale;
+#else
+	G.X = DDX(UV);
+	G.Y = DDY(UV);
+#endif
+	return G;
+}
+
+/** Gradients for coordinates made from anything else (world position...). */
+FDHGrad DH_AnyGrad(float2 UV)
+{
+	FDHGrad G;
+	G.X = DDX(UV);
+	G.Y = DDY(UV);
+	return G;
+}
+
+float4 DH_Tex(Texture2D T, float2 UV, FDHGrad G) { return T.SampleGrad(DH_WRAP, UV, G.X, G.Y); }
+float4 DH_TexClamp(Texture2D T, float2 UV, FDHGrad G) { return T.SampleGrad(DH_CLAMP, UV, G.X, G.Y); }
+float3 DH_Nrm(Texture2D T, float2 UV, FDHGrad G) { return UnpackNormalMap(T.SampleGrad(DH_WRAP, UV, G.X, G.Y)).xyz; }
+
+// Hashes and value noise: cheap, no textures.
+float DH_Hash11(float P) { P = frac(P * 0.1031); P *= P + 33.33; P *= P + P; return frac(P); }
+float DH_Hash21(float2 P) { float3 Q = frac(float3(P.xyx) * 0.1031); Q += dot(Q, Q.yzx + 33.33); return frac((Q.x + Q.y) * Q.z); }
+float2 DH_Hash22(float2 P) { float3 Q = frac(float3(P.xyx) * float3(0.1031, 0.1030, 0.0973)); Q += dot(Q, Q.yzx + 33.33); return frac((Q.xx + Q.yz) * Q.zy); }
+float DH_Noise2(float2 P)
+{
+	float2 I = floor(P), F = frac(P);
+	float2 U = F * F * (3 - 2 * F);
+	return lerp(lerp(DH_Hash21(I), DH_Hash21(I + float2(1, 0)), U.x), lerp(DH_Hash21(I + float2(0, 1)), DH_Hash21(I + 1), U.x), U.y);
+}
+float DH_Fbm2(float2 P, int Octaves)
+{
+	float A = 0.5, S = 0;
+	for (int i = 0; i < Octaves; ++i) { S += A * DH_Noise2(P); P = P * 2.03 + 17.1; A *= 0.5; }
+	return S;
+}
+
+/** Blend two tangent space normals (reoriented). */
+float3 DH_BlendNormal(float3 A, float3 B)
+{
+	A.z += 1;
+	B.xy = -B.xy;
+	return normalize(A * dot(A, B) - B * A.z);
+}
+
+/** Height blend: sharper than lerp, layer B wins where its height is larger. */
+float DH_HeightBlend(float HA, float HB, float Mask, float Sharp)
+{
+	float A = HA + (1 - Mask), B = HB + Mask;
+	float M = max(A, B) - Sharp;
+	A = max(A - M, 0);
+	B = max(B - M, 0);
+	return B / max(A + B, 1e-4);
+}
+
+/** Snow lying on a surface. N: world normal, WorldZ up; Cover: EnvGround.z. Returns 0..1. */
+float DH_SnowMask(float3 WorldNormal, float2 WorldXY, float Cover, float Detail)
+{
+	float Up = saturate(WorldNormal.z);
+	float N = DH_Fbm2(WorldXY * 0.012, 3) * 0.6 + Detail * 0.4;
+	float Need = lerp(1.15, 0.36, saturate(Cover * 1.15));      // more cover reaches steeper and lower spots, but never the walls
+	return smoothstep(Need, Need + 0.16, Up * (0.45 + 0.85 * N));
+}
+
+/** Darkening and gloss of a wet porous surface. Porosity 0 metal .. 1 soil. */
+void DH_Wet(inout float3 Albedo, inout float Rough, float Wet, float Porosity)
+{
+	Albedo *= lerp(1, lerp(0.92, 0.42, Porosity), Wet);
+	Rough = lerp(Rough, lerp(0.12, 0.32, Porosity), Wet * 0.85);
+}

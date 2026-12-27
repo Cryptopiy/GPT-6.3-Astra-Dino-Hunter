@@ -1,0 +1,347 @@
+{
+ "assets": [
+  {
+   "type": "texture",
+   "src": "Assets/build/hands/T_Glove_C.png",
+   "path": "/Game/Rifle/Hands/T_Glove_C",
+   "kind": "hero"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/hands/T_Glove_N.png",
+   "path": "/Game/Rifle/Hands/T_Glove_N",
+   "kind": "normal"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/hands/T_Glove_M.png",
+   "path": "/Game/Rifle/Hands/T_Glove_M",
+   "kind": "masksbc7"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/hands/T_Sleeve_C.png",
+   "path": "/Game/Rifle/Hands/T_Sleeve_C",
+   "kind": "hero"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/hands/T_Sleeve_N.png",
+   "path": "/Game/Rifle/Hands/T_Sleeve_N",
+   "kind": "normal"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/hands/T_Sleeve_M.png",
+   "path": "/Game/Rifle/Hands/T_Sleeve_M",
+   "kind": "masksbc7"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/hands/T_Snap_C.png",
+   "path": "/Game/Rifle/Hands/T_Snap_C",
+   "kind": "color"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/hands/T_Snap_M.png",
+   "path": "/Game/Rifle/Hands/T_Snap_M",
+   "kind": "masks"
+  },
+  {
+   "type": "material",
+   "path": "/Game/Rifle/Hands/M_Glove",
+   "model": "MSM_DefaultLit",
+   "usage": [
+    "SkeletalMesh"
+   ],
+   "nodes": {
+    "uv0": {
+     "class": "TextureCoordinate",
+     "props": {
+      "CoordinateIndex": 0
+     }
+    },
+    "seed": {
+     "scalar": "Seed",
+     "default": 0
+    },
+    "tint": {
+     "vector": "Tint",
+     "default": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "ground": {
+     "mpc": "EnvGround"
+    },
+    "misc": {
+     "mpc": "EnvMisc"
+    },
+    "c": {
+     "texture": "ColorMap",
+     "default": "/Game/Rifle/Hands/T_Glove_C"
+    },
+    "n": {
+     "texture": "NormalMap",
+     "default": "/Game/Rifle/Hands/T_Glove_N"
+    },
+    "m": {
+     "texture": "MaskMap",
+     "default": "/Game/Rifle/Hands/T_Glove_M"
+    },
+    "s": {
+     "custom": "return DHH_Glove(Parameters, UV, Seed, Tint, Ground, Misc, ColT, NrmT, MskT, OutNormal, OutRough, OutAO, OutSpec);",
+     "include": [
+      "/DinoHunter/DinoHands.ush"
+     ],
+     "out": "float3",
+     "in": {
+      "UV": "uv0",
+      "Seed": "seed",
+      "Tint": "tint",
+      "Ground": "ground",
+      "Misc": "misc",
+      "ColT": "c",
+      "NrmT": "n",
+      "MskT": "m"
+     },
+     "outs": {
+      "OutNormal": "float3",
+      "OutRough": "float1",
+      "OutAO": "float1",
+      "OutSpec": "float1"
+     }
+    }
+   },
+   "pins": {
+    "BaseColor": "s",
+    "Normal": "s.OutNormal",
+    "Roughness": "s.OutRough",
+    "AmbientOcclusion": "s.OutAO",
+    "Specular": "s.OutSpec"
+   }
+  },
+  {
+   "type": "material",
+   "path": "/Game/Rifle/Hands/M_Sleeve",
+   "model": "MSM_DefaultLit",
+   "usage": [
+    "SkeletalMesh"
+   ],
+   "nodes": {
+    "uv0": {
+     "class": "TextureCoordinate",
+     "props": {
+      "CoordinateIndex": 0
+     }
+    },
+    "seed": {
+     "scalar": "Seed",
+     "default": 0
+    },
+    "tint": {
+     "vector": "Tint",
+     "default": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "ground": {
+     "mpc": "EnvGround"
+    },
+    "misc": {
+     "mpc": "EnvMisc"
+    },
+    "c": {
+     "texture": "ColorMap",
+     "default": "/Game/Rifle/Hands/T_Sleeve_C"
+    },
+    "n": {
+     "texture": "NormalMap",
+     "default": "/Game/Rifle/Hands/T_Sleeve_N"
+    },
+    "m": {
+     "texture": "MaskMap",
+     "default": "/Game/Rifle/Hands/T_Sleeve_M"
+    },
+    "s": {
+     "custom": "return DHH_Sleeve(Parameters, UV, Seed, Tint, Ground, Misc, ColT, NrmT, MskT, OutNormal, OutRough, OutAO, OutSpec);",
+     "include": [
+      "/DinoHunter/DinoHands.ush"
+     ],
+     "out": "float3",
+     "in": {
+      "UV": "uv0",
+      "Seed": "seed",
+      "Tint": "tint",
+      "Ground": "ground",
+      "Misc": "misc",
+      "ColT": "c",
+      "NrmT": "n",
+      "MskT": "m"
+     },
+     "outs": {
+      "OutNormal": "float3",
+      "OutRough": "float1",
+      "OutAO": "float1",
+      "OutSpec": "float1"
+     }
+    }
+   },
+   "pins": {
+    "BaseColor": "s",
+    "Normal": "s.OutNormal",
+    "Roughness": "s.OutRough",
+    "AmbientOcclusion": "s.OutAO",
+    "Specular": "s.OutSpec"
+   }
+  },
+  {
+   "type": "material",
+   "path": "/Game/Rifle/Hands/M_Snap",
+   "model": "MSM_DefaultLit",
+   "usage": [
+    "SkeletalMesh"
+   ],
+   "nodes": {
+    "uv0": {
+     "class": "TextureCoordinate",
+     "props": {
+      "CoordinateIndex": 0
+     }
+    },
+    "ground": {
+     "mpc": "EnvGround"
+    },
+    "c": {
+     "texture": "ColorMap",
+     "default": "/Game/Rifle/Hands/T_Snap_C"
+    },
+    "m": {
+     "texture": "MaskMap",
+     "default": "/Game/Rifle/Hands/T_Snap_M"
+    },
+    "s": {
+     "custom": "FDHGrad G = DH_UVGrad(Parameters, UV, 1); float4 M = DH_Tex(MskT, UV, G); OutMetal = M.b; OutRough = lerp(M.g, 0.12, saturate(Ground.x) * 0.7); OutAO = M.r; return DH_Tex(ColT, UV, G).rgb * lerp(1, 0.7, saturate(Ground.x) * (1 - M.b));",
+     "include": [
+      "/DinoHunter/DinoCommon.ush"
+     ],
+     "out": "float3",
+     "in": {
+      "UV": "uv0",
+      "Ground": "ground",
+      "ColT": "c",
+      "MskT": "m"
+     },
+     "outs": {
+      "OutMetal": "float1",
+      "OutRough": "float1",
+      "OutAO": "float1"
+     }
+    }
+   },
+   "pins": {
+    "BaseColor": "s",
+    "Metallic": "s.OutMetal",
+    "Roughness": "s.OutRough",
+    "AmbientOcclusion": "s.OutAO"
+   }
+  },
+  {
+   "type": "instance",
+   "path": "/Game/Rifle/Hands/MI_GloveR",
+   "parent": "/Game/Rifle/Hands/M_Glove",
+   "scalars": {
+    "Seed": 0.0
+   },
+   "vectors": {
+    "Tint": [
+     0.86,
+     0.8,
+     0.8,
+     1
+    ]
+   }
+  },
+  {
+   "type": "instance",
+   "path": "/Game/Rifle/Hands/MI_SleeveR",
+   "parent": "/Game/Rifle/Hands/M_Sleeve",
+   "scalars": {
+    "Seed": 0.0
+   },
+   "vectors": {
+    "Tint": [
+     0.98,
+     1.0,
+     0.94,
+     1
+    ]
+   }
+  },
+  {
+   "type": "skeletal",
+   "src": "Assets/build/hands/SKM_ArmR.dmesh",
+   "path": "/Game/Rifle/Hands/SKM_ArmR",
+   "nanite": {
+    "bEnabled": false
+   },
+   "materials": {
+    "glove": "/Game/Rifle/Hands/MI_GloveR",
+    "sleeve": "/Game/Rifle/Hands/MI_SleeveR",
+    "snap": "/Game/Rifle/Hands/M_Snap"
+   }
+  },
+  {
+   "type": "instance",
+   "path": "/Game/Rifle/Hands/MI_GloveL",
+   "parent": "/Game/Rifle/Hands/M_Glove",
+   "scalars": {
+    "Seed": 0.37
+   },
+   "vectors": {
+    "Tint": [
+     0.86,
+     0.8,
+     0.8,
+     1
+    ]
+   }
+  },
+  {
+   "type": "instance",
+   "path": "/Game/Rifle/Hands/MI_SleeveL",
+   "parent": "/Game/Rifle/Hands/M_Sleeve",
+   "scalars": {
+    "Seed": 0.37
+   },
+   "vectors": {
+    "Tint": [
+     0.98,
+     1.0,
+     0.94,
+     1
+    ]
+   }
+  },
+  {
+   "type": "skeletal",
+   "src": "Assets/build/hands/SKM_ArmL.dmesh",
+   "path": "/Game/Rifle/Hands/SKM_ArmL",
+   "nanite": {
+    "bEnabled": false
+   },
+   "materials": {
+    "glove": "/Game/Rifle/Hands/MI_GloveL",
+    "sleeve": "/Game/Rifle/Hands/MI_SleeveL",
+    "snap": "/Game/Rifle/Hands/M_Snap"
+   }
+  }
+ ]
+}

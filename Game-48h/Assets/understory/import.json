@@ -1,0 +1,2155 @@
+{
+ "assets": [
+  {
+   "type": "object",
+   "class": "TextureRenderTarget2D",
+   "path": "/Game/World/RT_Tracks",
+   "props": {
+    "SizeX": 2048,
+    "SizeY": 2048,
+    "RenderTargetFormat": "RTF_RGBA16f",
+    "AddressX": "TA_Clamp",
+    "AddressY": "TA_Clamp",
+    "ClearColor": "(R=0,G=0,B=0,A=0)"
+   }
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/understory/T_Under_C.png",
+   "path": "/Game/Foliage/Under/T_Under_C",
+   "kind": "hero",
+   "wrap": "clamp"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/understory/T_Under_D.png",
+   "path": "/Game/Foliage/Under/T_Under_D",
+   "kind": "hero",
+   "wrap": "clamp"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/understory/T_Under_N.png",
+   "path": "/Game/Foliage/Under/T_Under_N",
+   "kind": "masksbc7",
+   "wrap": "clamp"
+  },
+  {
+   "type": "material",
+   "path": "/Game/Foliage/Under/M_Plant",
+   "model": "MSM_TwoSidedFoliage",
+   "props": {
+    "TwoSided": true,
+    "MaterialDecalResponse": "MDR_None",
+    "MaxWorldPositionOffsetDisplacement": 60
+   },
+   "usage": [
+    "Nanite",
+    "Voxels",
+    "InstancedStaticMeshes"
+   ],
+   "nodes": {
+    "uv0": {
+     "class": "TextureCoordinate",
+     "props": {
+      "CoordinateIndex": 0
+     }
+    },
+    "uv1": {
+     "class": "TextureCoordinate",
+     "props": {
+      "CoordinateIndex": 1
+     }
+    },
+    "uv2": {
+     "class": "TextureCoordinate",
+     "props": {
+      "CoordinateIndex": 2
+     }
+    },
+    "uv3": {
+     "class": "TextureCoordinate",
+     "props": {
+      "CoordinateIndex": 3
+     }
+    },
+    "vc": {
+     "class": "VertexColor"
+    },
+    "ground": {
+     "mpc": "EnvGround"
+    },
+    "leaf": {
+     "mpc": "EnvLeaf"
+    },
+    "misc": {
+     "mpc": "EnvMisc"
+    },
+    "rnd": {
+     "class": "PerInstanceRandom"
+    },
+    "cd0": {
+     "class": "PerInstanceCustomData",
+     "props": {
+      "DataIndex": 0,
+      "ConstDefaultValue": 0
+     }
+    },
+    "cd1": {
+     "class": "PerInstanceCustomData",
+     "props": {
+      "DataIndex": 1,
+      "ConstDefaultValue": 0
+     }
+    },
+    "colT": {
+     "texture": "FreshT",
+     "default": "/Game/Foliage/Under/T_Under_C"
+    },
+    "dryT": {
+     "texture": "DryT",
+     "default": "/Game/Foliage/Under/T_Under_D"
+    },
+    "nrmT": {
+     "texture": "NormalT",
+     "default": "/Game/Foliage/Under/T_Under_N"
+    },
+    "season": {
+     "vector": "Season",
+     "default": [
+      0,
+      1,
+      0,
+      0
+     ]
+    },
+    "look": {
+     "vector": "Look",
+     "default": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "cmul": {
+     "vector": "ColorMul",
+     "default": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "dmul": {
+     "vector": "DryMul",
+     "default": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "surf": {
+     "custom": "return DP_Surface(Parameters, UV, U1, U2, float4(Col.rgb, 1), Rnd, Tint, Health, Ground, Leaf, Misc, Season, Look, CMul, DMul, ColT, DryT, NrmT, OutNormal, OutRough, OutSpec, OutThrough, OutAO);",
+     "include": [
+      "/DinoHunter/DinoPlant.ush"
+     ],
+     "out": "float3",
+     "in": {
+      "UV": "uv0",
+      "U1": "uv1",
+      "U2": "uv2",
+      "Col": "vc",
+      "Rnd": "rnd",
+      "Tint": "cd0",
+      "Health": "cd1",
+      "Ground": "ground",
+      "Leaf": "leaf",
+      "Misc": "misc",
+      "Season": "season.RGBA",
+      "Look": "look.RGBA",
+      "CMul": "cmul.RGBA",
+      "DMul": "dmul.RGBA",
+      "ColT": "colT",
+      "DryT": "dryT",
+      "NrmT": "nrmT"
+     },
+     "outs": {
+      "OutNormal": "float3",
+      "OutRough": "float1",
+      "OutSpec": "float1",
+      "OutThrough": "float3",
+      "OutAO": "float1"
+     }
+    },
+    "wind": {
+     "mpc": "EnvWind"
+    },
+    "phase": {
+     "mpc": "EnvWindPhase"
+    },
+    "win": {
+     "mpc": "TrackWin"
+    },
+    "f1": {
+     "class": "ComponentMask",
+     "props": {
+      "R": true,
+      "G": false,
+      "B": false,
+      "A": false
+     },
+     "in": {
+      "": "phase"
+     }
+    },
+    "f0": {
+     "class": "ComponentMask",
+     "props": {
+      "R": false,
+      "G": true,
+      "B": false,
+      "A": false
+     },
+     "in": {
+      "": "phase"
+     }
+    },
+    "s1": {
+     "class": "ComponentMask",
+     "props": {
+      "R": false,
+      "G": false,
+      "B": true,
+      "A": false
+     },
+     "in": {
+      "": "phase"
+     }
+    },
+    "s0": {
+     "class": "ComponentMask",
+     "props": {
+      "R": false,
+      "G": false,
+      "B": false,
+      "A": true
+     },
+     "in": {
+      "": "phase"
+     }
+    },
+    "flow": {
+     "class": "PreviousFrameSwitch",
+     "in": {
+      "Current Frame": "f1",
+      "Previous Frame": "f0"
+     }
+    },
+    "sway": {
+     "class": "PreviousFrameSwitch",
+     "in": {
+      "Current Frame": "s1",
+      "Previous Frame": "s0"
+     }
+    },
+    "tracks": {
+     "texture": "TracksT",
+     "default": "/Game/World/RT_Tracks"
+    },
+    "motion": {
+     "vector": "Motion",
+     "default": [
+      1,
+      1,
+      0,
+      0
+     ]
+    },
+    "wpo": {
+     "custom": "return DP_Offset(Parameters, U1, U2, U3, float4(Col.rgb, 1), Wind, Flow, Sway, Ground, Leaf, Misc, Win, Tracks, Motion);",
+     "include": [
+      "/DinoHunter/DinoPlant.ush"
+     ],
+     "out": "float3",
+     "in": {
+      "U1": "uv1",
+      "U2": "uv2",
+      "U3": "uv3",
+      "Col": "vc",
+      "Wind": "wind",
+      "Flow": "flow",
+      "Sway": "sway",
+      "Ground": "ground",
+      "Leaf": "leaf",
+      "Misc": "misc",
+      "Win": "win",
+      "Tracks": "tracks",
+      "Motion": "motion.RGBA"
+     }
+    }
+   },
+   "pins": {
+    "BaseColor": "surf",
+    "Normal": "surf.OutNormal",
+    "Roughness": "surf.OutRough",
+    "Specular": "surf.OutSpec",
+    "SubsurfaceColor": "surf.OutThrough",
+    "AmbientOcclusion": "surf.OutAO",
+    "WorldPositionOffset": "wpo"
+   }
+  },
+  {
+   "type": "material",
+   "path": "/Game/Foliage/Under/M_PlantStatic",
+   "model": "MSM_TwoSidedFoliage",
+   "props": {
+    "TwoSided": true,
+    "MaterialDecalResponse": "MDR_None"
+   },
+   "usage": [
+    "Nanite",
+    "Voxels",
+    "InstancedStaticMeshes"
+   ],
+   "nodes": {
+    "uv0": {
+     "class": "TextureCoordinate",
+     "props": {
+      "CoordinateIndex": 0
+     }
+    },
+    "uv1": {
+     "class": "TextureCoordinate",
+     "props": {
+      "CoordinateIndex": 1
+     }
+    },
+    "uv2": {
+     "class": "TextureCoordinate",
+     "props": {
+      "CoordinateIndex": 2
+     }
+    },
+    "uv3": {
+     "class": "TextureCoordinate",
+     "props": {
+      "CoordinateIndex": 3
+     }
+    },
+    "vc": {
+     "class": "VertexColor"
+    },
+    "ground": {
+     "mpc": "EnvGround"
+    },
+    "leaf": {
+     "mpc": "EnvLeaf"
+    },
+    "misc": {
+     "mpc": "EnvMisc"
+    },
+    "rnd": {
+     "class": "PerInstanceRandom"
+    },
+    "cd0": {
+     "class": "PerInstanceCustomData",
+     "props": {
+      "DataIndex": 0,
+      "ConstDefaultValue": 0
+     }
+    },
+    "cd1": {
+     "class": "PerInstanceCustomData",
+     "props": {
+      "DataIndex": 1,
+      "ConstDefaultValue": 0
+     }
+    },
+    "colT": {
+     "texture": "FreshT",
+     "default": "/Game/Foliage/Under/T_Under_C"
+    },
+    "dryT": {
+     "texture": "DryT",
+     "default": "/Game/Foliage/Under/T_Under_D"
+    },
+    "nrmT": {
+     "texture": "NormalT",
+     "default": "/Game/Foliage/Under/T_Under_N"
+    },
+    "season": {
+     "vector": "Season",
+     "default": [
+      0,
+      1,
+      0,
+      0
+     ]
+    },
+    "look": {
+     "vector": "Look",
+     "default": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "cmul": {
+     "vector": "ColorMul",
+     "default": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "dmul": {
+     "vector": "DryMul",
+     "default": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "surf": {
+     "custom": "return DP_Surface(Parameters, UV, U1, U2, float4(Col.rgb, 1), Rnd, Tint, Health, Ground, Leaf, Misc, Season, Look, CMul, DMul, ColT, DryT, NrmT, OutNormal, OutRough, OutSpec, OutThrough, OutAO);",
+     "include": [
+      "/DinoHunter/DinoPlant.ush"
+     ],
+     "out": "float3",
+     "in": {
+      "UV": "uv0",
+      "U1": "uv1",
+      "U2": "uv2",
+      "Col": "vc",
+      "Rnd": "rnd",
+      "Tint": "cd0",
+      "Health": "cd1",
+      "Ground": "ground",
+      "Leaf": "leaf",
+      "Misc": "misc",
+      "Season": "season.RGBA",
+      "Look": "look.RGBA",
+      "CMul": "cmul.RGBA",
+      "DMul": "dmul.RGBA",
+      "ColT": "colT",
+      "DryT": "dryT",
+      "NrmT": "nrmT"
+     },
+     "outs": {
+      "OutNormal": "float3",
+      "OutRough": "float1",
+      "OutSpec": "float1",
+      "OutThrough": "float3",
+      "OutAO": "float1"
+     }
+    }
+   },
+   "pins": {
+    "BaseColor": "surf",
+    "Normal": "surf.OutNormal",
+    "Roughness": "surf.OutRough",
+    "Specular": "surf.OutSpec",
+    "SubsurfaceColor": "surf.OutThrough",
+    "AmbientOcclusion": "surf.OutAO"
+   }
+  },
+  {
+   "type": "instance",
+   "path": "/Game/Foliage/Under/MI_U_SwordFern",
+   "parent": "/Game/Foliage/Under/M_Plant",
+   "vectors": {
+    "Season": [
+     0.55,
+     0,
+     0,
+     0
+    ],
+    "Look": [
+     1.0,
+     0.85,
+     1.0,
+     1
+    ],
+    "ColorMul": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "DryMul": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "Motion": [
+     0.5,
+     1,
+     0.45,
+     0
+    ]
+   }
+  },
+  {
+   "type": "instance",
+   "path": "/Game/Foliage/Under/MI_U_Fern",
+   "parent": "/Game/Foliage/Under/M_Plant",
+   "vectors": {
+    "Season": [
+     1,
+     0,
+     0,
+     0
+    ],
+    "Look": [
+     1,
+     1.1,
+     1.0,
+     1
+    ],
+    "ColorMul": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "DryMul": [
+     1.05,
+     1.18,
+     1.1,
+     1
+    ],
+    "Motion": [
+     0.7,
+     1,
+     0.5,
+     0
+    ]
+   }
+  },
+  {
+   "type": "instance",
+   "path": "/Game/Foliage/Under/MI_U_Dead",
+   "parent": "/Game/Foliage/Under/M_Plant",
+   "vectors": {
+    "Season": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "Look": [
+     1,
+     0.8,
+     1.1,
+     0.75
+    ],
+    "ColorMul": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "DryMul": [
+     1.95,
+     1.62,
+     1.35,
+     1
+    ],
+    "Motion": [
+     0.4,
+     1,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "type": "instance",
+   "path": "/Game/Foliage/Under/MI_U_Shrub",
+   "parent": "/Game/Foliage/Under/M_Plant",
+   "vectors": {
+    "Season": [
+     0,
+     1,
+     0,
+     0
+    ],
+    "Look": [
+     1,
+     1.15,
+     1.0,
+     1
+    ],
+    "ColorMul": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "DryMul": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "Motion": [
+     1,
+     0.5,
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "type": "instance",
+   "path": "/Game/Foliage/Under/MI_U_Grass",
+   "parent": "/Game/Foliage/Under/M_Plant",
+   "vectors": {
+    "Season": [
+     0,
+     0,
+     0.95,
+     0
+    ],
+    "Look": [
+     1,
+     1.0,
+     1.2,
+     0.8
+    ],
+    "ColorMul": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "DryMul": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "Motion": [
+     0,
+     1,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "type": "instance",
+   "path": "/Game/Foliage/Under/MI_U_Sward",
+   "parent": "/Game/Foliage/Under/M_Plant",
+   "vectors": {
+    "Season": [
+     0,
+     0,
+     0.95,
+     0
+    ],
+    "Look": [
+     1,
+     1.15,
+     1.25,
+     0.45
+    ],
+    "ColorMul": [
+     1.12,
+     0.93,
+     0.66,
+     1
+    ],
+    "DryMul": [
+     1.12,
+     1.03,
+     0.84,
+     1
+    ],
+    "Motion": [
+     -1,
+     1,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "type": "instance",
+   "path": "/Game/Foliage/Under/MI_U_SwardDead",
+   "parent": "/Game/Foliage/Under/M_Plant",
+   "vectors": {
+    "Season": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "Look": [
+     1,
+     0.9,
+     1.2,
+     0.4
+    ],
+    "ColorMul": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "DryMul": [
+     1.05,
+     0.98,
+     0.84,
+     1
+    ],
+    "Motion": [
+     -1,
+     1,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "type": "instance",
+   "path": "/Game/Foliage/Under/MI_U_Bunch",
+   "parent": "/Game/Foliage/Under/M_Plant",
+   "vectors": {
+    "Season": [
+     0,
+     0,
+     0.75,
+     0.3
+    ],
+    "Look": [
+     1,
+     1.0,
+     1.1,
+     0.8
+    ],
+    "ColorMul": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "DryMul": [
+     1.02,
+     1,
+     0.92,
+     1
+    ],
+    "Motion": [
+     0,
+     1,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "type": "instance",
+   "path": "/Game/Foliage/Under/MI_U_Straw",
+   "parent": "/Game/Foliage/Under/M_Plant",
+   "vectors": {
+    "Season": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "Look": [
+     1,
+     0.9,
+     1.2,
+     0.9
+    ],
+    "ColorMul": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "DryMul": [
+     1.12,
+     1.14,
+     1.1,
+     1
+    ],
+    "Motion": [
+     0,
+     1,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "type": "instance",
+   "path": "/Game/Foliage/Under/MI_U_Herb",
+   "parent": "/Game/Foliage/Under/M_Plant",
+   "vectors": {
+    "Season": [
+     0,
+     0.75,
+     0.15,
+     0
+    ],
+    "Look": [
+     1,
+     1.0,
+     1.0,
+     1
+    ],
+    "ColorMul": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "DryMul": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "Motion": [
+     0.6,
+     1,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "type": "instance",
+   "path": "/Game/Foliage/Under/MI_U_Moss",
+   "parent": "/Game/Foliage/Under/M_PlantStatic",
+   "vectors": {
+    "Season": [
+     0,
+     0,
+     0,
+     0.1
+    ],
+    "Look": [
+     1,
+     0.65,
+     1.2,
+     1
+    ],
+    "ColorMul": [
+     0.74,
+     0.8,
+     0.72,
+     1
+    ],
+    "DryMul": [
+     1,
+     1,
+     1,
+     1
+    ]
+   }
+  },
+  {
+   "type": "instance",
+   "path": "/Game/Foliage/Under/MI_U_Litter",
+   "parent": "/Game/Foliage/Under/M_PlantStatic",
+   "vectors": {
+    "Season": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Look": [
+     1,
+     0.6,
+     1.0,
+     1
+    ],
+    "ColorMul": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "DryMul": [
+     1,
+     1,
+     1,
+     1
+    ]
+   }
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/understory/SM_AspenLeaf_A.dmesh",
+   "path": "/Game/Foliage/Under/SM_AspenLeaf_A",
+   "materials": {
+    "*": "/Game/Foliage/Under/MI_U_Litter"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   },
+   "full_uv": 1,
+   "no_df": true
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/understory/SM_AspenLeaves_A.dmesh",
+   "path": "/Game/Foliage/Under/SM_AspenLeaves_A",
+   "materials": {
+    "*": "/Game/Foliage/Under/MI_U_Litter"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   },
+   "full_uv": 1,
+   "no_df": true
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/understory/SM_AspenLeaves_B.dmesh",
+   "path": "/Game/Foliage/Under/SM_AspenLeaves_B",
+   "materials": {
+    "*": "/Game/Foliage/Under/MI_U_Litter"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   },
+   "full_uv": 1,
+   "no_df": true
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/understory/SM_Blueberry_A.dmesh",
+   "path": "/Game/Foliage/Under/SM_Blueberry_A",
+   "materials": {
+    "*": "/Game/Foliage/Under/MI_U_Shrub"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   },
+   "full_uv": 1,
+   "no_df": true
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/understory/SM_Blueberry_B.dmesh",
+   "path": "/Game/Foliage/Under/SM_Blueberry_B",
+   "materials": {
+    "*": "/Game/Foliage/Under/MI_U_Shrub"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   },
+   "full_uv": 1,
+   "no_df": true
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/understory/SM_BlueberryBare_A.dmesh",
+   "path": "/Game/Foliage/Under/SM_BlueberryBare_A",
+   "materials": {
+    "*": "/Game/Foliage/Under/MI_U_Shrub"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   },
+   "full_uv": 1,
+   "no_df": true
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/understory/SM_Bracken_A.dmesh",
+   "path": "/Game/Foliage/Under/SM_Bracken_A",
+   "materials": {
+    "*": "/Game/Foliage/Under/MI_U_Fern"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   },
+   "full_uv": 1,
+   "no_df": true
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/understory/SM_Bracken_B.dmesh",
+   "path": "/Game/Foliage/Under/SM_Bracken_B",
+   "materials": {
+    "*": "/Game/Foliage/Under/MI_U_Fern"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   },
+   "full_uv": 1,
+   "no_df": true
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/understory/SM_Bracken_C.dmesh",
+   "path": "/Game/Foliage/Under/SM_Bracken_C",
+   "materials": {
+    "*": "/Game/Foliage/Under/MI_U_Fern"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   },
+   "full_uv": 1,
+   "no_df": true
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/understory/SM_BrackenDead_A.dmesh",
+   "path": "/Game/Foliage/Under/SM_BrackenDead_A",
+   "materials": {
+    "*": "/Game/Foliage/Under/MI_U_Dead"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   },
+   "full_uv": 1,
+   "no_df": true
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/understory/SM_BrownLeaves_A.dmesh",
+   "path": "/Game/Foliage/Under/SM_BrownLeaves_A",
+   "materials": {
+    "*": "/Game/Foliage/Under/MI_U_Litter"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   },
+   "full_uv": 1,
+   "no_df": true
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/understory/SM_Bunchberry_A.dmesh",
+   "path": "/Game/Foliage/Under/SM_Bunchberry_A",
+   "materials": {
+    "*": "/Game/Foliage/Under/MI_U_Herb"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   },
+   "full_uv": 1,
+   "no_df": true
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/understory/SM_BunchGrass_A.dmesh",
+   "path": "/Game/Foliage/Under/SM_BunchGrass_A",
+   "materials": {
+    "*": "/Game/Foliage/Under/MI_U_Bunch"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   },
+   "full_uv": 1,
+   "no_df": true
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/understory/SM_BunchGrass_B.dmesh",
+   "path": "/Game/Foliage/Under/SM_BunchGrass_B",
+   "materials": {
+    "*": "/Game/Foliage/Under/MI_U_Bunch"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   },
+   "full_uv": 1,
+   "no_df": true
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/understory/SM_Buttercup_A.dmesh",
+   "path": "/Game/Foliage/Under/SM_Buttercup_A",
+   "materials": {
+    "*": "/Game/Foliage/Under/MI_U_Herb"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   },
+   "full_uv": 1,
+   "no_df": true
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/understory/SM_Buttercup_B.dmesh",
+   "path": "/Game/Foliage/Under/SM_Buttercup_B",
+   "materials": {
+    "*": "/Game/Foliage/Under/MI_U_Herb"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   },
+   "full_uv": 1,
+   "no_df": true
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/understory/SM_Clover_A.dmesh",
+   "path": "/Game/Foliage/Under/SM_Clover_A",
+   "materials": {
+    "*": "/Game/Foliage/Under/MI_U_Herb"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   },
+   "full_uv": 1,
+   "no_df": true
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/understory/SM_Cone_A.dmesh",
+   "path": "/Game/Foliage/Under/SM_Cone_A",
+   "materials": {
+    "*": "/Game/Foliage/Under/MI_U_Litter"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   },
+   "full_uv": 1,
+   "no_df": true
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/understory/SM_ConeGroup_A.dmesh",
+   "path": "/Game/Foliage/Under/SM_ConeGroup_A",
+   "materials": {
+    "*": "/Game/Foliage/Under/MI_U_Litter"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   },
+   "full_uv": 1,
+   "no_df": true
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/understory/SM_Crozier_A.dmesh",
+   "path": "/Game/Foliage/Under/SM_Crozier_A",
+   "materials": {
+    "*": "/Game/Foliage/Under/MI_U_Fern"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   },
+   "full_uv": 1,
+   "no_df": true
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/understory/SM_Crozier_B.dmesh",
+   "path": "/Game/Foliage/Under/SM_Crozier_B",
+   "materials": {
+    "*": "/Game/Foliage/Under/MI_U_Fern"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   },
+   "full_uv": 1,
+   "no_df": true
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/understory/SM_Crozier_C.dmesh",
+   "path": "/Game/Foliage/Under/SM_Crozier_C",
+   "materials": {
+    "*": "/Game/Foliage/Under/MI_U_Fern"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   },
+   "full_uv": 1,
+   "no_df": true
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/understory/SM_Daisy_A.dmesh",
+   "path": "/Game/Foliage/Under/SM_Daisy_A",
+   "materials": {
+    "*": "/Game/Foliage/Under/MI_U_Herb"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   },
+   "full_uv": 1,
+   "no_df": true
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/understory/SM_DeadBranch_A.dmesh",
+   "path": "/Game/Foliage/Under/SM_DeadBranch_A",
+   "materials": {
+    "*": "/Game/Foliage/Under/MI_U_Litter"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   },
+   "full_uv": 1,
+   "no_df": true
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/understory/SM_DeadBranch_B.dmesh",
+   "path": "/Game/Foliage/Under/SM_DeadBranch_B",
+   "materials": {
+    "*": "/Game/Foliage/Under/MI_U_Litter"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   },
+   "full_uv": 1,
+   "no_df": true
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/understory/SM_DeadBranch_C.dmesh",
+   "path": "/Game/Foliage/Under/SM_DeadBranch_C",
+   "materials": {
+    "*": "/Game/Foliage/Under/MI_U_Litter"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   },
+   "full_uv": 1,
+   "no_df": true
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/understory/SM_GrassTuft_A.dmesh",
+   "path": "/Game/Foliage/Under/SM_GrassTuft_A",
+   "materials": {
+    "*": "/Game/Foliage/Under/MI_U_Grass"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   },
+   "full_uv": 1,
+   "no_df": true
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/understory/SM_GrassTuft_B.dmesh",
+   "path": "/Game/Foliage/Under/SM_GrassTuft_B",
+   "materials": {
+    "*": "/Game/Foliage/Under/MI_U_Grass"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   },
+   "full_uv": 1,
+   "no_df": true
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/understory/SM_GrassTuft_C.dmesh",
+   "path": "/Game/Foliage/Under/SM_GrassTuft_C",
+   "materials": {
+    "*": "/Game/Foliage/Under/MI_U_Grass"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   },
+   "full_uv": 1,
+   "no_df": true
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/understory/SM_GrassTuftDead_A.dmesh",
+   "path": "/Game/Foliage/Under/SM_GrassTuftDead_A",
+   "materials": {
+    "*": "/Game/Foliage/Under/MI_U_Straw"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   },
+   "full_uv": 1,
+   "no_df": true
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/understory/SM_Herb_A.dmesh",
+   "path": "/Game/Foliage/Under/SM_Herb_A",
+   "materials": {
+    "*": "/Game/Foliage/Under/MI_U_Herb"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   },
+   "full_uv": 1,
+   "no_df": true
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/understory/SM_Herb_B.dmesh",
+   "path": "/Game/Foliage/Under/SM_Herb_B",
+   "materials": {
+    "*": "/Game/Foliage/Under/MI_U_Herb"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   },
+   "full_uv": 1,
+   "no_df": true
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/understory/SM_Herb_C.dmesh",
+   "path": "/Game/Foliage/Under/SM_Herb_C",
+   "materials": {
+    "*": "/Game/Foliage/Under/MI_U_Herb"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   },
+   "full_uv": 1,
+   "no_df": true
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/understory/SM_Huckleberry_A.dmesh",
+   "path": "/Game/Foliage/Under/SM_Huckleberry_A",
+   "materials": {
+    "*": "/Game/Foliage/Under/MI_U_Shrub"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   },
+   "full_uv": 1,
+   "no_df": true
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/understory/SM_Huckleberry_B.dmesh",
+   "path": "/Game/Foliage/Under/SM_Huckleberry_B",
+   "materials": {
+    "*": "/Game/Foliage/Under/MI_U_Shrub"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   },
+   "full_uv": 1,
+   "no_df": true
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/understory/SM_Huckleberry_C.dmesh",
+   "path": "/Game/Foliage/Under/SM_Huckleberry_C",
+   "materials": {
+    "*": "/Game/Foliage/Under/MI_U_Shrub"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   },
+   "full_uv": 1,
+   "no_df": true
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/understory/SM_HuckleberryBare_A.dmesh",
+   "path": "/Game/Foliage/Under/SM_HuckleberryBare_A",
+   "materials": {
+    "*": "/Game/Foliage/Under/MI_U_Shrub"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   },
+   "full_uv": 1,
+   "no_df": true
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/understory/SM_HuckleberryBare_B.dmesh",
+   "path": "/Game/Foliage/Under/SM_HuckleberryBare_B",
+   "materials": {
+    "*": "/Game/Foliage/Under/MI_U_Shrub"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   },
+   "full_uv": 1,
+   "no_df": true
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/understory/SM_HuckleberryBare_C.dmesh",
+   "path": "/Game/Foliage/Under/SM_HuckleberryBare_C",
+   "materials": {
+    "*": "/Game/Foliage/Under/MI_U_Shrub"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   },
+   "full_uv": 1,
+   "no_df": true
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/understory/SM_LadyFern_A.dmesh",
+   "path": "/Game/Foliage/Under/SM_LadyFern_A",
+   "materials": {
+    "*": "/Game/Foliage/Under/MI_U_Fern"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   },
+   "full_uv": 1,
+   "no_df": true
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/understory/SM_LadyFern_B.dmesh",
+   "path": "/Game/Foliage/Under/SM_LadyFern_B",
+   "materials": {
+    "*": "/Game/Foliage/Under/MI_U_Fern"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   },
+   "full_uv": 1,
+   "no_df": true
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/understory/SM_LadyFern_C.dmesh",
+   "path": "/Game/Foliage/Under/SM_LadyFern_C",
+   "materials": {
+    "*": "/Game/Foliage/Under/MI_U_Fern"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   },
+   "full_uv": 1,
+   "no_df": true
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/understory/SM_LadyFernDead_A.dmesh",
+   "path": "/Game/Foliage/Under/SM_LadyFernDead_A",
+   "materials": {
+    "*": "/Game/Foliage/Under/MI_U_Dead"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   },
+   "full_uv": 1,
+   "no_df": true
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/understory/SM_Litter_A.dmesh",
+   "path": "/Game/Foliage/Under/SM_Litter_A",
+   "materials": {
+    "*": "/Game/Foliage/Under/MI_U_Litter"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   },
+   "full_uv": 1,
+   "no_df": true
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/understory/SM_Litter_B.dmesh",
+   "path": "/Game/Foliage/Under/SM_Litter_B",
+   "materials": {
+    "*": "/Game/Foliage/Under/MI_U_Litter"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   },
+   "full_uv": 1,
+   "no_df": true
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/understory/SM_Lupine_A.dmesh",
+   "path": "/Game/Foliage/Under/SM_Lupine_A",
+   "materials": {
+    "*": "/Game/Foliage/Under/MI_U_Herb"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   },
+   "full_uv": 1,
+   "no_df": true
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/understory/SM_Lupine_B.dmesh",
+   "path": "/Game/Foliage/Under/SM_Lupine_B",
+   "materials": {
+    "*": "/Game/Foliage/Under/MI_U_Herb"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   },
+   "full_uv": 1,
+   "no_df": true
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/understory/SM_MeadowGrass_A.dmesh",
+   "path": "/Game/Foliage/Under/SM_MeadowGrass_A",
+   "materials": {
+    "*": "/Game/Foliage/Under/MI_U_Sward"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   },
+   "full_uv": 1,
+   "no_df": true
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/understory/SM_MeadowGrass_B.dmesh",
+   "path": "/Game/Foliage/Under/SM_MeadowGrass_B",
+   "materials": {
+    "*": "/Game/Foliage/Under/MI_U_Sward"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   },
+   "full_uv": 1,
+   "no_df": true
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/understory/SM_MeadowGrass_C.dmesh",
+   "path": "/Game/Foliage/Under/SM_MeadowGrass_C",
+   "materials": {
+    "*": "/Game/Foliage/Under/MI_U_Sward"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   },
+   "full_uv": 1,
+   "no_df": true
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/understory/SM_MeadowGrass_D.dmesh",
+   "path": "/Game/Foliage/Under/SM_MeadowGrass_D",
+   "materials": {
+    "*": "/Game/Foliage/Under/MI_U_Sward"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   },
+   "full_uv": 1,
+   "no_df": true
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/understory/SM_MeadowGrassDead_A.dmesh",
+   "path": "/Game/Foliage/Under/SM_MeadowGrassDead_A",
+   "materials": {
+    "*": "/Game/Foliage/Under/MI_U_SwardDead"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   },
+   "full_uv": 1,
+   "no_df": true
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/understory/SM_MeadowGrassDead_B.dmesh",
+   "path": "/Game/Foliage/Under/SM_MeadowGrassDead_B",
+   "materials": {
+    "*": "/Game/Foliage/Under/MI_U_SwardDead"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   },
+   "full_uv": 1,
+   "no_df": true
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/understory/SM_Moss_A.dmesh",
+   "path": "/Game/Foliage/Under/SM_Moss_A",
+   "materials": {
+    "*": "/Game/Foliage/Under/MI_U_Moss"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   },
+   "full_uv": 1,
+   "no_df": true
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/understory/SM_Moss_B.dmesh",
+   "path": "/Game/Foliage/Under/SM_Moss_B",
+   "materials": {
+    "*": "/Game/Foliage/Under/MI_U_Moss"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   },
+   "full_uv": 1,
+   "no_df": true
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/understory/SM_Moss_C.dmesh",
+   "path": "/Game/Foliage/Under/SM_Moss_C",
+   "materials": {
+    "*": "/Game/Foliage/Under/MI_U_Moss"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   },
+   "full_uv": 1,
+   "no_df": true
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/understory/SM_Reed_A.dmesh",
+   "path": "/Game/Foliage/Under/SM_Reed_A",
+   "materials": {
+    "*": "/Game/Foliage/Under/MI_U_Grass"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   },
+   "full_uv": 1,
+   "no_df": true
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/understory/SM_Reed_B.dmesh",
+   "path": "/Game/Foliage/Under/SM_Reed_B",
+   "materials": {
+    "*": "/Game/Foliage/Under/MI_U_Grass"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   },
+   "full_uv": 1,
+   "no_df": true
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/understory/SM_ReedDead_A.dmesh",
+   "path": "/Game/Foliage/Under/SM_ReedDead_A",
+   "materials": {
+    "*": "/Game/Foliage/Under/MI_U_SwardDead"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   },
+   "full_uv": 1,
+   "no_df": true
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/understory/SM_ReedDead_B.dmesh",
+   "path": "/Game/Foliage/Under/SM_ReedDead_B",
+   "materials": {
+    "*": "/Game/Foliage/Under/MI_U_SwardDead"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   },
+   "full_uv": 1,
+   "no_df": true
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/understory/SM_Sedge_A.dmesh",
+   "path": "/Game/Foliage/Under/SM_Sedge_A",
+   "materials": {
+    "*": "/Game/Foliage/Under/MI_U_Grass"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   },
+   "full_uv": 1,
+   "no_df": true
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/understory/SM_Sedge_B.dmesh",
+   "path": "/Game/Foliage/Under/SM_Sedge_B",
+   "materials": {
+    "*": "/Game/Foliage/Under/MI_U_Grass"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   },
+   "full_uv": 1,
+   "no_df": true
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/understory/SM_SedgeDead_A.dmesh",
+   "path": "/Game/Foliage/Under/SM_SedgeDead_A",
+   "materials": {
+    "*": "/Game/Foliage/Under/MI_U_SwardDead"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   },
+   "full_uv": 1,
+   "no_df": true
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/understory/SM_Sorrel_A.dmesh",
+   "path": "/Game/Foliage/Under/SM_Sorrel_A",
+   "materials": {
+    "*": "/Game/Foliage/Under/MI_U_Herb"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   },
+   "full_uv": 1,
+   "no_df": true
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/understory/SM_Sorrel_B.dmesh",
+   "path": "/Game/Foliage/Under/SM_Sorrel_B",
+   "materials": {
+    "*": "/Game/Foliage/Under/MI_U_Herb"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   },
+   "full_uv": 1,
+   "no_df": true
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/understory/SM_Sward_A.dmesh",
+   "path": "/Game/Foliage/Under/SM_Sward_A",
+   "materials": {
+    "*": "/Game/Foliage/Under/MI_U_Sward"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   },
+   "full_uv": 1,
+   "no_df": true
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/understory/SM_Sward_B.dmesh",
+   "path": "/Game/Foliage/Under/SM_Sward_B",
+   "materials": {
+    "*": "/Game/Foliage/Under/MI_U_Sward"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   },
+   "full_uv": 1,
+   "no_df": true
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/understory/SM_Sward_C.dmesh",
+   "path": "/Game/Foliage/Under/SM_Sward_C",
+   "materials": {
+    "*": "/Game/Foliage/Under/MI_U_Sward"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   },
+   "full_uv": 1,
+   "no_df": true
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/understory/SM_Sward_D.dmesh",
+   "path": "/Game/Foliage/Under/SM_Sward_D",
+   "materials": {
+    "*": "/Game/Foliage/Under/MI_U_Sward"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   },
+   "full_uv": 1,
+   "no_df": true
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/understory/SM_SwardDead_A.dmesh",
+   "path": "/Game/Foliage/Under/SM_SwardDead_A",
+   "materials": {
+    "*": "/Game/Foliage/Under/MI_U_SwardDead"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   },
+   "full_uv": 1,
+   "no_df": true
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/understory/SM_SwardDead_B.dmesh",
+   "path": "/Game/Foliage/Under/SM_SwardDead_B",
+   "materials": {
+    "*": "/Game/Foliage/Under/MI_U_SwardDead"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   },
+   "full_uv": 1,
+   "no_df": true
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/understory/SM_SwordFern_A.dmesh",
+   "path": "/Game/Foliage/Under/SM_SwordFern_A",
+   "materials": {
+    "*": "/Game/Foliage/Under/MI_U_SwordFern"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   },
+   "full_uv": 1,
+   "no_df": true
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/understory/SM_SwordFern_B.dmesh",
+   "path": "/Game/Foliage/Under/SM_SwordFern_B",
+   "materials": {
+    "*": "/Game/Foliage/Under/MI_U_SwordFern"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   },
+   "full_uv": 1,
+   "no_df": true
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/understory/SM_SwordFern_C.dmesh",
+   "path": "/Game/Foliage/Under/SM_SwordFern_C",
+   "materials": {
+    "*": "/Game/Foliage/Under/MI_U_SwordFern"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   },
+   "full_uv": 1,
+   "no_df": true
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/understory/SM_SwordFern_D.dmesh",
+   "path": "/Game/Foliage/Under/SM_SwordFern_D",
+   "materials": {
+    "*": "/Game/Foliage/Under/MI_U_SwordFern"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   },
+   "full_uv": 1,
+   "no_df": true
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/understory/SM_SwordFern_E.dmesh",
+   "path": "/Game/Foliage/Under/SM_SwordFern_E",
+   "materials": {
+    "*": "/Game/Foliage/Under/MI_U_SwordFern"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   },
+   "full_uv": 1,
+   "no_df": true
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/understory/SM_SwordFernDead_A.dmesh",
+   "path": "/Game/Foliage/Under/SM_SwordFernDead_A",
+   "materials": {
+    "*": "/Game/Foliage/Under/MI_U_Dead"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   },
+   "full_uv": 1,
+   "no_df": true
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/understory/SM_SwordFernDead_B.dmesh",
+   "path": "/Game/Foliage/Under/SM_SwordFernDead_B",
+   "materials": {
+    "*": "/Game/Foliage/Under/MI_U_Dead"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   },
+   "full_uv": 1,
+   "no_df": true
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/understory/SM_SwordFernDead_C.dmesh",
+   "path": "/Game/Foliage/Under/SM_SwordFernDead_C",
+   "materials": {
+    "*": "/Game/Foliage/Under/MI_U_Dead"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   },
+   "full_uv": 1,
+   "no_df": true
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/understory/SM_SwordFernDead_D.dmesh",
+   "path": "/Game/Foliage/Under/SM_SwordFernDead_D",
+   "materials": {
+    "*": "/Game/Foliage/Under/MI_U_Dead"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   },
+   "full_uv": 1,
+   "no_df": true
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/understory/SM_Turf_A.dmesh",
+   "path": "/Game/Foliage/Under/SM_Turf_A",
+   "materials": {
+    "*": "/Game/Foliage/Under/MI_U_Sward"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   },
+   "full_uv": 1,
+   "no_df": true
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/understory/SM_Turf_B.dmesh",
+   "path": "/Game/Foliage/Under/SM_Turf_B",
+   "materials": {
+    "*": "/Game/Foliage/Under/MI_U_Sward"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   },
+   "full_uv": 1,
+   "no_df": true
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/understory/SM_TurfDead_A.dmesh",
+   "path": "/Game/Foliage/Under/SM_TurfDead_A",
+   "materials": {
+    "*": "/Game/Foliage/Under/MI_U_SwardDead"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   },
+   "full_uv": 1,
+   "no_df": true
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/understory/SM_Umbel_A.dmesh",
+   "path": "/Game/Foliage/Under/SM_Umbel_A",
+   "materials": {
+    "*": "/Game/Foliage/Under/MI_U_Herb"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   },
+   "full_uv": 1,
+   "no_df": true
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/understory/SM_Umbel_B.dmesh",
+   "path": "/Game/Foliage/Under/SM_Umbel_B",
+   "materials": {
+    "*": "/Game/Foliage/Under/MI_U_Herb"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   },
+   "full_uv": 1,
+   "no_df": true
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/understory/SM_VineMaple_A.dmesh",
+   "path": "/Game/Foliage/Under/SM_VineMaple_A",
+   "materials": {
+    "*": "/Game/Foliage/Under/MI_U_Shrub"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   },
+   "full_uv": 1,
+   "no_df": true
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/understory/SM_VineMaple_B.dmesh",
+   "path": "/Game/Foliage/Under/SM_VineMaple_B",
+   "materials": {
+    "*": "/Game/Foliage/Under/MI_U_Shrub"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   },
+   "full_uv": 1,
+   "no_df": true
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/understory/SM_VineMaple_C.dmesh",
+   "path": "/Game/Foliage/Under/SM_VineMaple_C",
+   "materials": {
+    "*": "/Game/Foliage/Under/MI_U_Shrub"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   },
+   "full_uv": 1,
+   "no_df": true
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/understory/SM_VineMapleBare_A.dmesh",
+   "path": "/Game/Foliage/Under/SM_VineMapleBare_A",
+   "materials": {
+    "*": "/Game/Foliage/Under/MI_U_Shrub"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   },
+   "full_uv": 1,
+   "no_df": true
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/understory/SM_VineMapleBare_B.dmesh",
+   "path": "/Game/Foliage/Under/SM_VineMapleBare_B",
+   "materials": {
+    "*": "/Game/Foliage/Under/MI_U_Shrub"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   },
+   "full_uv": 1,
+   "no_df": true
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/understory/SM_VineMapleBare_C.dmesh",
+   "path": "/Game/Foliage/Under/SM_VineMapleBare_C",
+   "materials": {
+    "*": "/Game/Foliage/Under/MI_U_Shrub"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   },
+   "full_uv": 1,
+   "no_df": true
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/understory/SM_Willow_A.dmesh",
+   "path": "/Game/Foliage/Under/SM_Willow_A",
+   "materials": {
+    "*": "/Game/Foliage/Under/MI_U_Shrub"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   },
+   "full_uv": 1,
+   "no_df": true
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/understory/SM_Willow_B.dmesh",
+   "path": "/Game/Foliage/Under/SM_Willow_B",
+   "materials": {
+    "*": "/Game/Foliage/Under/MI_U_Shrub"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   },
+   "full_uv": 1,
+   "no_df": true
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/understory/SM_WillowBare_A.dmesh",
+   "path": "/Game/Foliage/Under/SM_WillowBare_A",
+   "materials": {
+    "*": "/Game/Foliage/Under/MI_U_Shrub"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   },
+   "full_uv": 1,
+   "no_df": true
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/understory/SM_WillowBare_B.dmesh",
+   "path": "/Game/Foliage/Under/SM_WillowBare_B",
+   "materials": {
+    "*": "/Game/Foliage/Under/MI_U_Shrub"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   },
+   "full_uv": 1,
+   "no_df": true
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/understory/SM_Yarrow_A.dmesh",
+   "path": "/Game/Foliage/Under/SM_Yarrow_A",
+   "materials": {
+    "*": "/Game/Foliage/Under/MI_U_Herb"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   },
+   "full_uv": 1,
+   "no_df": true
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/understory/SM_Yarrow_B.dmesh",
+   "path": "/Game/Foliage/Under/SM_Yarrow_B",
+   "materials": {
+    "*": "/Game/Foliage/Under/MI_U_Herb"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   },
+   "full_uv": 1,
+   "no_df": true
+  }
+ ]
+}

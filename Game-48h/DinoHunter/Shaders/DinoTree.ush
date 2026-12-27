@@ -1,0 +1,150 @@
+// Bark, needles and snow blankets of the trees. UV sets are described in Assets/trees/treelib.py.
+#pragma once
+#include "/DinoHunter/DinoCommon.ush"
+
+float DT_Noise3(float3 P)
+{
+	float Z = floor(P.z), F = frac(P.z);
+	F = F * F * (3 - 2 * F);
+	return lerp(DH_Noise2(P.xy + Z * float2(37.1, 17.7)), DH_Noise2(P.xy + (Z + 1) * float2(37.1, 17.7)), F);
+}
+
+/**
+ * Needles and thin twigs. Uv1 = (age 0 old .. 1 this year, random per shoot), Uv2 = (kind 0 needle 1 wood 2 cone 3 dead wood 4 moss, foot .. rim of the part).
+ * Local = position in the space of the tree, cm. Tree = random per tree.
+ */
+float3 DT_Needles(FMaterialPixelParameters P, float2 Uv0, float2 Uv1, float2 Uv2, float3 World, float3 Local, float Tree, float4 Ground, float4 Leaf,
+	float3 OldCol, float3 FreshCol, float3 DryCol, float3 WoodCol, float Transmission,
+	inout float3 OutSub, inout float OutRough, inout float OutAO, inout float OutSpec)
+{
+	float3 N = P.TangentToWorld[2];
+	float Kind = Uv2.x;
+	float Rnd = Uv1.y;
+	// The season: bright new shoots in spring, they darken until winter.
+	float Season = Leaf.y;
+	float Fresh = Uv1.x * lerp(1.0, lerp(0.42, 0.10, saturate(Season - 1)), smoothstep(0, 1, Season));
+	float3 C = lerp(OldCol * lerp(0.72, 1.28, Rnd), FreshCol, Fresh);
+	// Whole trees differ in hue and brightness; clumps differ inside a crown.
+	float Clump = DH_Fbm2(World.xy * 0.004 + World.z * 0.003, 2);
+	C *= lerp(float3(0.84, 0.95, 1.12), float3(1.12, 1.02, 0.86), saturate(Tree * 0.75 + Clump * 0.5 - 0.1));
+	C *= 0.82 + 0.36 * frac(Tree * 7.31);
+	// Old needles near the stem turn brown before they fall.
+	float Stem = length(Local.xy) * 0.01;
+	float Dry = smoothstep(0.93, 1.12, Rnd + 0.24 * saturate(1 - Stem / 1.8) + 0.05 * saturate(Season - 1)) * (1 - Uv1.x) * saturate(1.3 - Uv2.y);
+	C = lerp(C, DryCol, Dry * 0.7);
+	// Pale bands on the underside, darker foot.
+	C *= lerp(0.78, 1.08, Uv0.y);
+	float3 Sub = C * float3(1.15, 1.25, 0.55) * Transmission;
+	float Rough = lerp(0.50, 0.40, Uv1.x);
+	OutSpec = 0.32;
+	if (Kind > 0.5)
+	{
+		float Grain = DH_Noise2(Uv0 * float2(9, 60));
+		float3 W = WoodCol * lerp(0.65, 1.3, Grain);
+		if (Kind > 1.5) W = lerp(float3(0.21, 0.075, 0.022), float3(0.40, 0.17, 0.055), frac(Uv0.y * 2)) * lerp(0.6, 1.2, Rnd);
+		if (Kind > 2.5) W = lerp(float3(0.115, 0.10, 0.085), float3(0.17, 0.19, 0.12), smoothstep(0.45, 0.8, DT_Noise3(World * 0.15))) * lerp(0.7, 1.25, Grain);
+		C = W;
+		Sub = 0;
+		Rough = 0.85;
+		OutSpec = 0.25;
+	}
+	OutAO = lerp(0.50, 1, saturate(Uv2.y * 1.15)) * lerp(0.55, 1, smoothstep(0.2, 2.6, Stem));
+	if (Kind > 3.5)
+	{
+		C = lerp(float3(0.030, 0.045, 0.006), lerp(float3(0.13, 0.19, 0.012), float3(0.23, 0.25, 0.022), Rnd), Uv1.x);
+		C *= lerp(0.75, 1.2, DT_Noise3(World * 0.037));
+		Sub = C * 0.7;
+		Rough = 0.9;
+		OutAO = lerp(0.35, 1, Uv1.x);
+	}
+	DH_Wet(C, Rough, Ground.x, Kind > 0.5 ? 0.7 : 0.15);
+	// Snow holds on whole twigs, not on single needles: take the upward side of the spray, broken up by clumps.
+	float Snow = DH_SnowMask(normalize(N + float3(0, 0, 0.55)), World.xy, Ground.z, DT_Noise3(World * 0.05));
+	Snow *= smoothstep(0.0, 0.5, N.z + 0.15);
+	// Clumps: needles stay green between them.
+	Snow *= smoothstep(0.46, 0.60, DT_Noise3(World * 0.13) * 0.6 + DT_Noise3(World * 0.41) * 0.4) * 0.9;
+	C = lerp(C, float3(0.80, 0.84, 0.89), Snow);
+	Sub *= 1 - Snow;
+	OutRough = lerp(Rough, 0.7, Snow);
+	OutSub = Sub;
+	return C;
+}
+
+/** Trunk, limbs and roots. Uv1 = (height above ground in m, kind 0 trunk 1 limb 2 root 3 dead limb), Uv2 = (moss field, radius in m). */
+float3 DT_Bark(FMaterialPixelParameters P, float2 Uv0, float2 Uv1, float2 Uv2, float3 World, float Tree, float4 Ground,
+	Texture2D ColT, Texture2D NrmT, Texture2D MskT, Texture2D MossC, Texture2D MossN, Texture2D MossM,
+	float3 Tint, float MossAmount, float LichenAmount, float NormalScale,
+	inout float3 OutNormal, inout float OutRough, inout float OutAO)
+{
+	FDHGrad G = DH_UVGrad(P, Uv0, float2(1, 1));
+	float3 C = DH_Tex(ColT, Uv0, G).rgb;
+	float3 M = DH_Tex(MskT, Uv0, G).rgb;       // height, roughness, cavity
+	float3 Nt = DH_Nrm(NrmT, Uv0, G);
+	Nt.xy *= NormalScale;
+	float H = Uv1.x, Kind = Uv1.y;
+	float3 V = P.TangentToWorld[2];
+
+	// Large patches so that the repeats do not show, different stems, redder and paler bark high up.
+	float3 W = World * 0.01;
+	float Big = DT_Noise3(W * float3(1.6, 1.6, 0.45));
+	float Mid = DT_Noise3(W * float3(6.0, 6.0, 1.7) + 9.3);
+	C *= lerp(0.62, 1.32, Big) * lerp(0.85, 1.15, Tree) * Tint;
+	float Grey = dot(C, float3(0.3, 0.5, 0.2));
+	C = lerp(C, Grey * float3(1.05, 1.0, 0.93), 0.45 * Mid);
+	C = lerp(C, C * float3(1.30, 1.02, 0.82), smoothstep(9, 24, H) * 0.6);
+	if (Kind > 0.5 && Kind < 1.5) C = lerp(C, Grey * float3(0.95, 0.96, 0.88), 0.55);
+	if (Kind > 2.5) C = Grey * float3(1.25, 1.18, 1.05);
+	C *= lerp(0.40, 1, M.b);
+	float Rough = M.g;
+
+	// Lichen: pale crusts on plates, more of it at breast height and on limbs.
+	float Li = smoothstep(0.60, 0.74, DT_Noise3(W * float3(9, 9, 6)) * 0.62 + DT_Noise3(W * 31) * 0.38 + (LichenAmount - 0.5) * 0.35) * saturate(M.r * 2.2 - 0.5);
+	Li *= smoothstep(0.25, 0.6, DT_Noise3(W * 55) * 0.6 + DT_Noise3(W * 140) * 0.4);
+	C = lerp(C, float3(0.21, 0.225, 0.16) * (0.35 + 1.1 * M.b * M.r) * lerp(0.7, 1.25, DT_Noise3(W * 90)), Li * 0.7);
+
+	// Moss climbs from the roots, mostly on the shaded side and on everything that faces up; it starts in the furrows and closes over the plates.
+	float3 Nw = normalize(mul(float3(Nt.xy, Nt.z), P.TangentToWorld));
+	float Need = Uv2.x + (DT_Noise3(W * 17) - 0.5) * 0.35;      // the field is baked by the generator, moss cushions follow it too
+	Need = saturate((Need - lerp(1.15, 0.28, MossAmount)) * 2.4);
+	float2 MossUv = Uv0 * 1.7;
+	FDHGrad Gm = DH_UVGrad(P, MossUv, float2(1.7, 1.7));
+	float3 Mm = DH_Tex(MossM, MossUv, Gm).rgb;
+	float Moss = DH_HeightBlend(M.r, Mm.r * 0.6 + 0.4, Need, 0.18) * saturate(Need * 6);
+	float3 Mc = DH_Tex(MossC, MossUv, Gm).rgb * lerp(float3(0.62, 0.60, 0.75), float3(1.05, 1.0, 1.0), DT_Noise3(W * 3.7)) * lerp(0.35, 1.0, Mm.r);
+	C = lerp(C, Mc, Moss);
+	Rough = lerp(Rough, 0.93, Moss);
+	Nt = normalize(lerp(float3(Nt.xy, Nt.z), DH_Nrm(MossN, MossUv, Gm), Moss));
+
+	DH_Wet(C, Rough, Ground.x, 0.75);
+	// Water runs down the stem in broad films that catch the sky.
+	const float Run = smoothstep(0.35, 0.9, Ground.x) * (1 - Moss) * smoothstep(0.42, 0.66, DT_Noise3(World * float3(0.085, 0.085, 0.006)) * 0.7 + DT_Noise3(World * float3(0.4, 0.4, 0.03)) * 0.3);
+	Rough = lerp(Rough, 0.17, Run);
+	C *= 1 - 0.18 * Run;
+	float Snow = DH_SnowMask(normalize(Nw * 0.45 + V + float3(0, 0, Moss * 0.15)), World.xy, Ground.z, M.r) * (Kind > 0.5 ? 1 : 0.8);
+	// wind packs snow into the furrows of one side of the stem
+	if (Ground.z > 0.01)
+	{
+		const float Pack = saturate(Ground.z * 1.3 - 0.3), Patch = DT_Noise3(W * float3(3, 3, 1.6)) * 0.65 + DT_Noise3(W * float3(14, 14, 7)) * 0.35;
+		const float Side = smoothstep(0.25, 0.85, dot(V.xy, float2(0.8, 0.6))), Furrow = smoothstep(0.50, 0.28, M.r);
+		// and drifts lean against the foot
+		const float Foot = Kind < 0.5 || Kind > 1.5 ? smoothstep(0.55, 0.05, H + (Patch - 0.5) * 0.9 - 0.25 * Side) : 0;
+		Snow = max(Snow, Pack * max(Side * smoothstep(0.42, 0.62, Patch) * Furrow * 0.9, Foot * smoothstep(0.30, 0.55, Patch + 0.35 * Furrow)));
+	}
+	C = lerp(C, float3(0.80, 0.84, 0.89), Snow);
+	Nt = normalize(lerp(Nt, float3(0, 0, 1), Snow * 0.6));
+	OutRough = lerp(Rough, 0.7, Snow);
+	OutAO = lerp(lerp(0.35, 1, M.b), 1, Snow * 0.6) * lerp(0.55, 1, saturate(H / 0.5 + 0.15));
+	OutNormal = Nt;
+	return C;
+}
+
+/** Snow lying on boughs: a soft white body with grain. */
+float3 DT_Snow(FMaterialPixelParameters P, float3 World, inout float3 OutNormal, inout float OutRough, inout float3 OutSub)
+{
+	float3 V = P.TangentToWorld[2];
+	float A = DT_Noise3(World * 0.9), B = DT_Noise3(World * 0.9 + 31.7);
+	OutNormal = normalize(float3((A - 0.5) * 0.5, (B - 0.5) * 0.5, 1));
+	OutRough = 0.62 + 0.2 * A;
+	OutSub = float3(0.35, 0.45, 0.62);
+	return lerp(float3(0.72, 0.78, 0.86), float3(0.86, 0.88, 0.90), saturate(V.z * 0.7 + 0.4)) * lerp(0.94, 1.0, A);
+}

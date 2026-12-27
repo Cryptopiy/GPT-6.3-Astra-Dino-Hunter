@@ -1,0 +1,306 @@
+[
+ {
+  "out": "References/textures/trike_skin_belly.png",
+  "refs": [
+   "References/dinos/triceratops/head_side.png"
+  ],
+  "prompt": "A square 1:1 photogrammetry-style surface scan for a realistic game material. The camera looks exactly perpendicular at a flat surface that fills the whole frame edge to edge, uniform scale everywhere, seamless tileable composition without any unique large landmark, perfectly flat even diffuse light with no directional shadows, no highlights, no vignette, no perspective, razor sharp to every corner, true-to-life natural albedo colors. No text, borders, objects that do not belong to the surface, watermark or collage. Living hide of a Triceratops belly and inner leg, an area about 1 metre wide: small soft rounded pebble scales 0.5 to 1.5 cm, crossed by long soft parallel wrinkles and folds, paler warm grey-beige color.",
+  "after": [
+   "References/dinos/triceratops/head_side.png"
+  ]
+ },
+ {
+  "out": "References/textures/walnut.png",
+  "refs": [
+   "Style/08.png"
+  ],
+  "prompt": "A square 1:1 photogrammetry-style surface scan for a realistic game material. The camera looks exactly perpendicular at a flat surface that fills the whole frame edge to edge, uniform scale everywhere, seamless tileable composition without any unique large landmark, perfectly flat even diffuse light with no directional shadows, no highlights, no vignette, no perspective, razor sharp to every corner, true-to-life natural albedo colors. No text, borders, objects that do not belong to the surface, watermark or collage. Oiled dark honey walnut gunstock wood with subtle tiger-stripe figure across the grain, fine open pores, long flowing grain running horizontally, warm brown with darker streaks, an area about 40 cm wide.",
+  "after": []
+ },
+ {
+  "out": "References/textures/leather.png",
+  "refs": [
+   "Style/09.png"
+  ],
+  "prompt": "A square 1:1 photogrammetry-style surface scan for a realistic game material. The camera looks exactly perpendicular at a flat surface that fills the whole frame edge to edge, uniform scale everywhere, seamless tileable composition without any unique large landmark, perfectly flat even diffuse light with no directional shadows, no highlights, no vignette, no perspective, razor sharp to every corner, true-to-life natural albedo colors. No text, borders, objects that do not belong to the surface, watermark or collage. Worn tobacco-brown glove leather, fine natural grain, soft creases, slightly darker oily patches and paler rubbed spots, an area about 15 cm wide, no seams.",
+  "after": []
+ },
+ {
+  "out": "References/textures/waxed_cotton.png",
+  "refs": [
+   "Style/09.png"
+  ],
+  "prompt": "A square 1:1 photogrammetry-style surface scan for a realistic game material. The camera looks exactly perpendicular at a flat surface that fills the whole frame edge to edge, uniform scale everywhere, seamless tileable composition without any unique large landmark, perfectly flat even diffuse light with no directional shadows, no highlights, no vignette, no perspective, razor sharp to every corner, true-to-life natural albedo colors. No text, borders, objects that do not belong to the surface, watermark or collage. Moss-green waxed cotton canvas of an old hunting jacket, fine tight weave, faint rubbed paler crease lines and slightly darker waxy patches, an area about 30 cm wide, no seams.",
+  "after": []
+ },
+ {
+  "out": "References/textures/bark_fir.png",
+  "refs": [
+   "Style/01.png"
+  ],
+  "prompt": "A square 1:1 photogrammetry-style surface scan for a realistic game material. The camera looks exactly perpendicular at a flat surface that fills the whole frame edge to edge, uniform scale everywhere, seamless tileable composition without any unique large landmark, perfectly flat even diffuse light with no directional shadows, no highlights, no vignette, no perspective, razor sharp to every corner, true-to-life natural albedo colors. No text, borders, objects that do not belong to the surface, watermark or collage. Bark of an old Douglas fir, an area about 1 metre wide, trunk direction vertical: thick deeply furrowed corky plates, grey-brown with reddish brown fissures, small patches of pale lichen.",
+  "after": []
+ },
+ {
+  "out": "References/textures/bark_cedar.png",
+  "refs": [
+   "Style/02.png"
+  ],
+  "prompt": "A square 1:1 photogrammetry-style surface scan for a realistic game material. The camera looks exactly perpendicular at a flat surface that fills the whole frame edge to edge, uniform scale everywhere, seamless tileable composition without any unique large landmark, perfectly flat even diffuse light with no directional shadows, no highlights, no vignette, no perspective, razor sharp to every corner, true-to-life natural albedo colors. No text, borders, objects that do not belong to the surface, watermark or collage. Bark of an old western red cedar, an area about 1 metre wide, trunk direction vertical: long narrow fibrous interlacing vertical strips, reddish brown and grey, thin moss in the grooves.",
+  "after": []
+ },
+ {
+  "out": "References/textures/bark_aspen.png",
+  "refs": [
+   "Style/01.png"
+  ],
+  "prompt": "A square 1:1 photogrammetry-style surface scan for a realistic game material. The camera looks exactly perpendicular at a flat surface that fills the whole frame edge to edge, uniform scale everywhere, seamless tileable composition without any unique large landmark, perfectly flat even diffuse light with no directional shadows, no highlights, no vignette, no perspective, razor sharp to every corner, true-to-life natural albedo colors. No text, borders, objects that do not belong to the surface, watermark or collage. Bark of a quaking aspen, an area about 50 cm wide, trunk direction vertical: smooth chalky white and pale greenish cream bark with thin horizontal lenticels, a few black knots and rough black scars.",
+  "after": []
+ },
+ {
+  "out": "References/textures/moss.png",
+  "refs": [
+   "Style/02.png"
+  ],
+  "prompt": "A square 1:1 photogrammetry-style surface scan for a realistic game material. The camera looks exactly perpendicular at a flat surface that fills the whole frame edge to edge, uniform scale everywhere, seamless tileable composition without any unique large landmark, perfectly flat even diffuse light with no directional shadows, no highlights, no vignette, no perspective, razor sharp to every corner, true-to-life natural albedo colors. No text, borders, objects that do not belong to the surface, watermark or collage. Dense vivid forest moss, an area about 40 cm wide: soft yellow-green and deep green feathery moss with tiny darker gaps and a few fallen brown needles.",
+  "after": []
+ },
+ {
+  "out": "References/textures/forest_floor.png",
+  "refs": [
+   "Style/02.png"
+  ],
+  "prompt": "A square 1:1 photogrammetry-style surface scan for a realistic game material. The camera looks exactly perpendicular at a flat surface that fills the whole frame edge to edge, uniform scale everywhere, seamless tileable composition without any unique large landmark, perfectly flat even diffuse light with no directional shadows, no highlights, no vignette, no perspective, razor sharp to every corner, true-to-life natural albedo colors. No text, borders, objects that do not belong to the surface, watermark or collage. Old conifer forest floor, an area about 2 metres wide: brown fir needles, small twigs, crumbs of bark, a few decaying leaves, dark humus, tiny bits of moss.",
+  "after": []
+ },
+ {
+  "out": "References/textures/mud.png",
+  "refs": [
+   "Style/02.png"
+  ],
+  "prompt": "A square 1:1 photogrammetry-style surface scan for a realistic game material. The camera looks exactly perpendicular at a flat surface that fills the whole frame edge to edge, uniform scale everywhere, seamless tileable composition without any unique large landmark, perfectly flat even diffuse light with no directional shadows, no highlights, no vignette, no perspective, razor sharp to every corner, true-to-life natural albedo colors. No text, borders, objects that do not belong to the surface, watermark or collage. Wet dark brown trail mud, an area about 2 metres wide: smooth compressed mud, small crumbs, embedded pebbles, a few needles and roots, damp but without puddles.",
+  "after": []
+ },
+ {
+  "out": "References/textures/gravel.png",
+  "refs": [
+   "Style/07.png"
+  ],
+  "prompt": "A square 1:1 photogrammetry-style surface scan for a realistic game material. The camera looks exactly perpendicular at a flat surface that fills the whole frame edge to edge, uniform scale everywhere, seamless tileable composition without any unique large landmark, perfectly flat even diffuse light with no directional shadows, no highlights, no vignette, no perspective, razor sharp to every corner, true-to-life natural albedo colors. No text, borders, objects that do not belong to the surface, watermark or collage. River gravel bar, an area about 1.5 metres wide: rounded grey, beige and slate pebbles from 1 to 8 cm, coarse sand between them.",
+  "after": []
+ },
+ {
+  "out": "References/textures/rock_lichen.png",
+  "refs": [
+   "Style/01.png",
+   "Style/02.png"
+  ],
+  "prompt": "A square 1:1 photogrammetry-style surface scan for a realistic game material. The camera looks exactly perpendicular at a flat surface that fills the whole frame edge to edge, uniform scale everywhere, seamless tileable composition without any unique large landmark, perfectly flat even diffuse light with no directional shadows, no highlights, no vignette, no perspective, razor sharp to every corner, true-to-life natural albedo colors. No text, borders, objects that do not belong to the surface, watermark or collage. Surface of a grey glacial granite boulder, an area about 1 metre wide: fine crystalline grain, shallow cracks, patches of pale grey and mustard lichen, faint dark water stains.",
+  "after": []
+ },
+ {
+  "out": "References/textures/cliff.png",
+  "refs": [
+   "Style/01.png"
+  ],
+  "prompt": "A square 1:1 photogrammetry-style surface scan for a realistic game material. The camera looks exactly perpendicular at a flat surface that fills the whole frame edge to edge, uniform scale everywhere, seamless tileable composition without any unique large landmark, perfectly flat even diffuse light with no directional shadows, no highlights, no vignette, no perspective, razor sharp to every corner, true-to-life natural albedo colors. No text, borders, objects that do not belong to the surface, watermark or collage. Alpine grey mountain rock wall, an area about 30 metres wide: fractured angular strata, vertical cracks, ledges, lighter and darker grey bands.",
+  "after": []
+ },
+ {
+  "out": "References/textures/meadow_ground.png",
+  "refs": [
+   "Style/03.png"
+  ],
+  "prompt": "A square 1:1 photogrammetry-style surface scan for a realistic game material. The camera looks exactly perpendicular at a flat surface that fills the whole frame edge to edge, uniform scale everywhere, seamless tileable composition without any unique large landmark, perfectly flat even diffuse light with no directional shadows, no highlights, no vignette, no perspective, razor sharp to every corner, true-to-life natural albedo colors. No text, borders, objects that do not belong to the surface, watermark or collage. Ground of a mountain meadow seen from directly above, an area about 2 metres wide: short dense green grass and clover, thin dry stems, tiny gaps with dark soil.",
+  "after": []
+ },
+ {
+  "out": "References/rifle/right.png",
+  "refs": [
+   "Style/08.png"
+  ],
+  "prompt": "A neutral reference photograph for a 3D modeller, 16:9 horizontal, 2048 x 1152. One isolated subject on a plain seamless mid-grey background (about 50 percent grey), perfectly even soft shadowless light like a large overcast sky dome, very long telephoto lens so that perspective is negligible and the view feels orthographic, the whole subject inside the frame with a 5 percent margin, true-to-life natural colors, razor sharp from the nearest to the farthest part, high surface detail. Documentary realism, not an illustration, not a render look. No text, numbers, labels, arrows, scale bars, watermark, borders, collage or multiple views. The same classic bolt-action sporting rifle as in the attached pictures: dark honey walnut stock with subtle tiger-stripe figure, a raised comb and a small cheek transition, fine diamond checkering panels on the pistol grip and on the fore-end, a thin black rubber butt pad, satin deep charcoal blued steel receiver and tapered barrel with a small hooded front sight, a matte black telescopic sight on two low rings with one adjustment turret on top and one on the right side, one thin brass line around the eyepiece bell, a bolt handle with a round black knob on the RIGHT side of the receiver behind the rear scope ring, a slim steel trigger guard, unbranded. Strict side view of the RIGHT side of the complete rifle, perfectly horizontal, butt on the LEFT and muzzle on the RIGHT, bolt closed with the handle turned down, unloaded, as in an auction catalogue photograph. The complete silhouette from the butt pad to the muzzle fills the width.",
+  "after": []
+ },
+ {
+  "out": "References/rifle/left.png",
+  "refs": [
+   "Style/08.png",
+   "Style/01.png",
+   "References/rifle/right.png"
+  ],
+  "prompt": "A neutral reference photograph for a 3D modeller, 16:9 horizontal, 2048 x 1152. One isolated subject on a plain seamless mid-grey background (about 50 percent grey), perfectly even soft shadowless light like a large overcast sky dome, very long telephoto lens so that perspective is negligible and the view feels orthographic, the whole subject inside the frame with a 5 percent margin, true-to-life natural colors, razor sharp from the nearest to the farthest part, high surface detail. Documentary realism, not an illustration, not a render look. No text, numbers, labels, arrows, scale bars, watermark, borders, collage or multiple views. The same classic bolt-action sporting rifle as in the attached pictures: dark honey walnut stock with subtle tiger-stripe figure, a raised comb and a small cheek transition, fine diamond checkering panels on the pistol grip and on the fore-end, a thin black rubber butt pad, satin deep charcoal blued steel receiver and tapered barrel with a small hooded front sight, a matte black telescopic sight on two low rings with one adjustment turret on top and one on the right side, one thin brass line around the eyepiece bell, a bolt handle with a round black knob on the RIGHT side of the receiver behind the rear scope ring, a slim steel trigger guard, unbranded. Strict side view of the LEFT side of the complete rifle, perfectly horizontal, muzzle on the LEFT and butt on the RIGHT, as in an auction catalogue photograph. On this side the receiver is a smooth plain wall and no bolt handle is visible at all.",
+  "after": [
+   "References/rifle/right.png"
+  ]
+ },
+ {
+  "out": "References/rifle/top.png",
+  "refs": [
+   "Style/08.png",
+   "References/rifle/right.png"
+  ],
+  "prompt": "A neutral reference photograph for a 3D modeller, 16:9 horizontal, 2048 x 1152. One isolated subject on a plain seamless mid-grey background (about 50 percent grey), perfectly even soft shadowless light like a large overcast sky dome, very long telephoto lens so that perspective is negligible and the view feels orthographic, the whole subject inside the frame with a 5 percent margin, true-to-life natural colors, razor sharp from the nearest to the farthest part, high surface detail. Documentary realism, not an illustration, not a render look. No text, numbers, labels, arrows, scale bars, watermark, borders, collage or multiple views. The same classic bolt-action sporting rifle as in the attached pictures: dark honey walnut stock with subtle tiger-stripe figure, a raised comb and a small cheek transition, fine diamond checkering panels on the pistol grip and on the fore-end, a thin black rubber butt pad, satin deep charcoal blued steel receiver and tapered barrel with a small hooded front sight, a matte black telescopic sight on two low rings with one adjustment turret on top and one on the right side, one thin brass line around the eyepiece bell, a bolt handle with a round black knob on the RIGHT side of the receiver behind the rear scope ring, a slim steel trigger guard, unbranded. Strict TOP view from directly above of the complete rifle, perfectly horizontal, butt on the LEFT and muzzle on the RIGHT, showing the scope tube, turret, rings, the slim stock width, the comb and the bolt handle projecting to the right side of the rifle (toward the bottom of the frame).",
+  "after": [
+   "References/rifle/right.png"
+  ]
+ },
+ {
+  "out": "References/rifle/receiver_right.png",
+  "refs": [
+   "Style/08.png",
+   "Style/09.png",
+   "References/rifle/right.png"
+  ],
+  "prompt": "A neutral reference photograph for a 3D modeller, 16:9 horizontal, 2048 x 1152. One isolated subject on a plain seamless mid-grey background (about 50 percent grey), perfectly even soft shadowless light like a large overcast sky dome, very long telephoto lens so that perspective is negligible and the view feels orthographic, the whole subject inside the frame with a 5 percent margin, true-to-life natural colors, razor sharp from the nearest to the farthest part, high surface detail. Documentary realism, not an illustration, not a render look. No text, numbers, labels, arrows, scale bars, watermark, borders, collage or multiple views. The same classic bolt-action sporting rifle as in the attached pictures: dark honey walnut stock with subtle tiger-stripe figure, a raised comb and a small cheek transition, fine diamond checkering panels on the pistol grip and on the fore-end, a thin black rubber butt pad, satin deep charcoal blued steel receiver and tapered barrel with a small hooded front sight, a matte black telescopic sight on two low rings with one adjustment turret on top and one on the right side, one thin brass line around the eyepiece bell, a bolt handle with a round black knob on the RIGHT side of the receiver behind the rear scope ring, a slim steel trigger guard, unbranded. Catalogue close-up of the middle of the RIGHT side: pistol grip checkering, trigger guard, closed bolt handle with the round knob, receiver, bolt shroud, rear scope ring and the eyepiece half of the scope. Tiny screws, machining marks, worn edges with bright steel, oil sheen, wood pores.",
+  "after": [
+   "References/rifle/right.png"
+  ]
+ },
+ {
+  "out": "References/rifle/foreend.png",
+  "refs": [
+   "Style/08.png",
+   "References/rifle/right.png"
+  ],
+  "prompt": "A neutral reference photograph for a 3D modeller, 16:9 horizontal, 2048 x 1152. One isolated subject on a plain seamless mid-grey background (about 50 percent grey), perfectly even soft shadowless light like a large overcast sky dome, very long telephoto lens so that perspective is negligible and the view feels orthographic, the whole subject inside the frame with a 5 percent margin, true-to-life natural colors, razor sharp from the nearest to the farthest part, high surface detail. Documentary realism, not an illustration, not a render look. No text, numbers, labels, arrows, scale bars, watermark, borders, collage or multiple views. The same classic bolt-action sporting rifle as in the attached pictures: dark honey walnut stock with subtle tiger-stripe figure, a raised comb and a small cheek transition, fine diamond checkering panels on the pistol grip and on the fore-end, a thin black rubber butt pad, satin deep charcoal blued steel receiver and tapered barrel with a small hooded front sight, a matte black telescopic sight on two low rings with one adjustment turret on top and one on the right side, one thin brass line around the eyepiece bell, a bolt handle with a round black knob on the RIGHT side of the receiver behind the rear scope ring, a slim steel trigger guard, unbranded. Catalogue close-up of the fore-end of the RIGHT side: checkering panel with a pointed border, barrel channel, barrel, rounded fore-end tip, sling stud, then the muzzle with the small hooded front sight farther right.",
+  "after": [
+   "References/rifle/right.png"
+  ]
+ },
+ {
+  "out": "References/rifle/cartridge.png",
+  "refs": [],
+  "prompt": "A neutral reference photograph for a 3D modeller, 16:9 horizontal, 2048 x 1152. One isolated subject on a plain seamless mid-grey background (about 50 percent grey), perfectly even soft shadowless light like a large overcast sky dome, very long telephoto lens so that perspective is negligible and the view feels orthographic, the whole subject inside the frame with a 5 percent margin, true-to-life natural colors, razor sharp from the nearest to the farthest part, high surface detail. Documentary realism, not an illustration, not a render look. No text, numbers, labels, arrows, scale bars, watermark, borders, collage or multiple views. Three identical large hunting rifle cartridges standing and lying side by side, plain polished brass case with light tarnish, bottleneck shape, copper jacketed bullet with a small soft lead tip, and one empty fired brass case with a sooty neck. Unbranded, macro photograph.",
+  "after": []
+ },
+ {
+  "out": "References/rifle/fp_reload.png",
+  "refs": [
+   "Style/09.png",
+   "Style/01.png"
+  ],
+  "prompt": "A single wide edge-to-edge 16:9 horizontal image, 2048 x 1152, for visual development of an original, exceptionally photorealistic first-person dinosaur hunting simulation. Use the realism of a wildlife documentary and the clarity of a high-end real-time game capture. Natural photographic exposure, fine material response, rich but restrained local color, deep soft shadows with detail, atmospheric depth, crisp legible silhouettes. Avoid overprocessing, painterly marks, fantasy, movie-poster staging, fake bloom, teal-orange grading or stylized concept art. No lettering, numbers, watermark, UI, logos, borders or collage. One fictional temperate mountain reserve. A glacial lake beneath a distinctive split crown of two jagged grey mountains with pale snow streaks, the left peak slightly higher, distant densely forested ridges, tall Douglas firs, cedars, small groups of white-barked aspen, silvery fallen snags, glacial boulders, lush sword ferns, moss, willow and varied wild grasses. No buildings or man-made landmarks. The same classic bolt-action sporting rifle as in the attached pictures: dark honey walnut stock with subtle tiger-stripe figure, a raised comb and a small cheek transition, fine diamond checkering panels on the pistol grip and on the fore-end, a thin black rubber butt pad, satin deep charcoal blued steel receiver and tapered barrel with a small hooded front sight, a matte black telescopic sight on two low rings with one adjustment turret on top and one on the right side, one thin brass line around the eyepiece bell, a bolt handle with a round black knob on the RIGHT side of the receiver behind the rear scope ring, a slim steel trigger guard, unbranded. First-person view in quiet morning light: the hunter tilts the rifle slightly, muzzle to the upper left, the left gloved hand holds the fore-end, and the right gloved hand holds one brass cartridge between thumb and two fingers just above the open action. Calm careful handling, all fingers anatomically correct. No animals.",
+  "after": []
+ },
+ {
+  "out": "References/dinos/triceratops/juvenile_side.png",
+  "refs": [
+   "References/dinos/triceratops/side.png"
+  ],
+  "prompt": "A neutral reference photograph for a 3D modeller, 16:9 horizontal, 2048 x 1152. One isolated subject on a plain seamless mid-grey background (about 50 percent grey), perfectly even soft shadowless light like a large overcast sky dome, very long telephoto lens so that perspective is negligible and the view feels orthographic, the whole subject inside the frame with a 5 percent margin, true-to-life natural colors, razor sharp from the nearest to the farthest part, high surface detail. Documentary realism, not an illustration, not a render look. No text, numbers, labels, arrows, scale bars, watermark, borders, collage or multiple views. A juvenile Triceratops about 3.5 m long of the same species and herd as the adult in the attached picture, strict LEFT side view, snout LEFT, neutral standing pose. Shorter face, bigger eye, short stubby upward brow horns, small frill with pronounced triangular rim knobs, slimmer body, softer skin, a little lighter color.",
+  "after": [
+   "References/dinos/triceratops/side.png"
+  ]
+ },
+ {
+  "out": "References/dinos/triceratops/old_bull_side.png",
+  "refs": [
+   "References/dinos/triceratops/side.png"
+  ],
+  "prompt": "A neutral reference photograph for a 3D modeller, 16:9 horizontal, 2048 x 1152. One isolated subject on a plain seamless mid-grey background (about 50 percent grey), perfectly even soft shadowless light like a large overcast sky dome, very long telephoto lens so that perspective is negligible and the view feels orthographic, the whole subject inside the frame with a 5 percent margin, true-to-life natural colors, razor sharp from the nearest to the farthest part, high surface detail. Documentary realism, not an illustration, not a render look. No text, numbers, labels, arrows, scale bars, watermark, borders, collage or multiple views. An adult Triceratops horridus, 8.5 m long, about 3 m high at the hips, 7 to 8 tonnes, exactly the same individual design as in the attached picture: wet-earth slate-brown hide, heavy barrel body, hips slightly higher than the shoulders, short thick tapering tail carried clear of the ground, one single solid bony frill that is broad and rounded with muted russet and ochre tones, darker mottling and a rim of small blunt triangular knobs, two very long forward-curving ivory brow horns with darker rough bases, one short thick nose horn, a deep narrow parrot-like horny beak, fleshy cheeks, a small dark brown eye under a rough brow. Columnar hind legs with four short hoofed toes, slightly flexed stout forelegs with three hoofed weight-bearing toes and two small outer digits. Hide of large irregular polygonal scales with scattered bigger conical feature scales, deep skin folds at the neck, shoulder, elbow, flank and knee. A believable living animal, scientifically accurate, no monster styling. A color and age variation of the same species for the herd: an OLD BULL, strict LEFT side view, snout LEFT, neutral standing pose, one brow horn tip broken and worn, old healed scars across the frill and shoulder, notched frill rim, darker almost charcoal hide, deep brick red blush on the frill with two darker eye-like patches.",
+  "after": [
+   "References/dinos/triceratops/side.png"
+  ]
+ },
+ {
+  "out": "References/plants/bracken.png",
+  "refs": [
+   "Style/01.png"
+  ],
+  "prompt": "A neutral reference photograph for a 3D modeller, 16:9 horizontal, 2048 x 1152. One isolated subject on a plain seamless mid-grey background (about 50 percent grey), perfectly even soft shadowless light like a large overcast sky dome, very long telephoto lens so that perspective is negligible and the view feels orthographic, the whole subject inside the frame with a 5 percent margin, true-to-life natural colors, razor sharp from the nearest to the farthest part, high surface detail. Documentary realism, not an illustration, not a render look. No text, numbers, labels, arrows, scale bars, watermark, borders, collage or multiple views. One lady fern or bracken plant about 80 cm tall with broad triangular finely divided lacy fronds, whole plant from the side, fresh yellow-green.",
+  "after": []
+ },
+ {
+  "out": "References/plants/shrub.png",
+  "refs": [
+   "Style/02.png"
+  ],
+  "prompt": "A neutral reference photograph for a 3D modeller, 16:9 horizontal, 2048 x 1152. One isolated subject on a plain seamless mid-grey background (about 50 percent grey), perfectly even soft shadowless light like a large overcast sky dome, very long telephoto lens so that perspective is negligible and the view feels orthographic, the whole subject inside the frame with a 5 percent margin, true-to-life natural colors, razor sharp from the nearest to the farthest part, high surface detail. Documentary realism, not an illustration, not a render look. No text, numbers, labels, arrows, scale bars, watermark, borders, collage or multiple views. One airy understory deciduous shrub about 1.6 m tall, similar to red huckleberry and young vine maple, thin branching stems, sparse layered oval bright green leaves, whole plant from the side.",
+  "after": []
+ },
+ {
+  "out": "References/plants/grass_clumps.png",
+  "refs": [
+   "Style/01.png",
+   "Style/03.png"
+  ],
+  "prompt": "A neutral reference photograph for a 3D modeller, 16:9 horizontal, 2048 x 1152. One isolated subject on a plain seamless mid-grey background (about 50 percent grey), perfectly even soft shadowless light like a large overcast sky dome, very long telephoto lens so that perspective is negligible and the view feels orthographic, the whole subject inside the frame with a 5 percent margin, true-to-life natural colors, razor sharp from the nearest to the farthest part, high surface detail. Documentary realism, not an illustration, not a render look. No text, numbers, labels, arrows, scale bars, watermark, borders, collage or multiple views. Four different clumps of wild grass standing next to each other with clear gaps, seen from the side: a fresh green sedge clump 40 cm high, a tall meadow grass with feathery seed heads 90 cm high, a dry golden bunch grass 70 cm high, and green lake reeds 100 cm high.",
+  "after": []
+ },
+ {
+  "out": "References/plants/groundcover.png",
+  "refs": [
+   "Style/02.png"
+  ],
+  "prompt": "A neutral reference photograph for a 3D modeller, 16:9 horizontal, 2048 x 1152. One isolated subject on a plain seamless mid-grey background (about 50 percent grey), perfectly even soft shadowless light like a large overcast sky dome, very long telephoto lens so that perspective is negligible and the view feels orthographic, the whole subject inside the frame with a 5 percent margin, true-to-life natural colors, razor sharp from the nearest to the farthest part, high surface detail. Documentary realism, not an illustration, not a render look. No text, numbers, labels, arrows, scale bars, watermark, borders, collage or multiple views. Five small forest floor plants next to each other with clear gaps, seen from the side and slightly above: wood sorrel with three-part leaves and tiny white flowers, a young fern crozier, a small bunchberry, a cushion of bright green moss, and a tuft of short grass.",
+  "after": []
+ },
+ {
+  "out": "References/plants/log_moss.png",
+  "refs": [
+   "Style/02.png",
+   "Style/06.png"
+  ],
+  "prompt": "A neutral reference photograph for a 3D modeller, 16:9 horizontal, 2048 x 1152. One isolated subject on a plain seamless mid-grey background (about 50 percent grey), perfectly even soft shadowless light like a large overcast sky dome, very long telephoto lens so that perspective is negligible and the view feels orthographic, the whole subject inside the frame with a 5 percent margin, true-to-life natural colors, razor sharp from the nearest to the farthest part, high surface detail. Documentary realism, not an illustration, not a render look. No text, numbers, labels, arrows, scale bars, watermark, borders, collage or multiple views. One fallen rotten conifer log about 3 metres long and 45 cm thick, side view, splintered broken end, peeling bark, reddish decayed wood, thick cushions of vivid moss on top, a few small ferns growing on it.",
+  "after": []
+ },
+ {
+  "out": "References/plants/snag.png",
+  "refs": [
+   "Style/01.png"
+  ],
+  "prompt": "A neutral reference photograph for a 3D modeller, 16:9 horizontal, 2048 x 1152. One isolated subject on a plain seamless mid-grey background (about 50 percent grey), perfectly even soft shadowless light like a large overcast sky dome, very long telephoto lens so that perspective is negligible and the view feels orthographic, the whole subject inside the frame with a 5 percent margin, true-to-life natural colors, razor sharp from the nearest to the farthest part, high surface detail. Documentary realism, not an illustration, not a render look. No text, numbers, labels, arrows, scale bars, watermark, borders, collage or multiple views. One silvery weathered fallen dead tree branch about 4 metres long with forked bare limbs, bleached grey driftwood surface with long cracks, side view.",
+  "after": []
+ },
+ {
+  "out": "References/dinos/triceratops/charge.png",
+  "refs": [
+   "References/dinos/triceratops/side.png",
+   "References/dinos/triceratops/head_34.png",
+   "Style/03.png"
+  ],
+  "prompt": "A single wide edge-to-edge 16:9 horizontal image, 2048 x 1152, for visual development of an original, exceptionally photorealistic first-person dinosaur hunting simulation. Use the realism of a wildlife documentary and the clarity of a high-end real-time game capture. Natural photographic exposure, fine material response, rich but restrained local color, deep soft shadows with detail, atmospheric depth, crisp legible silhouettes. Avoid overprocessing, painterly marks, fantasy, movie-poster staging, fake bloom, teal-orange grading or stylized concept art. No lettering, numbers, watermark, UI, logos, borders or collage. One fictional temperate mountain reserve. A glacial lake beneath a distinctive split crown of two jagged grey mountains with pale snow streaks, the left peak slightly higher, distant densely forested ridges, tall Douglas firs, cedars, small groups of white-barked aspen, silvery fallen snags, glacial boulders, lush sword ferns, moss, willow and varied wild grasses. No buildings or man-made landmarks. An adult Triceratops horridus, 8.5 m long, about 3 m high at the hips, 7 to 8 tonnes, exactly the same individual design as in the attached picture: wet-earth slate-brown hide, heavy barrel body, hips slightly higher than the shoulders, short thick tapering tail carried clear of the ground, one single solid bony frill that is broad and rounded with muted russet and ochre tones, darker mottling and a rim of small blunt triangular knobs, two very long forward-curving ivory brow horns with darker rough bases, one short thick nose horn, a deep narrow parrot-like horny beak, fleshy cheeks, a small dark brown eye under a rough brow. Columnar hind legs with four short hoofed toes, slightly flexed stout forelegs with three hoofed weight-bearing toes and two small outer digits. Hide of large irregular polygonal scales with scattered bigger conical feature scales, deep skin folds at the neck, shoulder, elbow, flank and knee. A believable living animal, scientifically accurate, no monster styling. The same animal charges straight at the viewer over a gravel bar and short grass, three-quarter front view from human eye height 1.6 m, 12 metres away. Head lowered so that both brow horns point forward, one foreleg striking the ground, hind legs driving, dust, pebbles and torn grass flying, muscles and skin folds in motion, late afternoon light, dark firs behind. Real weight, no roar. No people, no weapon.",
+  "after": [
+   "References/dinos/triceratops/side.png",
+   "References/dinos/triceratops/head_34.png"
+  ]
+ },
+ {
+  "out": "References/dinos/triceratops/dead.png",
+  "refs": [
+   "References/dinos/triceratops/side.png",
+   "Style/03.png"
+  ],
+  "prompt": "A single wide edge-to-edge 16:9 horizontal image, 2048 x 1152, for visual development of an original, exceptionally photorealistic first-person dinosaur hunting simulation. Use the realism of a wildlife documentary and the clarity of a high-end real-time game capture. Natural photographic exposure, fine material response, rich but restrained local color, deep soft shadows with detail, atmospheric depth, crisp legible silhouettes. Avoid overprocessing, painterly marks, fantasy, movie-poster staging, fake bloom, teal-orange grading or stylized concept art. No lettering, numbers, watermark, UI, logos, borders or collage. One fictional temperate mountain reserve. A glacial lake beneath a distinctive split crown of two jagged grey mountains with pale snow streaks, the left peak slightly higher, distant densely forested ridges, tall Douglas firs, cedars, small groups of white-barked aspen, silvery fallen snags, glacial boulders, lush sword ferns, moss, willow and varied wild grasses. No buildings or man-made landmarks. An adult Triceratops horridus, 8.5 m long, about 3 m high at the hips, 7 to 8 tonnes, exactly the same individual design as in the attached picture: wet-earth slate-brown hide, heavy barrel body, hips slightly higher than the shoulders, short thick tapering tail carried clear of the ground, one single solid bony frill that is broad and rounded with muted russet and ochre tones, darker mottling and a rim of small blunt triangular knobs, two very long forward-curving ivory brow horns with darker rough bases, one short thick nose horn, a deep narrow parrot-like horny beak, fleshy cheeks, a small dark brown eye under a rough brow. Columnar hind legs with four short hoofed toes, slightly flexed stout forelegs with three hoofed weight-bearing toes and two small outer digits. Hide of large irregular polygonal scales with scattered bigger conical feature scales, deep skin folds at the neck, shoulder, elbow, flank and knee. A believable living animal, scientifically accurate, no monster styling. The same animal lies dead on its side on a grassy river bank, peaceful and respectful trophy scene without gore: legs relaxed and slightly bent, heavy belly resting on the ground, head turned with one horn dug into the turf, eye half closed, grass crushed around the body, one small dark wound behind the shoulder with a thin line of blood. Seen from 7 metres at human eye height, soft overcast evening light. No people, no weapon.",
+  "after": [
+   "References/dinos/triceratops/side.png"
+  ]
+ },
+ {
+  "out": "References/dinos/triceratops/tracks.png",
+  "refs": [
+   "Style/02.png"
+  ],
+  "prompt": "A single wide edge-to-edge 16:9 horizontal image, 2048 x 1152, for visual development of an original, exceptionally photorealistic first-person dinosaur hunting simulation. Use the realism of a wildlife documentary and the clarity of a high-end real-time game capture. Natural photographic exposure, fine material response, rich but restrained local color, deep soft shadows with detail, atmospheric depth, crisp legible silhouettes. Avoid overprocessing, painterly marks, fantasy, movie-poster staging, fake bloom, teal-orange grading or stylized concept art. No lettering, numbers, watermark, UI, logos, borders or collage. One fictional temperate mountain reserve. A glacial lake beneath a distinctive split crown of two jagged grey mountains with pale snow streaks, the left peak slightly higher, distant densely forested ridges, tall Douglas firs, cedars, small groups of white-barked aspen, silvery fallen snags, glacial boulders, lush sword ferns, moss, willow and varied wild grasses. No buildings or man-made landmarks. Close view of a fresh trackway of a Triceratops on a wet muddy river bank, camera 1 metre above the ground looking down at 45 degrees: a broad hind footprint about 55 cm wide with four blunt rounded hoof marks, and in front of it a smaller crescent-shaped front footprint with three blunt hoof marks, deep compressed mud, raised crumbly rims, a little water inside, crushed grass, small pebbles, soft overcast light. No people, no hands, no weapon, no dinosaurs or other animals. ",
+  "after": []
+ },
+ {
+  "out": "References/world/valley_overview.png",
+  "refs": [
+   "Style/03.png",
+   "Style/01.png"
+  ],
+  "prompt": "A single wide edge-to-edge 16:9 horizontal image, 2048 x 1152, for visual development of an original, exceptionally photorealistic first-person dinosaur hunting simulation. Use the realism of a wildlife documentary and the clarity of a high-end real-time game capture. Natural photographic exposure, fine material response, rich but restrained local color, deep soft shadows with detail, atmospheric depth, crisp legible silhouettes. Avoid overprocessing, painterly marks, fantasy, movie-poster staging, fake bloom, teal-orange grading or stylized concept art. No lettering, numbers, watermark, UI, logos, borders or collage. One fictional temperate mountain reserve. A glacial lake beneath a distinctive split crown of two jagged grey mountains with pale snow streaks, the left peak slightly higher, distant densely forested ridges, tall Douglas firs, cedars, small groups of white-barked aspen, silvery fallen snags, glacial boulders, lush sword ferns, moss, willow and varied wild grasses. No buildings or man-made landmarks. High aerial view over the whole reserve like a drone photograph on a clear summer morning, for planning a game map: the glacial lake in the middle distance directly under the two peaks, a winding braided shallow river with pale gravel bars leaving the lake and running toward the viewer through the valley, dense dark old forest on the left side, aspen slopes rising on the right side, two open meadows, small forest streams, rocky ledges. No people, no hands, no weapon, no dinosaurs or other animals. ",
+  "after": []
+ },
+ {
+  "out": "References/world/forest_winter.png",
+  "refs": [
+   "Style/04.png",
+   "Style/02.png"
+  ],
+  "prompt": "A single wide edge-to-edge 16:9 horizontal image, 2048 x 1152, for visual development of an original, exceptionally photorealistic first-person dinosaur hunting simulation. Use the realism of a wildlife documentary and the clarity of a high-end real-time game capture. Natural photographic exposure, fine material response, rich but restrained local color, deep soft shadows with detail, atmospheric depth, crisp legible silhouettes. Avoid overprocessing, painterly marks, fantasy, movie-poster staging, fake bloom, teal-orange grading or stylized concept art. No lettering, numbers, watermark, UI, logos, borders or collage. One fictional temperate mountain reserve. A glacial lake beneath a distinctive split crown of two jagged grey mountains with pale snow streaks, the left peak slightly higher, distant densely forested ridges, tall Douglas firs, cedars, small groups of white-barked aspen, silvery fallen snags, glacial boulders, lush sword ferns, moss, willow and varied wild grasses. No buildings or man-made landmarks. Eye-level view 1.6 m inside the same old forest in winter after snowfall: snow cushions on fir boughs, logs and boulders, brown dead ferns sticking out of ankle-deep snow, a trail of trampled snow winding between dark trunks, soft blue daylight, a few drifting flakes. No people, no hands, no weapon, no dinosaurs or other animals. ",
+  "after": []
+ }
+]

@@ -1,0 +1,543 @@
+{
+ "assets": [
+  {
+   "type": "texture",
+   "src": "Assets/build/trees/T_bark_aspen_C.png",
+   "path": "/Game/Foliage/Trees/T_bark_aspen_C",
+   "kind": "hero"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/trees/T_bark_aspen_N.png",
+   "path": "/Game/Foliage/Trees/T_bark_aspen_N",
+   "kind": "normal"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/trees/T_bark_aspen_M.png",
+   "path": "/Game/Foliage/Trees/T_bark_aspen_M",
+   "kind": "masks"
+  },
+  {
+   "type": "material",
+   "path": "/Game/Foliage/Trees/M_AspenBark",
+   "model": "MSM_DefaultLit",
+   "usage": [
+    "Nanite",
+    "Voxels",
+    "SkeletalMesh",
+    "InstancedSkinnedMesh",
+    "InstancedStaticMeshes"
+   ],
+   "nodes": {
+    "uv0": {
+     "class": "TextureCoordinate"
+    },
+    "uv1": {
+     "class": "TextureCoordinate",
+     "props": {
+      "CoordinateIndex": 1
+     }
+    },
+    "uv2": {
+     "class": "TextureCoordinate",
+     "props": {
+      "CoordinateIndex": 2
+     }
+    },
+    "wp": {
+     "class": "WorldPosition"
+    },
+    "rnd": {
+     "class": "PerInstanceRandom"
+    },
+    "ground": {
+     "mpc": "EnvGround"
+    },
+    "c": {
+     "texture": "BarkColor",
+     "default": "/Game/Foliage/Trees/T_bark_fir_C"
+    },
+    "n": {
+     "texture": "BarkNormal",
+     "default": "/Game/Foliage/Trees/T_bark_fir_N"
+    },
+    "m": {
+     "texture": "BarkMasks",
+     "default": "/Game/Foliage/Trees/T_bark_fir_M"
+    },
+    "mc": {
+     "texture": "MossColor",
+     "default": "/Game/Foliage/Trees/T_moss_C"
+    },
+    "mn": {
+     "texture": "MossNormal",
+     "default": "/Game/Foliage/Trees/T_moss_N"
+    },
+    "mm": {
+     "texture": "MossMasks",
+     "default": "/Game/Foliage/Trees/T_moss_M"
+    },
+    "tint": {
+     "vector": "Tint",
+     "default": [
+      1,
+      1,
+      1
+     ]
+    },
+    "moss": {
+     "scalar": "MossAmount",
+     "default": 0.55
+    },
+    "lichen": {
+     "scalar": "LichenAmount",
+     "default": 0.5
+    },
+    "ns": {
+     "scalar": "NormalScale",
+     "default": 1.0
+    },
+    "f": {
+     "custom": "return DT_AspenBark(Parameters, Uv0, Uv1, Uv2, World, Tree, Ground, ColT, NrmT, MskT, MossC, MossN, MossM, Tint, MossAmount, LichenAmount, NormalScale, OutNormal, OutRough, OutAO);",
+     "include": [
+      "/DinoHunter/DinoAspen.ush"
+     ],
+     "out": "float3",
+     "in": {
+      "Uv0": "uv0",
+      "Uv1": "uv1",
+      "Uv2": "uv2",
+      "World": "wp",
+      "Tree": "rnd",
+      "Ground": "ground",
+      "ColT": "c",
+      "NrmT": "n",
+      "MskT": "m",
+      "MossC": "mc",
+      "MossN": "mn",
+      "MossM": "mm",
+      "Tint": "tint",
+      "MossAmount": "moss",
+      "LichenAmount": "lichen",
+      "NormalScale": "ns"
+     },
+     "outs": {
+      "OutNormal": "float3",
+      "OutRough": "float1",
+      "OutAO": "float1"
+     }
+    }
+   },
+   "pins": {
+    "BaseColor": "f",
+    "Normal": "f.OutNormal",
+    "Roughness": "f.OutRough",
+    "AmbientOcclusion": "f.OutAO"
+   }
+  },
+  {
+   "type": "instance",
+   "path": "/Game/Foliage/Trees/MI_Bark_Aspen",
+   "parent": "/Game/Foliage/Trees/M_AspenBark",
+   "scalars": {
+    "NormalScale": 0.75,
+    "MossAmount": 0.44,
+    "LichenAmount": 0.35
+   },
+   "vectors": {
+    "Tint": [
+     0.9,
+     0.86,
+     0.77,
+     1
+    ]
+   },
+   "textures": {
+    "BarkColor": "/Game/Foliage/Trees/T_bark_aspen_C",
+    "BarkNormal": "/Game/Foliage/Trees/T_bark_aspen_N",
+    "BarkMasks": "/Game/Foliage/Trees/T_bark_aspen_M"
+   }
+  },
+  {
+   "type": "material",
+   "path": "/Game/Foliage/Trees/M_AspenFoliage",
+   "model": "MSM_TwoSidedFoliage",
+   "props": {
+    "TwoSided": true,
+    "MaterialDecalResponse": "MDR_None"
+   },
+   "usage": [
+    "Nanite",
+    "Voxels",
+    "SkeletalMesh",
+    "InstancedSkinnedMesh",
+    "InstancedStaticMeshes"
+   ],
+   "nodes": {
+    "uv0": {
+     "class": "TextureCoordinate"
+    },
+    "uv1": {
+     "class": "TextureCoordinate",
+     "props": {
+      "CoordinateIndex": 1
+     }
+    },
+    "uv2": {
+     "class": "TextureCoordinate",
+     "props": {
+      "CoordinateIndex": 2
+     }
+    },
+    "wp": {
+     "class": "WorldPosition"
+    },
+    "rnd": {
+     "class": "PerInstanceRandom"
+    },
+    "ground": {
+     "mpc": "EnvGround"
+    },
+    "leaf": {
+     "mpc": "EnvLeaf"
+    },
+    "f": {
+     "custom": "return DT_Aspen(Parameters,Uv0,Uv1,Uv2,World,Tree,Ground,Leaf,FarCrown,OutSub,OutRough,OutAO,OutSpec);",
+     "include": [
+      "/DinoHunter/DinoAspen.ush"
+     ],
+     "out": "float3",
+     "in": {
+      "Uv0": "uv0",
+      "Uv1": "uv1",
+      "Uv2": "uv2",
+      "World": "wp",
+      "Tree": "rnd",
+      "Ground": "ground",
+      "Leaf": "leaf",
+      "FarCrown": "dist"
+     },
+     "outs": {
+      "OutSub": "float3",
+      "OutRough": "float1",
+      "OutAO": "float1",
+      "OutSpec": "float1"
+     }
+    },
+    "dist": {
+     "scalar": "FarCrown",
+     "default": 0
+    }
+   },
+   "pins": {
+    "BaseColor": "f",
+    "SubsurfaceColor": "f.OutSub",
+    "Roughness": "f.OutRough",
+    "AmbientOcclusion": "f.OutAO",
+    "Specular": "f.OutSpec"
+   }
+  },
+  {
+   "type": "instance",
+   "path": "/Game/Foliage/Trees/M_AspenDistant",
+   "parent": "/Game/Foliage/Trees/M_AspenFoliage",
+   "scalars": {
+    "FarCrown": 1
+   }
+  },
+  {
+   "type": "treepart",
+   "src": "Assets/build/trees/aspen_panicle.dmesh",
+   "path": "/Game/Foliage/Trees/Parts/SKP_aspen_panicle",
+   "materials": {
+    "bark": "/Game/Foliage/Trees/MI_Bark_Aspen",
+    "leaves": "/Game/Foliage/Trees/M_AspenFoliage"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   }
+  },
+  {
+   "type": "treepart",
+   "src": "Assets/build/trees/aspen_panicle_bare.dmesh",
+   "path": "/Game/Foliage/Trees/Parts/SKP_aspen_panicle_bare",
+   "materials": {
+    "bark": "/Game/Foliage/Trees/MI_Bark_Aspen",
+    "leaves": "/Game/Foliage/Trees/M_AspenFoliage"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   }
+  },
+  {
+   "type": "treepart",
+   "src": "Assets/build/trees/aspen_tip.dmesh",
+   "path": "/Game/Foliage/Trees/Parts/SKP_aspen_tip",
+   "materials": {
+    "bark": "/Game/Foliage/Trees/MI_Bark_Aspen",
+    "leaves": "/Game/Foliage/Trees/M_AspenFoliage"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   }
+  },
+  {
+   "type": "treepart",
+   "src": "Assets/build/trees/aspen_tip_bare.dmesh",
+   "path": "/Game/Foliage/Trees/Parts/SKP_aspen_tip_bare",
+   "materials": {
+    "bark": "/Game/Foliage/Trees/MI_Bark_Aspen",
+    "leaves": "/Game/Foliage/Trees/M_AspenFoliage"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   }
+  },
+  {
+   "type": "treepart",
+   "src": "Assets/build/trees/aspen_side.dmesh",
+   "path": "/Game/Foliage/Trees/Parts/SKP_aspen_side",
+   "materials": {
+    "bark": "/Game/Foliage/Trees/MI_Bark_Aspen",
+    "leaves": "/Game/Foliage/Trees/M_AspenFoliage"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   }
+  },
+  {
+   "type": "treepart",
+   "src": "Assets/build/trees/aspen_side_bare.dmesh",
+   "path": "/Game/Foliage/Trees/Parts/SKP_aspen_side_bare",
+   "materials": {
+    "bark": "/Game/Foliage/Trees/MI_Bark_Aspen",
+    "leaves": "/Game/Foliage/Trees/M_AspenFoliage"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   }
+  },
+  {
+   "type": "treepart",
+   "src": "Assets/build/trees/aspen_bud.dmesh",
+   "path": "/Game/Foliage/Trees/Parts/SKP_aspen_bud",
+   "materials": {
+    "bark": "/Game/Foliage/Trees/MI_Bark_Aspen",
+    "leaves": "/Game/Foliage/Trees/M_AspenFoliage"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   }
+  },
+  {
+   "type": "treepart",
+   "src": "Assets/build/trees/aspen_bud_bare.dmesh",
+   "path": "/Game/Foliage/Trees/Parts/SKP_aspen_bud_bare",
+   "materials": {
+    "bark": "/Game/Foliage/Trees/MI_Bark_Aspen",
+    "leaves": "/Game/Foliage/Trees/M_AspenFoliage"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   }
+  },
+  {
+   "type": "tree",
+   "src": "Assets/build/trees/aspen_a.dmesh",
+   "path": "/Game/Foliage/Trees/SK_aspen_a",
+   "materials": {
+    "bark": "/Game/Foliage/Trees/MI_Bark_Aspen",
+    "leaves": "/Game/Foliage/Trees/M_AspenFoliage"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   },
+   "deps": [
+    "Assets/build/trees/aspen_panicle.dmesh",
+    "Assets/build/trees/aspen_tip.dmesh",
+    "Assets/build/trees/aspen_side.dmesh",
+    "Assets/build/trees/aspen_bud.dmesh"
+   ],
+   "parts": {
+    "aspen_panicle": "/Game/Foliage/Trees/Parts/SKP_aspen_panicle",
+    "aspen_tip": "/Game/Foliage/Trees/Parts/SKP_aspen_tip",
+    "aspen_side": "/Game/Foliage/Trees/Parts/SKP_aspen_side",
+    "aspen_bud": "/Game/Foliage/Trees/Parts/SKP_aspen_bud"
+   },
+   "wind": {
+    "trunk": 0.64,
+    "limb": 0.81,
+    "sub": 0.68
+   }
+  },
+  {
+   "type": "tree",
+   "src": "Assets/build/trees/aspen_a_bare.dmesh",
+   "path": "/Game/Foliage/Trees/SK_aspen_a_bare",
+   "materials": {
+    "bark": "/Game/Foliage/Trees/MI_Bark_Aspen",
+    "leaves": "/Game/Foliage/Trees/M_AspenFoliage"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   },
+   "deps": [
+    "Assets/build/trees/aspen_panicle_bare.dmesh",
+    "Assets/build/trees/aspen_tip_bare.dmesh",
+    "Assets/build/trees/aspen_side_bare.dmesh",
+    "Assets/build/trees/aspen_bud_bare.dmesh"
+   ],
+   "parts": {
+    "aspen_panicle_bare": "/Game/Foliage/Trees/Parts/SKP_aspen_panicle_bare",
+    "aspen_tip_bare": "/Game/Foliage/Trees/Parts/SKP_aspen_tip_bare",
+    "aspen_side_bare": "/Game/Foliage/Trees/Parts/SKP_aspen_side_bare",
+    "aspen_bud_bare": "/Game/Foliage/Trees/Parts/SKP_aspen_bud_bare"
+   },
+   "wind": {
+    "trunk": 0.64,
+    "limb": 0.81,
+    "sub": 0.68
+   },
+   "skeleton": "/Game/Foliage/Trees/SK_aspen_a_Skeleton"
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/trees/aspen_a_occ.dmesh",
+   "path": "/Game/Foliage/Trees/SM_aspen_a_occ",
+   "materials": {
+    "bark": "/Game/Foliage/Trees/MI_Bark_Aspen",
+    "leaves": "/Game/Foliage/Trees/M_AspenFoliage"
+   },
+   "df": 0.85
+  },
+  {
+   "type": "tree",
+   "src": "Assets/build/trees/aspen_b.dmesh",
+   "path": "/Game/Foliage/Trees/SK_aspen_b",
+   "materials": {
+    "bark": "/Game/Foliage/Trees/MI_Bark_Aspen",
+    "leaves": "/Game/Foliage/Trees/M_AspenFoliage"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   },
+   "deps": [
+    "Assets/build/trees/aspen_panicle.dmesh",
+    "Assets/build/trees/aspen_tip.dmesh",
+    "Assets/build/trees/aspen_side.dmesh",
+    "Assets/build/trees/aspen_bud.dmesh"
+   ],
+   "parts": {
+    "aspen_panicle": "/Game/Foliage/Trees/Parts/SKP_aspen_panicle",
+    "aspen_tip": "/Game/Foliage/Trees/Parts/SKP_aspen_tip",
+    "aspen_side": "/Game/Foliage/Trees/Parts/SKP_aspen_side",
+    "aspen_bud": "/Game/Foliage/Trees/Parts/SKP_aspen_bud"
+   },
+   "wind": {
+    "trunk": 0.64,
+    "limb": 0.81,
+    "sub": 0.68
+   }
+  },
+  {
+   "type": "tree",
+   "src": "Assets/build/trees/aspen_b_bare.dmesh",
+   "path": "/Game/Foliage/Trees/SK_aspen_b_bare",
+   "materials": {
+    "bark": "/Game/Foliage/Trees/MI_Bark_Aspen",
+    "leaves": "/Game/Foliage/Trees/M_AspenFoliage"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   },
+   "deps": [
+    "Assets/build/trees/aspen_panicle_bare.dmesh",
+    "Assets/build/trees/aspen_tip_bare.dmesh",
+    "Assets/build/trees/aspen_side_bare.dmesh",
+    "Assets/build/trees/aspen_bud_bare.dmesh"
+   ],
+   "parts": {
+    "aspen_panicle_bare": "/Game/Foliage/Trees/Parts/SKP_aspen_panicle_bare",
+    "aspen_tip_bare": "/Game/Foliage/Trees/Parts/SKP_aspen_tip_bare",
+    "aspen_side_bare": "/Game/Foliage/Trees/Parts/SKP_aspen_side_bare",
+    "aspen_bud_bare": "/Game/Foliage/Trees/Parts/SKP_aspen_bud_bare"
+   },
+   "wind": {
+    "trunk": 0.64,
+    "limb": 0.81,
+    "sub": 0.68
+   },
+   "skeleton": "/Game/Foliage/Trees/SK_aspen_b_Skeleton"
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/trees/aspen_b_occ.dmesh",
+   "path": "/Game/Foliage/Trees/SM_aspen_b_occ",
+   "materials": {
+    "bark": "/Game/Foliage/Trees/MI_Bark_Aspen",
+    "leaves": "/Game/Foliage/Trees/M_AspenFoliage"
+   },
+   "df": 0.85
+  },
+  {
+   "type": "tree",
+   "src": "Assets/build/trees/aspen_y.dmesh",
+   "path": "/Game/Foliage/Trees/SK_aspen_y",
+   "materials": {
+    "bark": "/Game/Foliage/Trees/MI_Bark_Aspen",
+    "leaves": "/Game/Foliage/Trees/M_AspenFoliage"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   },
+   "deps": [
+    "Assets/build/trees/aspen_panicle.dmesh",
+    "Assets/build/trees/aspen_tip.dmesh",
+    "Assets/build/trees/aspen_side.dmesh",
+    "Assets/build/trees/aspen_bud.dmesh"
+   ],
+   "parts": {
+    "aspen_panicle": "/Game/Foliage/Trees/Parts/SKP_aspen_panicle",
+    "aspen_tip": "/Game/Foliage/Trees/Parts/SKP_aspen_tip",
+    "aspen_side": "/Game/Foliage/Trees/Parts/SKP_aspen_side",
+    "aspen_bud": "/Game/Foliage/Trees/Parts/SKP_aspen_bud"
+   },
+   "wind": {
+    "trunk": 0.64,
+    "limb": 0.81,
+    "sub": 0.68
+   }
+  },
+  {
+   "type": "tree",
+   "src": "Assets/build/trees/aspen_y_bare.dmesh",
+   "path": "/Game/Foliage/Trees/SK_aspen_y_bare",
+   "materials": {
+    "bark": "/Game/Foliage/Trees/MI_Bark_Aspen",
+    "leaves": "/Game/Foliage/Trees/M_AspenFoliage"
+   },
+   "nanite": {
+    "ShapePreservation": "Voxelize"
+   },
+   "deps": [
+    "Assets/build/trees/aspen_panicle_bare.dmesh",
+    "Assets/build/trees/aspen_tip_bare.dmesh",
+    "Assets/build/trees/aspen_side_bare.dmesh",
+    "Assets/build/trees/aspen_bud_bare.dmesh"
+   ],
+   "parts": {
+    "aspen_panicle_bare": "/Game/Foliage/Trees/Parts/SKP_aspen_panicle_bare",
+    "aspen_tip_bare": "/Game/Foliage/Trees/Parts/SKP_aspen_tip_bare",
+    "aspen_side_bare": "/Game/Foliage/Trees/Parts/SKP_aspen_side_bare",
+    "aspen_bud_bare": "/Game/Foliage/Trees/Parts/SKP_aspen_bud_bare"
+   },
+   "wind": {
+    "trunk": 0.64,
+    "limb": 0.81,
+    "sub": 0.68
+   },
+   "skeleton": "/Game/Foliage/Trees/SK_aspen_y_Skeleton"
+  }
+ ]
+}

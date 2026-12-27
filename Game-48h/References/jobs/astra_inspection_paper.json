@@ -1,0 +1,10 @@
+[
+  {
+    "out": "References/ui/inspection_paper.png",
+    "refs": [
+      "References/ui/recovery.png",
+      "References/textures/paper_old.png"
+    ],
+    "prompt": "Edit the supplied gameplay concept into one single isolated upright portrait 9:16 UI background. Keep only the tall, rounded dark chestnut leather edged writing pad from the right of that picture, perfectly straight on and level. Remove the entire landscape and animal. Make the exterior fully transparent. The interior should be completely blank ivory natural paper with a delicate warm grain, brass-brown hand-sewn leather border, same tactile photorealistic design as the attached example. Remove all text, all illustrations, lines, circles, controls and all visual marks on the page. Unlined, blank paper, no other elements. The leather-backed writing pad should fill the image almost edge to edge, margins outside only 1 percent transparent around the four sides, rounded corners fully visible. For a live typeset in-game journal. Vertical portrait orientation, 9 units wide by 16 high."
+  }
+]

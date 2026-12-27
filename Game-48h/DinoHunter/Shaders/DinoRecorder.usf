@@ -1,0 +1,74 @@
+// Turns the finished back buffer into NV12 or P010 (BT.709, limited range) for the encoder of the built-in recorder.
+// One thread handles 4x2 pixels, so every uint of the output is written exactly once.
+#include "/Engine/Public/Platform.ush"
+
+Texture2D<float4> Src;
+RWStructuredBuffer<uint> Dst;
+uint2 Size;
+uint TenBit;
+
+float3 Pixel(int2 P)
+{
+	return saturate(Src.Load(int3(clamp(P, int2(0, 0), int2(Size) - 1), 0)).rgb);
+}
+
+float Luma(float3 C) { return dot(C, float3(0.2126f, 0.7152f, 0.0722f)); }
+
+// Fixed pattern of half a code value: hides the steps of 8 bit video in the sky and costs the encoder nothing over time.
+float Dither(uint2 P)
+{
+	return frac(52.9829189f * frac(dot(float2(P) + 0.5f, float2(0.06711056f, 0.00583715f)))) - 0.5f;
+}
+
+uint CodeY(uint2 P)
+{
+	const float Y = Luma(Pixel(P));
+	return TenBit ? uint(64.f + 876.f * Y + 0.5f) << 6 : uint(16.f + 219.f * Y + Dither(P) + 0.5f);
+}
+
+// Chroma sample of the 2x2 block at P; sited on the left column, as every H.264/HEVC decoder assumes.
+uint2 CodeC(int2 P)
+{
+	float3 C = 0;
+	for (int Y = 0; Y < 2; ++Y)
+	{
+		C += Pixel(P + int2(-1, Y)) + 2.f * Pixel(P + int2(0, Y)) + Pixel(P + int2(1, Y));
+	}
+	C *= 0.125f;
+	const float L = Luma(C);
+	const float2 CbCr = float2((C.b - L) / 1.8556f, (C.r - L) / 1.5748f);
+	if (TenBit) return uint2(512.f + 896.f * CbCr + 0.5f) << 6;
+	return uint2(128.f + 224.f * CbCr + Dither(P / 2 + 37) + 0.5f);
+}
+
+[numthreads(8, 8, 1)]
+void MainCS(uint2 Id : SV_DispatchThreadID)
+{
+	const uint2 P = Id * uint2(4, 2);
+	if (any(P >= Size)) return;
+	const uint2 C0 = CodeC(P), C1 = CodeC(P + uint2(2, 0));
+	const uint Plane = Size.x * Size.y;
+	if (TenBit)
+	{
+		const uint Row = Size.x / 2;
+		for (uint Y = 0; Y < 2; ++Y)
+		{
+			const uint At = (P.y + Y) * Row + P.x / 2;
+			Dst[At] = CodeY(P + uint2(0, Y)) | (CodeY(P + uint2(1, Y)) << 16);
+			Dst[At + 1] = CodeY(P + uint2(2, Y)) | (CodeY(P + uint2(3, Y)) << 16);
+		}
+		const uint At = Plane / 2 + Id.y * Row + P.x / 2;
+		Dst[At] = C0.x | (C0.y << 16);
+		Dst[At + 1] = C1.x | (C1.y << 16);
+	}
+	else
+	{
+		const uint Row = Size.x / 4;
+		for (uint Y = 0; Y < 2; ++Y)
+		{
+			const uint2 Q = P + uint2(0, Y);
+			Dst[Q.y * Row + Id.x] = CodeY(Q) | (CodeY(Q + uint2(1, 0)) << 8) | (CodeY(Q + uint2(2, 0)) << 16) | (CodeY(Q + uint2(3, 0)) << 24);
+		}
+		Dst[Plane / 4 + Id.y * Row + Id.x] = C0.x | (C0.y << 8) | (C1.x << 16) | (C1.y << 24);
+	}
+}

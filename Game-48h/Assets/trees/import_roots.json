@@ -1,0 +1,44 @@
+{
+ "assets": [
+  {
+   "type": "mesh",
+   "src": "Assets/build/trees/SM_Roots_01.dmesh",
+   "path": "/Game/Foliage/Trees/SM_Roots_01",
+   "materials": {
+    "*": "/Game/Foliage/Trees/MI_Bark_Cedar"
+   },
+   "nanite": {},
+   "no_df": true
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/trees/SM_Roots_02.dmesh",
+   "path": "/Game/Foliage/Trees/SM_Roots_02",
+   "materials": {
+    "*": "/Game/Foliage/Trees/MI_Bark_Cedar"
+   },
+   "nanite": {},
+   "no_df": true
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/trees/SM_Roots_03.dmesh",
+   "path": "/Game/Foliage/Trees/SM_Roots_03",
+   "materials": {
+    "*": "/Game/Foliage/Trees/MI_Bark_Cedar"
+   },
+   "nanite": {},
+   "no_df": true
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/trees/SM_Roots_04.dmesh",
+   "path": "/Game/Foliage/Trees/SM_Roots_04",
+   "materials": {
+    "*": "/Game/Foliage/Trees/MI_Bark_Cedar"
+   },
+   "nanite": {},
+   "no_df": true
+  }
+ ]
+}

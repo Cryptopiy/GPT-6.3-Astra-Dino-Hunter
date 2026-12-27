@@ -1,0 +1,30 @@
+[
+ {
+  "out": "References/ui/menu.png",
+  "refs": [
+   "Style/01.png"
+  ],
+  "prompt": "A screenshot of a finished photorealistic first-person hunting simulation, 16:9 horizontal, 2048 x 1152, with a very quiet, premium, minimal interface. Flat typography only: a clean humanist grotesque in warm off-white, one muted copper accent, no frames, no buttons with boxes, no icons, no glow, no gradients on letters, no logos, no fantasy ornaments, no progress bars except where described. Generous empty space; the landscape stays the hero of the picture. All words are in Russian Cyrillic, spelled exactly as given. MAIN MENU over a live view of a glacial lake at dawn from the first reference, camera low on the bank, mist on the water, the two peaks to the right of the centre. The left third is calmly darkened toward the edge. There, left aligned and vertically centred: the title \"Dino Hunter\" in a large light weight, below it with wide line spacing the lines \"Продолжить охоту\", \"Новая охота\", \"Настройки\", \"Управление\", \"Выход\". The second line is chosen: it is fully bright, shifted a little to the right, with a short thin copper dash before it; the others are dimmer.",
+  "after": []
+ },
+ {
+  "out": "References/ui/rest.png",
+  "refs": [
+   "References/world/camp_night.png",
+   "References/camp/fire_ring.png"
+  ],
+  "prompt": "A screenshot of a finished photorealistic first-person hunting simulation, 16:9 horizontal, 2048 x 1152, with a very quiet, premium, minimal interface. Flat typography only: a clean humanist grotesque in warm off-white, one muted copper accent, no frames, no buttons with boxes, no icons, no glow, no gradients on letters, no logos, no fantasy ornaments, no progress bars except where described. Generous empty space; the landscape stays the hero of the picture. All words are in Russian Cyrillic, spelled exactly as given. REST AT THE CAMP FIRE, first person, sitting on the ground: a small stone fire ring with real flames in the lower middle, the evening lake and the mountains behind. Over the darkened lower third, centred: the time \"06:30\" in a large light weight; below it a thin horizontal line of the horizon with one fine curve of the sun's path over 24 hours rising above and sinking below that line, a small copper disc marks the chosen hour; below it one row of words \"Ясно  Туман  Дождь  Гроза  Снег\" with \"Туман\" chosen by a thin copper underline; below it a row \"Весна  Лето  Осень  Зима\"; at the bottom the word \"Отдыхать\".",
+  "after": [
+   "References/world/camp_night.png",
+   "References/camp/fire_ring.png"
+  ]
+ },
+ {
+  "out": "References/ui/track_note.png",
+  "refs": [
+   "Style/02.png"
+  ],
+  "prompt": "A screenshot of a finished photorealistic first-person hunting simulation, 16:9 horizontal, 2048 x 1152, with a very quiet, premium, minimal interface. Flat typography only: a clean humanist grotesque in warm off-white, one muted copper accent, no frames, no buttons with boxes, no icons, no glow, no gradients on letters, no logos, no fantasy ornaments, no progress bars except where described. Generous empty space; the landscape stays the hero of the picture. All words are in Russian Cyrillic, spelled exactly as given. THE HUNTER KNEELS OVER A TRACK: a close first-person look down at the three-toed print in wet mud from the reference. In the lower part, centred, two short lines of text directly over the picture with only a soft shadow: \"Тираннозавр, крупный. След совсем свежий.\" and smaller below \"Ведёт к озеру.\" Nothing else on the screen.",
+  "after": []
+ }
+]

@@ -1,0 +1,13 @@
+[
+  {
+    "out": "References/ui/fieldbook_open.png",
+    "refs": [
+      "References/camp/journal.png",
+      "References/camp/table.png",
+      "References/textures/paper_old.png",
+      "References/dinos/triceratops/side.png",
+      "References/ui/rest.png"
+    ],
+    "prompt": "An elegant realistic in-game open field journal viewed straight down, centered on the same rough timber camp table as the provided reference, full widescreen 16:9 interface design. Raking warm light, expertly crafted worn dark saddle leather book binding and rounded brass corners around two ivory paper pages like the supplied aged paper. Book fills 90% of the screen and is level, view straight-on, thin umber lines, restrained gold accent for the active tab, readable dark brown book typography in Russian. Main title 'Полевой журнал' and counter '1 / 7'. LEFT page a compact list of seven aligned rows, one accurately drawn small solid brown dinosaur silhouette on each row, engraved and softly faded when not yet found. Top row selected with copper underline. Exactly seven Russian names in this order 'Трицератопс', 'Паразауролоф', 'Тираннозавр', 'Дейноних', 'Пахицефалозавр', 'Анкилозавр', 'Галлимим'. RIGHT page special fine naturalist engraved graphite and sepia full side portrait of the exact provided Triceratops, head left, long brow horns and dotted frill, feet standing. Below a large serif 'Трицератопс', small justified measurements 'Масса 6 760 кг', 'Дистанция 58 м', 'Оценка 48,9', 'Бронза', 'Река'. Very small labels bottom 'A   D   Перелистнуть' and 'Esc   Закрыть'. Clearly authored tactile journal aesthetic on clean paper. No extra ornaments or unrelated props, no hands, weapons, animals behind the book, no branding, no sci-fi, no floating modern game icons, no heavy black overlays. Highest attention to paper grain, central binding shading, contrast and spacing."
+  }
+]

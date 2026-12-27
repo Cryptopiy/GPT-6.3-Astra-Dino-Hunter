@@ -1,0 +1,9 @@
+{ "assets": [
+  { "type": "mpc", "path": "/Game/Materials/MPC_Dino",
+    "vectors": {
+      "EnvGround": [0,0,0,0], "EnvLeaf": [1,1,0.2,0], "EnvMisc": [1,0,0,0], "EnvWind": [2,0,2,0.3], "EnvWindPhase": [0,0,0,0],
+      "EnvSun": [0.5,0,0.86,1], "EnvSky": [0.25,0,0,0.1],
+      "TrackWin": [0,0,1,0], "RippleWin": [0,0,1,0], "Hunter": [0,0,0,0],
+      "SpareA": [0,0,0,0], "SpareB": [0,0,0,0], "SpareC": [0,0,0,0], "SpareD": [0,0,0,0], "SpareE": [0,0,0,0], "SpareF": [0,0,0,0]
+    } }
+] }

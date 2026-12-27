@@ -1,0 +1,212 @@
+// Footprints, beaten ground and blood as deferred decals with real relief (parallax march, self shadow, water). Owner: fx team, Docs/FX.md
+#pragma once
+#include "/Dino/Nature.ush"
+
+struct FFxDecal { float3 Color; float3 N; float Rough; float Spec; float Alpha; };
+
+struct FFxFrame { float3 X, Y, Z; float HalfDepth, Half; float4 Data; };   // Z picture right, Y picture down, X into the ground; half sizes in cm
+FFxFrame FxFrame()
+{
+	FFxFrame F;
+#if defined(DECAL_PRIMITIVE) && DECAL_PRIMITIVE
+	F.X = DecalToWorld[0].xyz; F.Y = DecalToWorld[1].xyz; F.Z = DecalToWorld[2].xyz; F.HalfDepth = length(F.X); F.Half = length(F.Y); F.X /= F.HalfDepth; F.Y /= F.Half; F.Z /= length(F.Z);
+	F.Data = DecalColorParam;
+#else
+	F.X = float3(0, 0, -1); F.Y = float3(-1, 0, 0); F.Z = float3(0, 1, 0); F.HalfDepth = 30; F.Half = 50; F.Data = float4(4 + 32, 8, 0, .4);
+#endif
+	return F;
+}
+
+static const float3 FX_MUD = float3(1.22, .99, .74);      // brown forest mud under the green light of the crowns (Style/02)
+
+// ------------------------------------------------------------------ footprints
+struct FFxGround   // how a kind of ground takes a print
+{
+	int Out, In;           // slices of the tile array: rim and crumbs, pressed bottom
+	float SizeOut, SizeIn; // cm per tile
+	float Soft;            // extra blur of the print (mips of a 1024 picture)
+	float Press, Rim;      // depth and rim factors
+	float ReliefOut, ReliefIn;   // cm of tile relief
+	float3 TintIn; float RoughOut, RoughIn; float Porous;
+	float Slide;           // soft mud: how far the walls have slid
+};
+FFxGround FxGround(int S)
+{
+	FFxGround G;
+	//                          out in  size  size  soft press rim  relO  relI  tint                rO   rI   porous
+	#define FXG(a,b,c,d,e,f,g,h,i,j,k,l,m) { G.Out=a; G.In=b; G.SizeOut=c; G.SizeIn=d; G.Soft=e; G.Press=f; G.Rim=g; G.ReliefOut=h; G.ReliefIn=i; G.TintIn=j; G.RoughOut=k; G.RoughIn=l; G.Porous=m; }
+	FXG(1, 7, 120, 50, 0, 1, 1, 1.0, .35, float3(1.02, .98, .92), .62, .34, .8)                                   // mud
+	if (S == 0) FXG(0, 0, 150, 110, 1.6, .75, .75, 1.7, 1.0, float3(.62, .60, .58), .88, .80, 1)               // forest floor
+	else if (S == 2) FXG(2, 2, 50, 40, 2.6, .85, .22, 1.6, .7, float3(.50, .47, .44), .92, .72, .9)            // moss
+	else if (S == 3) FXG(3, 3, 80, 80, 2.6, .75, .25, 1.7, 1.2, float3(1.32, 1.30, 1.18), .74, .50, .7)           // grass
+	else if (S == 4 || S == 5) FXG(4, 5, 80, 90, 1.7, .9, 1.0, 2.4, .8, float3(.80, .77, .72), .78, .70, .5)   // gravel
+	else if (S == 6) FXG(5, 5, 120, 70, .2, .8, .55, .4, .22, float3(.74, .73, .71), .55, .30, .8)             // lake bed, wet sand
+	else if (S == 8) FXG(6, 6, 60, 60, .3, 1, .55, .8, .9, float3(.86, .89, .94), .82, .62, 0)                 // snow
+	#undef FXG
+	G.Slide = S == 1 ? .85 : 0;
+	return G;
+}
+
+struct FFxPrint { int Cell; float Left, Seed, Depth, Lod, Half; FFxGround G; };
+
+float FxPrintH(FFxPrint Q, Texture2D Prints, SamplerState PS, float2 uv, float extra)   // cm, 0 = ground, negative = pressed in
+{
+	float2 q = uv - .5;
+	q += (float2(DnNoise2(uv * 4.3 + Q.Seed * 71), DnNoise2(uv * 4.3 + 31 + Q.Seed * 53)) - .5) * .030;           // never the same outline twice
+	q.x *= 1 + (Q.Seed - .5) * .20 * (.5 - q.y);                                                                      // toes a little wider or closer
+	q.y *= 1 + (frac(Q.Seed * 7.7) - .5) * .07;
+	if (Q.Left > .5) q.x = -q.x;
+	q = clamp(q + .5, .006, .994);
+	float h = Prints.SampleLevel(PS, (float2(Q.Cell & 3, Q.Cell >> 2) + q) * .25, Q.Lod + extra).r * 2 - 1;
+	if (Q.G.Slide > 0) { float w = Prints.SampleLevel(PS, (float2(Q.Cell & 3, Q.Cell >> 2) + q) * .25, max(5.3, Q.Lod + extra)).r * 2 - 1; h = lerp(h, min(h, w * 2.1 + .06), Q.G.Slide * saturate(-w * 12)); }   // wet mud slides: sloped walls, wider toes
+	h = h < 0 ? h * Q.G.Press : h * Q.G.Rim;
+	return h * Q.Depth;
+}
+float FxTileH(Texture2DArray Tiles, SamplerState TS, float2 xy, float size, int slice, float lod) { return Tiles.SampleLevel(TS, float3(xy / size, slice), lod).a; }
+
+float2 FxComb(float2 p, float seed) { p.x *= 1 - .0045 * p.y; p += (float2(DnNoise2(p / 23 + seed * 17), DnNoise2(p / 23 + 9 + seed * 31)) - .5) * 14; return p + seed * 377; }   // grass combed forward and outward
+
+FFxDecal FxTrack(float2 uv, float Dz, float3 V, float3 P, float Dist, float PixelCm, Texture2D Prints, SamplerState PS, Texture2DArray Tiles, SamplerState TS, Texture2D Noise, SamplerState NS,
+	float3 Sun, float Daylight, float Wetness, float Rain, float SnowCover, float Time, float4 Tremor)
+{
+	FFxDecal O; FFxFrame F = FxFrame(); float3 N = -F.X;
+	int code = (int)floor(F.Data.r); FFxPrint Q; Q.Seed = frac(F.Data.r); Q.Cell = code & 31; int Surf = (code >> 5) & 15; Q.Left = (code >> 9) & 1; Q.Depth = F.Data.g; float Wear = saturate(F.Data.b), Water = saturate(F.Data.a);
+	Q.G = FxGround(Surf); Q.Half = F.Half; bool Snow = Surf == 8;
+	float texel = F.Half * 2 / 1024.0; float baseLod = max(0, log2(max(PixelCm / texel, 1e-3)));
+	Q.Lod = max(baseLod, Q.G.Soft + Wear * 4.6 - (F.Half < 25 ? .8 : 0)); if (F.Half < 25) Q.Lod = max(Q.Lod, 0);
+	float tileLodO = max(0, log2(PixelCm * 1024 / Q.G.SizeOut)), tileLodI = max(0, log2(PixelCm * 1024 / Q.G.SizeIn));
+	float small = saturate(F.Half / 40);                    // little prints get little crumbs
+
+	// ---- where the look hits the relief
+	float2 p0 = (uv - .5) * 2 * F.Half;                     // cm: x right, y down in the picture
+	float vn = max(dot(V, N), .16); float2 vs = float2(dot(V, F.Z), dot(V, F.Y)) / vn;    // cm sideways per cm of height
+	float top = Q.Depth * .55 * Q.G.Rim + Q.G.ReliefOut * small * .5, bottom = -Q.Depth * Q.G.Press - Q.G.ReliefIn * small;
+	float near = 1 - smoothstep(900, 1600, Dist);
+	float z = 0; float2 p = p0;
+	#define FXH(pp, res) { float hp_ = FxPrintH(Q, Prints, PS, (pp) / (2 * F.Half) + .5, 0); float in_ = smoothstep(.10, .45, -hp_ / max(Q.Depth, .01)); \
+		float2 w_ = P.xy + F.Z.xy * ((pp).x - p0.x) + F.Y.xy * ((pp).y - p0.y), wi_ = Surf == 3 ? FxComb(pp, Q.Seed) : w_; float act_ = saturate(abs(hp_) / max(Q.Depth, .01) * 5); \
+		float d_ = lerp((FxTileH(Tiles, TS, w_, Q.G.SizeOut, Q.G.Out, tileLodO) - .5) * Q.G.ReliefOut * act_, (FxTileH(Tiles, TS, wi_, Q.G.SizeIn, Q.G.In, tileLodI) - .5) * Q.G.ReliefIn, in_) * small; res = hp_ + d_; }
+	[branch] if (near > 0)
+	{
+		int n = (int)lerp(10, 36, near * saturate(1.35 - vn)); float dz = (top - bottom) / n; float zp = top, hp; FXH(p0 + vs * top, hp); float ep = zp - hp; z = top;
+		[loop] for (int i = 1; i <= n; i++)
+		{
+			float zc = top - dz * i, hc; FXH(p0 + vs * zc, hc); float ec = zc - hc;
+			if (ec <= 0) { float t = ep / max(ep - ec, 1e-4); z = lerp(zp, zc, t); break; }
+			zp = zc; ep = ec; z = zc;
+		}
+		z *= near; p = p0 + vs * z;
+	}
+	float h0; FXH(p, h0);
+	float hs = FxPrintH(Q, Prints, PS, p / (2 * F.Half) + .5, 0), rel = hs / max(Q.Depth, .01);
+	float2 W = P.xy + F.Z.xy * (p.x - p0.x) + F.Y.xy * (p.y - p0.y);
+
+	// ---- slope of the relief
+	float e = max(PixelCm * 1.1, F.Half * 2 / 700.0), hx, hy; FXH(p + float2(e, 0), hx); FXH(p + float2(0, e), hy);
+	float2 g = float2(hx - h0, hy - h0) / e; g /= (1 + .28 * length(g)); float3 Nr = normalize(N - F.Z * g.x - F.Y * g.y);
+
+	// ---- shade: sun inside the hollow, and the closeness of walls
+	float hw = FxPrintH(Q, Prints, PS, p / (2 * F.Half) + .5, 5.2); float ao = 1 - saturate((hw - hs) / max(Q.Depth, .5) * 1.5) * .72 - saturate(-rel) * .20; if (Q.G.Slide > 0) ao = lerp(ao, 1, .45);
+	float sh = 1; float sn = dot(Sun, N);
+	[branch] if (near > 0 && sn > .02 && Daylight > .02)
+	{
+		float2 ss = float2(dot(Sun, F.Z), dot(Sun, F.Y)) / max(sn, .10); float zt = top - h0; float occ = 0; int m = 11;
+		[loop] for (int k = 1; k <= m; k++) { float zz = zt * (k - .5) / m; float hh = FxPrintH(Q, Prints, PS, (p + ss * zz) / (2 * F.Half) + .5, .6); occ = max(occ, (hh - (h0 + zz)) / (.18 + zz * .28)); }
+		sh = 1 - saturate(occ) * (Q.G.Slide > 0 ? .42 : .62) * saturate(Daylight * 1.2) * near;
+	}
+
+	// ---- materials: on the walls the texture runs down with the depth instead of being pulled into streaks
+	{ float ee = F.Half * .035; float2 gp = float2(FxPrintH(Q, Prints, PS, (p + float2(ee, 0)) / (2 * F.Half) + .5, 2.5) - FxPrintH(Q, Prints, PS, (p - float2(ee, 0)) / (2 * F.Half) + .5, 2.5), FxPrintH(Q, Prints, PS, (p + float2(0, ee)) / (2 * F.Half) + .5, 2.5) - FxPrintH(Q, Prints, PS, (p - float2(0, ee)) / (2 * F.Half) + .5, 2.5)) / (2 * ee);
+	  float gl = length(gp); float2 gd = gp / max(gl, .02) * smoothstep(.25, .9, gl) * -hs * 1.3; W -= F.Z.xy * gd.x + F.Y.xy * gd.y; }
+	float in_ = smoothstep(.10, .45, -rel + (Q.G.Rim < .3 ? .05 : 0));
+	float4 tO = Tiles.SampleLevel(TS, float3(W / Q.G.SizeOut, Q.G.Out), tileLodO), tI = Tiles.SampleLevel(TS, float3((Surf == 3 ? FxComb(p, Q.Seed) : W) / Q.G.SizeIn, Q.G.In), tileLodI);
+	float3 cIn = tI.rgb * Q.G.TintIn;
+	if (Surf == 0) { float4 m = Tiles.SampleLevel(TS, float3(W / 50, 7), tileLodI); float k = smoothstep(.35, .95, -rel + (m.a - .5) * .5); cIn = lerp(cIn, m.rgb * float3(.62, .60, .58), k * .75); }       // black humus where it is deepest
+	if (Surf == 2 || Surf == 3) { float4 m = Tiles.SampleLevel(TS, float3(W / 50, 7), tileLodI); float k = smoothstep(.62, 1.0, -rel + (.5 - tI.a) * .55); cIn = lerp(cIn, m.rgb * .75, k); }          // soil only at the tips
+	if (Snow) { float4 m = Tiles.SampleLevel(TS, float3(W / 150, 0), tileLodI); float k = smoothstep(.75, 1.05, -rel + (.5 - tI.a) * .8) * saturate(1.5 - SnowCover * 1.3); cIn = lerp(cIn, m.rgb * .7, k); }
+	float3 c = lerp(tO.rgb * (Surf == 1 ? .92 : 1), cIn, in_); if (Surf == 1) c *= FX_MUD;
+	float fall = smoothstep(.0, .25, Wear * 1.25 - tO.a * .9 - .12); if (!Snow) c = lerp(c, tO.rgb, fall * in_ * .8);        // litter falls in with time
+	float rough = lerp(Q.G.RoughOut, lerp(Q.G.RoughIn, Q.G.RoughOut, saturate(Wear * 1.6 - Wetness)), in_);
+	float wet = saturate(Wetness * 1.3 + in_ * (1 - Wear) * (Surf == 1 || Surf == 6 ? .75 : .35)) * Q.G.Porous;
+	c = lerp(c, pow(max(c, 0), 1.18) * .66, wet); rough = lerp(rough, max(.16, rough * .5), wet);
+	float spec = .5;
+	if (Snow) { float3 deep = float3(.70, .82, 1.0); c *= lerp(1, deep, saturate(-rel) * .45); }                        // light that went through the walls
+
+	// ---- standing water
+	float lvl = lerp(bottom - .4, -Q.Depth * .16, Water); float d = lvl - h0;
+	[branch] if (Water > .02 && !Snow)
+	{
+		float pool = smoothstep(-.05, .22, d) * saturate(Water * 6);
+		float2 r0 = DnRainRings(W, Time, Rain) * step(.02, Rain); float dd = length(p);
+		float ph = dd * .95 - Tremor.w * 34; float ring = Tremor.z * exp(-Tremor.w * 2.6) * exp(-abs(dd - Tremor.w * 26) * .045) * cos(ph); float2 r1 = p / max(dd, .1) * ring * .30;
+		float2 sl = r0 + r1 + (DnNoise2(W / 7 + Time * .22) - .5) * .012;
+		float3 Nw = normalize(N - F.Z * sl.x - F.Y * sl.y); float murk = 1 - exp(-max(d, 0) * .62);
+		float3 cw = lerp(c * .72, (Surf == 6 ? float3(.115, .10, .075) : float3(.104, .074, .047)), murk);
+		c = lerp(c, cw, pool); Nr = normalize(lerp(Nr, Nw, pool)); rough = lerp(rough, .035, pool); spec = lerp(spec, .42, pool); sh = lerp(sh, lerp(1, sh, .45), pool); ao = lerp(ao, 1, pool * .7);
+		rough = lerp(rough, .12, smoothstep(-.9, -.05, d) * (1 - pool));                                              // wet line above the water
+	}
+	c *= sh * lerp(1, ao, .85); spec *= lerp(1, sh * ao, .8);
+
+	// ---- where the print ends
+	float nz = Noise.SampleLevel(NS, W / 37.0, max(0, log2(PixelCm * 256 / 37.0))).r;
+	float touched = saturate((abs(rel) + (hw < 0 ? -hw / max(Q.Depth, .01) * .25 : 0)) * 6.5 - .22 - nz * .35);
+	float a = touched * (in_ > .5 ? 1 : lerp(.72, 1, in_)) * (1 - smoothstep(.72, 1, Wear));
+	float2 b = abs(p0) / F.Half; a *= 1 - smoothstep(.90, .985, max(b.x, b.y));
+	float vis = saturate((7500 - Dist) / 1500) * saturate((F.Half * 260 + 900 - Dist) / 600);
+	float above = (.5 - Dz) * 2 * F.HalfDepth; vis *= 1 - smoothstep(9, 17, abs(above));                  // not on grass blades and stones that stick out
+	O.Color = c; O.N = Nr; O.Rough = rough; O.Spec = spec; O.Alpha = a * vis;
+	return O;
+}
+
+// ------------------------------------------------------------------ beaten ground (many feet)
+FFxDecal FxBeaten(float2 uv, float3 V, float3 P, float Dist, float PixelCm, Texture2DArray Tiles, SamplerState TS, Texture2D Noise, SamplerState NS, float Wetness, float SnowCover)
+{
+	FFxDecal O; FFxFrame F = FxFrame(); float3 N = -F.X; int S = (int)floor(F.Data.r); float seed = frac(F.Data.r), K = F.Data.g;
+	float size = 260; int slice = 8; float relief = 5.0; float3 tint = 1; float rough = .62;
+	if (S == 1) { tint = FX_MUD; relief = 2.3; } if (S == 0) tint = float3(.82, .76, .70); else if (S == 3) tint = float3(1.18, 1.08, .92); else if (S == 4 || S == 6) { slice = S == 4 ? 4 : 5; size = S == 4 ? 130 : 150; relief = 2.6; } else if (S == 8) { slice = 6; size = 140; relief = 3.5; tint = float3(.78, .79, .80); rough = .75; }
+	float lod = max(0, log2(PixelCm * 1024 / size)); float vn = max(dot(V, N), .2);
+	float2 xy = P.xy; float near = 1 - smoothstep(900, 1500, Dist);
+	[branch] if (near > 0) { float z = 0; float2 vv = (V.xy - N.xy * dot(V, N)) / vn; [loop] for (int i = 0; i < 5; i++) { float h = (Tiles.SampleLevel(TS, float3((P.xy + vv * z) / size, slice), lod).a - .6) * relief; z = lerp(z, h, .6); } xy = P.xy + vv * z * near; }
+	float4 t = Tiles.SampleLevel(TS, float3(xy / size, slice), lod); float e = max(PixelCm, .6);
+	float hx = Tiles.SampleLevel(TS, float3((xy + float2(e, 0)) / size, slice), lod).a, hy = Tiles.SampleLevel(TS, float3((xy + float2(0, e)) / size, slice), lod).a; float2 g = float2(hx - t.a, hy - t.a) * relief / e; g /= 1 + .35 * length(g);
+	O.N = normalize(N - float3(g, 0) + N * dot(N, float3(g, 0)));
+	float wet = saturate(Wetness * 1.2 + (S == 1 ? .4 : 0)); O.Color = t.rgb * tint; O.Color = lerp(O.Color, pow(max(O.Color, 0), 1.18) * .66, wet) * lerp(.6, 1, saturate(t.a * 1.6)); O.Rough = lerp(rough, rough * .5, wet * saturate(1.3 - t.a)); O.Spec = .5;
+	float2 q = (uv - .5) * 2; float r = length(q); float n1 = Noise.SampleLevel(NS, P.xy / 210 + seed, max(0, log2(PixelCm * 256 / 210))).r, n2 = Noise.SampleLevel(NS, P.xy / 47, max(0, log2(PixelCm * 256 / 47))).g;
+	float m = (1 - smoothstep(.25, 1.0, r)) * (.35 + 1.1 * K) + (n1 - .5) * .85 + (n2 - .5) * .5 - .18 + (t.a - .5) * .4 * (S == 3 ? -1 : 1);
+	O.Alpha = smoothstep(.12, .42, m) * smoothstep(1, .86, r) * lerp(.55, 1, K) * saturate((6000 - Dist) / 1500);
+	return O;
+}
+
+// ------------------------------------------------------------------ blood
+// Atlas 4 x 4: R thickness 0..1, G order in which it fills (1 first .. 0 last), B fine structure
+FFxDecal FxBlood(float2 uv, float3 P, float Dist, float PixelCm, Texture2D Atlas, SamplerState AS, Texture2DArray Tiles, SamplerState TS, float Wetness)
+{
+	FFxDecal O; FFxFrame F = FxFrame(); float3 N = -F.X; int code = (int)floor(F.Data.r); int shape = code & 15, Surf = code >> 4; float seed = frac(F.Data.r), Grow = F.Data.g, Age = F.Data.b, wash = F.Data.a; float froth = wash >= 1.5 ? 1 : 0; wash -= froth * 2;
+	float2 q = uv - .5; if (seed > .5) q.x = -q.x; if (shape < 4) { float a = seed * 40; q = mul(q, float2x2(cos(a), -sin(a), sin(a), cos(a))); }
+	q += (float2(DnNoise2(uv * 5 + seed * 91), DnNoise2(uv * 5 + 47 + seed * 77)) - .5) * .05;
+	float2 c = clamp(q + .5, .01, .99); float lod = max(0, log2(max(PixelCm * 512 / (2 * F.Half), 1e-3)));
+	#define FXB(cc, l) Atlas.SampleLevel(AS, (float2(shape & 3, shape >> 2) + (cc)) * .25, l)
+	float4 s = FXB(c, lod); float fill = smoothstep(1 - Grow - .10, 1 - Grow + .10, s.g + (s.b - .5) * .06);
+	// it sits in the relief of the ground: runs into the gaps when there is much, wets only the raised tips when there is little, soaks into earth
+	FFxGround G = FxGround(Surf); float tl = max(0, log2(PixelCm * 1024 / G.SizeOut)); float ht = Tiles.SampleLevel(TS, float3(P.xy / G.SizeOut, G.Out), tl).a; float soak = Surf == 5 ? 0 : (Surf == 2 ? .75 : Surf == 3 ? .55 : Surf == 8 ? .9 : Surf == 4 ? .35 : .65);
+	float pool = shape >= 12 ? 1 : 0; float level = s.r * fill * lerp(1.0, lerp(1.6, 1.12, Surf == 8 ? 0 : soak), pool); float th = lerp(level * smoothstep(.12, .55, ht + level * .45), saturate(level * 1.25 - ht * .72), pool); th = saturate(th);
+	float a = smoothstep(.07, .26, th);
+	float dry = saturate(1 - exp(-Age * 1.5)), old = saturate(Age / 14); float gloss = (1 - dry) * lerp(1, smoothstep(.35, .7, th), soak);
+	float e = 1.5 / 512; float hx = FXB(clamp(c + float2(e, 0), .01, .99), lod).r - s.r, hy = FXB(clamp(c + float2(0, e), .01, .99), lod).r - s.r;
+	float te = max(PixelCm, .15); float2 tg = float2(Tiles.SampleLevel(TS, float3((P.xy + float2(te, 0)) / G.SizeOut, G.Out), tl).a - ht, Tiles.SampleLevel(TS, float3((P.xy + float2(0, te)) / G.SizeOut, G.Out), tl).a - ht) * G.ReliefOut / te; tg /= 1 + .35 * length(tg);
+	float flat = pool * smoothstep(.3, .6, th); float2 g = float2(hx, hy) / e * .030 * (1 - .6 * dry) * (1 - pool);
+	O.N = normalize(N - F.Z * g.x - F.Y * g.y - float3(tg, 0) * (1 - flat));
+	float3 thin = lerp(float3(.150, .0075, .0055), float3(.090, .010, .006), soak), thick = lerp(float3(.040, .0020, .0018), float3(.034, .0035, .0025), soak); if (Surf == 8) { thin = float3(.46, .055, .050); thick = float3(.16, .006, .006); }
+	O.Color = lerp(thin, thick, smoothstep(.12, .7, th));
+	O.Color = lerp(O.Color, lerp(float3(.066, .015, .009), float3(.021, .0065, .0045), smoothstep(.12, .7, th)), dry * .85); O.Color = lerp(O.Color, Surf == 8 ? float3(.110, .040, .028) : float3(.027, .013, .009), old * .8);
+	O.Rough = lerp(lerp(.62, .09, gloss), .72, dry); O.Rough = lerp(O.Rough, .88, old); O.Spec = lerp(.45, .25, dry);
+	[branch] if (froth > .5)
+	{   // small bubbles, pink where they stand together
+		float2 w = P.xy / .62; float2 ic = floor(w); float best = 9; float2 bd = 0; for (int y = -1; y <= 1; y++) for (int x = -1; x <= 1; x++) { float2 cc = ic + float2(x, y); float2 o = DnHash22(cc); float2 dd = cc + o - w; float l = length(dd) / (.42 + .5 * o.x); if (l < best) { best = l; bd = dd; } }
+		float fr = smoothstep(.25, .62, DnNoise2(P.xy / 3.1 + seed * 9) * .6 + s.g * .6) * (1 - smoothstep(.2, 1.4, Age)); float dome = sqrt(saturate(1 - best * best));
+		O.Color = lerp(O.Color, lerp(float3(.27, .030, .026), float3(.55, .17, .15), saturate(1.15 - dome)), fr); O.N = normalize(lerp(O.N, normalize(N - float3(bd, 0) * 1.3 * step(best, 1)), fr * saturate(1.2 - PixelCm * 4))); O.Rough = lerp(O.Rough, .14, fr); a = max(a, smoothstep(.05, .2, th) * fr);
+	}
+	O.Color = lerp(O.Color, O.Color * float3(1.35, 1.6, 1.6) + float3(.02, .008, .006), wash * .6);
+	float vis = saturate((5500 - Dist) / 900); O.Alpha = a * lerp(.72, .97, saturate(th * 1.8)) * (1 - smoothstep(.15, 1, wash) * .97) * vis;
+	return O;
+}

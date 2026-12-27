@@ -1,0 +1,60 @@
+// Interactive ripple field: a wave equation on a grid that follows the viewer (C++: DinoGpu/Private/DinoGpu.cpp).
+#include "/Engine/Private/Common.ush"
+
+Texture2D<float4> PrevState;       // r height cm, g velocity cm/s, b foam, a spare
+Texture2D<float4> Force;           // r height impulse cm, g velocity impulse, b foam
+RWTexture2D<float4> OutState;
+int2 Scroll;                       // whole cells the content moves this step
+int GridSize;
+float Dt;
+float WaveK;
+float Damp;
+float FoamDecay;
+float InvTwoCell;
+float ForceScale;
+
+float4 Fetch(int2 P)
+{
+	P += Scroll;
+	return (any(P < 0) || any(P >= GridSize)) ? 0 : PrevState.Load(int3(P, 0));
+}
+
+float Border(int2 P)
+{
+	float2 E = min(P + 0.5, GridSize - P - 0.5);
+	return saturate(min(E.x, E.y) / 48.0);
+}
+
+[numthreads(8, 8, 1)]
+void StepCS(uint2 Id : SV_DispatchThreadID)
+{
+	int2 P = Id;
+	float4 S = Fetch(P);
+	float N = Fetch(P + int2(1, 0)).r + Fetch(P - int2(1, 0)).r + Fetch(P + int2(0, 1)).r + Fetch(P - int2(0, 1)).r;
+	float D = Fetch(P + int2(1, 1)).r + Fetch(P - int2(1, 1)).r + Fetch(P + int2(-1, 1)).r + Fetch(P + int2(1, -1)).r;
+	// Nine point Laplacian: rings stay round instead of square.
+	float Lap = (4 * N + D - 20 * S.r) / 6.0;
+	S.g = (S.g + WaveK * Lap * Dt) * Damp;
+	S.r += S.g * Dt;
+	if (ForceScale > 0)
+	{
+		float4 F = Force.Load(int3(P, 0)) * ForceScale;
+		S.r += F.r;
+		S.g += F.g;
+		S.b = saturate(S.b + F.b * (1 - 0.5 * S.b));
+	}
+	// Foam spreads a little and dies.
+	float FoamN = 0.25 * (Fetch(P + int2(1, 0)).b + Fetch(P - int2(1, 0)).b + Fetch(P + int2(0, 1)).b + Fetch(P - int2(0, 1)).b);
+	S.b = lerp(S.b, FoamN, 0.02) * FoamDecay;
+	S.rg *= lerp(0.9, 1, Border(P));
+	OutState[Id] = clamp(S, -80, 80);
+}
+
+// Fullscreen pixel shader: slopes, foam and height for the materials.
+void ShadePS(float4 SvPos : SV_POSITION, out float4 Out : SV_Target0)
+{
+	int2 P = int2(SvPos.xy);
+	float2 Slope = float2(Fetch(P + int2(1, 0)).r - Fetch(P - int2(1, 0)).r, Fetch(P + int2(0, 1)).r - Fetch(P - int2(0, 1)).r) * InvTwoCell;
+	float4 S = Fetch(P);
+	Out = float4(Slope, S.b, S.r) * Border(P);
+}

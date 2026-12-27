@@ -1,0 +1,11 @@
+[
+  {
+    "out": "References/dinos/parasaurolophus/parasaurolophus_bill.png",
+    "refs": [
+      "References/dinos/parasaurolophus/head_side.png",
+      "References/dinos/parasaurolophus/head_front.png",
+      "References/dinos/parasaurolophus/parasaurolophus_behavior.png"
+    ],
+    "prompt": "For an anatomically realistic original wildlife simulation, draw four close-up macro photos of the EXACT SAME Parasaurolophus head, with the bill opening progressively for a breathy resonant call. Use source 1 for the side view, source 2 for the shape of the bill from the front. Crop in to just beak, nose, cheeks and amber eye so the shape of the mouth interior and the material of the bill are very clear. Upper and lower cornified duck-billed jaws are toothless in front. Lips seal the sides. The opening is small but visible, with the dark recess behind it, fleshy short dusky rose tongue resting inside the lower beak, dark roof and wet slight glisten at edge. Top left bill fully closed side-on, top right slightly parted side-on, lower left maximum natural gape (10-12 degrees) in three-quarter view and lower right close frontal view gently open. Natural earth and ivory palette and olive small scales exact as reference. No teeth, no snarl, no strings, no external tongue, no diagrams or typography. 2 by 2, neutral background studio, diffuse bright daylight, ultradetailed photoreal macrophotography full sharp focus, all anatomy seamlessly connected."
+  }
+]

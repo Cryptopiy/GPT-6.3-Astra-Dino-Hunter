@@ -1,0 +1,187 @@
+{
+  "executables": {
+    "DinoHunter.exe": "e761a461448c208ecc64b546087f8a358f8d274a55568a81b946771c3f598121",
+    "DinoHunter/Binaries/Win64/DinoHunter.exe": "f0bc4250977cb93d105af73946079d3d2c1847f4433e7c4ce7d045b98a67ea92"
+  },
+  "paks": {
+    "DinoHunter-Windows-Assets01.pak": {
+      "files": 3016,
+      "bytes": 416093205,
+      "sha256": "103b2f9e5d293be361273e4250ea9063ef9e45c1feee8a0a3f19fa558a093394"
+    },
+    "DinoHunter-Windows-Assets02.pak": {
+      "files": 206,
+      "bytes": 409318984,
+      "sha256": "3b46cee5f5ea5fdf6eb3e90068a6a6aa6d91acee6f3dec1d1a90c6ff1d46ef44"
+    },
+    "DinoHunter-Windows-Assets03.pak": {
+      "files": 118,
+      "bytes": 363645563,
+      "sha256": "450d156de3950ee64457f9ed2caf62a1f7d5770037f6fe3eb3f067752d89a2c0"
+    },
+    "DinoHunter-Windows-Assets04.pak": {
+      "files": 152,
+      "bytes": 475774717,
+      "sha256": "9918cb03e9a64c69f540806189c61b50514f9bc5ff2a57c88f561a94ebc78612"
+    },
+    "DinoHunter-Windows-Assets05.pak": {
+      "files": 652,
+      "bytes": 429663542,
+      "sha256": "d8583454793df8a708c22bc99402bdeeb26c0a4f7a62bdd9db1ad48d4a78e57f"
+    },
+    "DinoHunter-Windows-Assets06.pak": {
+      "files": 178,
+      "bytes": 351308433,
+      "sha256": "db641b255f6a6d0977e8606d66b114ce5a8f3f38823bc9241a21c533225aff0a"
+    },
+    "DinoHunter-Windows-Assets07.pak": {
+      "files": 555,
+      "bytes": 324727109,
+      "sha256": "ebe91b4a0b30db6ab83497fd7ef1c540bc00115cb27b62ae1d064e16c76ad1d2"
+    },
+    "DinoHunter-Windows-Assets08.pak": {
+      "files": 9,
+      "bytes": 220789589,
+      "sha256": "877b9f3967cea254c025f68553be2e9e6d49174a21a745d94c8bbc1fe646119d"
+    },
+    "DinoHunter-Windows.pak": {
+      "files": 5428,
+      "bytes": 263076158,
+      "sha256": "c56b96f4209602623b55f028e8e185b001087280c83a4a1b000309cef4594250"
+    }
+  },
+  "total_pak_entries": 10314,
+  "reserve_map": true,
+  "imported": {
+    "instance": 100,
+    "material": 47,
+    "mesh": 292,
+    "mpc": 1,
+    "object": 8,
+    "skeletal": 12,
+    "sound": 1407,
+    "texture": 201,
+    "tree": 18,
+    "treepart": 20
+  },
+  "shared": [
+    "World/RT_Tracks"
+  ],
+  "implicit_objects": 68,
+  "packaged_assets": 2174,
+  "models": [
+    "Deinonychus",
+    "Pachycephalosaurus",
+    "Pachycephalosaurus_Female",
+    "Parasaurolophus",
+    "Parasaurolophus_Juvenile",
+    "TRex",
+    "TRex_OldBull",
+    "Triceratops",
+    "Triceratops_Juvenile",
+    "Triceratops_OldBull"
+  ],
+  "missing_species": [
+    "Ankylosaurus",
+    "Gallimimus"
+  ],
+  "audio": {
+    "sound_keys": 265,
+    "samples": 1406,
+    "voice_species": 7,
+    "calls": [
+      "alarm",
+      "attack",
+      "breath",
+      "chew",
+      "contact",
+      "death",
+      "drink",
+      "pain",
+      "sniff",
+      "threat",
+      "young"
+    ]
+  },
+  "rifle": {
+    "parts": 22,
+    "clips": 19,
+    "frames": 1949,
+    "fps": 60
+  },
+  "world": {
+    "height": 4065,
+    "mask": 2033,
+    "places": [
+      "AspenSlope",
+      "Camp",
+      "Lake",
+      "Meadow",
+      "OldForest",
+      "River"
+    ],
+    "rocks": 7,
+    "understory": 76,
+    "mountain_tiles": 100,
+    "grove": 301590,
+    "trunks": 343029,
+    "far_forest": 358321
+  },
+  "data": {
+    "WorldData/canopy.r8": "d19090fda8a696d85bc0919e45a1c2d16fbfeba43f4078b9167b41c76cf10be6",
+    "WorldData/far.json": "ce70cc3f3514e17927dc3f44f4f347dea9804752d2b4ed3c6b38d30b8d04ce1e",
+    "WorldData/far_forest.f32": "1fc87d4a79634f3c4d3fe95a77b14024dd5531f7caf034bcdd68d5319af3efc9",
+    "WorldData/flow.rg8s": "3ba7c390a5c21fa8cb700f854b4aa5201996298688d12428d695676b59343967",
+    "WorldData/grove.f32": "17074a1ad3f0ca5de337bbee51d04b1e153ee63399bf615a5f370b91001b1ba7",
+    "WorldData/grove.json": "bdf55bad9d64491e1a17e2ec658f1e5adf6b7c5bd5c6367b4eba9f2da86514ff",
+    "WorldData/habitat_AspenSlope.r8": "e90b211988f4c36ede29b27b345fa5bdbb37931e8c7f48faffb4bf7583acda1d",
+    "WorldData/habitat_Camp.r8": "483bdb2fcf7643cad6febbd6971cd27396cc41537876a019dc696f6448295b75",
+    "WorldData/habitat_Lake.r8": "40c5a72dd3202cb1ca186ba07d427ac161c3318d1175f5e4a6addf6d090751e7",
+    "WorldData/habitat_Meadow.r8": "413b026bb65687b8d30f58f6dfd07eaa500a1b0f48e0c3594c06c79b3a94e4db",
+    "WorldData/habitat_OldForest.r8": "f6518bdd4dec6e7f712982281c51368495f2e4802149668048591e4779065e03",
+    "WorldData/habitat_River.r8": "dae0b1297830a432db50afc33eef6e1c2fd35ab61b0934ad210449e3b419335a",
+    "WorldData/height.r16": "a4d38fe37e8f10fd56be185429023ed66ed34964ce67463857348b8717d7ee12",
+    "WorldData/rock_surfaces.drb": "60c39f21c32f781075eb3e802af72de7a2a9441b115afdc03c8dafecc80ffc1f",
+    "WorldData/surface.r8": "f6e29e43fb1318b1704e5a2d60d00898ced4524e0502d4274e598fa1aa7a776f",
+    "WorldData/trail.r8": "620270f3b9740c91663bcf92173ca21bfbef15992f53fe34ff3950b05b1c00a7",
+    "WorldData/trunks.f32": "27c1c774518229ef4c9fabe4cb0f35223f0ad84a9511dbcf7abe203d2bd721c9",
+    "WorldData/under.r8": "32ac05ec7e04666cfaf5ce16a4929b8289ef167aa55d305acd26f22418c8042e",
+    "WorldData/water.r16": "48bde6f50ce102c39a83cff899c5e57a0810c6291032e9faefb63c737bebed85",
+    "WorldData/world.json": "9255fad46ba83b402f834e3120183e693dde1286b5c942be0c110a9f846ebd52",
+    "RifleData/anims.bin": "bf0b5872b040c2a15c732d946825cf5092339dcad554c8746a519881775b08cf",
+    "RifleData/anims.json": "20e1d514289dd3ec4b39f2556ff859090217bdb2597d97d9c2a7692659b9352c",
+    "RifleData/assembly.json": "fed18e196a3e1825ee952345f5fe6f8300aaa979cfbd9946275c1d4831ce7f6f",
+    "DinoData/Book/fieldbook_paper.png": "e8357eb33dbf72f054f6fd4ebaf3d3e4e0114cdb1e377e39263f92e03eef4919",
+    "DinoData/Book/inspection_paper.png": "cc1764bc0f745c749cc0f62e637116c49653ddfcaf7a852e33cdef2d6430d947",
+    "DinoData/Book/loading.png": "8768de42d12363d5a9aad9157c598c6422f2dc132d22b0d746a415392fd62558",
+    "DinoData/Book/print_deinonychus.png": "648d0041cfb4bd3cb4806f7e7e62e9e36d2d314314f533194150d6c9889cd08b",
+    "DinoData/Book/print_pachycephalosaurus.png": "0bf6104845e0ede4720ae5b174aef540992566bd6d6f313a48d5fd864eaeadb5",
+    "DinoData/Book/print_parasaurolophus.png": "b9fbe538f644ebafb5f5cd0145a38f1637fd459bb3765e89d5c784479ab7b2a1",
+    "DinoData/Book/print_trex.png": "b5fc4e1c63ed260040ad714e8a1cd48b1271c8b09c7e33e465add63ca6f5c357",
+    "DinoData/Book/print_triceratops.png": "dbb04873990a39f92aef91aa5387da17977652ccfb1a31097c70663ba8e40f9f",
+    "DinoData/Book/species_index.png": "478900f8d9dfb20aa735ab9e7c24fd9d216ef9b7bf9e0990f55b5bfd007968d6",
+    "DinoData/Book/stamp_deinonychus.png": "17ce6c84c0322d63c654ed63527306f64a26ea14c94ec01f61296ab4833b132a",
+    "DinoData/Deinonychus.json": "9ecdccf3c9e3b786917a46e8ececf5fd104f116916f4b340ecfa35026bb9ee91",
+    "DinoData/Pachycephalosaurus.json": "40e91269fddcf0160219a5d9fe3fb5d79d859b14f1d070bdb9093081507f9497",
+    "DinoData/Pachycephalosaurus_Female.json": "cb8bf42e103ad4f63db5e51fcebf6a2b938d3e51819995042c5eb003e8eb570f",
+    "DinoData/Parasaurolophus.json": "1ebebfcce91dd32e45811b6c63e30451286c220b1ab9a154d01be1f7fd18122b",
+    "DinoData/Parasaurolophus_Juvenile.json": "6fa350e0b500d6bc3d96ec6433ba2ec604f7e8c2645edbac88e0228598d4f6fb",
+    "DinoData/TRex.json": "98ee303d25677e45063a357c8192b845d9edd960bde9b86b6aaad81d8340edd0",
+    "DinoData/TRex_OldBull.json": "f81e873e052f15695e7bf319d593e7ae37bec1b4e8d91eecf96757646e9bfc67",
+    "DinoData/Test/SK_TrikeV0.json": "d81184f0a80ac1f35b7074b0efe5d2833f0289ae94e102083fa46a39ff830982",
+    "DinoData/Triceratops.json": "2c8ee129d93b807b6bfe1e07a38af22d596d70605cbe021f00f561970418ab8b",
+    "DinoData/Triceratops_Juvenile.json": "891dabbee600a31db590f4d5d00eb7c279a2e2b8e9cdac095b83c4f91547a83c",
+    "DinoData/Triceratops_OldBull.json": "72018791e949c17deffd86a9280fdb352f00caa0f3d07c22d9f8c0196d092bfb",
+    "DinoData/audio_bank.json": "73714e56e27f59cdb0c886bd83365c50988d2d5c703eb102b3449304cd4bb8a6",
+    "DinoData/ir_forest.f32": "934aa3ee9c9a26d3f219a116f12eaa48d566d97598fbfe06200ab7a2ab4d4b18",
+    "DinoData/ir_lake.f32": "c99acfe01a4fa45938f49ec54b03125b5be52e877540800d52b50ff4edb1ade3",
+    "DinoData/ir_valley.f32": "6ca01d902c83768f06f845a7c36bf2a451c9549412901ba7d8db58738980e239",
+    "DinoData/paths/AspenSlope.json": "cddd73cd2ad63d438e2d12a3d347ebef2c68ca7b44e799352ed80397937bac34",
+    "DinoData/paths/Camp.json": "41b0cb6aea3d8e461743679762f731e6b7631e08c71fd1870b31acf52004f559",
+    "DinoData/paths/Lake.json": "f9c536ccce6100925c8805038af332ae1bf6120b7dfa5c69c70a4f090a3519d6",
+    "DinoData/paths/Meadow.json": "16b2ac5e1a8d805e3f976c3cf510afa66edf8e07db77b0ef6149ecb83828a0d5",
+    "DinoData/paths/Menu.json": "5d5e1480689a80310c57e52fb3367b3af39946f49bd4406a3a605474f4558849",
+    "DinoData/paths/OldForest.json": "b0d86208427c00adb36e56c5d734207c7115633aea84c040357a39237ac6bff6",
+    "DinoData/paths/River.json": "b60628c52374cd04b5cdc3c5d15c9358d6e5c0af2f8b49d7d578319617e250dd"
+  }
+}

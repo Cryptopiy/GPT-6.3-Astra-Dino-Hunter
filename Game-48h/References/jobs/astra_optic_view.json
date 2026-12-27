@@ -1,0 +1,12 @@
+[
+  {
+    "out": "References/rifle/optic_view.png",
+    "refs": [
+      "References/rifle/carry_raise.png",
+      "References/rifle/scope.png",
+      "References/world/river_summer.png",
+      "Style/01.png"
+    ],
+    "prompt": "Reference for the visual design of an optical sight in a photoreal original first person nature game. A single 16:9 screenshot at eye level looking straight through the supplied matte black scope. Enormous PERFECTLY ROUND centered eyepiece is in sharp focus and takes about 84 percent of frame height. In the bright round glass we see the distant unoccupied river island with sunlit stones, hanging willow leaves and pine boughs from the supplied image at about four times optical magnification. Delicate fine black duplex crosshair exactly centered on the axis, a fine central crossing and thicker outer arms. Slightly shaded inner edge, a subtle blue green highlight on the inner bevel of the dark metallic rim. The world continues outside the lens at natural scale, the same landscape, much softer with foreground bokeh and slight natural vignette. Warm summer evening. No animal, no subject or person in sight, no instructional detail, no writing or numbers, no military aesthetic, no HUD markers, no labels, no glare across the view. High end real-time game render. Single image, no panels."
+  }
+]

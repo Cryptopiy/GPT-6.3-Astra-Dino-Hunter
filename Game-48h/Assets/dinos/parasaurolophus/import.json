@@ -1,0 +1,510 @@
+{
+ "assets": [
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/parasaurolophus/T_Parasaurolophus_Head_D.png",
+   "path": "/Game/Dinos/Parasaurolophus/T_Parasaurolophus_Head_D",
+   "kind": "hero"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/parasaurolophus/T_Parasaurolophus_Head_N.png",
+   "path": "/Game/Dinos/Parasaurolophus/T_Parasaurolophus_Head_N",
+   "kind": "normal"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/parasaurolophus/T_Parasaurolophus_Head_M.png",
+   "path": "/Game/Dinos/Parasaurolophus/T_Parasaurolophus_Head_M",
+   "kind": "masksbc7"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/parasaurolophus/T_Parasaurolophus_Head_R.png",
+   "path": "/Game/Dinos/Parasaurolophus/T_Parasaurolophus_Head_R",
+   "kind": "masksbc7"
+  },
+  {
+   "type": "instance",
+   "path": "/Game/Dinos/Parasaurolophus/MI_Parasaurolophus_Head",
+   "parent": "/Game/Dinos/Common/M_DinoSkin",
+   "textures": {
+    "Detail": "/Game/Dinos/Common/T_HideDetail_N",
+    "Color": "/Game/Dinos/Parasaurolophus/T_Parasaurolophus_Head_D",
+    "Normal": "/Game/Dinos/Parasaurolophus/T_Parasaurolophus_Head_N",
+    "Mask": "/Game/Dinos/Parasaurolophus/T_Parasaurolophus_Head_M",
+    "Region": "/Game/Dinos/Parasaurolophus/T_Parasaurolophus_Head_R"
+   },
+   "vectors": {
+    "Var1": [
+     0.94,
+     0.697,
+     0.492,
+     0.96
+    ],
+    "Var2": [
+     0.58,
+     0.651,
+     0.432,
+     0.82
+    ],
+    "Var3": [
+     1.21,
+     0.911,
+     0.68,
+     1.28
+    ],
+    "Base": [
+     1.0,
+     1.0,
+     1.0,
+     0.0
+    ],
+    "Look": [
+     29,
+     0.43,
+     1.0,
+     0.19
+    ]
+   }
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/parasaurolophus/T_Parasaurolophus_Body_D.png",
+   "path": "/Game/Dinos/Parasaurolophus/T_Parasaurolophus_Body_D",
+   "kind": "hero"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/parasaurolophus/T_Parasaurolophus_Body_N.png",
+   "path": "/Game/Dinos/Parasaurolophus/T_Parasaurolophus_Body_N",
+   "kind": "normal"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/parasaurolophus/T_Parasaurolophus_Body_M.png",
+   "path": "/Game/Dinos/Parasaurolophus/T_Parasaurolophus_Body_M",
+   "kind": "masksbc7"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/parasaurolophus/T_Parasaurolophus_Body_R.png",
+   "path": "/Game/Dinos/Parasaurolophus/T_Parasaurolophus_Body_R",
+   "kind": "masksbc7"
+  },
+  {
+   "type": "instance",
+   "path": "/Game/Dinos/Parasaurolophus/MI_Parasaurolophus_Body",
+   "parent": "/Game/Dinos/Common/M_DinoSkin",
+   "textures": {
+    "Detail": "/Game/Dinos/Common/T_HideDetail_N",
+    "Color": "/Game/Dinos/Parasaurolophus/T_Parasaurolophus_Body_D",
+    "Normal": "/Game/Dinos/Parasaurolophus/T_Parasaurolophus_Body_N",
+    "Mask": "/Game/Dinos/Parasaurolophus/T_Parasaurolophus_Body_M",
+    "Region": "/Game/Dinos/Parasaurolophus/T_Parasaurolophus_Body_R"
+   },
+   "vectors": {
+    "Var1": [
+     0.94,
+     0.697,
+     0.492,
+     0.96
+    ],
+    "Var2": [
+     0.58,
+     0.651,
+     0.432,
+     0.82
+    ],
+    "Var3": [
+     1.21,
+     0.911,
+     0.68,
+     1.28
+    ],
+    "Base": [
+     1.0,
+     1.0,
+     1.0,
+     0.0
+    ],
+    "Look": [
+     54,
+     0.43,
+     1.0,
+     0.19
+    ]
+   }
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/parasaurolophus/T_Parasaurolophus_Mouth_D.png",
+   "path": "/Game/Dinos/Parasaurolophus/T_Parasaurolophus_Mouth_D",
+   "kind": "hero"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/parasaurolophus/T_Parasaurolophus_Mouth_N.png",
+   "path": "/Game/Dinos/Parasaurolophus/T_Parasaurolophus_Mouth_N",
+   "kind": "normal"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/parasaurolophus/T_Parasaurolophus_Mouth_M.png",
+   "path": "/Game/Dinos/Parasaurolophus/T_Parasaurolophus_Mouth_M",
+   "kind": "masksbc7"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/parasaurolophus/T_Parasaurolophus_Mouth_R.png",
+   "path": "/Game/Dinos/Parasaurolophus/T_Parasaurolophus_Mouth_R",
+   "kind": "masksbc7"
+  },
+  {
+   "type": "instance",
+   "path": "/Game/Dinos/Parasaurolophus/MI_Parasaurolophus_Mouth",
+   "parent": "/Game/Dinos/Common/M_DinoSkin",
+   "textures": {
+    "Detail": "/Game/Dinos/Common/T_HideDetail_N",
+    "Color": "/Game/Dinos/Parasaurolophus/T_Parasaurolophus_Mouth_D",
+    "Normal": "/Game/Dinos/Parasaurolophus/T_Parasaurolophus_Mouth_N",
+    "Mask": "/Game/Dinos/Parasaurolophus/T_Parasaurolophus_Mouth_M",
+    "Region": "/Game/Dinos/Parasaurolophus/T_Parasaurolophus_Mouth_R"
+   },
+   "vectors": {
+    "Var1": [
+     0.94,
+     0.697,
+     0.492,
+     0.96
+    ],
+    "Var2": [
+     0.58,
+     0.651,
+     0.432,
+     0.82
+    ],
+    "Var3": [
+     1.21,
+     0.911,
+     0.68,
+     1.28
+    ],
+    "Base": [
+     1.0,
+     1.0,
+     1.0,
+     0.0
+    ],
+    "Look": [
+     29,
+     0.43,
+     1.0,
+     0.6
+    ]
+   }
+  },
+  {
+   "type": "instance",
+   "path": "/Game/Dinos/Parasaurolophus/MI_Parasaurolophus_Eye",
+   "parent": "/Game/Dinos/Common/M_DinoEye",
+   "vectors": {
+    "Iris": [
+     0.309,
+     0.105,
+     0.024,
+     0.5
+    ],
+    "IrisInner": [
+     0.129,
+     0.048,
+     0.009,
+     1.0
+    ],
+    "Sclera": [
+     0.046,
+     0.026,
+     0.015,
+     1.0
+    ],
+    "Shape": [
+     0.325,
+     0.091,
+     1.06,
+     0.93
+    ]
+   }
+  },
+  {
+   "type": "skeletal",
+   "src": "Assets/build/dinos/parasaurolophus/SK_Parasaurolophus_LOD0.dmesh",
+   "lods": [
+    "Assets/build/dinos/parasaurolophus/SK_Parasaurolophus_LOD1.dmesh",
+    "Assets/build/dinos/parasaurolophus/SK_Parasaurolophus_LOD2.dmesh"
+   ],
+   "hit": "Assets/build/dinos/parasaurolophus/SK_Parasaurolophus_Hit.dmesh",
+   "mass": 4050.0,
+   "path": "/Game/Dinos/Parasaurolophus/SK_Parasaurolophus",
+   "nanite": {},
+   "materials": {
+    "head": "/Game/Dinos/Parasaurolophus/MI_Parasaurolophus_Head",
+    "body": "/Game/Dinos/Parasaurolophus/MI_Parasaurolophus_Body",
+    "mouth": "/Game/Dinos/Parasaurolophus/MI_Parasaurolophus_Mouth",
+    "eye": "/Game/Dinos/Parasaurolophus/MI_Parasaurolophus_Eye"
+   }
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/parasaurolophus/T_Parasaurolophus_Juvenile_Head_D.png",
+   "path": "/Game/Dinos/Parasaurolophus/T_Parasaurolophus_Juvenile_Head_D",
+   "kind": "hero"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/parasaurolophus/T_Parasaurolophus_Juvenile_Head_N.png",
+   "path": "/Game/Dinos/Parasaurolophus/T_Parasaurolophus_Juvenile_Head_N",
+   "kind": "normal"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/parasaurolophus/T_Parasaurolophus_Juvenile_Head_M.png",
+   "path": "/Game/Dinos/Parasaurolophus/T_Parasaurolophus_Juvenile_Head_M",
+   "kind": "masksbc7"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/parasaurolophus/T_Parasaurolophus_Juvenile_Head_R.png",
+   "path": "/Game/Dinos/Parasaurolophus/T_Parasaurolophus_Juvenile_Head_R",
+   "kind": "masksbc7"
+  },
+  {
+   "type": "instance",
+   "path": "/Game/Dinos/Parasaurolophus/MI_Parasaurolophus_Juvenile_Head",
+   "parent": "/Game/Dinos/Common/M_DinoSkin",
+   "textures": {
+    "Detail": "/Game/Dinos/Common/T_HideDetail_N",
+    "Color": "/Game/Dinos/Parasaurolophus/T_Parasaurolophus_Juvenile_Head_D",
+    "Normal": "/Game/Dinos/Parasaurolophus/T_Parasaurolophus_Juvenile_Head_N",
+    "Mask": "/Game/Dinos/Parasaurolophus/T_Parasaurolophus_Juvenile_Head_M",
+    "Region": "/Game/Dinos/Parasaurolophus/T_Parasaurolophus_Juvenile_Head_R"
+   },
+   "vectors": {
+    "Var1": [
+     0.94,
+     0.697,
+     0.492,
+     0.96
+    ],
+    "Var2": [
+     0.58,
+     0.651,
+     0.432,
+     0.82
+    ],
+    "Var3": [
+     1.21,
+     0.911,
+     0.68,
+     1.28
+    ],
+    "Base": [
+     1.0,
+     1.0,
+     1.0,
+     0.0
+    ],
+    "Look": [
+     29,
+     0.43,
+     1.0,
+     0.19
+    ]
+   }
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/parasaurolophus/T_Parasaurolophus_Juvenile_Body_D.png",
+   "path": "/Game/Dinos/Parasaurolophus/T_Parasaurolophus_Juvenile_Body_D",
+   "kind": "hero"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/parasaurolophus/T_Parasaurolophus_Juvenile_Body_N.png",
+   "path": "/Game/Dinos/Parasaurolophus/T_Parasaurolophus_Juvenile_Body_N",
+   "kind": "normal"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/parasaurolophus/T_Parasaurolophus_Juvenile_Body_M.png",
+   "path": "/Game/Dinos/Parasaurolophus/T_Parasaurolophus_Juvenile_Body_M",
+   "kind": "masksbc7"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/parasaurolophus/T_Parasaurolophus_Juvenile_Body_R.png",
+   "path": "/Game/Dinos/Parasaurolophus/T_Parasaurolophus_Juvenile_Body_R",
+   "kind": "masksbc7"
+  },
+  {
+   "type": "instance",
+   "path": "/Game/Dinos/Parasaurolophus/MI_Parasaurolophus_Juvenile_Body",
+   "parent": "/Game/Dinos/Common/M_DinoSkin",
+   "textures": {
+    "Detail": "/Game/Dinos/Common/T_HideDetail_N",
+    "Color": "/Game/Dinos/Parasaurolophus/T_Parasaurolophus_Juvenile_Body_D",
+    "Normal": "/Game/Dinos/Parasaurolophus/T_Parasaurolophus_Juvenile_Body_N",
+    "Mask": "/Game/Dinos/Parasaurolophus/T_Parasaurolophus_Juvenile_Body_M",
+    "Region": "/Game/Dinos/Parasaurolophus/T_Parasaurolophus_Juvenile_Body_R"
+   },
+   "vectors": {
+    "Var1": [
+     0.94,
+     0.697,
+     0.492,
+     0.96
+    ],
+    "Var2": [
+     0.58,
+     0.651,
+     0.432,
+     0.82
+    ],
+    "Var3": [
+     1.21,
+     0.911,
+     0.68,
+     1.28
+    ],
+    "Base": [
+     1.0,
+     1.0,
+     1.0,
+     0.0
+    ],
+    "Look": [
+     54,
+     0.43,
+     1.0,
+     0.19
+    ]
+   }
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/parasaurolophus/T_Parasaurolophus_Juvenile_Mouth_D.png",
+   "path": "/Game/Dinos/Parasaurolophus/T_Parasaurolophus_Juvenile_Mouth_D",
+   "kind": "hero"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/parasaurolophus/T_Parasaurolophus_Juvenile_Mouth_N.png",
+   "path": "/Game/Dinos/Parasaurolophus/T_Parasaurolophus_Juvenile_Mouth_N",
+   "kind": "normal"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/parasaurolophus/T_Parasaurolophus_Juvenile_Mouth_M.png",
+   "path": "/Game/Dinos/Parasaurolophus/T_Parasaurolophus_Juvenile_Mouth_M",
+   "kind": "masksbc7"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/parasaurolophus/T_Parasaurolophus_Juvenile_Mouth_R.png",
+   "path": "/Game/Dinos/Parasaurolophus/T_Parasaurolophus_Juvenile_Mouth_R",
+   "kind": "masksbc7"
+  },
+  {
+   "type": "instance",
+   "path": "/Game/Dinos/Parasaurolophus/MI_Parasaurolophus_Juvenile_Mouth",
+   "parent": "/Game/Dinos/Common/M_DinoSkin",
+   "textures": {
+    "Detail": "/Game/Dinos/Common/T_HideDetail_N",
+    "Color": "/Game/Dinos/Parasaurolophus/T_Parasaurolophus_Juvenile_Mouth_D",
+    "Normal": "/Game/Dinos/Parasaurolophus/T_Parasaurolophus_Juvenile_Mouth_N",
+    "Mask": "/Game/Dinos/Parasaurolophus/T_Parasaurolophus_Juvenile_Mouth_M",
+    "Region": "/Game/Dinos/Parasaurolophus/T_Parasaurolophus_Juvenile_Mouth_R"
+   },
+   "vectors": {
+    "Var1": [
+     0.94,
+     0.697,
+     0.492,
+     0.96
+    ],
+    "Var2": [
+     0.58,
+     0.651,
+     0.432,
+     0.82
+    ],
+    "Var3": [
+     1.21,
+     0.911,
+     0.68,
+     1.28
+    ],
+    "Base": [
+     1.0,
+     1.0,
+     1.0,
+     0.0
+    ],
+    "Look": [
+     29,
+     0.43,
+     1.0,
+     0.6
+    ]
+   }
+  },
+  {
+   "type": "instance",
+   "path": "/Game/Dinos/Parasaurolophus/MI_Parasaurolophus_Juvenile_Eye",
+   "parent": "/Game/Dinos/Common/M_DinoEye",
+   "vectors": {
+    "Iris": [
+     0.478,
+     0.207,
+     0.037,
+     0.45
+    ],
+    "IrisInner": [
+     0.19,
+     0.062,
+     0.015,
+     1.0
+    ],
+    "Sclera": [
+     0.061,
+     0.035,
+     0.017,
+     1.0
+    ],
+    "Shape": [
+     0.36,
+     0.097,
+     1.05,
+     1.03
+    ]
+   }
+  },
+  {
+   "type": "skeletal",
+   "src": "Assets/build/dinos/parasaurolophus/SK_Parasaurolophus_Juvenile_LOD0.dmesh",
+   "lods": [
+    "Assets/build/dinos/parasaurolophus/SK_Parasaurolophus_Juvenile_LOD1.dmesh",
+    "Assets/build/dinos/parasaurolophus/SK_Parasaurolophus_Juvenile_LOD2.dmesh"
+   ],
+   "hit": "Assets/build/dinos/parasaurolophus/SK_Parasaurolophus_Juvenile_Hit.dmesh",
+   "mass": 510.0,
+   "path": "/Game/Dinos/Parasaurolophus/SK_Parasaurolophus_Juvenile",
+   "nanite": {},
+   "materials": {
+    "head": "/Game/Dinos/Parasaurolophus/MI_Parasaurolophus_Juvenile_Head",
+    "body": "/Game/Dinos/Parasaurolophus/MI_Parasaurolophus_Juvenile_Body",
+    "mouth": "/Game/Dinos/Parasaurolophus/MI_Parasaurolophus_Juvenile_Mouth",
+    "eye": "/Game/Dinos/Parasaurolophus/MI_Parasaurolophus_Juvenile_Eye"
+   }
+  }
+ ]
+}

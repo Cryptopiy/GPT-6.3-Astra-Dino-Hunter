@@ -1,0 +1,12 @@
+[
+  {
+    "out": "References/dinos/deinonychus/deinonychus_skin.png",
+    "refs": [
+      "References/dinos/deinonychus/side.png",
+      "References/dinos/deinonychus/head_side.png",
+      "References/dinos/deinonychus/feathers_flat.png",
+      "References/dinos/deinonychus/wing_open.png"
+    ],
+    "prompt": "Orthographic extreme macro photograph, square image filled only with the outer surface of the feathered flank of this exact Deinonychus, diffuse neutral daylight, macro scientific atlas realism. Camera perpendicular to plumage. A flat crop of about 22 by 22 cm of dense short brownish grey contour plumage, with the exact delicate light buff patches and charcoal brown banding from the supplied life reference. The shaft of each short feather lies from left to right with the tip to the right, very slightly down, a living dense field of close, individually defined, overlapping, softly vaned feathers that follows a common direction with a few small raised tips. Rich fine detail of the central rachis, individual barbs and natural soft mottling. No entire animal, no head, no eye, no limbs, no wing silhouette, no large flight feathers, no empty space, no borders, no labels, no printed text or logo, flat even light all the way across the frame. Top-down texture reference for the entire flank, no directional shadows or dramatic photographic effects, no depth of field, no bokeh."
+  }
+]

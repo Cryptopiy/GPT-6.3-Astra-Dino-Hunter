@@ -1,0 +1,466 @@
+{
+ "species": "triceratops",
+ "length_m": 8.5,
+ "side_ref": "References/dinos/triceratops/side.png",
+ "animal": "adult Triceratops, natural history accurate, heavy barrel shaped body, thick column legs, single great solid bony frill with a rim of small pale pointed epoccipital scutes, two long curved ivory brow horns growing above the eyes, one short upright ivory nose horn, dark slate parrot beak, small amber eye in a wrinkled ring, five toed fore feet with three dark hooves, four toed hind feet with dark hooves, thick tail tapering to a point, low crest of small pale orange tipped scales along the backbone",
+ "colours": "slate brown and grey olive hide with darker mottling, paler buff brown belly and folds, flower shaped rosettes of large flat polygonal scales on the flanks between fine pebbled scales, broken russet orange mottling on the frill, ivory horns with brown growth streaks",
+ "views": {
+  "front": {
+   "canvas": "square",
+   "refs": [
+    "side"
+   ],
+   "extra": "The head faces the camera and hangs level: the beak tip is lowest and central, the nose horn above it, the two brow horns rise and curve outward symmetrically and point toward the camera (so they are foreshortened), behind them the big rounded frill makes a wide shield with its pale scutes around the edge. The round barrel body is visible behind and below the frill on both sides, the two fore legs stand straight as columns, slightly apart, elbows slightly out, the hind legs are hidden behind them or just visible inside. The belly line is visible between the legs."
+  },
+  "back": {
+   "canvas": "square",
+   "refs": [
+    "side"
+   ],
+   "extra": "The animal faces away. The tail comes straight toward the camera and hangs slightly down on the centre line, foreshortened, its tip near the middle. Broad round hips and massive thighs, two straight hind legs, wide round belly, backbone crest on the centre line, above and behind the back the top of the frill (its plain grey brown back side) and nothing else of the head."
+  },
+  "top": {
+   "canvas": "wide",
+   "refs": [
+    "side"
+   ],
+   "extra": "Looking straight down from above on the backbone. Snout at the LEFT edge, tail tip at the RIGHT edge, the backbone is a perfectly straight horizontal line through the middle of the picture, the animal is mirror symmetric about it. From left to right: narrow beak, small nose horn seen from above, the two brow horns pointing forward (left) and curving slightly outward, the wide rounded frill like a big shield with pale scutes on its rim, short neck hidden under the frill, narrower shoulders, the widest part of the barrel body in the middle, the hips, the long straight tapering tail. Only the outer edges of the feet may peek out from below the body. The orange tipped crest of small scales runs along the backbone. Rosettes of large scales on both flanks."
+  },
+  "bottom": {
+   "canvas": "wide",
+   "refs": [
+    "side",
+    "top"
+   ],
+   "extra": "Looking straight UP at the belly side from below, as if the animal stood on a glass floor. Snout at the LEFT edge, tail tip at the RIGHT edge, the body axis is a perfectly straight horizontal line through the middle, mirror symmetric about it. Visible: underside of the dark beak and lower jaws, throat, the underside of the rim of the frill left and right, both brow horns from below, chest, the soles of the two round fore feet (elephant like soft pads with the tips of dark hooves in front, pointing left), pale wrinkled belly with fine crosswise folds, the soles of the two larger hind feet, the smooth underside of the tail."
+  },
+  "side_nearlegs": {
+   "canvas": "wide",
+   "refs": [
+    "side"
+   ],
+   "aligned": true,
+   "extra": "Remove the two FAR legs (the darker ones behind, standing further left at x 400-575 and x 825-975) completely and show plain background there; complete the chest and belly outline smoothly where they were. Remove the FAR brow horn (the lower left one whose tip reaches furthest to the left) completely, so only the near brow horn remains. Remove the shadow on the ground. The two near legs, the head, the nose horn, the body, every scale and wrinkle stay exactly as they are."
+  }
+ },
+ "details": {
+  "head_side": {
+   "canvas": "square",
+   "refs": [
+    "side"
+   ],
+   "crop": [
+    10,
+    150,
+    620,
+    580
+   ],
+   "text": "Macro quality close-up of the HEAD of this animal in strict left profile, snout pointing left, whole head with beak, nose horn, one brow horn pair, eye, cheek and complete frill inside the frame."
+  },
+  "head_front": {
+   "canvas": "square",
+   "refs": [
+    "front",
+    "side"
+   ],
+   "text": "Close-up of only the HEAD of this animal exactly from the front, perfectly symmetric, whole frill, both brow horns, nose horn and beak inside the frame."
+  },
+  "head_top": {
+   "canvas": "square",
+   "refs": [
+    "top",
+    "side"
+   ],
+   "text": "Close-up of only the HEAD of this animal from straight above, snout pointing left, whole frill, both brow horns, nose horn and beak inside the frame, symmetric about the horizontal centre line."
+  },
+  "head_34": {
+   "canvas": "square",
+   "refs": [
+    "side",
+    "front"
+   ],
+   "text": "Close-up of the HEAD of this animal in three quarter view from the front left at eye height, whole frill and horns inside the frame."
+  },
+  "eye": {
+   "canvas": "square",
+   "refs": [
+    "side"
+   ],
+   "crop": [
+    240,
+    340,
+    370,
+    440
+   ],
+   "text": "Extreme macro of the EYE of this animal, seen exactly from the side: amber orange iris with fine radial fibres and a round dark pupil, moist cornea without a studio lamp reflection, wet dark lid line, thick wrinkled upper and lower eyelids and ring of small scales around it. The eyeball is about one third of the picture width."
+  },
+  "mouth": {
+   "canvas": "square",
+   "refs": [
+    "side"
+   ],
+   "crop": [
+    100,
+    390,
+    330,
+    580
+   ],
+   "text": "Close-up of the closed MOUTH and BEAK of this animal in strict left profile: hooked dark slate horn beak with fine vertical wear lines, lower beak, closed mouth line running back into the fleshy cheek, nostril, scales around."
+  },
+  "forefoot_side": {
+   "canvas": "square",
+   "refs": [
+    "side"
+   ],
+   "crop": [
+    530,
+    590,
+    710,
+    810
+   ],
+   "text": "Close-up of the left FORE FOOT and lower fore leg of this animal exactly from the outer side, toes pointing left, dark blunt hooves, ring wrinkles at the wrist, small pebbled scales."
+  },
+  "forefoot_front": {
+   "canvas": "square",
+   "refs": [
+    "front",
+    "side"
+   ],
+   "text": "Close-up of the left FORE FOOT and lower fore leg of this animal exactly from the front, toes and dark blunt hooves toward the camera, wrinkles above the toes."
+  },
+  "forefoot_top": {
+   "canvas": "square",
+   "refs": [
+    "top",
+    "side",
+    "forefoot_front"
+   ],
+   "text": "Close-up of one FORE FOOT of this animal from above, the leg cut off by the top of the frame is avoided: camera looks down along the leg at the spread toes, toes and dark blunt hooves pointing left."
+  },
+  "hindfoot_side": {
+   "canvas": "square",
+   "refs": [
+    "side"
+   ],
+   "crop": [
+    980,
+    590,
+    1150,
+    810
+   ],
+   "text": "Close-up of the left HIND FOOT and lower hind leg of this animal exactly from the outer side, toes pointing left, dark blunt hooves, ring wrinkles, small pebbled scales."
+  },
+  "hindfoot_front": {
+   "canvas": "square",
+   "refs": [
+    "front",
+    "side"
+   ],
+   "text": "Close-up of ONE single HIND FOOT and lower hind leg of this animal exactly from the FRONT. EXACTLY FOUR toes, no more: two big middle toes left and right of the centre line and one smaller toe on each outer side, so exactly four dark blunt hooves in total, there is NO toe on the centre line but a cleft. All pointing straight at the camera, column leg above, wrinkles above the toes."
+  },
+  "skin_shoulder": {
+   "canvas": "square",
+   "refs": [
+    "side"
+   ],
+   "crop": [
+    540,
+    430,
+    720,
+    610
+   ],
+   "text": "Flat close-up of the SHOULDER SKIN of this animal, thick folds and wrinkles between fields of small pebbled scales, filling the whole frame edge to edge."
+  },
+  "skin_neck": {
+   "canvas": "square",
+   "refs": [
+    "side"
+   ],
+   "crop": [
+    420,
+    430,
+    600,
+    600
+   ],
+   "text": "Flat close-up of the wrinkled NECK AND ELBOW SKIN of this animal, soft folded leathery skin with tiny scales, filling the whole frame edge to edge."
+  },
+  "frill_back": {
+   "canvas": "square",
+   "refs": [
+    "back",
+    "side"
+   ],
+   "text": "Close-up of the BACK SIDE of the frill of this animal seen from behind, a wide rounded shield with pale scutes on the rim, grey brown skin with small scales and shallow blood vessel grooves, joining the short thick neck below."
+  }
+ },
+ "ground_px": 800,
+ "px_per_m": 179.35,
+ "sheets": {
+  "front": {
+   "scale": 1.39,
+   "crop_x": [
+    95,
+    735
+   ],
+   "cx": 1310,
+   "width_m": 2.35,
+   "heights": {
+    "top of the frill": 167,
+    "brow horn tips": 217,
+    "nose horn tip": 375,
+    "brow horn bases": 340,
+    "eyes": 392,
+    "nostrils": 461,
+    "lower corners of the frill": 450,
+    "beak tip": 560,
+    "underside of the lower jaw": 555,
+    "lowest point of the belly": 618
+   }
+  },
+  "back": {
+   "scale": 1.39,
+   "crop_x": [
+    800,
+    1400
+   ],
+   "cx": 1270,
+   "width_m": 2.35,
+   "heights": {
+    "top of the frill": 167,
+    "highest point of the back": 222,
+    "tail tip": 533,
+    "underside of the tail root": 545,
+    "lowest point of the belly": 618
+   }
+  }
+ },
+ "edits": {
+  "back_heels": {
+   "src": "sheet_back",
+   "out": "sheet_back2",
+   "extra": "Only change the four FEET of the animal in the right half of the sheet: we look at it from BEHIND, so the dark hooves point away from us and cannot be seen. Remove all dark hooves from these four feet and show the rounded back of the foot instead: a wide soft elephant like heel pad with horizontal wrinkles and small pebbled scales, same outline width and the same ground line. The foot in the left half of the sheet stays as it is."
+  }
+ },
+ "frames": {
+  "side": {
+   "src": "References/dinos/triceratops/side_nearlegs.png",
+   "ppm": [
+    179.35,
+    179.35
+   ],
+   "origin": [
+    1035,
+    800
+   ],
+   "window": [
+    -5.3,
+    3.5,
+    -3.65,
+    0.1
+   ],
+   "px_per_m": 640
+  },
+  "front": {
+   "src": "References/dinos/triceratops/sheet_front.png",
+   "ppm": [
+    221.0,
+    249.3
+   ],
+   "origin": [
+    1281,
+    902.5
+   ],
+   "window": [
+    -1.45,
+    1.45,
+    -3.7,
+    0.1
+   ],
+   "px_per_m": 600,
+   "warp_v": [
+    [
+     0,
+     0
+    ],
+    [
+     93,
+     93
+    ],
+    [
+     218,
+     218
+    ],
+    [
+     302,
+     310
+    ],
+    [
+     335,
+     339
+    ],
+    [
+     400,
+     419
+    ],
+    [
+     542,
+     570
+    ],
+    [
+     690,
+     690
+    ],
+    [
+     941,
+     941
+    ]
+   ],
+   "note": "widths x1.13 (picture was narrower than top and back); head heights shifted up to 12 cm to match the side view"
+  },
+  "top": {
+   "src": "References/dinos/triceratops/top.png",
+   "ppm": [
+    188.1,
+    188.1
+   ],
+   "origin": [
+    1017.6,
+    470.5
+   ],
+   "window": [
+    -5.4,
+    3.5,
+    -1.43,
+    1.43
+   ],
+   "px_per_m": 600
+  },
+  "back": {
+   "src": "References/dinos/triceratops/sheet_back2.png",
+   "ppm": [
+    249.3,
+    249.3
+   ],
+   "origin": [
+    1230.25,
+    906
+   ],
+   "window": [
+    -1.45,
+    1.45,
+    -3.7,
+    0.1
+   ],
+   "px_per_m": 600
+  },
+  "bottom": {
+   "src": "References/dinos/triceratops/bottom.png",
+   "ppm": [
+    189.3,
+    189.3
+   ],
+   "origin": [
+    1009.7,
+    470.5
+   ],
+   "window": [
+    -5.4,
+    3.5,
+    -1.45,
+    1.45
+   ],
+   "px_per_m": 500,
+   "weight": 0.5
+  },
+  "head_side": {
+   "src": "Source_Assets/dinos/triceratops/views/side.color.png",
+   "ppm": [
+    640,
+    640
+   ],
+   "origin": [
+    3392,
+    2336
+   ],
+   "window": [
+    -5.25,
+    -2.35,
+    -3.65,
+    -1.2
+   ],
+   "px_per_m": 1200
+  },
+  "head_front": {
+   "src": "Source_Assets/dinos/triceratops/views/front.color.png",
+   "ppm": [
+    600,
+    600
+   ],
+   "origin": [
+    870,
+    2220
+   ],
+   "window": [
+    -1.1,
+    1.1,
+    -3.65,
+    -1.3
+   ],
+   "px_per_m": 1000
+  }
+ },
+ "what": "the skin of a living Triceratops",
+ "parts": {
+  "body": "skin of the trunk, neck and hips",
+  "head": "skin of the head, including the cheeks and the complete frill with its rim scutes",
+  "horn": "the brow horns and the nose horn (the bare ivory horn only)",
+  "beak": "the dark horny beak, upper and lower",
+  "eye": "the visible eyeball (iris and white, without the eyelids)",
+  "claw": "every dark hoof / claw",
+  "leg": "the legs and feet below the elbow and the knee, without the hooves",
+  "tail": "the tail behind the hips"
+ },
+ "tile_style": {
+  "ref": "skin_shoulder",
+  "zoom": "about twice as large as in the first picture",
+  "detail": "everywhere on the skin, also on top of folds and wrinkles, a continuous mosaic of tiny irregular pebble scales about 1 to 2 centimetres wide (4 to 10 pixels here) with dark fine grooves between them; every large flat scale and rosette plate keeps its outline and gets a matte worn surface with fine pits and hairline cracks; hooves, horns and beak get fine lengthwise fibres, scratches and worn edges; subtle colour speckles and dust in the grooves. The horns, the beak and the hooves are bare keratin like a rhino or cattle horn: NO scales, NO cells and NO woven pattern on them; if the blurry picture suggests cells there, replace them by smooth worn surface with long fine lengthwise fibres, shallow grooves, a few cracks and scratches.",
+  "detail_head": "everywhere on the skin, also on top of folds and wrinkles, a continuous mosaic of tiny irregular pebble scales about 1 to 2 centimetres wide (8 to 22 pixels here) with dark fine grooves between them; every large flat scale and rosette plate keeps its outline and gets a matte worn surface with fine pits and hairline cracks; hooves, horns and beak get fine lengthwise fibres, scratches and worn edges; subtle colour speckles and dust in the grooves. The horns, the beak and the hooves are bare keratin like a rhino or cattle horn: NO scales, NO cells and NO woven pattern on them; if the blurry picture suggests cells there, replace them by smooth worn surface with long fine lengthwise fibres, shallow grooves, a few cracks and scratches.",
+  "soft_parts": [
+   "horn"
+  ]
+ },
+ "detail_tiles": {
+  "flank": {
+   "refs": [
+    "skin_shoulder"
+   ],
+   "size_cm": 45,
+   "use": "trunk, hips, tail",
+   "text": "the FLANK SKIN of an adult Triceratops: a continuous mosaic of small irregular polygonal pebble scales 6 to 15 millimetres wide, some slightly larger flat ones between them, fine dark grooves with dust, hairline creases crossing the mosaic; slate brown and grey olive."
+  },
+  "leg": {
+   "refs": [
+    "skin_shoulder"
+   ],
+   "size_cm": 30,
+   "use": "lower legs, feet, face",
+   "text": "the LOWER LEG SKIN of an adult Triceratops: dense small raised domed pebble scales 4 to 9 millimetres wide in loose crosswise rows with a few narrow crosswise creases, dark fine grooves; slate brown with paler tops."
+  },
+  "wrinkle": {
+   "refs": [
+    "skin_shoulder"
+   ],
+   "size_cm": 40,
+   "use": "neck, belly, elbow and knee folds",
+   "text": "the soft NECK AND BELLY SKIN of an adult Triceratops: leathery elephant like skin with a network of fine criss-cross wrinkles and shallow creases, tiny flat granular scales 2 to 4 millimetres wide between them; pale buff brown and grey."
+  },
+  "horn": {
+   "refs": [
+    "head_side"
+   ],
+   "size_cm": 25,
+   "use": "horns, beak, hooves (fibres run along V, vertical in the picture)",
+   "text": "the bare HORN SURFACE (keratin) of a brow horn of an adult Triceratops: fine dense fibres and shallow growth grooves running exactly VERTICALLY from the top edge to the bottom edge, small cracks, scratches, tiny pits, worn polish; ivory with brown streaks along the fibres."
+  }
+ }
+}

@@ -1,0 +1,483 @@
+{
+ "assets": [
+  {
+   "type": "texture",
+   "src": "Assets/build/fx/splash.png",
+   "path": "/Game/FX/T_FxSplash",
+   "kind": "gray",
+   "wrap": "clamp"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/fx/puff.png",
+   "path": "/Game/FX/T_FxPuff",
+   "kind": "gray",
+   "wrap": "clamp"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/fx/debris.png",
+   "path": "/Game/FX/T_FxDebris",
+   "kind": "colora",
+   "wrap": "clamp"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/fx/blood.png",
+   "path": "/Game/FX/T_FxBlood",
+   "kind": "colora",
+   "wrap": "clamp"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/fx/prints.png",
+   "path": "/Game/FX/T_PrintAtlas",
+   "kind": "masksbc7",
+   "wrap": "clamp",
+   "nomips": true,
+   "props": {
+    "NeverStream": true
+   }
+  },
+  {
+   "type": "material",
+   "path": "/Game/FX/M_FxSpray",
+   "props": {
+    "BlendMode": "BLEND_Translucent",
+    "TwoSided": true,
+    "TranslucencyLightingMode": "TLM_VolumetricNonDirectional",
+    "bEnableResponsiveAA": true,
+    "TranslucencyDirectionalLightingIntensity": 1.0
+   },
+   "nodes": {
+    "Corner": {
+     "class": "TextureCoordinate",
+     "props": {
+      "CoordinateIndex": 0
+     }
+    },
+    "Idx": {
+     "class": "TextureCoordinate",
+     "props": {
+      "CoordinateIndex": 1
+     }
+    },
+    "Time": {
+     "class": "Time"
+    },
+    "P0": {
+     "class": "WorldPosition",
+     "props": {
+      "WorldPositionShaderOffset": "WPT_ExcludeAllShaderOffsets"
+     }
+    },
+    "Pix": {
+     "class": "PixelDepth"
+    },
+    "Scene": {
+     "class": "SceneDepth"
+    },
+    "Data": {
+     "texture": "Data",
+     "default": "/Game/World/RT_Ripples"
+    },
+    "Sheet": {
+     "texture": "Sheet",
+     "default": "/Game/FX/T_FxSplash"
+    },
+    "Rough": {
+     "scalar": "Rough",
+     "default": 0.6
+    },
+    "Vert": {
+     "custom": "return DF_Vertex(Data, Idx.x, Corner, Time, 0, P0);",
+     "include": [
+      "/DinoHunter/DinoFx.ush"
+     ],
+     "out": "float3",
+     "in": {
+      "Data": "Data",
+      "Idx": "Idx",
+      "Corner": "Corner",
+      "Time": "Time",
+      "P0": "P0"
+     }
+    },
+    "Px": {
+     "custom": "float4 C = DF_Pixel(Data, Sheet, SheetSampler, Idx.x, Corner, Time, 0, Scene, Pix); A = C.a; return C.rgb;",
+     "include": [
+      "/DinoHunter/DinoFx.ush"
+     ],
+     "out": "float3",
+     "outs": {
+      "A": "float"
+     },
+     "in": {
+      "Data": "Data",
+      "Sheet": "Sheet",
+      "Idx": "Idx",
+      "Corner": "Corner",
+      "Time": "Time",
+      "Scene": "Scene",
+      "Pix": "Pix"
+     }
+    }
+   },
+   "pins": {
+    "BaseColor": "Px",
+    "Opacity": "Px.A",
+    "Roughness": "Rough",
+    "WorldPositionOffset": "Vert"
+   }
+  },
+  {
+   "type": "material",
+   "path": "/Game/FX/M_FxPuff",
+   "props": {
+    "BlendMode": "BLEND_Translucent",
+    "TwoSided": true,
+    "TranslucencyLightingMode": "TLM_VolumetricNonDirectional",
+    "bEnableResponsiveAA": true,
+    "TranslucencyDirectionalLightingIntensity": 1.0
+   },
+   "nodes": {
+    "Corner": {
+     "class": "TextureCoordinate",
+     "props": {
+      "CoordinateIndex": 0
+     }
+    },
+    "Idx": {
+     "class": "TextureCoordinate",
+     "props": {
+      "CoordinateIndex": 1
+     }
+    },
+    "Time": {
+     "class": "Time"
+    },
+    "P0": {
+     "class": "WorldPosition",
+     "props": {
+      "WorldPositionShaderOffset": "WPT_ExcludeAllShaderOffsets"
+     }
+    },
+    "Pix": {
+     "class": "PixelDepth"
+    },
+    "Scene": {
+     "class": "SceneDepth"
+    },
+    "Data": {
+     "texture": "Data",
+     "default": "/Game/World/RT_Ripples"
+    },
+    "Sheet": {
+     "texture": "Sheet",
+     "default": "/Game/FX/T_FxPuff"
+    },
+    "Rough": {
+     "scalar": "Rough",
+     "default": 0.6
+    },
+    "Vert": {
+     "custom": "return DF_Vertex(Data, Idx.x, Corner, Time, 1, P0);",
+     "include": [
+      "/DinoHunter/DinoFx.ush"
+     ],
+     "out": "float3",
+     "in": {
+      "Data": "Data",
+      "Idx": "Idx",
+      "Corner": "Corner",
+      "Time": "Time",
+      "P0": "P0"
+     }
+    },
+    "Px": {
+     "custom": "float4 C = DF_Pixel(Data, Sheet, SheetSampler, Idx.x, Corner, Time, 1, Scene, Pix); A = C.a; return C.rgb;",
+     "include": [
+      "/DinoHunter/DinoFx.ush"
+     ],
+     "out": "float3",
+     "outs": {
+      "A": "float"
+     },
+     "in": {
+      "Data": "Data",
+      "Sheet": "Sheet",
+      "Idx": "Idx",
+      "Corner": "Corner",
+      "Time": "Time",
+      "Scene": "Scene",
+      "Pix": "Pix"
+     }
+    }
+   },
+   "pins": {
+    "BaseColor": "Px",
+    "Opacity": "Px.A",
+    "Roughness": "Rough",
+    "WorldPositionOffset": "Vert"
+   }
+  },
+  {
+   "type": "material",
+   "path": "/Game/FX/M_FxDebris",
+   "props": {
+    "BlendMode": "BLEND_Masked",
+    "TwoSided": true,
+    "OpacityMaskClipValue": 0.4
+   },
+   "nodes": {
+    "Corner": {
+     "class": "TextureCoordinate",
+     "props": {
+      "CoordinateIndex": 0
+     }
+    },
+    "Idx": {
+     "class": "TextureCoordinate",
+     "props": {
+      "CoordinateIndex": 1
+     }
+    },
+    "Time": {
+     "class": "Time"
+    },
+    "P0": {
+     "class": "WorldPosition",
+     "props": {
+      "WorldPositionShaderOffset": "WPT_ExcludeAllShaderOffsets"
+     }
+    },
+    "Data": {
+     "texture": "Data",
+     "default": "/Game/World/RT_Ripples"
+    },
+    "Sheet": {
+     "texture": "Sheet",
+     "default": "/Game/FX/T_FxDebris"
+    },
+    "Rough": {
+     "scalar": "Rough",
+     "default": 0.75
+    },
+    "Vert": {
+     "custom": "return DF_Vertex(Data, Idx.x, Corner, Time, 2, P0);",
+     "include": [
+      "/DinoHunter/DinoFx.ush"
+     ],
+     "out": "float3",
+     "in": {
+      "Data": "Data",
+      "Idx": "Idx",
+      "Corner": "Corner",
+      "Time": "Time",
+      "P0": "P0"
+     }
+    },
+    "Px": {
+     "custom": "FDFParticle P = DF_Load(Data, Idx.x); float4 T = Sheet.Sample(SheetSampler, DF_SheetUV(Corner, P.Cell)); A = T.a; return P.Tint > 4.5 && P.Tint < 5.5 ? lerp(DF_Tint(5), T.rgb, 0.15) : T.rgb * 0.75;",
+     "include": [
+      "/DinoHunter/DinoFx.ush"
+     ],
+     "out": "float3",
+     "outs": {
+      "A": "float"
+     },
+     "in": {
+      "Data": "Data",
+      "Sheet": "Sheet",
+      "Idx": "Idx",
+      "Corner": "Corner"
+     }
+    }
+   },
+   "pins": {
+    "BaseColor": "Px",
+    "OpacityMask": "Px.A",
+    "Roughness": "Rough",
+    "WorldPositionOffset": "Vert"
+   }
+  },
+  {
+   "type": "material",
+   "path": "/Game/FX/M_FxLeaves",
+   "model": "MSM_TwoSidedFoliage",
+   "props": {
+    "BlendMode": "BLEND_Masked",
+    "TwoSided": true,
+    "OpacityMaskClipValue": 0.35
+   },
+   "nodes": {
+    "Corner": {
+     "class": "TextureCoordinate",
+     "props": {
+      "CoordinateIndex": 0
+     }
+    },
+    "Idx": {
+     "class": "TextureCoordinate",
+     "props": {
+      "CoordinateIndex": 1
+     }
+    },
+    "Time": {
+     "class": "Time"
+    },
+    "P0": {
+     "class": "WorldPosition",
+     "props": {
+      "WorldPositionShaderOffset": "WPT_ExcludeAllShaderOffsets"
+     }
+    },
+    "EnvLeaf": {
+     "mpc": "EnvLeaf"
+    },
+    "EnvWind": {
+     "mpc": "EnvWind"
+    },
+    "EnvMisc": {
+     "mpc": "EnvMisc"
+    },
+    "CamPos": {
+     "class": "CameraPositionWS"
+    },
+    "Canopy": {
+     "texture": "Canopy",
+     "default": "/Game/World/RT_Ripples"
+    },
+    "Map": {
+     "vector": "Map",
+     "default": [
+      203200,
+      200,
+      2033,
+      0
+     ]
+    },
+    "Sheet": {
+     "texture": "Sheet",
+     "default": "/Game/FX/T_FxDebris"
+    },
+    "Rough": {
+     "scalar": "Rough",
+     "default": 0.6
+    },
+    "Vert": {
+     "custom": "return DF_LeafVertex(Idx.x, Corner, Time, CamPos, Canopy, Map, EnvWind, EnvLeaf, EnvMisc, P0);",
+     "include": [
+      "/DinoHunter/DinoFx.ush"
+     ],
+     "out": "float3",
+     "in": {
+      "Idx": "Idx",
+      "Corner": "Corner",
+      "Time": "Time",
+      "CamPos": "CamPos",
+      "Canopy": "Canopy",
+      "Map": "Map.RGBA",
+      "EnvWind": "EnvWind",
+      "EnvLeaf": "EnvLeaf",
+      "EnvMisc": "EnvMisc",
+      "P0": "P0"
+     }
+    },
+    "Px": {
+     "custom": "float4 T = Sheet.Sample(SheetSampler, DF_SheetUV(Corner, DF_LeafCell(Idx.x, EnvLeaf))); A = T.a; Sub = T.rgb * 0.45; return T.rgb * 0.62;",
+     "include": [
+      "/DinoHunter/DinoFx.ush"
+     ],
+     "out": "float3",
+     "outs": {
+      "A": "float",
+      "Sub": "float3"
+     },
+     "in": {
+      "Sheet": "Sheet",
+      "Idx": "Idx",
+      "Corner": "Corner",
+      "EnvLeaf": "EnvLeaf"
+     }
+    }
+   },
+   "pins": {
+    "BaseColor": "Px",
+    "OpacityMask": "Px.A",
+    "SubsurfaceColor": "Px.Sub",
+    "Roughness": "Rough",
+    "WorldPositionOffset": "Vert"
+   }
+  },
+  {
+   "type": "material",
+   "path": "/Game/FX/M_BloodDecal",
+   "props": {
+    "MaterialDomain": "MD_DeferredDecal",
+    "BlendMode": "BLEND_Translucent"
+   },
+   "nodes": {
+    "Uv": {
+     "class": "TextureCoordinate"
+    },
+    "Info": {
+     "class": "DecalColor"
+    },
+    "Sheet": {
+     "texture": "Sheet",
+     "default": "/Game/FX/T_FxBlood"
+    },
+    "Px": {
+     "custom": "float4 C = DF_Blood(Sheet, SheetSampler, Uv.xy, float4(Info.rgb, 1.0), 1.0, Rough); A = C.a; return C.rgb;",
+     "include": [
+      "/DinoHunter/DinoFx.ush"
+     ],
+     "out": "float3",
+     "outs": {
+      "A": "float",
+      "Rough": "float"
+     },
+     "in": {
+      "Sheet": "Sheet",
+      "Uv": "Uv",
+      "Info": "Info"
+     }
+    }
+   },
+   "pins": {
+    "BaseColor": "Px",
+    "Opacity": "Px.A",
+    "Roughness": "Px.Rough"
+   }
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/fx/quads.dmesh",
+   "path": "/Game/FX/SM_FxQuads",
+   "materials": {
+    "*": "/Game/FX/M_FxPuff"
+   },
+   "no_df": true,
+   "full_uv": true,
+   "props": {
+    "PositiveBoundsExtension": "(X=400000,Y=400000,Z=100000)",
+    "NegativeBoundsExtension": "(X=400000,Y=400000,Z=100000)"
+   }
+  },
+  {
+   "type": "mesh",
+   "src": "Assets/build/fx/air.dmesh",
+   "path": "/Game/FX/SM_FxAir",
+   "materials": {
+    "*": "/Game/FX/M_FxLeaves"
+   },
+   "no_df": true,
+   "full_uv": true,
+   "props": {
+    "PositiveBoundsExtension": "(X=400000,Y=400000,Z=100000)",
+    "NegativeBoundsExtension": "(X=400000,Y=400000,Z=100000)"
+   }
+  }
+ ]
+}

@@ -1,0 +1,2911 @@
+{
+ "missing": {
+  "Scene": [
+   "Timelapse"
+  ],
+  "Species": [
+   "Ankylosaurus",
+   "Gallimimus",
+   "Rifle"
+  ],
+  "Weather": [
+   "Fog",
+   "Rain",
+   "Snow"
+  ],
+  "Season": [
+   "Spring",
+   "Winter"
+  ],
+  "Camera": [
+   "Free",
+   "Bullet"
+  ],
+  "AutoPlay": [
+   "Walk",
+   "Stalk",
+   "Reload"
+  ],
+  "Timelapse": [
+   "Day",
+   "Seasons"
+  ],
+  "Options": [
+   "CameraPath"
+  ]
+ },
+ "runs": {
+  "smoke03": {
+   "args": {
+    "Scene": "World",
+    "Place": "Lake",
+    "Weather": "Clear",
+    "Season": "Summer",
+    "Camera": "Player",
+    "HUD": "0",
+    "Hour": "5.91",
+    "Seconds": "6",
+    "Snap": "_scratch/frames/smoke03",
+    "SnapEvery": "1.5",
+    "ResX": "1280",
+    "ResY": "720"
+   },
+   "log": {
+    "file": "DinoHunter/Saved/Logs/astra_smoke03.log",
+    "sha256": "7103024d70b7a03cd2371660123ba0aa86f9c4683cd1ad81c75195b275e80c98"
+   },
+   "start": {
+    "Scene": "World",
+    "Species": "None",
+    "Count": "-1",
+    "Distance": "131",
+    "Place": "Lake",
+    "Hour": "5.91",
+    "Weather": "Clear",
+    "Season": "Summer",
+    "Seed": "1"
+   },
+   "events": [],
+   "frames": [
+    {
+     "file": "_scratch/frames/smoke03/000_000.0.png",
+     "sha256": "8f83ef58c7d20eeba4665c180b95129bfc3db809a5b905f7968a9c1118eab7f9"
+    },
+    {
+     "file": "_scratch/frames/smoke03/004_006.0.png",
+     "sha256": "1198c6cb86c4a706ba7af912bd4ef54cb7835ea0b6f68a986257d93f8ae69bf1"
+    }
+   ],
+   "last_s": 6.0
+  },
+  "trike_o03": {
+   "args": {
+    "Scene": "Showcase",
+    "Species": "Triceratops",
+    "Place": "River",
+    "Weather": "Clear",
+    "Season": "Summer",
+    "Camera": "Orbit",
+    "HUD": "0",
+    "Hour": "14.5",
+    "Seconds": "16",
+    "Variant": "OldBull",
+    "Snap": "_scratch/frames/trike_o03",
+    "SnapEvery": "1.5",
+    "ResX": "1280",
+    "ResY": "720"
+   },
+   "log": {
+    "file": "DinoHunter/Saved/Logs/astra_trike_o03.log",
+    "sha256": "85213f5a48f2050f706330d3779c061118fbd18bc5fa039376e91b20f4a59833"
+   },
+   "start": {
+    "Scene": "Showcase",
+    "Species": "Triceratops",
+    "Count": "-1",
+    "Distance": "103",
+    "Place": "River",
+    "Hour": "14.50",
+    "Weather": "Clear",
+    "Season": "Summer",
+    "Seed": "1"
+   },
+   "events": [
+    "showcase"
+   ],
+   "frames": [
+    {
+     "file": "_scratch/frames/trike_o03/000_000.0.png",
+     "sha256": "b0cf8c523bd8152ba207f8396830900c5cb45fe18ce5f8b2ebef5853381b1994"
+    },
+    {
+     "file": "_scratch/frames/trike_o03/010_015.0.png",
+     "sha256": "2d8cca8adc72ad3575ed2ce985569db9b608e4b5139c92055cfddb33e07f3e49"
+    }
+   ],
+   "last_s": 15.0
+  },
+  "trike_y03": {
+   "args": {
+    "Scene": "Showcase",
+    "Species": "Triceratops",
+    "Place": "River",
+    "Weather": "Clear",
+    "Season": "Summer",
+    "Camera": "Orbit",
+    "HUD": "0",
+    "Hour": "14.5",
+    "Seconds": "17",
+    "Variant": "Juvenile",
+    "Snap": "_scratch/frames/trike_y03",
+    "SnapEvery": "1.5",
+    "ResX": "1280",
+    "ResY": "720"
+   },
+   "log": {
+    "file": "DinoHunter/Saved/Logs/astra_trike_y03.log",
+    "sha256": "67066c45c9995377f22feed65b83f2114ac9c5ccf947e07ea86245e289a76e65"
+   },
+   "start": {
+    "Scene": "Showcase",
+    "Species": "Triceratops",
+    "Count": "-1",
+    "Distance": "103",
+    "Place": "River",
+    "Hour": "14.50",
+    "Weather": "Clear",
+    "Season": "Summer",
+    "Seed": "1"
+   },
+   "events": [
+    "showcase"
+   ],
+   "frames": [
+    {
+     "file": "_scratch/frames/trike_y03/000_000.0.png",
+     "sha256": "661f34d7054013b2e30485e6c4d941070aeda45c699725eab963721c1f938091"
+    },
+    {
+     "file": "_scratch/frames/trike_y03/011_016.5.png",
+     "sha256": "255061162b6990ce96c070c60445ffe91cb4b7125ed25b55e5a9ea3a4236e8ec"
+    }
+   ],
+   "last_s": 16.5
+  },
+  "camp12": {
+   "args": {
+    "Scene": "Camp",
+    "Place": "Camp",
+    "Weather": "Clear",
+    "Season": "Summer",
+    "HUD": "0",
+    "Hour": "5.86",
+    "Seconds": "6",
+    "Event": "Standing",
+    "Snap": "_scratch/frames/camp12",
+    "SnapEvery": "1.5",
+    "ResX": "1600",
+    "ResY": "900"
+   },
+   "log": {
+    "file": "DinoHunter/Saved/Logs/astra_camp12.log",
+    "sha256": "fe47bfffe161851fe7baaaa8b974b2fdeaf06572eb81453fb442582e58ac62a9"
+   },
+   "start": {
+    "Scene": "Camp",
+    "Species": "None",
+    "Count": "-1",
+    "Distance": "131",
+    "Place": "Camp",
+    "Hour": "5.86",
+    "Weather": "Clear",
+    "Season": "Summer",
+    "Seed": "1"
+   },
+   "events": [],
+   "frames": [
+    {
+     "file": "_scratch/frames/camp12/000_000.0.png",
+     "sha256": "6f2cecac7ddc1599030f1cd07f0d906810b476190e86a9608769748f10b995d6"
+    },
+    {
+     "file": "_scratch/frames/camp12/004_006.0.png",
+     "sha256": "65149adc2e41a6ffbd2c596c888ff347326c70a20792fca3703fa0c118a81372"
+    }
+   ],
+   "last_s": 6.0
+  },
+  "fall01": {
+   "args": {
+    "Scene": "Showcase",
+    "Species": "Triceratops",
+    "Place": "River",
+    "Weather": "Clear",
+    "Season": "Summer",
+    "Camera": "Orbit",
+    "HUD": "0",
+    "Hour": "14.5",
+    "Seconds": "10",
+    "Snap": "_scratch/frames/fall01",
+    "TestBody": "die",
+    "SnapEvery": "0.25",
+    "ResX": "1280",
+    "ResY": "720"
+   },
+   "log": {
+    "file": "DinoHunter/Saved/Logs/astra_fall01.log",
+    "sha256": "680b2746970cbe225f3a32257b2a872a9e1946b8397c30728eb5a3bc2fc12949"
+   },
+   "start": {
+    "Scene": "Showcase",
+    "Species": "Triceratops",
+    "Count": "-1",
+    "Distance": "103",
+    "Place": "River",
+    "Hour": "14.50",
+    "Weather": "Clear",
+    "Season": "Summer",
+    "Seed": "1"
+   },
+   "events": [
+    "showcase",
+    "death"
+   ],
+   "frames": [
+    {
+     "file": "_scratch/frames/fall01/000_000.0.png",
+     "sha256": "f22937245f1de4cdc77bdf325940b691769b5b8964ed5e7ffbaab0f818011062"
+    },
+    {
+     "file": "_scratch/frames/fall01/040_010.0.png",
+     "sha256": "5369de1b6c7e9c9039d71913c01ec8e05d3a8937acc4b17b567eb6e878cbb962"
+    }
+   ],
+   "last_s": 10.0
+  },
+  "hunt05": {
+   "args": {
+    "Scene": "Hunt",
+    "Species": "Triceratops",
+    "Place": "River",
+    "Weather": "Clear",
+    "Season": "Summer",
+    "AutoPlay": "Hunt",
+    "HUD": "1",
+    "Count": "1",
+    "Distance": "60",
+    "Hour": "16.5",
+    "Seed": "7",
+    "Seconds": "102",
+    "Snap": "_scratch/frames/hunt05",
+    "SnapEvery": "1.5",
+    "ResX": "1280",
+    "ResY": "720"
+   },
+   "log": {
+    "file": "DinoHunter/Saved/Logs/astra_hunt05.log",
+    "sha256": "88053879ff47d2f454f21aee5584e57e149926e1cd1f8c15dbfd00f49c68c1eb"
+   },
+   "start": {
+    "Scene": "Hunt",
+    "Species": "Triceratops",
+    "Count": "1",
+    "Distance": "60",
+    "Place": "River",
+    "Hour": "16.50",
+    "Weather": "Clear",
+    "Season": "Summer",
+    "Seed": "7"
+   },
+   "events": [
+    "shot",
+    "hit",
+    "alarm",
+    "death",
+    "trophy",
+    "journal"
+   ],
+   "frames": [
+    {
+     "file": "_scratch/frames/hunt05/000_000.0.png",
+     "sha256": "eca4a274d699614b7c4f587258d8679767ecc12395fd2ee12c65336774ce8a9d"
+    },
+    {
+     "file": "_scratch/frames/hunt05/068_102.0.png",
+     "sha256": "2a56e2bc09ac53ec98a81e775357e7f7b037fb45393a8f6347a6f3910cbda180"
+    }
+   ],
+   "last_s": 102.0
+  },
+  "para07": {
+   "args": {
+    "Scene": "Showcase",
+    "Species": "Parasaurolophus",
+    "Place": "Lake",
+    "Weather": "Clear",
+    "Season": "Summer",
+    "Camera": "Orbit",
+    "HUD": "0",
+    "Hour": "17.9",
+    "Seconds": "15",
+    "Event": "RearUp",
+    "Snap": "_scratch/frames/para07",
+    "SnapEvery": "0.8",
+    "ResX": "1600",
+    "ResY": "900"
+   },
+   "log": {
+    "file": "DinoHunter/Saved/Logs/astra_para07.log",
+    "sha256": "c4186e8bac267d30471087a2d043a0054b831ee446d8e65ab988fd483bd37428"
+   },
+   "start": {
+    "Scene": "Showcase",
+    "Species": "Parasaurolophus",
+    "Count": "-1",
+    "Distance": "121",
+    "Place": "Lake",
+    "Hour": "17.90",
+    "Weather": "Clear",
+    "Season": "Summer",
+    "Seed": "1"
+   },
+   "events": [
+    "showcase"
+   ],
+   "frames": [
+    {
+     "file": "_scratch/frames/para07/000_000.0.png",
+     "sha256": "14c54dcbe4c7d71e4a7b17e6c3ebfcb7f13e7df646f821095753231505b720ff"
+    },
+    {
+     "file": "_scratch/frames/para07/018_014.4.png",
+     "sha256": "d0a677b7c3eb4114045975ddf0b05e969d99660524618dde1ff0d005771fde99"
+    }
+   ],
+   "last_s": 14.4
+  },
+  "firsthunt": {
+   "args": {
+    "Scene": "Hunt",
+    "Species": "Triceratops",
+    "Place": "River",
+    "Weather": "Clear",
+    "Season": "Summer",
+    "AutoPlay": "Shoot",
+    "HUD": "0",
+    "Count": "1",
+    "Distance": "56",
+    "Hour": "16.5",
+    "Seed": "0",
+    "Seconds": "10",
+    "Record": "_scratch/clips/firsthunt",
+    "ResX": "2560",
+    "ResY": "1440"
+   },
+   "log": {
+    "file": "DinoHunter/Saved/Logs/astra_firsthunt.log",
+    "sha256": "5fb31c10d68ad9acc4c49e1bac11e6129f93a757aa6ef103d0ac2054977d98c3"
+   },
+   "start": {
+    "Scene": "Hunt",
+    "Species": "Triceratops",
+    "Count": "1",
+    "Distance": "56",
+    "Place": "River",
+    "Hour": "16.50",
+    "Weather": "Clear",
+    "Season": "Summer",
+    "Seed": "0"
+   },
+   "events": [
+    "shot",
+    "hit",
+    "alarm"
+   ],
+   "frame_count": 600,
+   "movie": {
+    "file": "_scratch/clips/firsthunt.mp4",
+    "sha256": "5dcd8e3a06a923ca84306ceceeae3f1760fb524b31176701af8c8780a1ff10dd"
+   },
+   "timeline": {
+    "file": "_scratch/clips/firsthunt.events.json",
+    "sha256": "bdd115b975696f52b20170002dc3ad583f51dc371d9c522d4ac07e6fa98e4482"
+   }
+  },
+  "rexscope02": {
+   "args": {
+    "Scene": "Hunt",
+    "Species": "TRex",
+    "Place": "River",
+    "Weather": "Clear",
+    "Season": "Summer",
+    "Camera": "Scope",
+    "HUD": "0",
+    "Count": "1",
+    "Distance": "29",
+    "Hour": "6.9",
+    "Seed": "14",
+    "Seconds": "14",
+    "Snap": "_scratch/frames/rexscope02",
+    "SnapEvery": "1.5",
+    "ResX": "1600",
+    "ResY": "900"
+   },
+   "log": {
+    "file": "DinoHunter/Saved/Logs/astra_rexscope02.log",
+    "sha256": "2dff6da0fa87b34797d4babc23c6ff1f0158bb27ad07025a7d8b63e5f4a7f936"
+   },
+   "start": {
+    "Scene": "Hunt",
+    "Species": "TRex",
+    "Count": "1",
+    "Distance": "29",
+    "Place": "River",
+    "Hour": "6.90",
+    "Weather": "Clear",
+    "Season": "Summer",
+    "Seed": "14"
+   },
+   "events": [],
+   "frames": [
+    {
+     "file": "_scratch/frames/rexscope02/000_000.0.png",
+     "sha256": "8266ee9d9c05e6c4193f737f9dd74564493c0df4d8c76fd9127a7edfb00f2741"
+    },
+    {
+     "file": "_scratch/frames/rexscope02/009_013.5.png",
+     "sha256": "4c9ff6bb47e4ebb54547163569e15e5ec803306aaa2222732752eec1f4b7e180"
+    }
+   ],
+   "last_s": 13.5
+  },
+  "rexnight01": {
+   "args": {
+    "Scene": "Hunt",
+    "Species": "TRex",
+    "Place": "OldForest",
+    "Weather": "Storm",
+    "Season": "Summer",
+    "Camera": "Player",
+    "AutoPlay": "Hunt",
+    "HUD": "0",
+    "Count": "1",
+    "Distance": "60",
+    "Hour": "22",
+    "Seed": "7",
+    "Seconds": "30",
+    "Snap": "_scratch/frames/rexnight01",
+    "SnapEvery": ".8",
+    "ResX": "1440",
+    "ResY": "810"
+   },
+   "log": {
+    "file": "DinoHunter/Saved/Logs/astra_rexnight01.log",
+    "sha256": "65badf4c9afc950c9dd6cb9dd4d3b51e9dbf59d4538e29e3a86d4c8adf1185b5"
+   },
+   "start": {
+    "Scene": "Hunt",
+    "Species": "TRex",
+    "Count": "1",
+    "Distance": "60",
+    "Place": "OldForest",
+    "Hour": "22.00",
+    "Weather": "Storm",
+    "Season": "Summer",
+    "Seed": "7"
+   },
+   "events": [],
+   "frames": [
+    {
+     "file": "_scratch/frames/rexnight01/000_000.0.png",
+     "sha256": "62dd17fad68bfe083d1682e65a8d29a14c6a45c100527ac4757d3d26df03b940"
+    },
+    {
+     "file": "_scratch/frames/rexnight01/037_029.6.png",
+     "sha256": "87e012cd6df5ae49bb55497bd29c9d47bd98dcd2e166be61638d9e21d8d4a4c3"
+    }
+   ],
+   "last_s": 29.6
+  },
+  "rexscope03": {
+   "args": {
+    "Scene": "Hunt",
+    "Species": "TRex",
+    "Place": "Lake",
+    "Weather": "Clear",
+    "Season": "Summer",
+    "Camera": "Scope",
+    "HUD": "0",
+    "Count": "1",
+    "Distance": "33",
+    "Hour": "20.15",
+    "Seed": "5",
+    "Seconds": "14",
+    "Snap": "_scratch/frames/rexscope03",
+    "SnapEvery": "1.5",
+    "ResX": "1600",
+    "ResY": "900"
+   },
+   "log": {
+    "file": "DinoHunter/Saved/Logs/astra_rexscope03.log",
+    "sha256": "24e3bc48c92065727e5b503b07e17fe3d2b9eba23d95dafb085ffa6bc54d6dc9"
+   },
+   "start": {
+    "Scene": "Hunt",
+    "Species": "TRex",
+    "Count": "1",
+    "Distance": "33",
+    "Place": "Lake",
+    "Hour": "20.15",
+    "Weather": "Clear",
+    "Season": "Summer",
+    "Seed": "5"
+   },
+   "events": [
+    "alarm"
+   ],
+   "frames": [
+    {
+     "file": "_scratch/frames/rexscope03/000_000.0.png",
+     "sha256": "2bdf32afb488f974e25ffd7c7e0bc4c7f2896f6d6f4cc0aacb08508694348cbd"
+    },
+    {
+     "file": "_scratch/frames/rexscope03/009_013.5.png",
+     "sha256": "b61f1f951a050e3bf4bc3ea76abe1330e81eabdbed2097392a26e41717a78bfa"
+    }
+   ],
+   "last_s": 13.5
+  },
+  "rexfall06": {
+   "args": {
+    "Scene": "Showcase",
+    "Species": "TRex",
+    "Place": "Meadow",
+    "Weather": "Clear",
+    "Season": "Summer",
+    "Camera": "Orbit",
+    "HUD": "0",
+    "Hour": "14.8",
+    "Seconds": "14",
+    "Snap": "_scratch/frames/rexfall06",
+    "TestBody": "die",
+    "SnapEvery": "0.33",
+    "ResX": "1280",
+    "ResY": "720"
+   },
+   "log": {
+    "file": "DinoHunter/Saved/Logs/astra_rexfall06.log",
+    "sha256": "854cf2f33ff8db2a0fa65f195ad3285350730ddbe345f045520b009337e4aa95"
+   },
+   "start": {
+    "Scene": "Showcase",
+    "Species": "TRex",
+    "Count": "-1",
+    "Distance": "75",
+    "Place": "Meadow",
+    "Hour": "14.80",
+    "Weather": "Clear",
+    "Season": "Summer",
+    "Seed": "1"
+   },
+   "events": [
+    "death"
+   ],
+   "frames": [
+    {
+     "file": "_scratch/frames/rexfall06/000_000.0.png",
+     "sha256": "e19d3105e1123e2ad3f8916b7584f09d337d9add663eed79caa618e23238ebd4"
+    },
+    {
+     "file": "_scratch/frames/rexfall06/042_013.9.png",
+     "sha256": "2088f1379ed3284375c39c21eb5627a8cd964e007b325c7b0466833d743989da"
+    }
+   ],
+   "last_s": 13.9
+  },
+  "rexfall07": {
+   "args": {
+    "Scene": "Showcase",
+    "Species": "TRex",
+    "Place": "Lake",
+    "Weather": "Clear",
+    "Season": "Summer",
+    "Camera": "Orbit",
+    "HUD": "0",
+    "Hour": "14.8",
+    "Seed": "12",
+    "Seconds": "13",
+    "Snap": "_scratch/frames/rexfall07",
+    "TestBody": "die",
+    "SnapEvery": "0.5",
+    "ResX": "1280",
+    "ResY": "720"
+   },
+   "log": {
+    "file": "DinoHunter/Saved/Logs/astra_rexfall07.log",
+    "sha256": "ad8fc43b55c434b75a0dcafad2feae1044830d34f46df4bc8690915564a10f2e"
+   },
+   "start": {
+    "Scene": "Showcase",
+    "Species": "TRex",
+    "Count": "-1",
+    "Distance": "51",
+    "Place": "Lake",
+    "Hour": "14.80",
+    "Weather": "Clear",
+    "Season": "Summer",
+    "Seed": "12"
+   },
+   "events": [
+    "death"
+   ],
+   "frames": [
+    {
+     "file": "_scratch/frames/rexfall07/000_000.0.png",
+     "sha256": "6e441f44ed13e1df35aa7707927cc4974b199b388a997e6c8a27da3ddca225e1"
+    },
+    {
+     "file": "_scratch/frames/rexfall07/026_013.0.png",
+     "sha256": "b4a907631fdab87e43575945d4b81ce08389f15fd18991da8814a9bfc29ece1c"
+    }
+   ],
+   "last_s": 13.0
+  },
+  "rexscope04": {
+   "args": {
+    "Scene": "Hunt",
+    "Species": "TRex",
+    "Place": "Lake",
+    "Weather": "Clear",
+    "Season": "Summer",
+    "Camera": "Scope",
+    "HUD": "0",
+    "Count": "1",
+    "Distance": "33",
+    "Hour": "20.15",
+    "Seed": "5",
+    "Seconds": "10",
+    "Snap": "_scratch/frames/rexscope04",
+    "SnapEvery": "1.5",
+    "ResX": "1600",
+    "ResY": "900"
+   },
+   "log": {
+    "file": "DinoHunter/Saved/Logs/astra_rexscope04.log",
+    "sha256": "47741a2a73711e2e288c5e30b2ce785d1e4702300436996bc9e44e047384e19f"
+   },
+   "start": {
+    "Scene": "Hunt",
+    "Species": "TRex",
+    "Count": "1",
+    "Distance": "33",
+    "Place": "Lake",
+    "Hour": "20.15",
+    "Weather": "Clear",
+    "Season": "Summer",
+    "Seed": "5"
+   },
+   "events": [
+    "alarm"
+   ],
+   "frames": [
+    {
+     "file": "_scratch/frames/rexscope04/000_000.0.png",
+     "sha256": "18d2370c4c014ffc8bb2a3d91d0e61325c57a2bec8148910f401bb4887679d3b"
+    },
+    {
+     "file": "_scratch/frames/rexscope04/006_009.0.png",
+     "sha256": "4959ff66d60e54384b18264bc8e8658f2ea27cea1184d105446206dcb31b89b3"
+    }
+   ],
+   "last_s": 9.0
+  },
+  "rexnight05": {
+   "args": {
+    "Scene": "Hunt",
+    "Species": "TRex",
+    "Place": "OldForest",
+    "Weather": "Storm",
+    "Season": "Summer",
+    "Camera": "Player",
+    "AutoPlay": "Hunt",
+    "HUD": "0",
+    "Count": "1",
+    "Distance": "60",
+    "Hour": "22",
+    "Seed": "7",
+    "Seconds": "42",
+    "Snap": "_scratch/frames/rexnight05",
+    "SnapEvery": ".55",
+    "ResX": "1280",
+    "ResY": "720"
+   },
+   "log": {
+    "file": "DinoHunter/Saved/Logs/astra_rexnight05.log",
+    "sha256": "3808b22af7af5c990c4c0cd4121978249add7672cac097d641d8a115f3afa1a8"
+   },
+   "start": {
+    "Scene": "Hunt",
+    "Species": "TRex",
+    "Count": "1",
+    "Distance": "60",
+    "Place": "OldForest",
+    "Hour": "22.00",
+    "Weather": "Storm",
+    "Season": "Summer",
+    "Seed": "7"
+   },
+   "events": [
+    "shot",
+    "hit",
+    "alarm"
+   ],
+   "frames": [
+    {
+     "file": "_scratch/frames/rexnight05/000_000.0.png",
+     "sha256": "55e99e8bbdf632b1a030c18cfa1ba027b5c03f70aef3e543866f2cbbc063aa03"
+    },
+    {
+     "file": "_scratch/frames/rexnight05/076_041.8.png",
+     "sha256": "d6983f38665081cbbdd88b1ded2dc64c29154f0fee88b6dd69ff81f033cc3ddd"
+    }
+   ],
+   "last_s": 41.8
+  },
+  "deino04": {
+   "args": {
+    "Scene": "Showcase",
+    "Species": "Deinonychus",
+    "Place": "River",
+    "Weather": "Clear",
+    "Season": "Summer",
+    "Camera": "Orbit",
+    "HUD": "0",
+    "Hour": "15.6",
+    "Seconds": "16",
+    "Snap": "_scratch/frames/deino04",
+    "SnapEvery": "0.55",
+    "ResX": "1600",
+    "ResY": "900"
+   },
+   "log": {
+    "file": "DinoHunter/Saved/Logs/astra_deino04.log",
+    "sha256": "4f5921e88bf6585c2ba76f8a8cd96c64f731065dca2ea6b3b62d2304450e047b"
+   },
+   "start": {
+    "Scene": "Showcase",
+    "Species": "Deinonychus",
+    "Count": "-1",
+    "Distance": "56",
+    "Place": "River",
+    "Hour": "15.60",
+    "Weather": "Clear",
+    "Season": "Summer",
+    "Seed": "1"
+   },
+   "events": [
+    "showcase"
+   ],
+   "frames": [
+    {
+     "file": "_scratch/frames/deino04/000_000.0.png",
+     "sha256": "e9db4bc0754aae55085cfaf3ee5a12d8847eefd450f5ce0ac0739e1b6ed5e097"
+    },
+    {
+     "file": "_scratch/frames/deino04/029_016.0.png",
+     "sha256": "5f49678f1ac00141c221c2299fd08061ebf5b073302de90df43b3d1237c6e417"
+    }
+   ],
+   "last_s": 16.0
+  },
+  "descope01": {
+   "args": {
+    "Scene": "Hunt",
+    "Species": "Deinonychus",
+    "Place": "River",
+    "Weather": "Clear",
+    "Season": "Summer",
+    "Camera": "Scope",
+    "HUD": "0",
+    "Count": "1",
+    "Distance": "15",
+    "Hour": "18.4",
+    "Seed": "0",
+    "Seconds": "14",
+    "Snap": "_scratch/frames/descope01",
+    "SnapEvery": "1.5",
+    "ResX": "1600",
+    "ResY": "900"
+   },
+   "log": {
+    "file": "DinoHunter/Saved/Logs/astra_descope01.log",
+    "sha256": "0f6eb7f0489735462fc074a152de7378668bf9d5d580038c12d90ba8cd0b58ff"
+   },
+   "start": {
+    "Scene": "Hunt",
+    "Species": "Deinonychus",
+    "Count": "1",
+    "Distance": "15",
+    "Place": "River",
+    "Hour": "18.40",
+    "Weather": "Clear",
+    "Season": "Summer",
+    "Seed": "0"
+   },
+   "events": [
+    "alarm"
+   ],
+   "frames": [
+    {
+     "file": "_scratch/frames/descope01/000_000.0.png",
+     "sha256": "6f07f8ec7410a9f052a8fa37aea0f0f978348dadc6c243a8a9e2680e45af1e7f"
+    },
+    {
+     "file": "_scratch/frames/descope01/009_013.5.png",
+     "sha256": "4facb79e0d0eeba462a3b551c70012b58f62690ef26ab781f2061897b99330d3"
+    }
+   ],
+   "last_s": 13.5
+  },
+  "deino05": {
+   "args": {
+    "Scene": "Showcase",
+    "Species": "Deinonychus",
+    "Place": "River",
+    "Weather": "Clear",
+    "Season": "Summer",
+    "Camera": "Orbit",
+    "HUD": "0",
+    "Hour": "7.6",
+    "Seconds": "11",
+    "Event": "Drink",
+    "Snap": "_scratch/frames/deino05",
+    "SnapEvery": "0.46",
+    "ResX": "1440",
+    "ResY": "810"
+   },
+   "log": {
+    "file": "DinoHunter/Saved/Logs/astra_deino05.log",
+    "sha256": "264ccde5756519e600aff5b23ff0062b29b31b87ec162f81a0466c9654309d6d"
+   },
+   "start": {
+    "Scene": "Showcase",
+    "Species": "Deinonychus",
+    "Count": "-1",
+    "Distance": "56",
+    "Place": "River",
+    "Hour": "7.60",
+    "Weather": "Clear",
+    "Season": "Summer",
+    "Seed": "1"
+   },
+   "events": [
+    "showcase"
+   ],
+   "frames": [
+    {
+     "file": "_scratch/frames/deino05/000_000.0.png",
+     "sha256": "d7d7b6fb8c99d265e825103ec08cfa97dd4af53be51b5d7a9016e5099f462b65"
+    },
+    {
+     "file": "_scratch/frames/deino05/023_010.6.png",
+     "sha256": "7cc05177d8c941b30a55e5353000eecd234948636062a7848f3cc9731bb7adca"
+    }
+   ],
+   "last_s": 10.6
+  },
+  "defall01": {
+   "args": {
+    "Scene": "Showcase",
+    "Species": "Deinonychus",
+    "Place": "Meadow",
+    "Weather": "Clear",
+    "Season": "Summer",
+    "Camera": "Orbit",
+    "HUD": "0",
+    "Hour": "14.8",
+    "Seed": "12",
+    "Seconds": "15",
+    "Snap": "_scratch/frames/defall01",
+    "TestBody": "die",
+    "SnapEvery": "0.36",
+    "ResX": "1280",
+    "ResY": "720"
+   },
+   "log": {
+    "file": "DinoHunter/Saved/Logs/astra_defall01.log",
+    "sha256": "f4d02db2b3eec90501f4216dfdeacf124cfec1c1c630297174dc7b0dd71f5f53"
+   },
+   "start": {
+    "Scene": "Showcase",
+    "Species": "Deinonychus",
+    "Count": "-1",
+    "Distance": "35",
+    "Place": "Meadow",
+    "Hour": "14.80",
+    "Weather": "Clear",
+    "Season": "Summer",
+    "Seed": "12"
+   },
+   "events": [
+    "death"
+   ],
+   "frames": [
+    {
+     "file": "_scratch/frames/defall01/000_000.0.png",
+     "sha256": "9f7e581a6e88cf2407f13f7b671e471b891bd6fbf291d644e9b5a674c41dda73"
+    },
+    {
+     "file": "_scratch/frames/defall01/041_014.8.png",
+     "sha256": "44b68d3318aeb83e79c7d3222ebdb6853c1a41cbb767841eca99ca111a525e27"
+    }
+   ],
+   "last_s": 14.8
+  },
+  "defall02": {
+   "args": {
+    "Scene": "Showcase",
+    "Species": "Deinonychus",
+    "Place": "Lake",
+    "Weather": "Clear",
+    "Season": "Summer",
+    "Camera": "Orbit",
+    "HUD": "0",
+    "Hour": "14.8",
+    "Seed": "5",
+    "Seconds": "15",
+    "Snap": "_scratch/frames/defall02",
+    "TestBody": "die",
+    "SnapEvery": "0.47",
+    "ResX": "1280",
+    "ResY": "720"
+   },
+   "log": {
+    "file": "DinoHunter/Saved/Logs/astra_defall02.log",
+    "sha256": "6470b554036c15b033bc4e8f43d7f1cca504943eb6209ea0c76804e48b78d1d8"
+   },
+   "start": {
+    "Scene": "Showcase",
+    "Species": "Deinonychus",
+    "Count": "-1",
+    "Distance": "40",
+    "Place": "Lake",
+    "Hour": "14.80",
+    "Weather": "Clear",
+    "Season": "Summer",
+    "Seed": "5"
+   },
+   "events": [
+    "death"
+   ],
+   "frames": [
+    {
+     "file": "_scratch/frames/defall02/000_000.0.png",
+     "sha256": "e0fb776eea59ebec1f266d4f405a14b04d4aba8e7dd94eacf804f349cc9f09f1"
+    },
+    {
+     "file": "_scratch/frames/defall02/031_014.6.png",
+     "sha256": "3a0075caa6b5277d9f3d1381791bf35b0b0119ae4dada174fd09554b3ccf93cd"
+    }
+   ],
+   "last_s": 14.6
+  },
+  "descope03": {
+   "args": {
+    "Scene": "Hunt",
+    "Species": "Deinonychus",
+    "Place": "River",
+    "Weather": "Clear",
+    "Season": "Summer",
+    "Camera": "Scope",
+    "HUD": "0",
+    "Count": "1",
+    "Distance": "14",
+    "Hour": "7.63",
+    "Seed": "0",
+    "Seconds": "10",
+    "Snap": "_scratch/frames/descope03",
+    "SnapEvery": "1.5",
+    "ResX": "1600",
+    "ResY": "900"
+   },
+   "log": {
+    "file": "DinoHunter/Saved/Logs/astra_descope03.log",
+    "sha256": "8ce5fdbf83b2a05b2526ee01e403d0d9ab494b9743edbf062193e5740bb4f7f9"
+   },
+   "start": {
+    "Scene": "Hunt",
+    "Species": "Deinonychus",
+    "Count": "1",
+    "Distance": "14",
+    "Place": "River",
+    "Hour": "7.63",
+    "Weather": "Clear",
+    "Season": "Summer",
+    "Seed": "0"
+   },
+   "events": [
+    "alarm"
+   ],
+   "frames": [
+    {
+     "file": "_scratch/frames/descope03/000_000.0.png",
+     "sha256": "dc180e32428084b8c6096a65e1769ceb625db60e2573efb18ed80eafee7ec351"
+    },
+    {
+     "file": "_scratch/frames/descope03/006_009.0.png",
+     "sha256": "f7542a0704eaf548fb6fd63fc637a98150f6333023019bb8b4905acbfdc04157"
+    }
+   ],
+   "last_s": 9.0
+  },
+  "deino06": {
+   "args": {
+    "Scene": "Showcase",
+    "Species": "Deinonychus",
+    "Place": "River",
+    "Weather": "Clear",
+    "Season": "Summer",
+    "Camera": "Orbit",
+    "HUD": "0",
+    "Hour": "16.18",
+    "Seconds": "15",
+    "Snap": "_scratch/frames/deino06",
+    "SnapEvery": "0.53",
+    "ResX": "1600",
+    "ResY": "900"
+   },
+   "log": {
+    "file": "DinoHunter/Saved/Logs/astra_deino06.log",
+    "sha256": "1052772af9642b2acdabdddcb1d6191adc6bf7c2e14cd8489fa407cf218586bf"
+   },
+   "start": {
+    "Scene": "Showcase",
+    "Species": "Deinonychus",
+    "Count": "-1",
+    "Distance": "56",
+    "Place": "River",
+    "Hour": "16.18",
+    "Weather": "Clear",
+    "Season": "Summer",
+    "Seed": "1"
+   },
+   "events": [
+    "showcase"
+   ],
+   "frames": [
+    {
+     "file": "_scratch/frames/deino06/000_000.0.png",
+     "sha256": "8c1b61d34e3bc830f1cd4550c012089b7b452b189127376eba93e3b621bf43a8"
+    },
+    {
+     "file": "_scratch/frames/deino06/028_014.8.png",
+     "sha256": "3c70ad78e0d4864f44bda87830b33e5490c83dd27c23ce2368a9fde1c6f8de5f"
+    }
+   ],
+   "last_s": 14.8
+  },
+  "deino07": {
+   "args": {
+    "Scene": "Showcase",
+    "Species": "Deinonychus",
+    "Place": "River",
+    "Weather": "Clear",
+    "Season": "Summer",
+    "Camera": "Orbit",
+    "HUD": "0",
+    "Hour": "16.18",
+    "Seconds": "7",
+    "Event": "Threat",
+    "Snap": "_scratch/frames/deino07",
+    "SnapEvery": "0.3",
+    "ResX": "1440",
+    "ResY": "810"
+   },
+   "log": {
+    "file": "DinoHunter/Saved/Logs/astra_deino07.log",
+    "sha256": "00a68b74e126e3e2e765fe0ce5cb6a7cb75463973deee5288f402776e9fa338f"
+   },
+   "start": {
+    "Scene": "Showcase",
+    "Species": "Deinonychus",
+    "Count": "-1",
+    "Distance": "56",
+    "Place": "River",
+    "Hour": "16.18",
+    "Weather": "Clear",
+    "Season": "Summer",
+    "Seed": "1"
+   },
+   "events": [
+    "showcase"
+   ],
+   "frames": [
+    {
+     "file": "_scratch/frames/deino07/000_000.0.png",
+     "sha256": "d58a9c55bcd0fb3eeab151ccc08752f3e988365f3092417ae3b0ef9009aa865e"
+    },
+    {
+     "file": "_scratch/frames/deino07/023_006.9.png",
+     "sha256": "e23fffd35cc6c18d74bce8ad8d7c36762e7c3e7e5a7afabb84fd56a4e8ba9d50"
+    }
+   ],
+   "last_s": 6.9
+  },
+  "descope05": {
+   "args": {
+    "Scene": "Hunt",
+    "Species": "Deinonychus",
+    "Place": "Lake",
+    "Weather": "Clear",
+    "Season": "Summer",
+    "Camera": "Scope",
+    "HUD": "0",
+    "Count": "1",
+    "Distance": "14",
+    "Hour": "7.23",
+    "Seed": "4",
+    "Seconds": "10",
+    "Snap": "_scratch/frames/descope05",
+    "SnapEvery": "1.5",
+    "ResX": "1600",
+    "ResY": "900"
+   },
+   "log": {
+    "file": "DinoHunter/Saved/Logs/astra_descope05.log",
+    "sha256": "4bbf1f40e5afe9ea3302c503d94fea4e4b31bbce2ca0b2f451edfe85a8967752"
+   },
+   "start": {
+    "Scene": "Hunt",
+    "Species": "Deinonychus",
+    "Count": "1",
+    "Distance": "14",
+    "Place": "Lake",
+    "Hour": "7.23",
+    "Weather": "Clear",
+    "Season": "Summer",
+    "Seed": "4"
+   },
+   "events": [
+    "alarm"
+   ],
+   "frames": [
+    {
+     "file": "_scratch/frames/descope05/000_000.0.png",
+     "sha256": "4617efbc204cefd09ea8340c48751b56906df11c8f911c4befd66bb2d86ad427"
+    },
+    {
+     "file": "_scratch/frames/descope05/006_009.0.png",
+     "sha256": "7489ab22f71ebd12a10eac66c39707773de53da984265246c3f68b6c9ab8179f"
+    }
+   ],
+   "last_s": 9.0
+  },
+  "descope06": {
+   "args": {
+    "Scene": "Hunt",
+    "Species": "Deinonychus",
+    "Place": "Lake",
+    "Weather": "Clear",
+    "Season": "Summer",
+    "Camera": "Scope",
+    "HUD": "0",
+    "Count": "1",
+    "Distance": "14",
+    "Hour": "16.9",
+    "Seed": "4",
+    "Seconds": "9",
+    "Snap": "_scratch/frames/descope06",
+    "SnapEvery": "1.5",
+    "ResX": "1600",
+    "ResY": "900"
+   },
+   "log": {
+    "file": "DinoHunter/Saved/Logs/astra_descope06.log",
+    "sha256": "6bb5a859a4160401d81a855a59bce2a0de1fd3e746b3fad34a3498d793253ea4"
+   },
+   "start": {
+    "Scene": "Hunt",
+    "Species": "Deinonychus",
+    "Count": "1",
+    "Distance": "14",
+    "Place": "Lake",
+    "Hour": "16.90",
+    "Weather": "Clear",
+    "Season": "Summer",
+    "Seed": "4"
+   },
+   "events": [
+    "alarm"
+   ],
+   "frames": [
+    {
+     "file": "_scratch/frames/descope06/000_000.0.png",
+     "sha256": "fff944467b80ae40a04d14d1ba605ee4e5e5b9b2464cd20214ad6bd368211c4b"
+    },
+    {
+     "file": "_scratch/frames/descope06/006_009.0.png",
+     "sha256": "a1dab03e0fb8b5182945e0fe6b79e3768c065a89746065e39037b5ba1ba27c0f"
+    }
+   ],
+   "last_s": 9.0
+  },
+  "defall03": {
+   "args": {
+    "Scene": "Showcase",
+    "Species": "Deinonychus",
+    "Place": "River",
+    "Weather": "Clear",
+    "Season": "Summer",
+    "Camera": "Orbit",
+    "HUD": "0",
+    "Hour": "14.8",
+    "Seed": "3",
+    "Seconds": "14",
+    "Snap": "_scratch/frames/defall03",
+    "TestBody": "die",
+    "SnapEvery": "0.39",
+    "ResX": "1440",
+    "ResY": "810"
+   },
+   "log": {
+    "file": "DinoHunter/Saved/Logs/astra_defall03.log",
+    "sha256": "064ca428dcd4348d79704844bb4c8e418dd1798c44eaffbdde37be9f44b8a602"
+   },
+   "start": {
+    "Scene": "Showcase",
+    "Species": "Deinonychus",
+    "Count": "-1",
+    "Distance": "33",
+    "Place": "River",
+    "Hour": "14.80",
+    "Weather": "Clear",
+    "Season": "Summer",
+    "Seed": "3"
+   },
+   "events": [
+    "death"
+   ],
+   "frames": [
+    {
+     "file": "_scratch/frames/defall03/000_000.0.png",
+     "sha256": "9530594e7a36cd1e22222f77a0bde49855baf39e441d0ea3f0b97165f0d16453"
+    },
+    {
+     "file": "_scratch/frames/defall03/035_013.7.png",
+     "sha256": "1ab071cdf7db101a1252e81cb851d1666f52b7f81a0e1fc136ccee7854bf9c25"
+    }
+   ],
+   "last_s": 13.7
+  },
+  "deino08": {
+   "args": {
+    "Scene": "Showcase",
+    "Species": "Deinonychus",
+    "Place": "River",
+    "Weather": "Clear",
+    "Season": "Summer",
+    "Camera": "Orbit",
+    "HUD": "0",
+    "Hour": "16.18",
+    "Seconds": "15",
+    "Snap": "_scratch/frames/deino08",
+    "SnapEvery": "0.53",
+    "ResX": "1600",
+    "ResY": "900"
+   },
+   "log": {
+    "file": "DinoHunter/Saved/Logs/astra_deino08.log",
+    "sha256": "84f1bb6a9d7d7a245a2e83b8723d748b04b82a40185fa7a4d04c85db6905c7c4"
+   },
+   "start": {
+    "Scene": "Showcase",
+    "Species": "Deinonychus",
+    "Count": "-1",
+    "Distance": "56",
+    "Place": "River",
+    "Hour": "16.18",
+    "Weather": "Clear",
+    "Season": "Summer",
+    "Seed": "1"
+   },
+   "events": [
+    "showcase"
+   ],
+   "frames": [
+    {
+     "file": "_scratch/frames/deino08/000_000.0.png",
+     "sha256": "0677286918e09c5d818a11e0093abdfb512904b297a12d0fb0ea61203c2ae3b5"
+    },
+    {
+     "file": "_scratch/frames/deino08/028_014.8.png",
+     "sha256": "ef6d16554b48eaafc82a8dc9b28c146d3caf908433a7f02c6f4c3cca61bc45c3"
+    }
+   ],
+   "last_s": 14.8
+  },
+  "deino09": {
+   "args": {
+    "Scene": "Showcase",
+    "Species": "Deinonychus",
+    "Place": "River",
+    "Weather": "Clear",
+    "Season": "Summer",
+    "Camera": "Orbit",
+    "HUD": "0",
+    "Hour": "16.18",
+    "Seconds": "7",
+    "Event": "Threat",
+    "Snap": "_scratch/frames/deino09",
+    "SnapEvery": "0.31",
+    "ResX": "1440",
+    "ResY": "810"
+   },
+   "log": {
+    "file": "DinoHunter/Saved/Logs/astra_deino09.log",
+    "sha256": "f908d0ef103c395b57a3e76130bf5c63494d75f0f87a4b5076c40f1b8166258c"
+   },
+   "start": {
+    "Scene": "Showcase",
+    "Species": "Deinonychus",
+    "Count": "-1",
+    "Distance": "56",
+    "Place": "River",
+    "Hour": "16.18",
+    "Weather": "Clear",
+    "Season": "Summer",
+    "Seed": "1"
+   },
+   "events": [
+    "showcase"
+   ],
+   "frames": [
+    {
+     "file": "_scratch/frames/deino09/000_000.0.png",
+     "sha256": "9fab54510f6f84994d549338fee88980be63e1f1ccc1e04ad25eb39506869b33"
+    },
+    {
+     "file": "_scratch/frames/deino09/022_006.8.png",
+     "sha256": "150d391e2b5c7fd8432352c3e99be841301961266500a8fd5a58c670a7504b13"
+    }
+   ],
+   "last_s": 6.8
+  },
+  "descope07": {
+   "args": {
+    "Scene": "Hunt",
+    "Species": "Deinonychus",
+    "Place": "Lake",
+    "Weather": "Clear",
+    "Season": "Summer",
+    "Camera": "Scope",
+    "HUD": "0",
+    "Count": "1",
+    "Distance": "14",
+    "Hour": "16.9",
+    "Seed": "4",
+    "Seconds": "9",
+    "Snap": "_scratch/frames/descope07",
+    "SnapEvery": "1.5",
+    "ResX": "1600",
+    "ResY": "900"
+   },
+   "log": {
+    "file": "DinoHunter/Saved/Logs/astra_descope07.log",
+    "sha256": "fa7a740e9b1dfb91408fd20979561f5fc2ac7fce2d857000731d7f16e6a7d315"
+   },
+   "start": {
+    "Scene": "Hunt",
+    "Species": "Deinonychus",
+    "Count": "1",
+    "Distance": "14",
+    "Place": "Lake",
+    "Hour": "16.90",
+    "Weather": "Clear",
+    "Season": "Summer",
+    "Seed": "4"
+   },
+   "events": [
+    "alarm"
+   ],
+   "frames": [
+    {
+     "file": "_scratch/frames/descope07/000_000.0.png",
+     "sha256": "89e6201e19cfb73e3ac880446c9bd6f70017bd0c8737aba1e9eb5340b7bf3323"
+    },
+    {
+     "file": "_scratch/frames/descope07/006_009.0.png",
+     "sha256": "5844cfe12ba97291e1e3c2868846b55d971666b1b856c21c912880cac633895b"
+    }
+   ],
+   "last_s": 9.0
+  },
+  "defall04": {
+   "args": {
+    "Scene": "Showcase",
+    "Species": "Deinonychus",
+    "Place": "Lake",
+    "Weather": "Clear",
+    "Season": "Summer",
+    "Camera": "Orbit",
+    "HUD": "0",
+    "Hour": "14.8",
+    "Seed": "3",
+    "Seconds": "14",
+    "Snap": "_scratch/frames/defall04",
+    "TestBody": "die",
+    "SnapEvery": "0.39",
+    "ResX": "1440",
+    "ResY": "810"
+   },
+   "log": {
+    "file": "DinoHunter/Saved/Logs/astra_defall04.log",
+    "sha256": "ee1be8b7baae9ae5cba4e536a28537bee533c1da592a079465d1ee02ad4b7190"
+   },
+   "start": {
+    "Scene": "Showcase",
+    "Species": "Deinonychus",
+    "Count": "-1",
+    "Distance": "33",
+    "Place": "Lake",
+    "Hour": "14.80",
+    "Weather": "Clear",
+    "Season": "Summer",
+    "Seed": "3"
+   },
+   "events": [
+    "death"
+   ],
+   "frames": [
+    {
+     "file": "_scratch/frames/defall04/000_000.0.png",
+     "sha256": "722dc612dc527ffe34f7d2acb48ca372e91c07ea023c9c47555bac5fb3130ece"
+    },
+    {
+     "file": "_scratch/frames/defall04/035_013.7.png",
+     "sha256": "ed69201ac823c148447f1de63fa066dc1ceb3409c6f386951e636d56cc0fb40c"
+    }
+   ],
+   "last_s": 13.7
+  },
+  "defall05": {
+   "args": {
+    "Scene": "Showcase",
+    "Species": "Deinonychus",
+    "Place": "Lake",
+    "Weather": "Clear",
+    "Season": "Summer",
+    "Camera": "Orbit",
+    "HUD": "0",
+    "Hour": "14.8",
+    "Seed": "3",
+    "Seconds": "12",
+    "Snap": "_scratch/frames/defall05",
+    "TestBody": "die",
+    "SnapEvery": "0.46",
+    "ResX": "1440",
+    "ResY": "810"
+   },
+   "log": {
+    "file": "DinoHunter/Saved/Logs/astra_defall05.log",
+    "sha256": "a04db0e9f958bf4c893e0e2093b14ebf31c9e351ed19cd88a2ecb51c85024aee"
+   },
+   "start": {
+    "Scene": "Showcase",
+    "Species": "Deinonychus",
+    "Count": "-1",
+    "Distance": "33",
+    "Place": "Lake",
+    "Hour": "14.80",
+    "Weather": "Clear",
+    "Season": "Summer",
+    "Seed": "3"
+   },
+   "events": [
+    "death"
+   ],
+   "frames": [
+    {
+     "file": "_scratch/frames/defall05/000_000.0.png",
+     "sha256": "4f27070484804199beea2db9a7cb841233d641f80a2c84a308874cf08a643fb9"
+    },
+    {
+     "file": "_scratch/frames/defall05/026_012.0.png",
+     "sha256": "15829e8c1ab9ecbffdab4d34f09d84460bd5763ad74833ee56394b4579f2b3db"
+    }
+   ],
+   "last_s": 12.0
+  },
+  "defall06": {
+   "args": {
+    "Scene": "Showcase",
+    "Species": "Deinonychus",
+    "Place": "Lake",
+    "Weather": "Clear",
+    "Season": "Summer",
+    "Camera": "Orbit",
+    "HUD": "0",
+    "Hour": "14.8",
+    "Seed": "3",
+    "Seconds": "10",
+    "Snap": "_scratch/frames/defall06",
+    "TestBody": "die",
+    "SnapEvery": "0.36",
+    "ResX": "1440",
+    "ResY": "810"
+   },
+   "log": {
+    "file": "DinoHunter/Saved/Logs/astra_defall06.log",
+    "sha256": "e466ae9a942b9c4c139173ba9e07af1ccb799ab6d2c3bd9810d1bd41b13156ba"
+   },
+   "start": {
+    "Scene": "Showcase",
+    "Species": "Deinonychus",
+    "Count": "-1",
+    "Distance": "33",
+    "Place": "Lake",
+    "Hour": "14.80",
+    "Weather": "Clear",
+    "Season": "Summer",
+    "Seed": "3"
+   },
+   "events": [
+    "death"
+   ],
+   "frames": [
+    {
+     "file": "_scratch/frames/defall06/000_000.0.png",
+     "sha256": "863bf9b33c4857f6714669b6861a54e2e2d8157524ebbfe72a06c5bb2b11195a"
+    },
+    {
+     "file": "_scratch/frames/defall06/027_009.7.png",
+     "sha256": "34cbe13447e778690547b1598e81847a2de21c841c0072815647ace036d0e84a"
+    }
+   ],
+   "last_s": 9.7
+  },
+  "defall07": {
+   "args": {
+    "Scene": "Showcase",
+    "Species": "Deinonychus",
+    "Place": "AspenSlope",
+    "Weather": "Clear",
+    "Season": "Summer",
+    "Camera": "Orbit",
+    "HUD": "0",
+    "Hour": "14.8",
+    "Seed": "3",
+    "Seconds": "12",
+    "Snap": "_scratch/frames/defall07",
+    "TestBody": "die",
+    "SnapEvery": "0.42",
+    "ResX": "1440",
+    "ResY": "810"
+   },
+   "log": {
+    "file": "DinoHunter/Saved/Logs/astra_defall07.log",
+    "sha256": "0086ff3a21d840458bed1e9641e6ac2b913d35d6edceca8fbc7b121b7b805444"
+   },
+   "start": {
+    "Scene": "Showcase",
+    "Species": "Deinonychus",
+    "Count": "-1",
+    "Distance": "33",
+    "Place": "AspenSlope",
+    "Hour": "14.80",
+    "Weather": "Clear",
+    "Season": "Summer",
+    "Seed": "3"
+   },
+   "events": [
+    "death"
+   ],
+   "frames": [
+    {
+     "file": "_scratch/frames/defall07/000_000.0.png",
+     "sha256": "3ec9ca9441901c66ab129f5be945b320a044f4ee8c4e2306af3864f1de15cdd1"
+    },
+    {
+     "file": "_scratch/frames/defall07/028_011.8.png",
+     "sha256": "fe24d258ca535968155bda745b449dc8662f464ece5f03d7125dbbc67ab200f0"
+    }
+   ],
+   "last_s": 11.8
+  },
+  "pachi01": {
+   "args": {
+    "Scene": "Showcase",
+    "Species": "Pachycephalosaurus",
+    "Place": "AspenSlope",
+    "Weather": "Clear",
+    "Season": "Summer",
+    "Camera": "Orbit",
+    "HUD": "0",
+    "Hour": "16.6",
+    "Seconds": "23",
+    "Snap": "_scratch/frames/pachi01",
+    "SnapEvery": "0.68",
+    "ResX": "1600",
+    "ResY": "900"
+   },
+   "log": {
+    "file": "DinoHunter/Saved/Logs/astra_pachi01.log",
+    "sha256": "3672221349749d06c5beb78684d5ac60db5913909de78fabff81c7b428e019f3"
+   },
+   "start": {
+    "Scene": "Showcase",
+    "Species": "Pachycephalosaurus",
+    "Count": "-1",
+    "Distance": "113",
+    "Place": "AspenSlope",
+    "Hour": "16.60",
+    "Weather": "Clear",
+    "Season": "Summer",
+    "Seed": "1"
+   },
+   "events": [
+    "showcase"
+   ],
+   "frames": [
+    {
+     "file": "_scratch/frames/pachi01/000_000.0.png",
+     "sha256": "f2c7e5ebe0c5ac4a84209b436664847f2d5e5e159875a7f982ef921e6c807103"
+    },
+    {
+     "file": "_scratch/frames/pachi01/033_022.4.png",
+     "sha256": "e9ebf0425250f1f51880a7a32d149612431cb81f810c15006da2b16c28223146"
+    }
+   ],
+   "last_s": 22.4
+  },
+  "pachi02": {
+   "args": {
+    "Scene": "Showcase",
+    "Species": "Pachycephalosaurus",
+    "Place": "AspenSlope",
+    "Weather": "Clear",
+    "Season": "Summer",
+    "Camera": "Orbit",
+    "HUD": "0",
+    "Hour": "16.7",
+    "Seconds": "13",
+    "Snap": "_scratch/frames/pachi02",
+    "SnapEvery": "0.58",
+    "ResX": "1600",
+    "ResY": "900"
+   },
+   "log": {
+    "file": "DinoHunter/Saved/Logs/astra_pachi02.log",
+    "sha256": "96a417159e0c2bb691528d4008c4a9b85342c841cef3b253acaefbf52edb9a5d"
+   },
+   "start": {
+    "Scene": "Showcase",
+    "Species": "Pachycephalosaurus",
+    "Count": "-1",
+    "Distance": "113",
+    "Place": "AspenSlope",
+    "Hour": "16.70",
+    "Weather": "Clear",
+    "Season": "Summer",
+    "Seed": "1"
+   },
+   "events": [
+    "showcase"
+   ],
+   "frames": [
+    {
+     "file": "_scratch/frames/pachi02/000_000.0.png",
+     "sha256": "19f1d9fe64b96ade7aa0730cb8014903466c52e29941db0c262a166f36423faf"
+    },
+    {
+     "file": "_scratch/frames/pachi02/022_012.8.png",
+     "sha256": "603854332d9106669b3765e6a76d83c872bda265a8a76900e8de41947e357719"
+    }
+   ],
+   "last_s": 12.8
+  },
+  "pachi03": {
+   "args": {
+    "Scene": "Showcase",
+    "Species": "Pachycephalosaurus",
+    "Place": "River",
+    "Weather": "Clear",
+    "Season": "Summer",
+    "Camera": "Orbit",
+    "HUD": "0",
+    "Hour": "16.9",
+    "Seconds": "10",
+    "Event": "LookAround",
+    "Variant": "Female",
+    "Snap": "_scratch/frames/pachi03",
+    "SnapEvery": "0.52",
+    "ResX": "1600",
+    "ResY": "900"
+   },
+   "log": {
+    "file": "DinoHunter/Saved/Logs/astra_pachi03.log",
+    "sha256": "9bbefed01e2bab9476e7b4304e3b5400099d7d84894ea8fc57429464e8d9a637"
+   },
+   "start": {
+    "Scene": "Showcase",
+    "Species": "Pachycephalosaurus",
+    "Count": "-1",
+    "Distance": "113",
+    "Place": "River",
+    "Hour": "16.90",
+    "Weather": "Clear",
+    "Season": "Summer",
+    "Seed": "1"
+   },
+   "events": [
+    "showcase"
+   ],
+   "frames": [
+    {
+     "file": "_scratch/frames/pachi03/000_000.0.png",
+     "sha256": "7c5eab81635d463d35f181579dd8dedacc2c61e0e4b08976f8508e9393111cc1"
+    },
+    {
+     "file": "_scratch/frames/pachi03/019_009.9.png",
+     "sha256": "10ed55201e76e697a8c551f9392a3556cd61971c74888520f91e80113fd2d0c6"
+    }
+   ],
+   "last_s": 9.9
+  },
+  "pcscope01": {
+   "args": {
+    "Scene": "Hunt",
+    "Species": "Pachycephalosaurus",
+    "Place": "AspenSlope",
+    "Weather": "Clear",
+    "Season": "Summer",
+    "Camera": "Scope",
+    "HUD": "0",
+    "Count": "1",
+    "Distance": "16",
+    "Hour": "16.8",
+    "Seed": "4",
+    "Seconds": "11",
+    "Snap": "_scratch/frames/pcscope01",
+    "SnapEvery": "1.5",
+    "ResX": "1600",
+    "ResY": "900"
+   },
+   "log": {
+    "file": "DinoHunter/Saved/Logs/astra_pcscope01.log",
+    "sha256": "6d962bd2c8cbed6f90af291c736effbb98d11e8c8c923dc9234fcf7e2436c956"
+   },
+   "start": {
+    "Scene": "Hunt",
+    "Species": "Pachycephalosaurus",
+    "Count": "1",
+    "Distance": "16",
+    "Place": "AspenSlope",
+    "Hour": "16.80",
+    "Weather": "Clear",
+    "Season": "Summer",
+    "Seed": "4"
+   },
+   "events": [],
+   "frames": [
+    {
+     "file": "_scratch/frames/pcscope01/000_000.0.png",
+     "sha256": "c7ceee5d3284348ca28bff4e6a70c75471b4d1666aa21a4bbf464a272a9906bc"
+    },
+    {
+     "file": "_scratch/frames/pcscope01/007_010.5.png",
+     "sha256": "06ed38fe3f79c339f30e44f1938b6b0f9782e80bccdb6b77d6eefba68a9659f9"
+    }
+   ],
+   "last_s": 10.5
+  },
+  "pcscope02": {
+   "args": {
+    "Scene": "Hunt",
+    "Species": "Pachycephalosaurus",
+    "Place": "River",
+    "Weather": "Clear",
+    "Season": "Summer",
+    "Camera": "Scope",
+    "HUD": "0",
+    "Count": "1",
+    "Distance": "16",
+    "Hour": "16.3",
+    "Seed": "1",
+    "Seconds": "12",
+    "Snap": "_scratch/frames/pcscope02",
+    "SnapEvery": "1.5",
+    "ResX": "1600",
+    "ResY": "900"
+   },
+   "log": {
+    "file": "DinoHunter/Saved/Logs/astra_pcscope02.log",
+    "sha256": "807425694736265497b7bd53d7eca9478724e2d9273395f83c747204999a7e74"
+   },
+   "start": {
+    "Scene": "Hunt",
+    "Species": "Pachycephalosaurus",
+    "Count": "1",
+    "Distance": "16",
+    "Place": "River",
+    "Hour": "16.30",
+    "Weather": "Clear",
+    "Season": "Summer",
+    "Seed": "1"
+   },
+   "events": [],
+   "frames": [
+    {
+     "file": "_scratch/frames/pcscope02/000_000.0.png",
+     "sha256": "50f9489040963b21bf1bc31af2f5f88d34b4af136344bf8114122fd3b7cceb5e"
+    },
+    {
+     "file": "_scratch/frames/pcscope02/008_012.0.png",
+     "sha256": "45def1b0d28dd74f51de511502214e423026f6f38278a5339996fdc6b3a95c74"
+    }
+   ],
+   "last_s": 12.0
+  },
+  "pcscope03": {
+   "args": {
+    "Scene": "Hunt",
+    "Species": "Pachycephalosaurus",
+    "Place": "Lake",
+    "Weather": "Clear",
+    "Season": "Summer",
+    "Camera": "Scope",
+    "HUD": "0",
+    "Count": "1",
+    "Distance": "12",
+    "Hour": "15.2",
+    "Seed": "4",
+    "Seconds": "12",
+    "Snap": "_scratch/frames/pcscope03",
+    "SnapEvery": "1.5",
+    "ResX": "1600",
+    "ResY": "900"
+   },
+   "log": {
+    "file": "DinoHunter/Saved/Logs/astra_pcscope03.log",
+    "sha256": "ab1a12b3596bbebac6ac5430af4a9db07bcd80fc651282c71c7e855a2eb0ba2d"
+   },
+   "start": {
+    "Scene": "Hunt",
+    "Species": "Pachycephalosaurus",
+    "Count": "1",
+    "Distance": "12",
+    "Place": "Lake",
+    "Hour": "15.20",
+    "Weather": "Clear",
+    "Season": "Summer",
+    "Seed": "4"
+   },
+   "events": [
+    "alarm",
+    "alarm_call",
+    "flee"
+   ],
+   "frames": [
+    {
+     "file": "_scratch/frames/pcscope03/000_000.0.png",
+     "sha256": "222c2dc030308fc6480a4012b84af082b728df7ea244d3002be38e5961d4ec64"
+    },
+    {
+     "file": "_scratch/frames/pcscope03/008_012.0.png",
+     "sha256": "ff72900fa1952de0ba947ca76befe5d33a6885e8ef5fe96579b7822a14f37174"
+    }
+   ],
+   "last_s": 12.0
+  },
+  "pcfall01": {
+   "args": {
+    "Scene": "Showcase",
+    "Species": "Pachycephalosaurus",
+    "Place": "Meadow",
+    "Weather": "Clear",
+    "Season": "Summer",
+    "Camera": "Orbit",
+    "HUD": "0",
+    "Hour": "14.8",
+    "Seed": "3",
+    "Seconds": "15",
+    "Snap": "_scratch/frames/pcfall01",
+    "TestBody": "die",
+    "SnapEvery": "0.39",
+    "ResX": "1280",
+    "ResY": "720"
+   },
+   "log": {
+    "file": "DinoHunter/Saved/Logs/astra_pcfall01.log",
+    "sha256": "3af040ceb3e631f7c835a8b5bea6362270adbc0408c3a15383651643048352f4"
+   },
+   "start": {
+    "Scene": "Showcase",
+    "Species": "Pachycephalosaurus",
+    "Count": "-1",
+    "Distance": "74",
+    "Place": "Meadow",
+    "Hour": "14.80",
+    "Weather": "Clear",
+    "Season": "Summer",
+    "Seed": "3"
+   },
+   "events": [
+    "death"
+   ],
+   "frames": [
+    {
+     "file": "_scratch/frames/pcfall01/000_000.0.png",
+     "sha256": "1232644b386fcdff1318335cc0c5c67e61079edfd70d82e0764c22a42ccb326f"
+    },
+    {
+     "file": "_scratch/frames/pcfall01/038_014.8.png",
+     "sha256": "fceffaaf9c7d300139d6309802f2a42fac001ef43a660ce08100a8cc421a975d"
+    }
+   ],
+   "last_s": 14.8
+  },
+  "pcfall02": {
+   "args": {
+    "Scene": "Showcase",
+    "Species": "Pachycephalosaurus",
+    "Place": "River",
+    "Weather": "Clear",
+    "Season": "Summer",
+    "Camera": "Orbit",
+    "HUD": "0",
+    "Hour": "14.8",
+    "Seed": "9",
+    "Seconds": "14",
+    "Snap": "_scratch/frames/pcfall02",
+    "TestBody": "die",
+    "SnapEvery": "0.46",
+    "ResX": "1440",
+    "ResY": "810"
+   },
+   "log": {
+    "file": "DinoHunter/Saved/Logs/astra_pcfall02.log",
+    "sha256": "b56f398285e0371b23a55381afac2ea42f71c83ab1bfb6a64a9d6b7add63c5b9"
+   },
+   "start": {
+    "Scene": "Showcase",
+    "Species": "Pachycephalosaurus",
+    "Count": "-1",
+    "Distance": "110",
+    "Place": "River",
+    "Hour": "14.80",
+    "Weather": "Clear",
+    "Season": "Summer",
+    "Seed": "9"
+   },
+   "events": [
+    "death"
+   ],
+   "frames": [
+    {
+     "file": "_scratch/frames/pcfall02/000_000.0.png",
+     "sha256": "52b97bc7ecfefa8e174683d5a52b35e2d5daf4c047489ac7103b89a327f82d22"
+    },
+    {
+     "file": "_scratch/frames/pcfall02/030_013.8.png",
+     "sha256": "a47a693efccc1314728e3b6f1bbfa72619ff92372c1c784d2eed34627691a07c"
+    }
+   ],
+   "last_s": 13.8
+  },
+  "pcrut01": {
+   "args": {
+    "Scene": "Hunt",
+    "Species": "Pachycephalosaurus",
+    "Place": "AspenSlope",
+    "Weather": "Clear",
+    "Season": "Autumn",
+    "Camera": "Follow",
+    "HUD": "0",
+    "Count": "5",
+    "Distance": "130",
+    "Hour": "8",
+    "Seed": "22",
+    "Seconds": "126",
+    "Snap": "_scratch/frames/pcrut01",
+    "SnapEvery": "1.25",
+    "ResX": "1280",
+    "ResY": "720"
+   },
+   "log": {
+    "file": "DinoHunter/Saved/Logs/astra_pcrut01.log",
+    "sha256": "25820f7fad461575c642ffcbc660d60bfca3a96db578c93480bb2eeae27de0cf"
+   },
+   "start": {
+    "Scene": "Hunt",
+    "Species": "Pachycephalosaurus",
+    "Count": "5",
+    "Distance": "130",
+    "Place": "AspenSlope",
+    "Hour": "8.00",
+    "Weather": "Clear",
+    "Season": "Autumn",
+    "Seed": "22"
+   },
+   "events": [
+    "rut",
+    "rut_contact"
+   ],
+   "frames": [
+    {
+     "file": "_scratch/frames/pcrut01/000_000.0.png",
+     "sha256": "f5efa0b5db4bf5ee6396a76a420bfb2ea8445109e10d4a6a83bbf0ac2681ef11"
+    },
+    {
+     "file": "_scratch/frames/pcrut01/100_125.0.png",
+     "sha256": "214c0e89a4cde3f904b6616f43ac23718d0503cf3cb7cd0e81e8d2923f1dfe10"
+    }
+   ],
+   "last_s": 125.0
+  },
+  "pcrut02": {
+   "args": {
+    "Scene": "Hunt",
+    "Species": "Pachycephalosaurus",
+    "Place": "AspenSlope",
+    "Weather": "Clear",
+    "Season": "Autumn",
+    "Camera": "Follow",
+    "HUD": "0",
+    "Count": "5",
+    "Distance": "130",
+    "Hour": "8",
+    "Seed": "22",
+    "Seconds": "141",
+    "Snap": "_scratch/frames/pcrut02",
+    "SnapEvery": "1.4",
+    "ResX": "1280",
+    "ResY": "720"
+   },
+   "log": {
+    "file": "DinoHunter/Saved/Logs/astra_pcrut02.log",
+    "sha256": "6ffeabaa870e73a712ef18f847a8cbf7aded2b707697566b81af02d16cb015cf"
+   },
+   "start": {
+    "Scene": "Hunt",
+    "Species": "Pachycephalosaurus",
+    "Count": "5",
+    "Distance": "130",
+    "Place": "AspenSlope",
+    "Hour": "8.00",
+    "Weather": "Clear",
+    "Season": "Autumn",
+    "Seed": "22"
+   },
+   "events": [
+    "rut",
+    "rut_contact"
+   ],
+   "frames": [
+    {
+     "file": "_scratch/frames/pcrut02/000_000.0.png",
+     "sha256": "0a4208cdf24bce3a42f485ba3023351ff469028088a88d8976976c88a14f2d7e"
+    },
+    {
+     "file": "_scratch/frames/pcrut02/100_140.0.png",
+     "sha256": "f3b0e939a42c6ccb6c2b06ecdd0f935d7667b9361bee93d8cf12d4e3482aa0d5"
+    }
+   ],
+   "last_s": 140.0
+  },
+  "pachi04": {
+   "args": {
+    "Scene": "Showcase",
+    "Species": "Pachycephalosaurus",
+    "Place": "AspenSlope",
+    "Weather": "Clear",
+    "Season": "Summer",
+    "Camera": "Orbit",
+    "HUD": "0",
+    "Hour": "15.3",
+    "Seconds": "13",
+    "Snap": "_scratch/frames/pachi04",
+    "SnapEvery": "0.53",
+    "ResX": "1600",
+    "ResY": "900"
+   },
+   "log": {
+    "file": "DinoHunter/Saved/Logs/astra_pachi04.log",
+    "sha256": "4e131687f25ebd691265bb6e29aefdf7f34c28e6fb834b99c70426203ab623b4"
+   },
+   "start": {
+    "Scene": "Showcase",
+    "Species": "Pachycephalosaurus",
+    "Count": "-1",
+    "Distance": "113",
+    "Place": "AspenSlope",
+    "Hour": "15.30",
+    "Weather": "Clear",
+    "Season": "Summer",
+    "Seed": "1"
+   },
+   "events": [
+    "showcase"
+   ],
+   "frames": [
+    {
+     "file": "_scratch/frames/pachi04/000_000.0.png",
+     "sha256": "58976d2efc296d9a72405b97f4751c45f8e8549a124d185afe203a43c235a56b"
+    },
+    {
+     "file": "_scratch/frames/pachi04/024_012.7.png",
+     "sha256": "7857a7c0b51feeda5c7077292d4a64bd299c458851cef0beaee761d01dbec0f4"
+    }
+   ],
+   "last_s": 12.7
+  },
+  "pachi05": {
+   "args": {
+    "Scene": "Showcase",
+    "Species": "Pachycephalosaurus",
+    "Place": "River",
+    "Weather": "Clear",
+    "Season": "Summer",
+    "Camera": "Orbit",
+    "HUD": "0",
+    "Hour": "16.9",
+    "Seconds": "9",
+    "Event": "LookAround",
+    "Variant": "Female",
+    "Snap": "_scratch/frames/pachi05",
+    "SnapEvery": "0.52",
+    "ResX": "1600",
+    "ResY": "900"
+   },
+   "log": {
+    "file": "DinoHunter/Saved/Logs/astra_pachi05.log",
+    "sha256": "4abe0fc1e16a140e723d1e1e31019660885ef62e2f167a606474548df2d07792"
+   },
+   "start": {
+    "Scene": "Showcase",
+    "Species": "Pachycephalosaurus",
+    "Count": "-1",
+    "Distance": "113",
+    "Place": "River",
+    "Hour": "16.90",
+    "Weather": "Clear",
+    "Season": "Summer",
+    "Seed": "1"
+   },
+   "events": [
+    "showcase"
+   ],
+   "frames": [
+    {
+     "file": "_scratch/frames/pachi05/000_000.0.png",
+     "sha256": "107a30c3da96709d975e75cebd7e33d280dd049f6f38729781c8174c5ad5e89c"
+    },
+    {
+     "file": "_scratch/frames/pachi05/017_008.9.png",
+     "sha256": "8731d6c90fdf7d47f4069c4f7721b95a44cef8305f8f50d8e70eec645696fded"
+    }
+   ],
+   "last_s": 8.9
+  },
+  "pcscope04": {
+   "args": {
+    "Scene": "Hunt",
+    "Species": "Pachycephalosaurus",
+    "Place": "AspenSlope",
+    "Weather": "Clear",
+    "Season": "Summer",
+    "Camera": "Scope",
+    "HUD": "0",
+    "Count": "1",
+    "Distance": "18",
+    "Hour": "16.8",
+    "Seed": "8",
+    "Seconds": "13",
+    "Snap": "_scratch/frames/pcscope04",
+    "SnapEvery": "1.5",
+    "ResX": "1600",
+    "ResY": "900"
+   },
+   "log": {
+    "file": "DinoHunter/Saved/Logs/astra_pcscope04.log",
+    "sha256": "6a96b94b6dfe13f1db6bdae5ee0d022c2a32bf932d3df39c3d0fb9715c2e64c9"
+   },
+   "start": {
+    "Scene": "Hunt",
+    "Species": "Pachycephalosaurus",
+    "Count": "1",
+    "Distance": "18",
+    "Place": "AspenSlope",
+    "Hour": "16.80",
+    "Weather": "Clear",
+    "Season": "Summer",
+    "Seed": "8"
+   },
+   "events": [],
+   "frames": [
+    {
+     "file": "_scratch/frames/pcscope04/000_000.0.png",
+     "sha256": "b3e8831d8e545cff60a3fa28e77b3c7e12f35fe63ba21a9d9257db986f7be01e"
+    },
+    {
+     "file": "_scratch/frames/pcscope04/008_012.0.png",
+     "sha256": "e8ccf3857559c4963dfdd9b297ebbd217f161ac47e2b81761f867d211e7bcd9a"
+    }
+   ],
+   "last_s": 12.0
+  },
+  "pcfall03": {
+   "args": {
+    "Scene": "Showcase",
+    "Species": "Pachycephalosaurus",
+    "Place": "River",
+    "Weather": "Clear",
+    "Season": "Summer",
+    "Camera": "Orbit",
+    "HUD": "0",
+    "Hour": "14.8",
+    "Seed": "9",
+    "Seconds": "100",
+    "Snap": "_scratch/frames/pcfall03",
+    "TestBody": "die",
+    "SnapEvery": "2",
+    "ResX": "1280",
+    "ResY": "720"
+   },
+   "log": {
+    "file": "DinoHunter/Saved/Logs/astra_pcfall03.log",
+    "sha256": "d186086393ff19317e63a23867f7767dbfabf5debe1cc1970d8f7edd805ec70f"
+   },
+   "start": {
+    "Scene": "Showcase",
+    "Species": "Pachycephalosaurus",
+    "Count": "-1",
+    "Distance": "110",
+    "Place": "River",
+    "Hour": "14.80",
+    "Weather": "Clear",
+    "Season": "Summer",
+    "Seed": "9"
+   },
+   "events": [
+    "death"
+   ],
+   "frames": [
+    {
+     "file": "_scratch/frames/pcfall03/000_000.0.png",
+     "sha256": "74567924496bf26c74e23ff398edf20812a0f7f90cdef314ebca641f54601276"
+    },
+    {
+     "file": "_scratch/frames/pcfall03/050_100.0.png",
+     "sha256": "481c626674e3bd6b25c7fae65b1fd7a81b790267dae67b4a38c3b25024dac158"
+    }
+   ],
+   "last_s": 100.0
+  },
+  "pcfall04": {
+   "args": {
+    "Scene": "Showcase",
+    "Species": "Pachycephalosaurus",
+    "Place": "Lake",
+    "Weather": "Clear",
+    "Season": "Summer",
+    "Camera": "Orbit",
+    "HUD": "0",
+    "Hour": "14.8",
+    "Seed": "4",
+    "Seconds": "20",
+    "Snap": "_scratch/frames/pcfall04",
+    "TestBody": "die",
+    "SnapEvery": "0.43",
+    "ResX": "1280",
+    "ResY": "720"
+   },
+   "log": {
+    "file": "DinoHunter/Saved/Logs/astra_pcfall04.log",
+    "sha256": "37c42d1e4b4529969ff1125a9ba4c8359941266748f594c204085c560916d2ac"
+   },
+   "start": {
+    "Scene": "Showcase",
+    "Species": "Pachycephalosaurus",
+    "Count": "-1",
+    "Distance": "80",
+    "Place": "Lake",
+    "Hour": "14.80",
+    "Weather": "Clear",
+    "Season": "Summer",
+    "Seed": "4"
+   },
+   "events": [
+    "death"
+   ],
+   "frames": [
+    {
+     "file": "_scratch/frames/pcfall04/000_000.0.png",
+     "sha256": "34689d25113486736faa75576d0e43d6147f470a5b509c0667d86f4e453f0d87"
+    },
+    {
+     "file": "_scratch/frames/pcfall04/046_019.8.png",
+     "sha256": "ca5db97572f35423d3962d920612c782aeea2dc06f37f0faa596f03719dcc46a"
+    }
+   ],
+   "last_s": 19.8
+  },
+  "pachi06": {
+   "args": {
+    "Scene": "Showcase",
+    "Species": "Pachycephalosaurus",
+    "Place": "AspenSlope",
+    "Weather": "Clear",
+    "Season": "Summer",
+    "Camera": "Orbit",
+    "HUD": "0",
+    "Hour": "16.3",
+    "Seconds": "19",
+    "Snap": "_scratch/frames/pachi06",
+    "SnapEvery": "0.58",
+    "ResX": "1600",
+    "ResY": "900"
+   },
+   "log": {
+    "file": "DinoHunter/Saved/Logs/astra_pachi06.log",
+    "sha256": "fd2177a4b732e8e466f39e303428739af4412d8f6a405af2c13746245ae98c57"
+   },
+   "start": {
+    "Scene": "Showcase",
+    "Species": "Pachycephalosaurus",
+    "Count": "-1",
+    "Distance": "113",
+    "Place": "AspenSlope",
+    "Hour": "16.30",
+    "Weather": "Clear",
+    "Season": "Summer",
+    "Seed": "1"
+   },
+   "events": [
+    "showcase"
+   ],
+   "frames": [
+    {
+     "file": "_scratch/frames/pachi06/000_000.0.png",
+     "sha256": "d40f4547ee58759415435ccacc6b06f385f8a3cdc530d8db17595be432b8ff93"
+    },
+    {
+     "file": "_scratch/frames/pachi06/032_018.6.png",
+     "sha256": "23ea2309d756b35cf1d67e8d994e8080cd9e7101143d3f3411997095a8636931"
+    }
+   ],
+   "last_s": 18.6
+  },
+  "pachi07": {
+   "args": {
+    "Scene": "Showcase",
+    "Species": "Pachycephalosaurus",
+    "Place": "River",
+    "Weather": "Clear",
+    "Season": "Summer",
+    "Camera": "Orbit",
+    "HUD": "0",
+    "Hour": "16.6",
+    "Seconds": "10",
+    "Event": "LookAround",
+    "Snap": "_scratch/frames/pachi07",
+    "SnapEvery": "0.49",
+    "ResX": "1600",
+    "ResY": "900"
+   },
+   "log": {
+    "file": "DinoHunter/Saved/Logs/astra_pachi07.log",
+    "sha256": "975e573b505a48eb544d1c151036652160bd128fbf783528ea17172d30435384"
+   },
+   "start": {
+    "Scene": "Showcase",
+    "Species": "Pachycephalosaurus",
+    "Count": "-1",
+    "Distance": "113",
+    "Place": "River",
+    "Hour": "16.60",
+    "Weather": "Clear",
+    "Season": "Summer",
+    "Seed": "1"
+   },
+   "events": [
+    "showcase"
+   ],
+   "frames": [
+    {
+     "file": "_scratch/frames/pachi07/000_000.0.png",
+     "sha256": "8040bd6c330731065cff45efbc46e8473df62ed56ce9f45835459ae1adb91d56"
+    },
+    {
+     "file": "_scratch/frames/pachi07/020_009.8.png",
+     "sha256": "506a1c48d1ba7901ce57edbad17adef07ff9ce42ad5d349c55feb648197355a5"
+    }
+   ],
+   "last_s": 9.8
+  },
+  "pcscope05": {
+   "args": {
+    "Scene": "Hunt",
+    "Species": "Pachycephalosaurus",
+    "Place": "Meadow",
+    "Weather": "Clear",
+    "Season": "Summer",
+    "Camera": "Scope",
+    "HUD": "0",
+    "Count": "1",
+    "Distance": "13",
+    "Hour": "18.3",
+    "Seed": "3",
+    "Seconds": "13",
+    "Snap": "_scratch/frames/pcscope05",
+    "SnapEvery": "1.5",
+    "ResX": "1600",
+    "ResY": "900"
+   },
+   "log": {
+    "file": "DinoHunter/Saved/Logs/astra_pcscope05.log",
+    "sha256": "e5a7c4841bb579317d884fa02186566c8c50c2151d24300ec3b0bbefcea54197"
+   },
+   "start": {
+    "Scene": "Hunt",
+    "Species": "Pachycephalosaurus",
+    "Count": "1",
+    "Distance": "13",
+    "Place": "Meadow",
+    "Hour": "18.30",
+    "Weather": "Clear",
+    "Season": "Summer",
+    "Seed": "3"
+   },
+   "events": [
+    "alarm",
+    "flee"
+   ],
+   "frames": [
+    {
+     "file": "_scratch/frames/pcscope05/000_000.0.png",
+     "sha256": "15101786b3ce5a0204bb738124d0b4ff1bf6e63c8a6250be94eb1956b9d056d4"
+    },
+    {
+     "file": "_scratch/frames/pcscope05/008_012.0.png",
+     "sha256": "f668afdb07a9eff71eeb0d4e97ec5faf300720d07677c75023fe17a81069c947"
+    }
+   ],
+   "last_s": 12.0
+  },
+  "pcrut03": {
+   "args": {
+    "Scene": "Hunt",
+    "Species": "Pachycephalosaurus",
+    "Place": "AspenSlope",
+    "Weather": "Clear",
+    "Season": "Autumn",
+    "Camera": "Follow",
+    "HUD": "0",
+    "Count": "5",
+    "Distance": "130",
+    "Hour": "8",
+    "Seed": "99",
+    "Seconds": "66",
+    "Snap": "_scratch/frames/pcrut03",
+    "SnapEvery": "1",
+    "ResX": "1280",
+    "ResY": "720"
+   },
+   "log": {
+    "file": "DinoHunter/Saved/Logs/astra_pcrut03.log",
+    "sha256": "fc436ae8baf9645d844722abba581f68a8d2d136ec4125e94354f6d4ec3d12cc"
+   },
+   "start": {
+    "Scene": "Hunt",
+    "Species": "Pachycephalosaurus",
+    "Count": "5",
+    "Distance": "130",
+    "Place": "AspenSlope",
+    "Hour": "8.00",
+    "Weather": "Clear",
+    "Season": "Autumn",
+    "Seed": "99"
+   },
+   "events": [
+    "rut",
+    "rut_contact"
+   ],
+   "frames": [
+    {
+     "file": "_scratch/frames/pcrut03/000_000.0.png",
+     "sha256": "23cfeb4eea8dbe6678814f3f2e1dafb1b96639b6d68ec8e3021e6b93b8d30842"
+    },
+    {
+     "file": "_scratch/frames/pcrut03/066_066.0.png",
+     "sha256": "6295e3db3423414fb1c3fe8267cd56d2d3ecd6c2ed8f9618413d71832b3172b7"
+    }
+   ],
+   "last_s": 66.0
+  },
+  "pcrut04": {
+   "args": {
+    "Scene": "Hunt",
+    "Species": "Pachycephalosaurus",
+    "Place": "AspenSlope",
+    "Weather": "Clear",
+    "Season": "Autumn",
+    "Camera": "Follow",
+    "HUD": "0",
+    "Count": "5",
+    "Distance": "130",
+    "Hour": "8",
+    "Seed": "22",
+    "Seconds": "141",
+    "Snap": "_scratch/frames/pcrut04",
+    "SnapEvery": "1.4",
+    "ResX": "1280",
+    "ResY": "720"
+   },
+   "log": {
+    "file": "DinoHunter/Saved/Logs/astra_pcrut04.log",
+    "sha256": "7cee401ca557c88f9d980434e763241e32c115c94657159cfcb527d5f2d6f918"
+   },
+   "start": {
+    "Scene": "Hunt",
+    "Species": "Pachycephalosaurus",
+    "Count": "5",
+    "Distance": "130",
+    "Place": "AspenSlope",
+    "Hour": "8.00",
+    "Weather": "Clear",
+    "Season": "Autumn",
+    "Seed": "22"
+   },
+   "events": [
+    "rut",
+    "rut_contact"
+   ],
+   "frames": [
+    {
+     "file": "_scratch/frames/pcrut04/000_000.0.png",
+     "sha256": "eaf6e51773ec63e1b2e92809a8b9a5cdf6ddb750bf4a60098b286baadb197be2"
+    },
+    {
+     "file": "_scratch/frames/pcrut04/100_140.0.png",
+     "sha256": "0757a4f03b03e4fe6551b5bfa725bea30667b5a756690420db5ffa2bb51c8b06"
+    }
+   ],
+   "last_s": 140.0
+  },
+  "pcscope06": {
+   "args": {
+    "Scene": "Hunt",
+    "Species": "Pachycephalosaurus",
+    "Place": "AspenSlope",
+    "Weather": "Clear",
+    "Season": "Summer",
+    "Camera": "Scope",
+    "HUD": "0",
+    "Count": "1",
+    "Distance": "18",
+    "Hour": "16.8",
+    "Seed": "8",
+    "Seconds": "13",
+    "Snap": "_scratch/frames/pcscope06",
+    "SnapEvery": "1.5",
+    "ResX": "1600",
+    "ResY": "900"
+   },
+   "log": {
+    "file": "DinoHunter/Saved/Logs/astra_pcscope06.log",
+    "sha256": "d6a8886ecd37837f19e0d15c0710a30ee4bbe634fc26e9135531f524fe33dbc7"
+   },
+   "start": {
+    "Scene": "Hunt",
+    "Species": "Pachycephalosaurus",
+    "Count": "1",
+    "Distance": "18",
+    "Place": "AspenSlope",
+    "Hour": "16.80",
+    "Weather": "Clear",
+    "Season": "Summer",
+    "Seed": "8"
+   },
+   "events": [],
+   "frames": [
+    {
+     "file": "_scratch/frames/pcscope06/000_000.0.png",
+     "sha256": "f273de2f35ce42d12aca5e5d25236d4a9c2f9dbedcd593c99c25313f6492b5a2"
+    },
+    {
+     "file": "_scratch/frames/pcscope06/008_012.0.png",
+     "sha256": "3a7b8fc984f82da3226e48ab12fe80236b0aded87bd93fad7927f624ceba9453"
+    }
+   ],
+   "last_s": 12.0
+  },
+  "pachi08": {
+   "args": {
+    "Scene": "Showcase",
+    "Species": "Pachycephalosaurus",
+    "Place": "AspenSlope",
+    "Weather": "Clear",
+    "Season": "Summer",
+    "Camera": "Orbit",
+    "HUD": "0",
+    "Hour": "14.5",
+    "Seconds": "16",
+    "Snap": "_scratch/frames/pachi08",
+    "SnapEvery": "0.53",
+    "ResX": "1600",
+    "ResY": "900"
+   },
+   "log": {
+    "file": "DinoHunter/Saved/Logs/astra_pachi08.log",
+    "sha256": "51f1b416848c085b9afb8ad405a075a304066371f8a4070b3e8c3785843a9726"
+   },
+   "start": {
+    "Scene": "Showcase",
+    "Species": "Pachycephalosaurus",
+    "Count": "-1",
+    "Distance": "113",
+    "Place": "AspenSlope",
+    "Hour": "14.50",
+    "Weather": "Clear",
+    "Season": "Summer",
+    "Seed": "1"
+   },
+   "events": [
+    "showcase"
+   ],
+   "frames": [
+    {
+     "file": "_scratch/frames/pachi08/000_000.0.png",
+     "sha256": "0f5e724729654d7af56e8ce9af6eff202bfb4752f8d5656ae156fec191804dc0"
+    },
+    {
+     "file": "_scratch/frames/pachi08/030_015.9.png",
+     "sha256": "da918fd1a0fc032364d7e7345dc8819f28b492175979c884d07615694d611e2d"
+    }
+   ],
+   "last_s": 15.9
+  },
+  "pachi09": {
+   "args": {
+    "Scene": "Showcase",
+    "Species": "Pachycephalosaurus",
+    "Place": "River",
+    "Weather": "Clear",
+    "Season": "Summer",
+    "Camera": "Orbit",
+    "HUD": "0",
+    "Hour": "11.8",
+    "Seconds": "9",
+    "Event": "LookAround",
+    "Snap": "_scratch/frames/pachi09",
+    "SnapEvery": "0.45",
+    "ResX": "1600",
+    "ResY": "900"
+   },
+   "log": {
+    "file": "DinoHunter/Saved/Logs/astra_pachi09.log",
+    "sha256": "3e2dd29132c8361a14fd7087173d6a6227b283e41c723a5b69cd7b8a2b57371b"
+   },
+   "start": {
+    "Scene": "Showcase",
+    "Species": "Pachycephalosaurus",
+    "Count": "-1",
+    "Distance": "113",
+    "Place": "River",
+    "Hour": "11.80",
+    "Weather": "Clear",
+    "Season": "Summer",
+    "Seed": "1"
+   },
+   "events": [
+    "showcase"
+   ],
+   "frames": [
+    {
+     "file": "_scratch/frames/pachi09/000_000.0.png",
+     "sha256": "15cc277e3abad62abe5ccbb3e2b6243bb924f8048ed9a1c36f5f5f53e828e368"
+    },
+    {
+     "file": "_scratch/frames/pachi09/020_009.0.png",
+     "sha256": "76ac52c93068d3e1cd9b2fe6525cc97cb62667bdd82a8cf7e81c4c283565d887"
+    }
+   ],
+   "last_s": 9.0
+  },
+  "pcscope07": {
+   "args": {
+    "Scene": "Hunt",
+    "Species": "Pachycephalosaurus",
+    "Place": "Meadow",
+    "Weather": "Clear",
+    "Season": "Summer",
+    "Camera": "Scope",
+    "HUD": "0",
+    "Count": "1",
+    "Distance": "13",
+    "Hour": "18.3",
+    "Seed": "3",
+    "Seconds": "13",
+    "Snap": "_scratch/frames/pcscope07",
+    "SnapEvery": "1.5",
+    "ResX": "1600",
+    "ResY": "900"
+   },
+   "log": {
+    "file": "DinoHunter/Saved/Logs/astra_pcscope07.log",
+    "sha256": "7a090d6756703fb26f026f6eb385df5b69b7d863a4ae1b9fd84de98d79fe3a07"
+   },
+   "start": {
+    "Scene": "Hunt",
+    "Species": "Pachycephalosaurus",
+    "Count": "1",
+    "Distance": "13",
+    "Place": "Meadow",
+    "Hour": "18.30",
+    "Weather": "Clear",
+    "Season": "Summer",
+    "Seed": "3"
+   },
+   "events": [
+    "alarm",
+    "flee"
+   ],
+   "frames": [
+    {
+     "file": "_scratch/frames/pcscope07/000_000.0.png",
+     "sha256": "63c08225c6c11b9b01ce9c9d91c7f30a1f546ad7435f02c5c5d55ce0c1624f7e"
+    },
+    {
+     "file": "_scratch/frames/pcscope07/008_012.0.png",
+     "sha256": "077fe8f0d39fb2a60e627a9f5291d6d640e5a1d9e90db932df566fca7b70d63f"
+    }
+   ],
+   "last_s": 12.0
+  },
+  "pcrut05": {
+   "args": {
+    "Scene": "Hunt",
+    "Species": "Pachycephalosaurus",
+    "Place": "AspenSlope",
+    "Weather": "Clear",
+    "Season": "Autumn",
+    "Camera": "Follow",
+    "HUD": "0",
+    "Count": "5",
+    "Distance": "130",
+    "Hour": "8",
+    "Seed": "99",
+    "Seconds": "52",
+    "Snap": "_scratch/frames/pcrut05",
+    "SnapEvery": "0.66",
+    "ResX": "1600",
+    "ResY": "900"
+   },
+   "log": {
+    "file": "DinoHunter/Saved/Logs/astra_pcrut05.log",
+    "sha256": "75d9603791d8032ae045573264816d7ce48324c3b2216ca9828a6b26e00920bf"
+   },
+   "start": {
+    "Scene": "Hunt",
+    "Species": "Pachycephalosaurus",
+    "Count": "5",
+    "Distance": "130",
+    "Place": "AspenSlope",
+    "Hour": "8.00",
+    "Weather": "Clear",
+    "Season": "Autumn",
+    "Seed": "99"
+   },
+   "events": [
+    "rut",
+    "rut_contact"
+   ],
+   "frames": [
+    {
+     "file": "_scratch/frames/pcrut05/000_000.0.png",
+     "sha256": "d1539f84d4424b92beed5a666ad33507b6ac239e03c41c8f4a5a113ebfaf2ab1"
+    },
+    {
+     "file": "_scratch/frames/pcrut05/078_051.5.png",
+     "sha256": "e40a5745cd86b9a98043100dc709c71c2fb15a2a062d2a728837b99d1ece0e4e"
+    }
+   ],
+   "last_s": 51.5
+  },
+  "pachi10": {
+   "args": {
+    "Scene": "Showcase",
+    "Species": "Pachycephalosaurus",
+    "Place": "River",
+    "Weather": "Clear",
+    "Season": "Summer",
+    "Camera": "Orbit",
+    "HUD": "0",
+    "Hour": "11.4",
+    "Seconds": "11",
+    "Event": "LookAround",
+    "Variant": "Female",
+    "Snap": "_scratch/frames/pachi10",
+    "SnapEvery": "0.52",
+    "ResX": "1600",
+    "ResY": "900"
+   },
+   "log": {
+    "file": "DinoHunter/Saved/Logs/astra_pachi10.log",
+    "sha256": "e767f9699659f0df86115f5a6bf341c57b17287d74ba268c0283b132e43396ff"
+   },
+   "start": {
+    "Scene": "Showcase",
+    "Species": "Pachycephalosaurus",
+    "Count": "-1",
+    "Distance": "113",
+    "Place": "River",
+    "Hour": "11.40",
+    "Weather": "Clear",
+    "Season": "Summer",
+    "Seed": "1"
+   },
+   "events": [
+    "showcase"
+   ],
+   "frames": [
+    {
+     "file": "_scratch/frames/pachi10/000_000.0.png",
+     "sha256": "78cb9489ee37fb228b3c07362ecc69d6b1a1162d567ab7bea63a834eb284d035"
+    },
+    {
+     "file": "_scratch/frames/pachi10/021_010.9.png",
+     "sha256": "ac2dc5dba0cfbaf975acff03729efa0c2c505e13a6c7cd6e5a22972c9b55a562"
+    }
+   ],
+   "last_s": 10.9
+  },
+  "pachi11": {
+   "args": {
+    "Scene": "Showcase",
+    "Species": "Pachycephalosaurus",
+    "Place": "AspenSlope",
+    "Weather": "Clear",
+    "Season": "Summer",
+    "Camera": "Orbit",
+    "HUD": "0",
+    "Hour": "9.4",
+    "Seconds": "18",
+    "Snap": "_scratch/frames/pachi11",
+    "SnapEvery": "0.45",
+    "ResX": "1600",
+    "ResY": "900"
+   },
+   "log": {
+    "file": "DinoHunter/Saved/Logs/astra_pachi11.log",
+    "sha256": "f81b0956297463c00fcc2d82789d6dbba99c8e8bb5fcbb2e310957ae4de46f6a"
+   },
+   "start": {
+    "Scene": "Showcase",
+    "Species": "Pachycephalosaurus",
+    "Count": "-1",
+    "Distance": "113",
+    "Place": "AspenSlope",
+    "Hour": "9.40",
+    "Weather": "Clear",
+    "Season": "Summer",
+    "Seed": "1"
+   },
+   "events": [
+    "showcase"
+   ],
+   "frames": [
+    {
+     "file": "_scratch/frames/pachi11/000_000.0.png",
+     "sha256": "0d58c7b7acdf4012e54472fa8cd1633f93541cf3e93be9835afb224814d6b4c4"
+    },
+    {
+     "file": "_scratch/frames/pachi11/040_018.0.png",
+     "sha256": "f4210958f72583c2e5f330d3ce8de866288e89d97932ee4d25aeb3f54af7a506"
+    }
+   ],
+   "last_s": 18.0
+  }
+ }
+}

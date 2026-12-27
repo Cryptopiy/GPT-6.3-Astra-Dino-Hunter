@@ -1,0 +1,312 @@
+[
+ {
+  "num": "01",
+  "game": "Game-24h",
+  "out": "References/dino_body/coats_gall.png",
+  "refs": [
+   "References/dinos/gallimimus/side.png",
+   "References/dinos/gallimimus/head_34.png",
+   "Style/06.png"
+  ],
+  "prompt": "Picture 1 is the model sheet of the animal. Copy this exact animal, do not invent another one. A very long, low, flat snout with two small nostrils, NOT a short bird beak. Grey pebbled facial skin. The whole front of the neck, from the jaw down to the breast, is one continuous charcoal black band, bordered by a cream line that runs from behind the eye down the side of the neck. The body and tail are covered in LONG SHAGGY sandy down with soft smudged grey-brown streaks that follow the direction of the down, NOT leopard spots, rosettes or tiger stripes, and NOT short smooth fur. Cream belly, bare grey scaly shanks and feet, three long clawed fingers on each hand, long tapering downy tail. It is a dinosaur, not an emu, rhea or ostrich. ONE 16:9 photograph with three adults of this species standing next to each other, each in its own third of the picture, head, neck and front shoulder visible, all in the same three-quarter view to the left as the head in picture 2. Only the colour of the down differs. Left: ash brown with darker streaks. Middle: exactly the sandy fawn of picture 1. Right: a rare pale straw-blond animal with a few grey smudges. The long snout, the brown iris, the charcoal throat band and the cream neck line are identical in all three, also on the pale one. Small natural differences in size, one old healed scar. One continuous softly blurred forest background with the daylight of picture 3; the other dinosaur of picture 3 must not appear. No separate panels. Photorealistic wildlife photograph, natural colours, sharp down and skin. No text, labels, frame, interface, people or weapon: the rifle in an attached picture must not appear."
+ },
+ {
+  "num": "02",
+  "game": "Game-24h",
+  "out": "References/dino_body/gall_young.png",
+  "refs": [
+   "References/dinos/gallimimus/side.png",
+   "Style/06.png"
+  ],
+  "prompt": "Picture 1 is the model sheet of the animal. Copy this exact animal, do not invent another one. A very long, low, flat snout with two small nostrils, NOT a short bird beak. Grey pebbled facial skin. The whole front of the neck, from the jaw down to the breast, is one continuous charcoal black band, bordered by a cream line that runs from behind the eye down the side of the neck. The body and tail are covered in LONG SHAGGY sandy down with soft smudged grey-brown streaks that follow the direction of the down, NOT leopard spots, rosettes or tiger stripes, and NOT short smooth fur. Cream belly, bare grey scaly shanks and feet, three long clawed fingers on each hand, long tapering downy tail. It is a dinosaur, not an emu, rhea or ostrich. ONE 16:9 photograph: one adult and one healthy juvenile at about 60 percent of its height, both in strict side profile, both walking to the left, bodies and feet clearly separate, both complete from snout to tail tip. The adult is identical to picture 1. The juvenile has a shorter neck and snout, a larger head and eye, softer fluffier tawny down with the same smudged streaks and a fainter dark throat band. They cross a small clearing in the forest of picture 2, with its trees, ferns and light, soft shadows on the ground; the other dinosaur of picture 2 must not appear. Photorealistic wildlife photograph, natural colours, sharp down and skin. No text, labels, frame, interface, people or weapon: the rifle in an attached picture must not appear."
+ },
+ {
+  "num": "03",
+  "game": "Game-24h",
+  "out": "References/dino_body/gall_wet.png",
+  "refs": [
+   "References/dinos/gallimimus/side.png",
+   "Style/01.png"
+  ],
+  "prompt": "Picture 1 is the model sheet of the animal. Copy this exact animal, do not invent another one. A very long, low, flat snout with two small nostrils, NOT a short bird beak. Grey pebbled facial skin. The whole front of the neck, from the jaw down to the breast, is one continuous charcoal black band, bordered by a cream line that runs from behind the eye down the side of the neck. The body and tail are covered in LONG SHAGGY sandy down with soft smudged grey-brown streaks that follow the direction of the down, NOT leopard spots, rosettes or tiger stripes, and NOT short smooth fur. Cream belly, bare grey scaly shanks and feet, three long clawed fingers on each hand, long tapering downy tail. It is a dinosaur, not an emu, rhea or ostrich. ONE 16:9 photograph: close side profile of the head, neck and breast of the adult, snout to the left, at the lake margin of picture 2 after rain, soft overcast light. The down is soaked: dark, heavy, pressed to the body and clumped into thin pointed strands, the breast clearly darker than dry down. The throat band stays charcoal black when wet. Tiny drops hang from the closed snout. No dark stripe through the eye. The other dinosaurs of picture 2 must not appear. Photorealistic wildlife photograph, natural colours, sharp down and skin. No text, labels, frame, interface, people or weapon: the rifle in an attached picture must not appear."
+ },
+ {
+  "num": "04",
+  "game": "Game-24h",
+  "out": "References/dino_body/gall_winter.png",
+  "refs": [
+   "References/dinos/gallimimus/side.png",
+   "Style/04.png"
+  ],
+  "prompt": "Picture 1 is the model sheet of the animal. Copy this exact animal, do not invent another one. A very long, low, flat snout with two small nostrils, NOT a short bird beak. Grey pebbled facial skin. The whole front of the neck, from the jaw down to the breast, is one continuous charcoal black band, bordered by a cream line that runs from behind the eye down the side of the neck. The body and tail are covered in LONG SHAGGY sandy down with soft smudged grey-brown streaks that follow the direction of the down, NOT leopard spots, rosettes or tiger stripes, and NOT short smooth fur. Cream belly, bare grey scaly shanks and feet, three long clawed fingers on each hand, long tapering downy tail. It is a dinosaur, not an emu, rhea or ostrich. ONE 16:9 photograph: the whole adult in side profile, walking to the LEFT over a bare mountain meadow with patches of late autumn snow and dry straw, in the valley and cold clear light of picture 2. Winter coat: the down is clearly longer and thicker than in picture 1, so the body, neck and thighs look rounder and fluffier, with white frost on the tips along the nape and back. The feet press into the snow and leave three-toed tracks. Photorealistic wildlife photograph, natural colours, sharp down and skin. No text, labels, frame, interface, people or weapon: the rifle in an attached picture must not appear."
+ },
+ {
+  "num": "05",
+  "game": "Game-48h",
+  "out": "References/dinos/ankylosaurus/hr/ak_face.png",
+  "refs": [
+   "Assets/build/dinos/ankylosaurus/crops/ak_face.png",
+   "References/dinos/ankylosaurus/ankylosaurus_skin.png"
+  ],
+  "prompt": "Image restoration and enlargement task, 16:9 horizontal, 2048 x 1152. The first attached picture is a blurry enlarged crop of the head of a heavily armoured Ankylosaurus staring straight forward. Two small amber eyes, two round nostrils, closed curved beak and squat cheek horns, photographed in flat shadowless light with a long telephoto lens. Reproduce exactly this same crop, with the same framing, the same position, size and shape of every scale, wrinkle, fold, dark crease, color patch and outline, pixel aligned with the input, but as a razor sharp 100 megapixel photograph: every irregular polygonal scale gets crisp edges, thin dark grooves, a slightly domed matt surface with fine secondary cracks, pores and tiny granular scales between the big ones, keep the beak closed and lightly striated. Keep the same colors and the same brightness as the input. The second picture only shows how sharp the skin of the same animal looks close up; do not copy its content. Even diffuse light, no highlights, no cast shadows. Do not change the composition, do not zoom, do not move or add anything, no text, no borders. Where the input shows the plain grey background keep it plain grey."
+ },
+ {
+  "num": "06",
+  "game": "Game-48h",
+  "out": "References/dinos/gallimimus/gallimimus_skin.png",
+  "refs": [
+   "References/dinos/gallimimus/side.png",
+   "References/dinos/gallimimus/head_side.png",
+   "References/dinos/gallimimus/top.png"
+  ],
+  "prompt": "Orthographic extreme macro photograph, square 1:1 image filled only with the outer surface of the downy flank of this exact Gallimimus, diffuse neutral daylight, macro scientific atlas realism. Camera perpendicular to the coat. A flat crop of about 22 by 22 cm of dense shaggy hairlike coat: thin single filaments growing in soft pointed tufts, no scales. It must look like tufts of long coarse shaggy animal HAIR that taper to points. There is NO central shaft, NO barbs arranged left and right of a shaft, NO feather shape anywhere. Exactly the sandy fawn of the attached pictures with one soft diagonal transition into a dark brown streak and a few pale straw tips. All filaments lie from left to right with the tips to the right and very slightly down, overlapping in layers, some tips raised or split. Rich fine detail of every filament, natural irregular clumping. No entire animal, no head, eye or limbs, no empty space, no borders, no labels, no text. Flat even light across the whole frame, no directional shadows, no depth of field."
+ },
+ {
+  "num": "07",
+  "game": "Game-48h",
+  "out": "References/dinos/gallimimus/gallimimus_tufts.png",
+  "refs": [
+   "References/textures/gallimimus_skin_flank.png",
+   "References/dinos/gallimimus/side.png",
+   "References/dinos/gallimimus/head_side.png"
+  ],
+  "prompt": "Texture source for a realistic 3D Gallimimus in a documentary wildlife game. Wide landscape 3:2 photograph of EIGHT separate individual tufts of down from the very same animal as in the attached pictures. Camera directly perpendicular. One strict straight row of exactly 8 tufts growing vertically UP, roots at the BOTTOM on one common line, tips at the TOP, all isolated, no overlap, clearly separated by strips of empty blue background, empty blue margin all around, on a completely flat, uniform, pure blue background (#0000FF) that fills everything around the tufts, with no shadow, gradient, texture or blue reflections on it. Each tuft is a small bundle of many thin single hairlike filaments, exactly like the coat in picture 1, with ragged pointed tips. It must look like tufts of long coarse shaggy animal HAIR that taper to points. There is NO central shaft, NO barbs arranged left and right of a shaft, NO feather shape anywhere. From left to right: (1) short soft cream belly tuft, (2) short pale straw throat tuft, (3) medium sandy fawn tuft with pale tips, (4) medium sandy tuft with a dark brown centre, (5) long narrow dark brown back tuft with sandy tips, (6) long loose fawn thigh tuft, (7) long thin slightly curved brown tail tuft, (8) short stiff brown and cream crown tuft. Each one completely unique. Flat wide soft illumination, accurate scanned colours, no shadows, no highlights, no outlines, no text, no numbers, nothing else in the picture."
+ },
+ {
+  "num": "08",
+  "game": "Game-48h",
+  "out": "References/dinos/gallimimus/gallimimus_stride.png",
+  "refs": [
+   "References/dinos/gallimimus/side.png",
+   "References/dinos/gallimimus/head_34.png",
+   "References/dinos/gallimimus/feet.png"
+  ],
+  "prompt": "The attached grey-background pictures are the model sheet of the animal. Copy this exact animal, do not invent another one. A long, low, flat, toothless snout, NOT a short bird beak. Slate-blue bare skin on the face and upper throat, a cream eyebrow line, very large dark amber eyes. Neck, body, upper arms and tail are covered in LONG SHAGGY hairlike sandy down with soft dark brown streaks that follow the direction of the down, NOT leopard spots, rosettes or tiger stripes, NOT short smooth fur, NOT vaned bird feathers. Bare grey-pink scaly shanks and feet. It is a dinosaur with a long downy tail, not an emu, rhea or ostrich.\n\nA scientific natural history photography sheet for a physically grounded realistic game, 16:9 horizontal. A perfectly regular two column, three row grid of SIX different detailed freeze frames of ONE living Gallimimus from the attached reference photos. It must look like the EXACT same individual in every cell. Each of the six cells contains the full animal, from the tip of the beak to the tip of the tail, without any clipping. Wide profile shots at the animal's shoulder height, overcast natural side light over level stony earth, unobtrusive muted warm grey environment, sharp enough to compare the foot contact and head angle. No writing or labels, no border between frames, no logos, no people, no other subjects. The animal: an adult Gallimimus bullatus, 6 m long including the tail, 1.9 m high at the hips, 440 kg, a slender running dinosaur. Long flexible neck, small light head with a long toothless flattened beak, very large dark amber eyes at the sides, slate-blue bare skin on the face and upper throat, a pale cream eyebrow line. Dense long shaggy hairlike down, sandy fawn with dark brown streaks on the back and a cream belly. Long arms with three slender equal clawed fingers. Two very long slender hind legs with bare grey-pink scaly shanks and exactly three forward toes on each foot. A long tapering downy tail held level. No wings, no crest, no long vaned feathers, no teeth. Six distinct poses, left to right and top to bottom. 1. A calm walk to the left, right foot flat and taking the weight, left heel lifting with the toes still on the ground. 2. Mid stride, the left foot swings a hand-width above the ground under the belly, arms relaxed. 3. A springy trot, only the toes of one foot touching the ground, neck slightly forward. 4. Full sprint, a suspended split second with both feet off the ground, neck stretched forward, arms folded to the chest, tail level. 5. A hard running turn: the whole body leans into the curve, the outer foot is braced wide and the tail swings to the opposite side for balance. 6. Running up a 16 degree slope, pushing off with bent toes, head steady. These are different instants of natural motion. Correct limb counts, clear anatomically grounded silhouettes. The far legs must be offset so that one can see which feet are taking weight. Real weight, living eyes, individual tufts of down, each scene frozen sharply, no motion blur."
+ },
+ {
+  "num": "09",
+  "game": "Game-48h",
+  "out": "References/dinos/gallimimus/gallimimus_rest.png",
+  "refs": [
+   "References/dinos/gallimimus/side.png",
+   "References/dinos/gallimimus/head_34.png",
+   "References/dinos/gallimimus/feet.png"
+  ],
+  "prompt": "The attached grey-background pictures are the model sheet of the animal. Copy this exact animal, do not invent another one. A long, low, flat, toothless snout, NOT a short bird beak. Slate-blue bare skin on the face and upper throat, a cream eyebrow line, very large dark amber eyes. Neck, body, upper arms and tail are covered in LONG SHAGGY hairlike sandy down with soft dark brown streaks that follow the direction of the down, NOT leopard spots, rosettes or tiger stripes, NOT short smooth fur, NOT vaned bird feathers. Bare grey-pink scaly shanks and feet. It is a dinosaur with a long downy tail, not an emu, rhea or ostrich.\n\nA scientific natural history photography sheet for a physically grounded realistic game, 16:9 horizontal. A perfectly regular two column, three row grid of SIX different detailed freeze frames of ONE living Gallimimus from the attached reference photos. It must look like the EXACT same individual in every cell. Each of the six cells contains the full animal, from the tip of the beak to the tip of the tail, without any clipping. Wide profile shots at the animal's shoulder height, overcast natural side light over level stony earth, unobtrusive muted warm grey environment, sharp enough to compare the foot contact and head angle. No writing or labels, no border between frames, no logos, no people, no other subjects. The animal: an adult Gallimimus bullatus, 6 m long including the tail, 1.9 m high at the hips, 440 kg, a slender running dinosaur. Long flexible neck, small light head with a long toothless flattened beak, very large dark amber eyes at the sides, slate-blue bare skin on the face and upper throat, a pale cream eyebrow line. Dense long shaggy hairlike down, sandy fawn with dark brown streaks on the back and a cream belly. Long arms with three slender equal clawed fingers. Two very long slender hind legs with bare grey-pink scaly shanks and exactly three forward toes on each foot. A long tapering downy tail held level. No wings, no crest, no long vaned feathers, no teeth. Six distinct poses, left to right and top to bottom. 1. Standing on slightly uneven soil with the weight on the near leg. 2. Grazing: the body tilts forward at the hips, the long neck reaches down, the beak plucks short plants, the tail rises as a counterweight. 3. Toes at the edge of a tiny still pool, knees bent, the beak touches the water to drink. 4. Lowering itself, both legs folding under the belly. 5. Sitting on the folded legs, neck in a relaxed S, eyes half closed. 6. Rising again, pressing through both feet, neck and tail moving in opposite directions for balance. These are different instants of natural motion. Correct limb counts, clear anatomically grounded silhouettes. The far legs must be offset so that one can see which feet are taking weight. Real weight, living eyes, individual tufts of down, each scene frozen sharply, no motion blur."
+ },
+ {
+  "num": "10",
+  "game": "Game-48h",
+  "out": "References/dinos/gallimimus/gallimimus_signals.png",
+  "refs": [
+   "References/dinos/gallimimus/side.png",
+   "References/dinos/gallimimus/head_34.png",
+   "References/dinos/gallimimus/front.png"
+  ],
+  "prompt": "The attached grey-background pictures are the model sheet of the animal. Copy this exact animal, do not invent another one. A long, low, flat, toothless snout, NOT a short bird beak. Slate-blue bare skin on the face and upper throat, a cream eyebrow line, very large dark amber eyes. Neck, body, upper arms and tail are covered in LONG SHAGGY hairlike sandy down with soft dark brown streaks that follow the direction of the down, NOT leopard spots, rosettes or tiger stripes, NOT short smooth fur, NOT vaned bird feathers. Bare grey-pink scaly shanks and feet. It is a dinosaur with a long downy tail, not an emu, rhea or ostrich.\n\nA scientific natural history photography sheet for a physically grounded realistic game, 16:9 horizontal. A perfectly regular two column, three row grid of SIX different detailed freeze frames of ONE living Gallimimus from the attached reference photos. It must look like the EXACT same individual in every cell. Each of the six cells contains the full animal, from the tip of the beak to the tip of the tail, without any clipping. Wide profile shots at the animal's shoulder height, overcast natural side light over level stony earth, unobtrusive muted warm grey environment, sharp enough to compare the foot contact and head angle. No writing or labels, no border between frames, no logos, no people, no other subjects. The animal: an adult Gallimimus bullatus, 6 m long including the tail, 1.9 m high at the hips, 440 kg, a slender running dinosaur. Long flexible neck, small light head with a long toothless flattened beak, very large dark amber eyes at the sides, slate-blue bare skin on the face and upper throat, a pale cream eyebrow line. Dense long shaggy hairlike down, sandy fawn with dark brown streaks on the back and a cream belly. Long arms with three slender equal clawed fingers. Two very long slender hind legs with bare grey-pink scaly shanks and exactly three forward toes on each foot. A long tapering downy tail held level. No wings, no crest, no long vaned feathers, no teeth. Six distinct poses, left to right and top to bottom. 1. Alert: neck stretched to full height, head level, both feet still, the eye fixed on something far away. 2. Turning the head sideways to look back over its shoulder with one large eye while the body still points left. 3. A hesitant step with one foot raised and toes curled, neck pushed forward. 4. Preening the down on its own flank with the tip of the beak. 5. Scratching the jaw with one hind foot, balanced on the other leg. 6. The split second before bolting: legs deeply bent, neck pulled low and forward, arms tucked in, all weight on the toes. These are different instants of natural motion. Correct limb counts, clear anatomically grounded silhouettes. The far legs must be offset so that one can see which feet are taking weight. Real weight, living eyes, individual tufts of down, each scene frozen sharply, no motion blur."
+ },
+ {
+  "num": "11",
+  "game": "Game-48h",
+  "out": "References/dinos/gallimimus/gallimimus_meal.png",
+  "refs": [
+   "References/dinos/gallimimus/head_side.png",
+   "References/dinos/gallimimus/head_34.png",
+   "References/dinos/gallimimus/head_front.png",
+   "References/dinos/gallimimus/eye.png"
+  ],
+  "prompt": "The attached grey-background pictures are the model sheet of the animal. Copy this exact animal, do not invent another one. A long, low, flat, toothless snout, NOT a short bird beak. Slate-blue bare skin on the face and upper throat, a cream eyebrow line, very large dark amber eyes. Neck, body, upper arms and tail are covered in LONG SHAGGY hairlike sandy down with soft dark brown streaks that follow the direction of the down, NOT leopard spots, rosettes or tiger stripes, NOT short smooth fur, NOT vaned bird feathers. Bare grey-pink scaly shanks and feet. It is a dinosaur with a long downy tail, not an emu, rhea or ostrich.\n\nA precise natural history macro photo reference for the toothless keratin beak of this exact Gallimimus. A two-column, two-row photographic sheet, four close views of the same living head as in the attached pictures. Upper left: strict left side at rest, beak closed, to match picture 1. Upper right: the same side with the slim lower jaw lowered through 14 degrees, showing smooth sharp toothless beak edges, a small narrow pinkish-grey tongue and a dark palate. Lower left: close three-quarter view as it plucks a mouthful of clover and grass with the beak tip. Lower right: front view, beak slightly open. No teeth anywhere. Slate-blue bare facial skin, pale eyebrow line, very large dark amber eye, sandy and brown down on the crown, exactly in the proportions of the references. All views fully framed, soft neutral open shade, slight wet sheen only inside the mouth, fine keratin striations. No borders, text, letters or arrows, no people, no blood."
+ },
+ {
+  "num": "12",
+  "game": "Game-48h",
+  "out": "References/dinos/gallimimus/gallimimus_flock.png",
+  "refs": [
+   "References/dinos/gallimimus/side.png",
+   "References/dinos/gallimimus/head_34.png",
+   "References/dinos/gallimimus/juvenile_side.png",
+   "References/world/meadow_summer.png",
+   "Style/01.png"
+  ],
+  "prompt": "The attached grey-background pictures are the model sheet of the animal. Copy this exact animal, do not invent another one. A long, low, flat, toothless snout, NOT a short bird beak. Slate-blue bare skin on the face and upper throat, a cream eyebrow line, very large dark amber eyes. Neck, body, upper arms and tail are covered in LONG SHAGGY hairlike sandy down with soft dark brown streaks that follow the direction of the down, NOT leopard spots, rosettes or tiger stripes, NOT short smooth fur, NOT vaned bird feathers. Bare grey-pink scaly shanks and feet. It is a dinosaur with a long downy tail, not an emu, rhea or ostrich.\n\nONE wide 16:9 horizontal photograph for visual development of an original, exceptionally photorealistic first-person wildlife simulation. A flock of NINE Gallimimus sweeps past the viewer in a wide curve across the summer meadow of picture 4, running from right to left. Every animal matches pictures 1 and 2, two of the nine are smaller fluffy juveniles like picture 3. The animal: an adult Gallimimus bullatus, 6 m long including the tail, 1.9 m high at the hips, 440 kg, a slender running dinosaur. Long flexible neck, small light head with a long toothless flattened beak, very large dark amber eyes at the sides, slate-blue bare skin on the face and upper throat, a pale cream eyebrow line. Dense long shaggy hairlike down, sandy fawn with dark brown streaks on the back and a cream belly. Long arms with three slender equal clawed fingers. Two very long slender hind legs with bare grey-pink scaly shanks and exactly three forward toes on each foot. A long tapering downy tail held level. No wings, no crest, no long vaned feathers, no teeth. Eye height 1.7 m, 35 mm lens. The nearest animal is about 9 m away and completely in the frame, the others follow at 12 to 45 m in a loose curved line, not evenly spaced. All of them lean slightly into the turn. Every animal is in a different phase of the stride, some with both feet off the ground, necks stretched forward, heads steady, tails swinging out for balance. Bent grass, seeds, small clods and a little dust fly from the feet. Each has exactly two legs and two arms. Late afternoon side light, long soft shadows, dark firs, the twin snowy peaks and the natural colours of picture 5. The nearest animal is sharp, only its feet show slight motion blur. No people, weapon, interface, text or border. The rifle, hands and other dinosaurs that are visible in the attached landscape pictures must not appear."
+ },
+ {
+  "num": "13",
+  "game": "Game-48h",
+  "out": "References/dinos/gallimimus/gallimimus_meadow.png",
+  "refs": [
+   "References/dinos/gallimimus/side.png",
+   "References/dinos/gallimimus/head_34.png",
+   "References/world/meadow_summer.png",
+   "Style/01.png"
+  ],
+  "prompt": "The attached grey-background pictures are the model sheet of the animal. Copy this exact animal, do not invent another one. A long, low, flat, toothless snout, NOT a short bird beak. Slate-blue bare skin on the face and upper throat, a cream eyebrow line, very large dark amber eyes. Neck, body, upper arms and tail are covered in LONG SHAGGY hairlike sandy down with soft dark brown streaks that follow the direction of the down, NOT leopard spots, rosettes or tiger stripes, NOT short smooth fur, NOT vaned bird feathers. Bare grey-pink scaly shanks and feet. It is a dinosaur with a long downy tail, not an emu, rhea or ostrich.\n\nOne 16:9 horizontal natural-light reference image for an original game, like a sharp frame from a field documentary. A solitary adult Gallimimus from pictures 1 and 2 on the summer meadow of picture 3, with the realistic landscape style, depth and light of picture 4. The animal: an adult Gallimimus bullatus, 6 m long including the tail, 1.9 m high at the hips, 440 kg, a slender running dinosaur. Long flexible neck, small light head with a long toothless flattened beak, very large dark amber eyes at the sides, slate-blue bare skin on the face and upper throat, a pale cream eyebrow line. Dense long shaggy hairlike down, sandy fawn with dark brown streaks on the back and a cream belly. Long arms with three slender equal clawed fingers. Two very long slender hind legs with bare grey-pink scaly shanks and exactly three forward toes on each foot. A long tapering downy tail held level. No wings, no crest, no long vaned feathers, no teeth. The complete animal is in the image from the tip of the tail at the right to the beak pointing left, a slightly front three-quarter side view, about 68 degrees from head-on, long lens from low shoulder height, the animal occupies about 76 percent of the width. It takes a small careful step, neck raised, listening to the left. Summer morning at 09:30, warm sunlight from the front left, light passing through the outer tips of the down, a clear shadow on the ground behind it, short grass and wild flowers around the feet without hiding the toes, dark firs and distant peaks softly defocused. No other animals, people, interface, words or weapon. The rifle, hands and other dinosaurs that are visible in the attached landscape pictures must not appear."
+ },
+ {
+  "num": "14",
+  "game": "Game-48h",
+  "out": "References/dinos/gallimimus/gallimimus_winter.png",
+  "refs": [
+   "References/dinos/gallimimus/side.png",
+   "References/dinos/gallimimus/head_34.png",
+   "References/world/ground_snow.png",
+   "Style/04.png"
+  ],
+  "prompt": "The attached grey-background pictures are the model sheet of the animal. Copy this exact animal, do not invent another one. A long, low, flat, toothless snout, NOT a short bird beak. Slate-blue bare skin on the face and upper throat, a cream eyebrow line, very large dark amber eyes. Neck, body, upper arms and tail are covered in LONG SHAGGY hairlike sandy down with soft dark brown streaks that follow the direction of the down, NOT leopard spots, rosettes or tiger stripes, NOT short smooth fur, NOT vaned bird feathers. Bare grey-pink scaly shanks and feet. It is a dinosaur with a long downy tail, not an emu, rhea or ostrich.\n\nOne wide 16:9 horizontal photograph by a wildlife photographer, reference for the winter season of an original realistic game. Two adult Gallimimus, both like pictures 1 and 2, walk to the left one behind the other through thin early winter snow over frozen grass, with the snow surface of picture 3 and the cold clear light of picture 4. The animal: an adult Gallimimus bullatus, 6 m long including the tail, 1.9 m high at the hips, 440 kg, a slender running dinosaur. Long flexible neck, small light head with a long toothless flattened beak, very large dark amber eyes at the sides, slate-blue bare skin on the face and upper throat, a pale cream eyebrow line. Dense long shaggy hairlike down, sandy fawn with dark brown streaks on the back and a cream belly. Long arms with three slender equal clawed fingers. Two very long slender hind legs with bare grey-pink scaly shanks and exactly three forward toes on each foot. A long tapering downy tail held level. No wings, no crest, no long vaned feathers, no teeth. In winter the down is thicker and slightly paler, with frost on the tips along the neck and back, and a small cloud of breath in front of the nearer beak. The second animal is a little darker, with a small healed scar on the thigh, and turns its head to look at the viewer. Whole bodies and all feet are visible, fresh three-toed tracks lead through the snow behind them, each foot really presses into the snow. Low cool morning sun, long blue shadows, dark firs behind, 85 mm lens at shoulder height. No other animals, people, interface, words or weapon. The rifle, hands and other dinosaurs that are visible in the attached landscape pictures must not appear."
+ },
+ {
+  "num": "15",
+  "game": "Game-48h",
+  "out": "References/dinos/gallimimus/gallimimus_river.png",
+  "refs": [
+   "References/dinos/gallimimus/head_side.png",
+   "References/dinos/gallimimus/head_34.png",
+   "References/world/river_summer.png",
+   "Style/03.png"
+  ],
+  "prompt": "The attached grey-background pictures are the model sheet of the animal. Copy this exact animal, do not invent another one. A long, low, flat, toothless snout, NOT a short bird beak. Slate-blue bare skin on the face and upper throat, a cream eyebrow line, very large dark amber eyes. Neck, body, upper arms and tail are covered in LONG SHAGGY hairlike sandy down with soft dark brown streaks that follow the direction of the down, NOT leopard spots, rosettes or tiger stripes, NOT short smooth fur, NOT vaned bird feathers. Bare grey-pink scaly shanks and feet. It is a dinosaur with a long downy tail, not an emu, rhea or ostrich.\n\nONE horizontal 16:9 photographic reference for a real-time wildlife simulation. The exact Gallimimus from pictures 1 and 2 has just been drinking at the gravel shoal of the river in picture 3 and raises its head. Eye-level head-and-neck portrait from its front left three-quarter angle, about 55 degrees from frontal, beak pointing left and a little towards us. The head and crown are completely visible, the head is about half of the frame height. A few clear drops hang from the closed toothless beak, the down of the throat and breast is wet, dark and clumped into thin pointed strands, the crown is dry and fluffy. Slate-blue bare facial skin with tiny pebbled scales, pale eyebrow line, very large dark amber eye with a round pupil and a natural reflection of the sky. Calm and attentive. Mid afternoon in summer, soft light bounced up from the river, natural colours and light of picture 4, background of grey pebbles, clear running water and dark firs, softly defocused as with a 95 mm lens. No teeth, no people, weapon, text, frame or collage. The rifle, hands and other dinosaurs that are visible in the attached landscape pictures must not appear."
+ },
+ {
+  "num": "16",
+  "game": "Game-48h",
+  "out": "References/dinos/gallimimus/gallimimus_shoal.png",
+  "refs": [
+   "References/dinos/gallimimus/side.png",
+   "References/dinos/gallimimus/dead.png",
+   "References/world/river_summer.png",
+   "Style/03.png"
+  ],
+  "prompt": "The attached grey-background pictures are the model sheet of the animal. Copy this exact animal, do not invent another one. A long, low, flat, toothless snout, NOT a short bird beak. Slate-blue bare skin on the face and upper throat, a cream eyebrow line, very large dark amber eyes. Neck, body, upper arms and tail are covered in LONG SHAGGY hairlike sandy down with soft dark brown streaks that follow the direction of the down, NOT leopard spots, rosettes or tiger stripes, NOT short smooth fur, NOT vaned bird feathers. Bare grey-pink scaly shanks and feet. It is a dinosaur with a long downy tail, not an emu, rhea or ostrich.\n\nOne wide 16:9 horizontal reference for the water physics and the weight of an animal in an original game. A calm, non-graphic natural history observation. The same adult Gallimimus as in pictures 1 and 2 lies motionless on its side in shallow clear moving water at the gravel shoal of picture 3, eye closed, body relaxed as in picture 2. The animal: an adult Gallimimus bullatus, 6 m long including the tail, 1.9 m high at the hips, 440 kg, a slender running dinosaur. Long flexible neck, small light head with a long toothless flattened beak, very large dark amber eyes at the sides, slate-blue bare skin on the face and upper throat, a pale cream eyebrow line. Dense long shaggy hairlike down, sandy fawn with dark brown streaks on the back and a cream belly. Long arms with three slender equal clawed fingers. Two very long slender hind legs with bare grey-pink scaly shanks and exactly three forward toes on each foot. A long tapering downy tail held level. No wings, no crest, no long vaned feathers, no teeth. Full length, very slightly elevated side view, head to the left, the long neck resting in a loose curve on a small sandbar, both hind legs folded but not in lockstep, the tail following the current. Hip, ribs and shoulder rise above the water, the lower side is under water and visible through it. The wet down is dark and lies flat along the body in thin strands, long tips drift with the flow. Clear refraction along the waterline, gentle V-shaped flow around the hip, one subdued line of foam, small glints. Broad summer daylight, colours and light of picture 4. No blood, injury, teeth, violence, weapons, people, other animals, text or borders. The rifle, hands and other dinosaurs that are visible in the attached landscape pictures must not appear."
+ },
+ {
+  "num": "17",
+  "game": "Game-48h",
+  "out": "References/ui/print_gallimimus.png",
+  "refs": [
+   "References/ui/print_triceratops.png",
+   "References/dinos/gallimimus/side.png",
+   "References/dinos/gallimimus/head_34.png"
+  ],
+  "prompt": "Produce ONLY the naturalist's engraving of a Gallimimus, using picture 1, the engraved Triceratops, strictly as the INK STYLE reference. The pictured animal must be the one in the two LIFE references on grey, pictures 2 and 3. A full precisely side-on profile, animal looking to the LEFT with both feet planted and the head in a natural balanced pose, matching the exact profile, the texture and the proportions of the living specimen. Long S-curved neck, small head with a long toothless beak and a very large dark eye, pale eyebrow, shaggy hairlike down with darker streaks on the back, long arms with three slender fingers, two very long slender bare scaly legs with three toes, a long tapering level tail. Do not copy any horns, frill or other features of the ink example. Incredibly fine etched sepia-brown ink, stipple and cross-hatching on warm ivory midtones within the body, carefully drawn clear outer contour line. Opaque shaded complete animal inside its outline. Outside the animal: a completely flat, uniform, pure blue background (#0000FF) that fills everything around the animal, with no shadow, gradient, texture or blue reflections on it. No ground, no shadow or grass at the feet, no page, no typography, nothing else. Wide landscape picture, the animal fills its full width with only a small margin at the snout and the tail tip. The entire animal is included. This is the specimen print for a natural history field journal in a realistic game."
+ },
+ {
+  "num": "18",
+  "game": "Game-48h",
+  "out": "References/dinos/gallimimus/hr/ga_head.png",
+  "refs": [
+   "Assets/build/dinos/gallimimus/crops/ga_head.png",
+   "References/dinos/gallimimus/head_side.png"
+  ],
+  "prompt": "Restore this exact crop as a razor sharp natural history photograph, 16:9 horizontal, 2048 x 1152. The FIRST attached picture is a blurred enlargement of the whole head of a Gallimimus in strict left profile, long closed toothless beak, one nostril, big amber eye, pale eyebrow and round ear opening. This is a living Gallimimus with shaggy sandy and dark brown emu-like down, slate-blue bare facial skin and grey-pink scaly legs. Keep the framing and the position, size and orientation of every part pixel aligned to the FIRST picture, the same flat shadowless light and precisely the same brightness, colours and markings. Sharpen the detail according to the actual material: on down show single hairlike filaments, split tips and soft overlapping tufts in their original directions; on bare skin show tiny pebbled scales, pores and fine wrinkles; on scaly legs show crisp plate edges with thin dark grooves; on beak and claws show fine keratin striations, a moist cornea over a round black pupil, lips firmly closed. The SECOND picture only shows how sharp the same animal looks close up, do not copy its content or composition. Where the first picture shows plain grey background keep it plain grey. No change of distance, cropping or pose, no additional elements, no cast shadows, no highlights, no text, no borders."
+ },
+ {
+  "num": "19",
+  "game": "Game-48h",
+  "out": "References/dinos/gallimimus/hr/ga_nape.png",
+  "refs": [
+   "Assets/build/dinos/gallimimus/crops/ga_nape.png",
+   "References/dinos/gallimimus/head_side.png"
+  ],
+  "prompt": "Restore this exact crop as a razor sharp natural history photograph, 16:9 horizontal, 2048 x 1152. The FIRST attached picture is a blurred enlargement of the slender S-shaped neck of a Gallimimus, slate-blue bare throat at the top changing into shaggy sandy down. This is a living Gallimimus with shaggy sandy and dark brown emu-like down, slate-blue bare facial skin and grey-pink scaly legs. Keep the framing and the position, size and orientation of every part pixel aligned to the FIRST picture, the same flat shadowless light and precisely the same brightness, colours and markings. Sharpen the detail according to the actual material: on down show single hairlike filaments, split tips and soft overlapping tufts in their original directions; on bare skin show tiny pebbled scales, pores and fine wrinkles; on scaly legs show crisp plate edges with thin dark grooves; on beak and claws show fine keratin striations. The SECOND picture only shows how sharp the same animal looks close up, do not copy its content or composition. Where the first picture shows plain grey background keep it plain grey. No change of distance, cropping or pose, no additional elements, no cast shadows, no highlights, no text, no borders."
+ },
+ {
+  "num": "20",
+  "game": "Game-48h",
+  "out": "References/dinos/gallimimus/hr/ga_breast.png",
+  "refs": [
+   "Assets/build/dinos/gallimimus/crops/ga_breast.png",
+   "References/dinos/gallimimus/head_side.png"
+  ],
+  "prompt": "Restore this exact crop as a razor sharp natural history photograph, 16:9 horizontal, 2048 x 1152. The FIRST attached picture is a blurred enlargement of the breast, shoulder and upper arms of a Gallimimus covered with shaggy sandy and dark brown down. This is a living Gallimimus with shaggy sandy and dark brown emu-like down, slate-blue bare facial skin and grey-pink scaly legs. Keep the framing and the position, size and orientation of every part pixel aligned to the FIRST picture, the same flat shadowless light and precisely the same brightness, colours and markings. Sharpen the detail according to the actual material: on down show single hairlike filaments, split tips and soft overlapping tufts in their original directions; on bare skin show tiny pebbled scales, pores and fine wrinkles; on scaly legs show crisp plate edges with thin dark grooves; on beak and claws show fine keratin striations. The SECOND picture only shows how sharp the same animal looks close up, do not copy its content or composition. Where the first picture shows plain grey background keep it plain grey. No change of distance, cropping or pose, no additional elements, no cast shadows, no highlights, no text, no borders."
+ },
+ {
+  "num": "21",
+  "game": "Game-48h",
+  "out": "References/dinos/gallimimus/hr/ga_flank.png",
+  "refs": [
+   "Assets/build/dinos/gallimimus/crops/ga_flank.png",
+   "References/dinos/gallimimus/head_side.png"
+  ],
+  "prompt": "Restore this exact crop as a razor sharp natural history photograph, 16:9 horizontal, 2048 x 1152. The FIRST attached picture is a blurred enlargement of the flank of a Gallimimus, dark brown streaks on the back, sandy side and cream belly. This is a living Gallimimus with shaggy sandy and dark brown emu-like down, slate-blue bare facial skin and grey-pink scaly legs. Keep the framing and the position, size and orientation of every part pixel aligned to the FIRST picture, the same flat shadowless light and precisely the same brightness, colours and markings. Sharpen the detail according to the actual material: on down show single hairlike filaments, split tips and soft overlapping tufts in their original directions; on bare skin show tiny pebbled scales, pores and fine wrinkles; on scaly legs show crisp plate edges with thin dark grooves; on beak and claws show fine keratin striations. The SECOND picture only shows how sharp the same animal looks close up, do not copy its content or composition. Where the first picture shows plain grey background keep it plain grey. No change of distance, cropping or pose, no additional elements, no cast shadows, no highlights, no text, no borders."
+ },
+ {
+  "num": "22",
+  "game": "Game-48h",
+  "out": "References/dinos/gallimimus/hr/ga_hip.png",
+  "refs": [
+   "Assets/build/dinos/gallimimus/crops/ga_hip.png",
+   "References/dinos/gallimimus/head_side.png"
+  ],
+  "prompt": "Restore this exact crop as a razor sharp natural history photograph, 16:9 horizontal, 2048 x 1152. The FIRST attached picture is a blurred enlargement of the hip, thigh and tail base of a Gallimimus covered with long down. This is a living Gallimimus with shaggy sandy and dark brown emu-like down, slate-blue bare facial skin and grey-pink scaly legs. Keep the framing and the position, size and orientation of every part pixel aligned to the FIRST picture, the same flat shadowless light and precisely the same brightness, colours and markings. Sharpen the detail according to the actual material: on down show single hairlike filaments, split tips and soft overlapping tufts in their original directions; on bare skin show tiny pebbled scales, pores and fine wrinkles; on scaly legs show crisp plate edges with thin dark grooves; on beak and claws show fine keratin striations. The SECOND picture only shows how sharp the same animal looks close up, do not copy its content or composition. Where the first picture shows plain grey background keep it plain grey. No change of distance, cropping or pose, no additional elements, no cast shadows, no highlights, no text, no borders."
+ },
+ {
+  "num": "23",
+  "game": "Game-48h",
+  "out": "References/dinos/gallimimus/hr/ga_hand.png",
+  "refs": [
+   "Assets/build/dinos/gallimimus/crops/ga_hand.png",
+   "References/dinos/gallimimus/feet.png"
+  ],
+  "prompt": "Restore this exact crop as a razor sharp natural history photograph, 16:9 horizontal, 2048 x 1152. The FIRST attached picture is a blurred enlargement of the two hanging forearms and hands of a Gallimimus, three slender scaly fingers with dark curved claws on each hand. This is a living Gallimimus with shaggy sandy and dark brown emu-like down, slate-blue bare facial skin and grey-pink scaly legs. Keep the framing and the position, size and orientation of every part pixel aligned to the FIRST picture, the same flat shadowless light and precisely the same brightness, colours and markings. Sharpen the detail according to the actual material: on down show single hairlike filaments, split tips and soft overlapping tufts in their original directions; on bare skin show tiny pebbled scales, pores and fine wrinkles; on scaly legs show crisp plate edges with thin dark grooves; on beak and claws show fine keratin striations, exactly three fingers on each hand. The SECOND picture only shows how sharp the same animal looks close up, do not copy its content or composition. Where the first picture shows plain grey background keep it plain grey. No change of distance, cropping or pose, no additional elements, no cast shadows, no highlights, no text, no borders."
+ },
+ {
+  "num": "24",
+  "game": "Game-48h",
+  "out": "References/dinos/gallimimus/hr/ga_shank.png",
+  "refs": [
+   "Assets/build/dinos/gallimimus/crops/ga_shank.png",
+   "References/dinos/gallimimus/feet.png"
+  ],
+  "prompt": "Restore this exact crop as a razor sharp natural history photograph, 16:9 horizontal, 2048 x 1152. The FIRST attached picture is a blurred enlargement of both ankles and long bare scaly shanks of a Gallimimus, with the edge of the down above them. This is a living Gallimimus with shaggy sandy and dark brown emu-like down, slate-blue bare facial skin and grey-pink scaly legs. Keep the framing and the position, size and orientation of every part pixel aligned to the FIRST picture, the same flat shadowless light and precisely the same brightness, colours and markings. Sharpen the detail according to the actual material: on down show single hairlike filaments, split tips and soft overlapping tufts in their original directions; on bare skin show tiny pebbled scales, pores and fine wrinkles; on scaly legs show crisp plate edges with thin dark grooves; on beak and claws show fine keratin striations. The SECOND picture only shows how sharp the same animal looks close up, do not copy its content or composition. Where the first picture shows plain grey background keep it plain grey. No change of distance, cropping or pose, no additional elements, no cast shadows, no highlights, no text, no borders."
+ },
+ {
+  "num": "25",
+  "game": "Game-48h",
+  "out": "References/dinos/gallimimus/hr/ga_foot.png",
+  "refs": [
+   "Assets/build/dinos/gallimimus/crops/ga_foot.png",
+   "References/dinos/gallimimus/feet.png"
+  ],
+  "prompt": "Restore this exact crop as a razor sharp natural history photograph, 16:9 horizontal, 2048 x 1152. The FIRST attached picture is a blurred enlargement of the near hind foot of a Gallimimus standing flat on the ground, scaly toes with dark blunt claws pointing left. This is a living Gallimimus with shaggy sandy and dark brown emu-like down, slate-blue bare facial skin and grey-pink scaly legs. Keep the framing and the position, size and orientation of every part pixel aligned to the FIRST picture, the same flat shadowless light and precisely the same brightness, colours and markings. Sharpen the detail according to the actual material: on down show single hairlike filaments, split tips and soft overlapping tufts in their original directions; on bare skin show tiny pebbled scales, pores and fine wrinkles; on scaly legs show crisp plate edges with thin dark grooves; on beak and claws show fine keratin striations. The SECOND picture only shows how sharp the same animal looks close up, do not copy its content or composition. Where the first picture shows plain grey background keep it plain grey. No change of distance, cropping or pose, no additional elements, no cast shadows, no highlights, no text, no borders."
+ },
+ {
+  "num": "26",
+  "game": "Game-48h",
+  "out": "References/dinos/gallimimus/hr/ga_face.png",
+  "refs": [
+   "Assets/build/dinos/gallimimus/crops/ga_face.png",
+   "References/dinos/gallimimus/head_front.png"
+  ],
+  "prompt": "Restore this exact crop as a razor sharp natural history photograph, 16:9 horizontal, 2048 x 1152. The FIRST attached picture is a blurred enlargement of the face of a Gallimimus looking straight at the camera, both amber eyes, two nostrils and closed beak. This is a living Gallimimus with shaggy sandy and dark brown emu-like down, slate-blue bare facial skin and grey-pink scaly legs. Keep the framing and the position, size and orientation of every part pixel aligned to the FIRST picture, the same flat shadowless light and precisely the same brightness, colours and markings. Sharpen the detail according to the actual material: on down show single hairlike filaments, split tips and soft overlapping tufts in their original directions; on bare skin show tiny pebbled scales, pores and fine wrinkles; on scaly legs show crisp plate edges with thin dark grooves; on beak and claws show fine keratin striations, keep exactly the positions of both pupils. The SECOND picture only shows how sharp the same animal looks close up, do not copy its content or composition. Where the first picture shows plain grey background keep it plain grey. No change of distance, cropping or pose, no additional elements, no cast shadows, no highlights, no text, no borders."
+ },
+ {
+  "num": "27",
+  "game": "Game-48h",
+  "out": "References/dinos/gallimimus/hr/ga_crown.png",
+  "refs": [
+   "Assets/build/dinos/gallimimus/crops/ga_crown.png",
+   "References/dinos/gallimimus/head_front.png"
+  ],
+  "prompt": "Restore this exact crop as a razor sharp natural history photograph, 16:9 horizontal, 2048 x 1152. The FIRST attached picture is a blurred enlargement of the head of a Gallimimus exactly from above, beak pointing left, two nostrils, both eyes and pale eyebrow lines. This is a living Gallimimus with shaggy sandy and dark brown emu-like down, slate-blue bare facial skin and grey-pink scaly legs. Keep the framing and the position, size and orientation of every part pixel aligned to the FIRST picture, the same flat shadowless light and precisely the same brightness, colours and markings. Sharpen the detail according to the actual material: on down show single hairlike filaments, split tips and soft overlapping tufts in their original directions; on bare skin show tiny pebbled scales, pores and fine wrinkles; on scaly legs show crisp plate edges with thin dark grooves; on beak and claws show fine keratin striations. The SECOND picture only shows how sharp the same animal looks close up, do not copy its content or composition. Where the first picture shows plain grey background keep it plain grey. No change of distance, cropping or pose, no additional elements, no cast shadows, no highlights, no text, no borders."
+ },
+ {
+  "num": "28",
+  "game": "Game-48h",
+  "out": "References/dinos/gallimimus/hr/ga_back.png",
+  "refs": [
+   "Assets/build/dinos/gallimimus/crops/ga_back.png",
+   "References/dinos/gallimimus/head_side.png"
+  ],
+  "prompt": "Restore this exact crop as a razor sharp natural history photograph, 16:9 horizontal, 2048 x 1152. The FIRST attached picture is a blurred enlargement of the back of a Gallimimus exactly from above, dark brown and sandy down flowing away from the spine towards the right. This is a living Gallimimus with shaggy sandy and dark brown emu-like down, slate-blue bare facial skin and grey-pink scaly legs. Keep the framing and the position, size and orientation of every part pixel aligned to the FIRST picture, the same flat shadowless light and precisely the same brightness, colours and markings. Sharpen the detail according to the actual material: on down show single hairlike filaments, split tips and soft overlapping tufts in their original directions; on bare skin show tiny pebbled scales, pores and fine wrinkles; on scaly legs show crisp plate edges with thin dark grooves; on beak and claws show fine keratin striations. The SECOND picture only shows how sharp the same animal looks close up, do not copy its content or composition. Where the first picture shows plain grey background keep it plain grey. No change of distance, cropping or pose, no additional elements, no cast shadows, no highlights, no text, no borders."
+ },
+ {
+  "num": "29",
+  "game": "Game-48h",
+  "out": "References/dinos/gallimimus/hr/ga_young.png",
+  "refs": [
+   "Assets/build/dinos/gallimimus/crops/ga_young.png",
+   "References/dinos/gallimimus/head_side.png"
+  ],
+  "prompt": "Restore this exact crop as a razor sharp natural history photograph, 16:9 horizontal, 2048 x 1152. The FIRST attached picture is a blurred enlargement of the head and neck of a fluffy juvenile Gallimimus in left profile, short beak and a huge amber eye. This is a living Gallimimus with shaggy sandy and dark brown emu-like down, slate-blue bare facial skin and grey-pink scaly legs. Keep the framing and the position, size and orientation of every part pixel aligned to the FIRST picture, the same flat shadowless light and precisely the same brightness, colours and markings. Sharpen the detail according to the actual material: on down show single hairlike filaments, split tips and soft overlapping tufts in their original directions; on bare skin show tiny pebbled scales, pores and fine wrinkles; on scaly legs show crisp plate edges with thin dark grooves; on beak and claws show fine keratin striations, paler and fluffier than an adult. The SECOND picture only shows how sharp the same animal looks close up, do not copy its content or composition. Where the first picture shows plain grey background keep it plain grey. No change of distance, cropping or pose, no additional elements, no cast shadows, no highlights, no text, no borders."
+ }
+]

@@ -1,0 +1,74 @@
+// Stand-in ground for tests of water and prints. Not used by the game.
+#pragma once
+#include "/DinoHunter/DinoCommon.ush"
+
+float4 DT_Stones(float2 P, float Size)
+{
+	float2 Q = P / Size, B = floor(Q);
+	float D1 = 9, D2 = 9;
+	float2 Id = 0;
+	for (int y = -1; y <= 1; ++y) for (int x = -1; x <= 1; ++x)
+	{
+		float2 G = B + float2(x, y), S = G + 0.15 + 0.7 * DH_Hash22(G);
+		float2 V = Q - S;
+		float A = DH_Hash21(G) * 6.28;
+		V = float2(V.x * cos(A) + V.y * sin(A), (-V.x * sin(A) + V.y * cos(A)) * 1.35);
+		float D = length(V);
+		if (D < D1) { D2 = D1; D1 = D; Id = G; } else D2 = min(D2, D);
+	}
+	float H = sqrt(saturate(1 - D1 * D1 * 1.7)) * saturate((D2 - D1) * 5);
+	return float4(H, Id, D2 - D1);
+}
+
+float DT_Height(float2 P, out float2 Id, out float Which)
+{
+	float4 A = DT_Stones(P, 38), B = DT_Stones(P + 50, 13), C = DT_Stones(P + 17, 5);
+	float Ha = A.x * 9 * step(0.45, DH_Hash21(A.yz + 3)), Hb = B.x * 3.4 * step(0.25, DH_Hash21(B.yz)), Hc = C.x * 1.2;
+	Id = C.yz; Which = 0;
+	float H = Hc;
+	if (Hb > H) { H = Hb; Id = B.yz; Which = 1; }
+	if (Ha > H) { H = Ha; Id = A.yz; Which = 2; }
+	return H;
+}
+
+float3 DT_Ground(float3 P, float3 Nv, Texture2D Trk, float4 Win, float4 Env, out float3 N, out float Rough)
+{
+	float2 Id, Dum;
+	float W, Dw;
+	float H = DT_Height(P.xy, Id, W);
+	float E = 0.7;
+	float2 S = float2(DT_Height(P.xy + float2(E, 0), Dum, Dw) - H, DT_Height(P.xy + float2(0, E), Dum, Dw) - H) / E;
+	float K = DH_Hash21(Id + W * 7);
+	float3 Col = lerp(float3(0.10, 0.095, 0.085), lerp(float3(0.27, 0.25, 0.22), float3(0.20, 0.13, 0.08), step(0.8, K)), K) * (0.45 + 0.55 * saturate(H));
+	Col *= 0.8 + 0.5 * DH_Fbm2(P.xy / 2.3, 3);
+	Rough = 0.8;
+	float Mud = smoothstep(20, 60, P.z) * smoothstep(0.42, 0.55, DH_Fbm2(P.xy / 900, 3) + 0.1);
+	float2 Uv = (P.xy - Win.xy) / Win.z;
+	if (all(Uv > 0) && all(Uv < 1))
+	{
+		float T = 1.0 / 2048;
+		float4 C = Trk.SampleLevel(DH_CLAMP, Uv, 0);
+		float4 X = Trk.SampleLevel(DH_CLAMP, Uv + float2(T, 0), 0), Y = Trk.SampleLevel(DH_CLAMP, Uv + float2(0, T), 0);
+		float M = saturate(C.r + C.g * 2);
+		S = lerp(S, float2((X.g - X.r) - (C.g - C.r), (Y.g - Y.r) - (C.g - C.r)) / 2.0, M);
+		Col = lerp(Col, float3(0.085, 0.058, 0.04) * (1 - 0.35 * saturate(C.r / 10)), M);
+		float Pool = smoothstep(3.5, 5.0, C.r) * saturate(Env.y * 2);
+		S *= 1 - Pool;
+		Rough = lerp(lerp(Rough, 0.45, M), 0.05, Pool);
+		Col = lerp(Col, Col * 0.5, Pool);
+		Col = lerp(Col, float3(0.10, 0.004, 0.003), C.a * 0.9);
+	}
+	S = clamp(S, -1.6, 1.6) * saturate(1 - length(View.TranslatedWorldCameraOrigin * 0) );
+	N = normalize(Nv + float3(-S, 0));
+	return Col;
+}
+
+float3 DT_Far(float3 P, float3 N)
+{
+	float F = DH_Fbm2(P.xy / 3000, 4);
+	float3 C = lerp(float3(0.018, 0.035, 0.014), float3(0.05, 0.08, 0.025), F);
+	float High = smoothstep(26000, 42000, P.z + (F - 0.5) * 22000);
+	C = lerp(C, float3(0.17, 0.165, 0.16) * (0.6 + 0.8 * DH_Fbm2(P.xz / 1500, 4)), High);
+	C = lerp(C, 0.85, High * smoothstep(0.62, 0.8, N.z + (F - 0.5) * 0.4));
+	return C;
+}

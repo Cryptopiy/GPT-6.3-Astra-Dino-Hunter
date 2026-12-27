@@ -1,0 +1,531 @@
+// The ground of the reserve. One world-aligned material for the whole Nanite landscape.
+// Order of thought: masks of the world -> weights of 15 materials -> the three strongest are sampled and blended by height ->
+// prints -> water in hollows -> snow. The same height function drives the displacement and the picture, so they agree.
+#pragma once
+#include "/DinoHunter/DinoCommon.ush"
+#include "/DinoHunter/DinoGroundLayers.ush"
+
+// Relief range in cm around the landscape surface. The material's DisplacementScaling is made from the same numbers (gen_layers.py).
+#define DHG_LO (-16.0)
+#define DHG_HI 20.0
+
+struct FDHGLayer
+{
+	int Id;
+	float W;          // blend weight after the height contest
+	float H;          // 0..1
+	float2 UVa, UVb;  // two placements of the tile
+	float2x2 Ra, Rb;  // uv directions of both placements, 1/cm
+	float Mix;        // between the placements
+	float3 U, V;      // world axes of the projection
+};
+
+struct FDHGState
+{
+	FDHGLayer L[3];
+	float Hum, HumK;      // low clods in cm and their strength
+	float2 HumSlope;
+	float Bare;           // cm, ground without snow, prints included
+	float H;              // cm, final surface
+	float Soft;           // share of a print's depth that this ground gives way
+	float4 Track;         // print depth cm, rim cm, trample 0..1, blood 0..1
+	float Press;          // 0..1 inside a print
+	float SnowCm;         // thickness of undisturbed snow
+	float SnowTop;
+	float Snow;           // 0..1 visible snow
+	float WaterZ;         // cm, level of puddle water
+	float Water;          // 0..1 visible water
+	float4 A, B, C, N1, N2;
+	float Dist, Slope, Trail, Trampled, Warm;
+	float Tread, TreadM, Stream, Root, Forest, Yard;    // trail 0..1 with its real edge, metres to its middle, metres to a stream, closeness of a big trunk, closed conifer forest
+};
+
+float4 DHG_Lod(Texture2D T, float2 UV, float M) { return T.SampleLevel(DH_WRAP, UV, M); }
+
+/** Weights of all layers from the masks, the season and noise. */
+void DHG_Weights(inout FDHGState S, float3 VN, float4 Leaf, float4 Misc, float4 Env, out float W[DHG_NUM])
+{
+	for (int i = 0; i < DHG_NUM; ++i) W[i] = 0;
+	const float4 A = S.A, B = S.B, C = S.C, N1 = S.N1, N2 = S.N2;
+	const float Steep = smoothstep(0.83, 0.70, VN.z + (N1.z - 0.5) * 0.12 + (N2.x - 0.5) * 0.06);
+	const float Scree = smoothstep(0.92, 0.85, VN.z + (N1.x - 0.5) * 0.12) * (1 - Steep) * saturate(B.r * 2 + 0.15);
+	const float Soft = (1 - Steep) * (1 - Scree);
+
+	// Trodden trail: open mud in the middle, needles and crumbs toward the edges.
+	const float Tr = max(S.Tread, smoothstep(0.30, 0.62, S.Trampled * 0.85 + (N2.y - 0.5) * 0.45) * step(0.01, S.Trampled));
+	const float Mud = saturate(max(A.b, Tr));
+	const float MudCore = smoothstep(0.42, 0.72, S.Trail * 0.8 + C.g * 0.5 - 0.25 + (N1.y - 0.5) * 0.7 + (N2.z - 0.5) * 0.4);
+	const float Free = Soft * (1 - Tr);
+	// The path of the old forest: churned wet mud, needles along the edges and in some stretches.
+	const float Churn = saturate(smoothstep(0.80, 0.42, S.TreadM + (N2.x - 0.5) * 0.55) - 0.75 * smoothstep(0.60, 0.78, N2.w * 0.7 + N1.w * 0.3));
+	const float Core = lerp(MudCore, Churn, S.Forest * step(0.05, S.Tread));
+	W[DHG_MUD] = Mud * Core * Soft;
+	W[DHG_MUD_NEEDLES] = Mud * (1 - Core) * Soft + A.r * Free * 0.25 * smoothstep(0.55, 0.75, N1.w) + S.Forest * Free * 0.55 * smoothstep(1.9, 0.8, S.TreadM + (N2.z - 0.5) * 1.2);
+
+	// Forest floor: needles with islands of moss.
+	const float MossOpen = smoothstep(0.50, 0.68, N1.z * 0.65 + N2.z * 0.35 + B.g * 0.35 - 0.02);
+	// Under the closed crowns moss lies in islands: around big trunks, along streams, in hollows. The rest is needles and humus.
+	const float MossIsle = smoothstep(0.54, 0.66, N2.z * 0.55 + N1.z * 0.25 + N2.x * 0.20 + S.Root * 0.10 + B.g * 0.04 + 0.10 * smoothstep(4.5, 1.5, S.Stream) - 0.10 * smoothstep(1.8, 0.7, S.TreadM));
+	const float MossPatch = lerp(MossOpen, MossIsle, S.Forest);
+	const float Aspen = saturate(B.a * 1.6);
+	const float Forest = max(A.r, S.Forest * saturate(B.g * 0.9 + A.g + A.r)) * Free;
+	const float Mossy = B.g * (1 - S.Forest);
+	W[DHG_LITTER] = Forest * (1 - MossPatch) * (1 - Aspen);
+	W[DHG_MOSS_NEEDLES] = (Forest * MossPatch * (1 - Aspen) + Mossy * Free) * (1 - smoothstep(0.62, 0.8, N2.x) * 0.8);
+	W[DHG_MOSS] = (Forest * MossPatch * lerp(0.6, 0.9, S.Forest) * (1 - Aspen) + Mossy * Free) * smoothstep(0.55, 0.78, N2.x);
+	W[DHG_ASPEN_LITTER] = Forest * Aspen + A.g * Free * Aspen * smoothstep(0.35, 0.65, N1.x + C.b * 0.4) * 0.8;
+
+	// Meadow: green in summer, straw later; dry patches first.
+	const float Dry = smoothstep(0.15, 0.85, Leaf.z * 1.35 - 0.18 + (N1.w - 0.5) * 0.9 * (1 - abs(Leaf.z * 2 - 1)) + (N2.w - 0.5) * 0.25);
+	const float Grass = A.g * Free * (1 - S.Forest);
+	W[DHG_MEADOW] = Grass * (1 - Dry);
+	W[DHG_STRAW] = Grass * Dry;
+
+	// Fallen leaves gather under aspens and in hollows, and are trodden into the trail.
+	const float LeafHere = saturate(B.a * 1.7) * Misc.y * (1 - smoothstep(0.3, 0.8, A.a + B.b) * 0.8);
+	const float LeafW = LeafHere * smoothstep(0.75, 0.25, N1.y * 0.6 + N2.y * 0.4 - LeafHere * 0.35) * Soft * (1 - Mud * 0.65);
+
+	// River bed and bars: fields of cobbles, fine gravel and sand.
+	const float Bar = A.a * Soft;
+	const float Cob = smoothstep(0.46, 0.60, N1.x * 0.7 + N2.y * 0.3 + (1 - C.a) * 0.10);
+	const float SandIn = smoothstep(0.66, 0.80, N1.y * 0.75 + N2.x * 0.25);
+	W[DHG_COBBLES] = Bar * Cob * (1 - SandIn);
+	W[DHG_GRAVEL] = Bar * (1 - Cob) * (1 - SandIn) + Mud * Soft * 0.12 * smoothstep(0.6, 0.8, N2.w);
+	W[DHG_SAND] = B.b * Free + Bar * SandIn;
+
+	const float RockIn = B.r * Free;
+	W[DHG_ROCK] = Steep * (0.35 + 0.65 * N1.y) + RockIn * smoothstep(0.35, 0.6, N1.w);
+	W[DHG_CLIFF] = Steep * (0.85 - 0.5 * N1.y);
+	W[DHG_SCREE] = Scree + RockIn * (1 - smoothstep(0.35, 0.6, N1.w));
+
+	for (int k = 0; k < DHG_NUM; ++k) W[k] *= 1 - LeafW;
+	W[DHG_ASPEN_LEAVES] = LeafW;
+}
+
+/** Tile placement: two random placements that change over the ground in blobs, so no pattern repeats. */
+void DHG_Place(inout FDHGLayer L, float3 P, float3 VN, float4 N1, float4 N2)
+{
+	const float Inv = 1.0 / DHG_Size[L.Id];
+	float2 Q = P.xy;
+	L.U = float3(1, 0, 0);
+	L.V = float3(0, 1, 0);
+	const bool bWall = L.Id == DHG_ROCK || L.Id == DHG_CLIFF || L.Id == DHG_SCREE;
+	if (bWall && VN.z < 0.80 + (N2.w - 0.5) * 0.1)
+	{
+		// Steep faces are projected from the side; the change of side is hidden in noise.
+		const bool bX = abs(VN.x) > abs(VN.y) + (N2.z - 0.5) * 0.25;
+		Q = bX ? float2(P.y, -P.z) : float2(P.x, -P.z);
+		L.U = bX ? float3(0, 1, 0) : float3(1, 0, 0);
+		L.V = float3(0, 0, -1);
+	}
+	const float K = (L.Id & 1 ? N1.x * 0.7 + N1.w * 0.3 : N1.z * 0.7 + N1.y * 0.3) * 13 + N2.x * 0.7;
+	const float I = floor(K);
+	L.Mix = smoothstep(0.32, 0.68, K - I);
+	const float2 Oa = DH_Hash22(float2(I, L.Id * 7 + 3)), Ob = DH_Hash22(float2(I + 1, L.Id * 7 + 3));
+	// Walls keep their layering upright; the ground may turn freely.
+	const float Ta = L.Id == DHG_CLIFF ? 0 : Oa.x * 6.2831853, Tb = L.Id == DHG_CLIFF ? 0 : Ob.x * 6.2831853;
+	float Sa, Ca, Sb, Cb;
+	sincos(Ta, Sa, Ca);
+	sincos(Tb, Sb, Cb);
+	L.Ra = float2x2(Ca, -Sa, Sa, Ca) * Inv;
+	L.Rb = float2x2(Cb, -Sb, Sb, Cb) * Inv;
+	L.UVa = mul(L.Ra, Q) + Oa * 7.31;
+	L.UVb = mul(L.Rb, Q) + Ob * 7.31;
+}
+
+float DHG_LayerHeight(FDHGLayer L, Texture2DArray HeightA, float DistCm)
+{
+	// Explicit mip from the distance: the same for the picture and for the shadow view.
+	const float Mip = max(0, log2(max(DistCm * 0.0019 * 1024.0 / DHG_Size[L.Id], 1e-3)));
+	float H = 0;
+	if (L.Mix < 0.995) H += HeightA.SampleLevel(DH_WRAP, float3(L.UVa, L.Id), Mip).r * (1 - L.Mix);
+	if (L.Mix > 0.005) H += HeightA.SampleLevel(DH_WRAP, float3(L.UVb, L.Id), Mip).r * L.Mix;
+	return H;
+}
+
+float4 DHG_Track(Texture2D Tracks, float4 Win, float2 XY)
+{
+	const float2 UV = (XY - Win.xy) / max(Win.z, 1);
+	const float2 E = min(UV, 1 - UV);
+	const float In = saturate(min(E.x, E.y) * 24);
+	if (Win.z < 100 || In <= 0) return 0;
+	return max(Tracks.SampleLevel(DH_CLAMP, UV, 0), 0) * In;
+}
+
+float2 DHG_Ripple(Texture2D Rip, float4 Win, float2 XY)
+{
+	const float2 UV = (XY - Win.xy) / max(Win.z, 1);
+	const float2 E = min(UV, 1 - UV);
+	return Rip.SampleLevel(DH_CLAMP, UV, 0).rg * saturate(min(E.x, E.y) * 12);
+}
+
+/** Everything that decides the height. */
+FDHGState DHG_Core(float3 P, float3 VN, float3 Cam, float4 Map, float4 Env, float4 Leaf, float4 Misc, float4 Win, Texture2D SplatA, Texture2D SplatB,
+	Texture2D SplatC, Texture2D SplatD, Texture2D NoiseT, Texture2D HumT, Texture2DArray HeightA, Texture2D Tracks, float4 Tune, float4 Tune2)
+{
+	FDHGState S = (FDHGState)0;
+	S.Dist = distance(P, Cam);
+	const float NMip = max(0, log2(max(S.Dist * 0.0019 * 1024.0 / 5700.0, 1e-3)));
+	S.N1 = DHG_Lod(NoiseT, P.xy / 5700.0, NMip);
+	S.N2 = DHG_Lod(NoiseT, P.yx / 790.0 + 0.37, NMip + 2.85);
+	// Borders of the masks wander by a metre or so, the trail a little less.
+	const float2 Warp = (S.N1.xy - 0.5) * 170 + (S.N2.zw - 0.5) * 90;
+	const float2 UV = (P.xy - Map.xy) * Map.z, UVw = (P.xy + Warp - Map.xy) * Map.z;
+	const float SMip = max(0, log2(max(S.Dist * 0.0011 / 100.0, 1e-3)));
+	S.A = SplatA.SampleLevel(DH_CLAMP, UVw, SMip);
+	S.B = SplatB.SampleLevel(DH_CLAMP, UVw, SMip);
+	S.C = SplatC.SampleLevel(DH_CLAMP, UV + (UVw - UV) * 0.25, SMip);
+	{
+		// Distance fields: the tread keeps its width of about 1.3 m although the picture has one texel per metre.
+		const float4 D = SplatD.SampleLevel(DH_CLAMP, UV + (UVw - UV) * 0.10, SMip);
+		S.TreadM = D.r * 8;
+		S.Stream = D.g * 8;
+		S.Root = D.b;
+		S.Forest = smoothstep(0.25, 0.75, D.a + (S.N1.w - 0.5) * 0.2);
+		const float Edge = S.TreadM + (S.N2.y - 0.5) * 0.50 + (S.N1.x - 0.5) * 0.45;
+		S.Tread = 1 - smoothstep(0.52, 0.92, Edge);
+		S.Trail = 1 - smoothstep(0.35, 1.45, Edge);
+	}
+	// The yard of the camp is short grass. Feet have worn it around the fire ring and on the way to the table; the same lines as CampAllows() in
+	// DinoScatter.cpp. Tune2.zw is generated from the same location as the camp and the habitat mask.
+	const float2 Offset = P.xy - Tune2.zw;
+	if (max(abs(Offset.x), abs(Offset.y)) < 1500)
+	{
+		const float Yard = (1 - smoothstep(760, 1180, length((Offset + float2(210, 0)) / float2(1, 0.80)) + (S.N2.w - 0.5) * 260)) * smoothstep(0.03, 0.12, S.C.a);
+		const float R = length(Offset) + (S.N2.x - 0.5) * 60;
+		const float Along = clamp(Offset.x, -560, 0);
+		const float Way = length(float2(Offset.x - Along, Offset.y - 0.10 * Along + 12 * sin(Offset.x * 0.021))) + (S.N2.y - 0.5) * 34;
+		S.Trampled = max(1 - smoothstep(118, 196, R), 0.70 * (1 - smoothstep(18, 62, Way)));
+		S.Warm = 1 - smoothstep(56,167,length(Offset));
+		S.Trail = max(S.Trail * (1 - Yard), S.Trampled * .55);
+		S.Yard = Yard;
+		S.Tread *= 1 - Yard;
+		S.Forest *= 1 - Yard;
+		S.A = lerp(S.A, float4(0.10, 0.95, 0, 0), Yard);
+		S.B = lerp(S.B, float4(0, 0.12, 0, 0), Yard);
+	}
+	S.Slope = sqrt(saturate(1 - VN.z * VN.z)) / max(VN.z, 0.1);
+
+	float W[DHG_NUM];
+	DHG_Weights(S, VN, Leaf, Misc, Env, W);
+	int Best[3] = { 0, 0, 0 };
+	float Bw[3] = { -1, -1, -1 };
+	for (int i = 0; i < DHG_NUM; ++i)
+	{
+		const float V = W[i];
+		if (V > Bw[0]) { Bw[2] = Bw[1]; Best[2] = Best[1]; Bw[1] = Bw[0]; Best[1] = Best[0]; Bw[0] = V; Best[0] = i; }
+		else if (V > Bw[1]) { Bw[2] = Bw[1]; Best[2] = Best[1]; Bw[1] = V; Best[1] = i; }
+		else if (V > Bw[2]) { Bw[2] = V; Best[2] = i; }
+	}
+	const float Sum = max(Bw[0], 1e-3);
+	float Top = -10, Score[3];
+	for (int j = 0; j < 3; ++j)
+	{
+		S.L[j].Id = Best[j];
+		S.L[j].W = 0;
+		S.L[j].H = 0.5;
+		Score[j] = -10;
+		const float Rel = Bw[j] / Sum;
+		if (Rel > 0.12)
+		{
+			DHG_Place(S.L[j], P, VN, S.N1, S.N2);
+			S.L[j].H = DHG_LayerHeight(S.L[j], HeightA, S.Dist);
+			Score[j] = Rel + (S.L[j].H - 0.5) * 0.85;
+			Top = max(Top, Score[j]);
+		}
+	}
+	float Bs = 0;
+	for (int q = 0; q < 3; ++q) { S.L[q].W = max(Score[q] - Top + 0.16, 0); Bs += S.L[q].W; }
+	float Relief = 0, Soft = 0;
+	for (int r = 0; r < 3; ++r)
+	{
+		S.L[r].W /= max(Bs, 1e-4);
+		const int Layer = S.L[r].Id;
+		const float Cushion = (Layer == DHG_MEADOW || Layer == DHG_STRAW || Layer == DHG_MOSS || Layer == DHG_MOSS_NEEDLES) ? .48 : 1;
+		Relief += S.L[r].W * (S.L[r].H - 0.5) * DHG_Relief[Layer] * Cushion;
+		Soft += S.L[r].W * DHG_Soft[S.L[r].Id];
+	}
+
+	// Clods and tussocks of half a metre to two metres; trails and gravel are flatter.
+	const float4 Hum = DHG_Lod(HumT, P.xy / 1150.0, max(0, log2(max(S.Dist * 0.0019 * 1024.0 / 1150.0, 1e-3))));
+	S.HumK = 13.0 * (0.35 + 0.65 * saturate(S.A.r + S.A.g + S.B.g)) * (1 - 0.35 * S.Trail) * (1 - .70 * S.Trampled) * (1 - 0.80 * S.Yard);
+	S.Hum = (Hum.r - 0.5) * S.HumK;
+	S.HumSlope = (Hum.gb - 0.5) * 80.0 / 1150.0 * S.HumK;
+
+	// Prints. Edges crumble a little; frozen ground hardly gives way.
+	const float Frozen = saturate(Env.w * 1.6);
+	S.Track = DHG_Track(Tracks, Win, P.xy + (S.N2.xy - 0.5) * 2.0);
+	S.Soft = Soft * lerp(0.6 + 0.4 * saturate(Env.x + 0.4), 0.25, Frozen);
+	S.Press = saturate(S.Track.r / 4.0);
+	const float Trod = max(saturate(S.Track.b), S.Trampled);
+	const float Sunk = S.Tread * lerp(2.5, 6.5, S.Forest) * (0.6 + 0.8 * S.N2.x);          // feet have worn the path into the soil
+	const float Ground = -Sunk + (S.Hum * (1 - 0.6 * Trod) + Relief * (1 - 0.45 * max(Trod, max(S.Forest * (0.7 + 0.3 * S.Tread), 1.6 * S.Yard))) * Tune.x) * (1 - 0.65 * S.Press);
+	S.Bare = Ground - S.Track.r * S.Soft + S.Track.g * S.Soft;
+	// Forest streams are only 10 to 20 cm deep: their bed is washed out, so that clods and cobbles do not hide the water.
+	const float Bed = smoothstep(1.55, 0.55, S.Stream + (S.N2.x - 0.5) * 0.5) * saturate(1 - S.Slope * 1.2);
+	S.Bare = lerp(S.Bare, S.Bare * 0.45 - 10.0, Bed);
+
+	// Puddles: a flat level that rises with rain; hollows and trails drown first, sand and gravel drain.
+	const float Drain = saturate(S.A.a + S.B.b + S.B.r);
+	const float Pond = saturate((S.C.g - 0.5) * 1.6 + S.Trail * 0.42 + (S.N1.x - 0.5) * 0.75 + (Hum.r < 0.5 ? 0.12 : 0) - S.Slope * 3.2 - Drain * 0.8);
+	S.WaterZ = lerp(-19.0, 1.5, saturate(Env.y * Tune.w * smoothstep(0.10, 0.62, Pond) * 1.15));
+	// The path of the old forest never dries up: water stays in its lowest places.
+	const float Bog = S.Forest * S.Tread * smoothstep(0.50, 0.64, S.N2.x * 0.45 + S.N1.y * 0.30 + S.N2.w * 0.25 - S.Slope * 0.7 + (S.C.g - 0.5) * 0.3);
+	S.WaterZ = max(S.WaterZ, lerp(-19.0, -Sunk - 1.6 + S.Hum * 0.8, saturate(Bog * 1.4)));
+	// A deep print in mud holds water of its own when the ground is wet.
+	const float Seep = saturate((Env.x * 0.7 + Env.y + 0.35 * S.Trail - 0.35) * 2) * saturate(S.Track.r * S.Soft / 3 - 0.6) * (1 - Drain) * saturate(1 - S.Slope * 2);
+	S.WaterZ = max(S.WaterZ, lerp(-19.0, S.Hum * 0.35 - 4.2, Seep));
+	S.Water = smoothstep(0.0, 0.7, S.WaterZ - S.Bare);
+	S.H = max(S.Bare, S.WaterZ);
+
+	// Snow lies on the smoothed ground, thinner under crowns and on slopes, and drowns stones one by one.
+	const float Cover = Env.z * (1 - S.Warm);
+	if (Cover > 0.005)
+	{
+		const float Patch = S.N1.w * 0.6 + S.N2.y * 0.4;
+		const float Up = smoothstep(0.52, 0.86, VN.z);
+		// Thin snow with bare places: under the crowns, in the lee of tussocks, where the ground is rough.
+		S.SnowCm = 11.0 * Tune.z * saturate(Cover * 1.62 - 1.05 * Patch - 0.42 * S.C.b * (0.3 + 0.7 * S.N2.w)) * (0.55 + 0.45 * S.N1.y) * Up;
+		const float SnowH = HeightA.SampleLevel(DH_WRAP, float3(P.xy / DHG_Size[DHG_SNOW], DHG_SNOW), max(0, log2(max(S.Dist * 0.0019 * 1024.0 / DHG_Size[DHG_SNOW], 1e-3)))).r - 0.5;
+		const float Fill = saturate(S.SnowCm / 7);
+		const float Walked = S.Tread * (1 - 0.5 * saturate(Misc.w));       // on the paths feet have packed it
+		S.SnowCm *= 1 - 0.55 * Walked;
+		const float Base = lerp(S.H, S.Hum * 0.55, Fill * 0.85) - 1.2 * (1 - Fill) - 3.5 * Walked * Fill;
+		float Snow = Base + S.SnowCm + SnowH * lerp(2.6, 6.0, Walked) * saturate(S.SnowCm * 0.4);
+		// Feet press it down to the ground, trampling packs it to a third.
+		const float Packed = S.Hum * 0.4 + S.SnowCm * 0.16 + SnowH * 3.5;
+		Snow = lerp(Snow, min(Snow, Packed + 1.6), S.Track.b * 0.8);
+		Snow = min(Snow, max(Snow - S.Track.r * 1.15, Packed - 1.0)) + S.Track.g * saturate(S.SnowCm / 8) * (0.7 + 0.6 * SnowH);
+		S.SnowTop = Snow;
+		S.Snow = smoothstep(-0.25, 0.55, Snow - S.H) * saturate(S.SnowCm * 0.9);
+		S.H = lerp(S.H, max(S.H, Snow), saturate(S.SnowCm * 0.9));
+		S.Water *= 1 - S.Snow;
+	}
+	S.H = clamp(S.H, DHG_LO, DHG_HI);
+	return S;
+}
+
+float DHG_Displacement(float3 P, float3 VN, float3 Cam, float4 Map, float4 Env, float4 Leaf, float4 Misc, float4 Win, Texture2D SplatA, Texture2D SplatB,
+	Texture2D SplatC, Texture2D SplatD, Texture2D NoiseT, Texture2D HumT, Texture2DArray HeightA, Texture2D Tracks, float4 Tune, float4 Tune2)
+{
+	const FDHGState S = DHG_Core(P, VN, Cam, Map, Env, Leaf, Misc, Win, SplatA, SplatB, SplatC, SplatD, NoiseT, HumT, HeightA, Tracks, Tune, Tune2);
+	return (S.H - DHG_LO) / (DHG_HI - DHG_LO);
+}
+
+/** Rings of rain drops on standing water: slope of the surface. */
+float2 DHG_RainRings(float2 P, float T, float Rain)
+{
+	float2 R = 0;
+	for (int k = 0; k < 3; ++k)
+	{
+		const float Cell = 13.0 + 5.0 * k;
+		const float2 Q = P / Cell + k * 3.7, I = floor(Q);
+		const float2 Rnd = DH_Hash22(I + k * 31.7);
+		const float Ph = T * (1.25 + 0.4 * Rnd.x) + Rnd.y * 7;
+		const float2 Rn2 = DH_Hash22(I + floor(Ph) * 17.3 + k);
+		if (Rn2.x > Rain * 0.9 + 0.05) continue;
+		const float2 D = (frac(Q) - 0.3 - 0.4 * Rn2) * Cell;
+		const float L = length(D), A = frac(Ph), Front = A * Cell * 0.55;
+		const float Wave = sin((L - Front) * 2.6) * exp(-abs(L - Front) * 0.95) * (1 - A) * smoothstep(Cell * 0.5, Cell * 0.34, L);
+		R += D / max(L, 0.05) * Wave * 0.75;
+	}
+	return R;
+}
+
+float3 DHG_Surface(FMaterialPixelParameters Px, float3 P, float3 VN, float3 Cam, float4 Map, float4 Env, float4 Leaf, float4 Misc, float4 Win, Texture2D SplatA,
+	Texture2D SplatB, Texture2D SplatC, Texture2D SplatD, Texture2D NoiseT, Texture2D HumT, Texture2DArray HeightA, Texture2D Tracks, float4 Tune, float4 Tune2,
+	Texture2DArray ColorA, Texture2DArray NormalA, Texture2D Rip, float4 RipWin, float Time, inout float3 OutN, inout float OutR, inout float OutAO, inout float OutS)
+{
+	FDHGState S = DHG_Core(P, VN, Cam, Map, Env, Leaf, Misc, Win, SplatA, SplatB, SplatC, SplatD, NoiseT, HumT, HeightA, Tracks, Tune, Tune2);
+#if IS_NANITE_PASS
+	const float3 Dx = Px.WorldPosition_DDX, Dy = Px.WorldPosition_DDY;
+#else
+	const float3 Dx = DDX(P), Dy = DDY(P);
+#endif
+	float3 Alb = 0, Bump = 0;
+	float Rough = 0, Ao = 0, Poros = 0, FarGrass = 0;
+	for (int i = 0; i < 3; ++i)
+	{
+		const FDHGLayer L = S.L[i];
+		if (L.W < 0.01) continue;
+		const float2 Gx = float2(dot(Dx, L.U), dot(Dx, L.V)), Gy = float2(dot(Dy, L.U), dot(Dy, L.V));
+		float4 C = 0, N = 0;
+		float2 Sl = 0;
+		// Close to the border of two placements the higher detail wins, elsewhere only one of them is read.
+		if (L.Mix < 0.99)
+		{
+			const float3 UV = float3(L.UVa, L.Id);
+			const float2 X = mul(L.Ra, Gx), Y = mul(L.Ra, Gy);
+			C += ColorA.SampleGrad(DH_WRAP, UV, X, Y) * (1 - L.Mix);
+			const float4 Q = NormalA.SampleGrad(DH_WRAP, UV, X, Y);
+			N += Q * (1 - L.Mix);
+			Sl += mul((Q.rg - 0.5) * 4.0, L.Ra) * DHG_Size[L.Id] * (1 - L.Mix);
+		}
+		if (L.Mix > 0.01)
+		{
+			const float3 UV = float3(L.UVb, L.Id);
+			const float2 X = mul(L.Rb, Gx), Y = mul(L.Rb, Gy);
+			C += ColorA.SampleGrad(DH_WRAP, UV, X, Y) * L.Mix;
+			const float4 Q = NormalA.SampleGrad(DH_WRAP, UV, X, Y);
+			N += Q * L.Mix;
+			Sl += mul((Q.rg - 0.5) * 4.0, L.Rb) * DHG_Size[L.Id] * L.Mix;
+		}
+		float3 A = C.rgb;
+		// Season tints of the green layers.
+		const bool bGreen = L.Id == DHG_MEADOW || L.Id == DHG_ASPEN_LITTER || L.Id == DHG_MOSS || L.Id == DHG_MOSS_NEEDLES;
+		if (bGreen)
+		{
+			const float Greenness = saturate((A.g - max(A.r, A.b)) / max(A.g, 0.01) * 4);
+			const float Moss = L.Id == DHG_MOSS || L.Id == DHG_MOSS_NEEDLES ? 1 : 0;
+			const float3 Fresh = A * float3(1.10, 1.22, 0.75), Old = A * float3(1.25, 1.0, 0.70);
+			A = lerp(A, lerp(Fresh, Old, saturate(Leaf.y - 0.4)), Greenness * lerp(saturate(abs(Leaf.y - 1)), 0.35 * saturate(Leaf.y - 1), Moss));
+		}
+		if (L.Id == DHG_MEADOW || L.Id == DHG_STRAW)
+		{
+			// Closed grass stands here (DinoScatter.cpp): between its blades lies shaded brownish litter, not a lawn.
+			const float3 Litter = float3(0.062, 0.050, 0.024) * (0.55 + 0.9 * S.N2.x);
+			A = lerp(A, lerp(A * float3(0.56, 0.44, 0.46), Litter, 0.55), 0.92 * (1 - smoothstep(12500, 18000, S.Dist)));
+		}
+		if (L.Id == DHG_ASPEN_LEAVES) A = lerp(A, dot(A, float3(0.3, 0.6, 0.1)) * float3(0.95, 0.62, 0.36), saturate(Leaf.y - 2) * 0.85);
+		Alb += A * L.W;
+		Bump += -(Sl.x * L.U + Sl.y * L.V) * L.W * (bGreen || L.Id == DHG_STRAW ? .49 : 1) * (1 - S.Trampled * .49);
+		Rough += N.b * L.W;
+		Ao += N.a * L.W;
+		Poros += DHG_Poros[L.Id] * L.W;
+	}
+
+	// Large variety of colour: brightness in patches of 8 and 57 m, a warm or cool drift, darker hollows.
+	{
+		const float3 Var = lerp(float3(1.10, 1.0, 0.84), float3(0.92, 1.0, 1.06), S.N1.z);
+		const float Lum = lerp(0.80, 1.22, S.N1.y * 0.55 + S.N2.z * 0.45);
+		Alb *= lerp(1, Var * Lum, 0.75 * Tune.y);
+		const float Hollow = saturate((S.C.g - 0.5) * 2 - S.Hum * 0.05);
+		Alb *= 1 - 0.22 * Hollow;
+		// Humus of the old forest is dark; fresh needles make reddish drifts on it.
+		Alb *= lerp(1, lerp(0.58, 0.95, S.N2.y * 0.6 + S.N2.w * 0.4), S.Forest * (1 - S.Tread) * 0.85);
+		Alb *= lerp(1, float3(0.52, 0.43, 0.37), S.Forest * S.Tread);
+		Alb *= 1 - 0.30 * S.Forest * saturate(Env.x);          // soaked needles and humus are nearly black
+		// Shaded banks and beds of forest streams: algae, silt and leaves instead of clean sand and gravel.
+		Alb *= lerp(1, float3(0.52, 0.49, 0.42), S.Forest * saturate(S.A.a + S.B.b + S.A.b + smoothstep(3.0, 1.2, S.Stream)) * (1 - S.Tread));
+		// A meadow is seen from afar as grass, not as soil.
+		const float Grass = saturate(S.A.g * 1.2) * smoothstep(12500, 18000, S.Dist) * Tune2.y;
+		// Beyond the planted blades: green and straw in swathes, dark tussocks.
+		const float3 Field = lerp(float3(0.072, 0.088, 0.026), float3(0.155, 0.116, 0.050), saturate(Leaf.z + 0.55 * smoothstep(0.42, 0.72, S.N1.w * 0.7 + S.N2.z * 0.3) - 0.10)) * lerp(0.62, 1.34, S.N2.x * 0.6 + S.N1.x * 0.4);
+		Alb = lerp(Alb, Field, Grass * 0.85);
+		FarGrass = Grass;
+	}
+
+	// Trodden and pressed places.
+	const float3 Tk = float3(S.Press, saturate(S.Track.g / 3), saturate(S.Track.b));
+	const float Moist = saturate(max(max(Env.x * (1 - 0.35 * S.C.b), saturate(S.A.b + S.Trail) * lerp(0.42, 0.88, S.Forest) * (1 - Env.w)), 0.5 * saturate(1 - S.C.a * 12)));
+	const float Moist2 = max(Moist, 0.85 * S.Forest * smoothstep(2.6, 1.3, S.Stream + (S.N2.x - 0.5) * 1.2) * (1 - Env.w));
+	Alb *= 1 - 0.22 * saturate(Tk.x * 1.5) - 0.10 * Tk.z;
+	Ao *= 1 - 0.45 * saturate(Tk.x);
+
+	// Slopes of the prints from the map itself.
+	float2 PrintSlope = 0;
+	if (Win.z > 100 && S.Dist < 6000)
+	{
+		const float E = max(Win.z / 2048.0, S.Dist * 0.0008);
+		const float K = lerp(S.Soft, saturate(S.SnowCm / 8), S.Snow);
+		const float4 Tx = DHG_Track(Tracks, Win, P.xy + float2(E, 0)) - DHG_Track(Tracks, Win, P.xy - float2(E, 0));
+		const float4 Ty = DHG_Track(Tracks, Win, P.xy + float2(0, E)) - DHG_Track(Tracks, Win, P.xy - float2(0, E));
+		PrintSlope = float2(Tx.y - Tx.x, Ty.y - Ty.x) * K / (2 * E);
+	}
+	const float3 PrintBump = float3(-PrintSlope, 0);
+	const float3 HumBump = float3(-S.HumSlope, 0);
+	const float Calm = 1 - 0.55 * saturate(Tk.x + Tk.z * 0.6);
+	float3 N = normalize(VN + Bump * Calm * Tune.x * (1 - lerp(0.30, 0.45, S.Tread) * S.Forest) + HumBump * (1 - 0.6 * Tk.z) + PrintBump);
+
+	// Rain and seepage: dark, glossy near the water level.
+	const float Bank = saturate(1 - (S.Bare - S.WaterZ) / 3.0);
+	const float Wet = saturate(max(Moist2, Bank * saturate(Env.y * 3 + Env.x)));
+	DH_Wet(Alb, Rough, Wet, Poros);
+	Rough = lerp(Rough, min(Rough, lerp(0.22, 0.50 + 0.25 * S.N2.x, S.Forest)), saturate(Moist * 1.3 - 0.35) * saturate(S.A.b + S.Trail) * saturate(1.1 - S.L[0].H));
+	// In the rain the trodden mud carries a film of water: broad mirrors in its hollows, blunt clods between them.
+	const float Soak = smoothstep(0.45, 0.95, Env.x) * saturate(S.Trail + S.Tread + S.A.b) * (1 - Env.z);
+	const float Film = Soak * smoothstep(0.62, 0.30, S.L[0].H * 0.6 + S.N2.w * 0.4);
+	Rough = lerp(Rough, 0.13, Film * 0.9);
+	N = normalize(lerp(N, normalize(VN + HumBump * 0.6 + PrintBump), Film * 0.55));
+	Alb *= 1 - 0.25 * Soak;
+	OutS = lerp(0.32, 0.5, max(Wet, Soak)) * (1 - 0.45 * S.Forest * S.Tread * (1 - Soak)) * (1 - 0.75 * FarGrass);     // far grass has no sheen against the light
+	Rough = lerp(Rough, 1, FarGrass);          // churned soil is matt between its puddles
+
+	// Blood soaks in and shines while it is fresh.
+	const float Blood = saturate(S.Track.w * 1.4 - 0.15 * S.L[0].H);
+	Alb = lerp(Alb, float3(0.085, 0.004, 0.003), Blood * 0.92 * (1 - S.Snow));
+	Rough = lerp(Rough, 0.22, Blood);
+
+	// Standing water, or ice in winter.
+	if (S.Water > 0.002)
+	{
+		const float D = max(S.WaterZ - S.Bare, 0);
+		const float3 Through = exp(-D * float3(0.10, 0.17, 0.30));
+		const float3 Silt = float3(0.060, 0.043, 0.026);
+		float3 Wa = Alb * 0.75 * Through + Silt * (1 - Through) * 0.45;
+		float3 Wn = float3(0, 0, 1);
+		float Wr = 0.045;
+		if (S.Dist < 3000)
+		{
+			float2 Ring = 0;
+			if (Misc.z > 0.02) Ring = DHG_RainRings(P.xy, Time, Misc.z) * saturate(1.3 - S.Dist / 2400);
+			// Trembling of the puddle under heavy steps: shared ripple map of the water.
+			if (RipWin.z > 100) Ring += DHG_Ripple(Rip, RipWin, P.xy);
+			Wn = normalize(float3(-Ring, 1));
+		}
+		const float IceK = smoothstep(0.25, 0.5, Env.w);
+		if (IceK > 0)
+		{
+			const float Crack = smoothstep(0.03, 0.0, abs(S.N2.x - 0.5)) + smoothstep(0.02, 0.0, abs(S.N2.w - 0.42));
+			Wa = lerp(Wa, lerp(Wa * 1.1 + 0.008, float3(0.20, 0.25, 0.28), saturate(smoothstep(0.45, 0.75, S.N2.y) * 0.6 + Crack * 0.5)), IceK);
+			Wr = lerp(Wr, 0.10 + 0.30 * S.N2.y, IceK);
+			// Snow has drifted over a part of it.
+			const float Drift = IceK * saturate(Env.z * 1.4) * smoothstep(0.50, 0.62, S.N1.w * 0.45 + S.N2.x * 0.35 + S.N2.w * 0.20);
+			Wa = lerp(Wa, float3(0.74, 0.79, 0.85), Drift);
+			Wr = lerp(Wr, 0.7, Drift);
+		}
+		Alb = lerp(Alb, Wa, S.Water);
+		Rough = lerp(Rough, Wr, S.Water);
+		N = normalize(lerp(N, Wn, S.Water));
+		Ao = lerp(Ao, 1, S.Water);
+		OutS = lerp(OutS, 0.45, S.Water);
+	}
+
+	if (S.Snow > 0.002)
+	{
+		const float2 UV = P.xy / DHG_Size[DHG_SNOW];
+		const float2 X = Dx.xy / DHG_Size[DHG_SNOW], Y = Dy.xy / DHG_Size[DHG_SNOW];
+		const float Tread = saturate(max(max(Tk.x * 1.2, Tk.z), S.Tread * 0.85));
+		float4 C = ColorA.SampleGrad(DH_WRAP, float3(UV, DHG_SNOW), X, Y), Q = NormalA.SampleGrad(DH_WRAP, float3(UV, DHG_SNOW), X, Y);
+		if (Tread > 0.02)
+		{
+			C = lerp(C, ColorA.SampleGrad(DH_WRAP, float3(UV * 1.1, DHG_SNOW_TROD), X * 1.1, Y * 1.1), Tread);
+			Q = lerp(Q, NormalA.SampleGrad(DH_WRAP, float3(UV * 1.1, DHG_SNOW_TROD), X * 1.1, Y * 1.1), Tread);
+		}
+		// Thin snow lets the ground show through; deep prints keep a cold blue shade from light scattered inside.
+		float3 Sn = lerp(Alb, C.rgb, saturate(0.25 + S.SnowCm * 0.16));
+		Sn *= lerp(1, float3(0.86, 0.93, 1.02), saturate(Tk.x) * 0.6);
+		Sn = lerp(Sn, float3(0.40, 0.012, 0.010), saturate(S.Track.w * 1.6) * 0.95);
+		const float3 SnowN = normalize(VN + float3(-(Q.rg - 0.5) * 4.0 * (0.8 + Tread), 0) + float3(-S.HumSlope * 0.45, 0) + PrintBump * 0.9);
+		float Sr = lerp(0.58, 0.72, Q.b);
+		// Single crystals flash in the sun: sparse cells of 3 mm with a random mirror direction, close to the eye only.
+		if (S.Dist < 1400)
+		{
+			const float2 I = floor(P.xy / 0.32);
+			const float R = DH_Hash21(I * 0.713 + 11.3);
+			const float On = step(0.972, R) * saturate(1.2 - S.Dist / 1150);
+			const float2 F = DH_Hash22(I + 3.1) - 0.5;
+			N = normalize(lerp(N, normalize(SnowN + float3(F * 1.5, 0) * On), S.Snow));
+			Sr = lerp(Sr, 0.16, On);
+		}
+		else N = normalize(lerp(N, SnowN, S.Snow));
+		Alb = lerp(Alb, Sn, S.Snow);
+		Rough = lerp(Rough, Sr, S.Snow);
+		Ao = lerp(Ao, lerp(1, Q.a, 0.5) * (1 - 0.18 * saturate(Tk.x)), S.Snow);
+		OutS = lerp(OutS, 0.40, S.Snow);
+	}
+	OutN = N;
+	OutR = saturate(max(Rough, 0.04));
+	OutAO = saturate(Ao);
+	return saturate(Alb);
+}

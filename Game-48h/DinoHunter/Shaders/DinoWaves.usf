@@ -1,0 +1,28 @@
+// Tileable animated wave slopes: a sum of sinusoids whose wave vectors fit the tile, moved with the real dispersion relation.
+#include "/Engine/Private/Common.ush"
+
+#define MAX_WAVES 64
+float4 Waves[MAX_WAVES];      // n, m (whole periods per tile), phase in turns, amplitude cm
+int NumWaves;
+int Size;
+float SlopeScale;             // 2 pi / tile size in cm
+float Sharp;
+RWTexture2D<float4> OutTex;   // slope x, slope y, height cm, slope squared
+
+[numthreads(8, 8, 1)]
+void WavesCS(uint2 Id : SV_DispatchThreadID)
+{
+	float2 Uv = (Id + 0.5) / Size;
+	float H = 0;
+	float2 S = 0;
+	for (int i = 0; i < NumWaves; ++i)
+	{
+		float4 W = Waves[i];
+		float Sn, Cs;
+		sincos(6.2831853 * frac(dot(W.xy, Uv) + W.z), Sn, Cs);
+		// Slightly sharpened crests.
+		H += W.w * (Sn + Sharp * 0.5 * (Sn * Sn - 0.5));
+		S += W.xy * (W.w * SlopeScale * Cs * (1 + Sharp * Sn));
+	}
+	OutTex[Id] = float4(S, H, dot(S, S));
+}

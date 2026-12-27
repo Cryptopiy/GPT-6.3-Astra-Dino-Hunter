@@ -1,0 +1,22 @@
+// Keeps invalid numbers (NaN, infinity) out of the finished picture. Used by M_Clean and by the view through the scope.
+#pragma once
+
+/** One invalid number in a frame is carried over the whole picture by the bloom (a purple frame at a camera cut). A sane pixel, or its nearest sane neighbour. */
+bool DH_Sane(float3 C) { return all((asuint(C) & 0x7f800000) != 0x7f800000); }
+#if MATERIAL_DOMAIN_POSTPROCESS
+float3 DH_Clean(float3 C, float2 Uv)
+{
+	if (DH_Sane(C)) return clamp(C, 0, 60000);
+	const float2 T = View.BufferSizeAndInvSize.zw;
+	for (int r = 1; r <= 5; ++r)
+	{
+		for (int k = 0; k < 6; ++k)
+		{
+			const float A = k * 1.0472 + r * 0.6;
+			const float3 N = SceneTextureLookup(Uv + float2(cos(A), sin(A)) * T * (r * r * 4), 14, false).rgb;
+			if (DH_Sane(N)) return clamp(N, 0, 60000);
+		}
+	}
+	return 0;
+}
+#endif

@@ -1,0 +1,219 @@
+// The scope picture. Source/DinoHunter/Hunter/HunterScope.cpp, Docs/HUNTER.md. Works on the finished, display encoded picture.
+#include "/Engine/Private/Common.ush"
+#include "/Engine/Private/ScreenPass.ush"
+
+float2 OutSize;
+SamplerState Smp;
+
+float3 Lin(float3 c) { return pow(max(c, 0), 2.2); }
+float3 Enc(float3 c) { return pow(max(c, 0), 1 / 2.2); }
+
+// ---------------------------------------------------------------- hip view rebuilt from a capture taken a moment ago
+Texture2D TexA;
+Texture2D TexB;   // one declaration per line: the engine's parameter parser needs it
+float4x4 ViewToA;
+float4x4 ViewToB;   // one declaration per line: the engine's parameter parser needs it
+float4 Lens;     // SurroundPS: hip tan, capture tan, mix, aspect;  ScopePS: centre, radius in heights, aspect
+
+float2 Mirror(float2 uv) { uv = abs(uv); return 1.0 - abs(1.0 - uv); }
+
+float3 Look(Texture2D T, float4x4 M, float2 ndc)
+{
+	float3 d = float3(ndc.x * Lens.x, ndc.y * Lens.x / Lens.w, 1);          // right, up, forward
+	float3 e = mul(float4(d, 0), M).xyz;
+	float2 p = e.xy / max(e.z, 0.05);
+	float2 uv = float2(p.x / Lens.y, -p.y / Lens.y * (16.0 / 9.0)) * 0.5 + 0.5;
+	return T.SampleLevel(Smp, Mirror(uv), 0).rgb;
+}
+
+void SurroundPS(float4 Pos : SV_POSITION, out float4 Out : SV_Target0)
+{
+	float2 uv = Pos.xy / OutSize;
+	float2 ndc = float2(uv.x * 2 - 1, 1 - uv.y * 2);
+	Out = float4(Lin(lerp(Look(TexA, ViewToA, ndc), Look(TexB, ViewToB, ndc), Lens.z)), 1);
+}
+
+// ---------------------------------------------------------------- disc blur
+Texture2D Tex;
+float4 Blur;     // radius in heights, aspect, highlight weight, taps
+void BlurPS(float4 Pos : SV_POSITION, out float4 Out : SV_Target0)
+{
+	float2 uv = Pos.xy / OutSize;
+	float4 Sum = 0;
+	const int N = int(Blur.w);
+	const float Spin = Blur.z > 0 ? 0 : InterleavedGradientNoise(Pos.xy, 0) * 6.283;
+	for (int i = 0; i < N; ++i)
+	{
+		float r = sqrt((i + 0.5) / N), a = i * 2.39996323 + Spin;
+		float2 o = float2(cos(a), sin(a)) * r * Blur.x;
+		o.x /= Blur.y;
+		float3 c = Tex.SampleLevel(Smp, uv + o, 0).rgb;
+		float w = 1 + Blur.z * pow(saturate(dot(c, float3(.3, .6, .1))), 2);
+		Sum += float4(c * w, w);
+	}
+	Out = float4(Sum.rgb / Sum.w, 1);
+}
+
+// ---------------------------------------------------------------- composite
+SCREEN_PASS_TEXTURE_VIEWPORT(Input)
+SCREEN_PASS_TEXTURE_VIEWPORT(Output)
+Texture2D Scene;
+Texture2D Surround;
+Texture2D HipTiny;
+Texture2D SurroundTiny;   // one declaration per line: the engine's parameter parser needs it
+float4 Pupil;    // offset xy, radius, softness
+float4 State;    // scoped, cover, magnification, have surround
+float4 Shift;    // xy, hurt, fade
+float4 Glint;    // light in view, reticle light
+
+float3 SceneAt(float2 uv)
+{
+	float2 t = clamp(Input_UVViewportMin + uv * Input_UVViewportSize, Input_UVViewportBilinearMin, Input_UVViewportBilinearMax);
+	return Scene.SampleLevel(Smp, t, 0).rgb;
+}
+
+float3 Mean(Texture2D T)
+{
+	float3 s = 0;     // the upper half: the rifle is not there
+	for (int x = 0; x < 8; ++x) s += T.Load(int3(x, 0, 0)).rgb + T.Load(int3(x, 1, 0)).rgb;
+	return s / 16;
+}
+
+float Wire(float d, float half_w, float px) { return saturate((half_w - abs(d)) / px + 0.5); }
+
+// second focal plane duplex: q in lens radii (y up). The size on screen does not change with the magnification.
+float Reticle(float2 q, float px)
+{
+	float2 a = abs(q);
+	const float Fine = 0.0021, Post = 0.0072, Tip = 0.52, Taper = 0.16;    // long needle points as in Style/10
+	float wx = lerp(Fine, Post, smoothstep(Tip, Tip + Taper, a.x)), wy = lerp(Fine, Post, smoothstep(Tip, Tip + Taper, a.y));
+	float r = max(Wire(q.y, wx, px), Wire(q.x, wy, px));
+	return r;
+}
+
+void ScopePS(noperspective float4 UVAndScreenPos : TEXCOORD0, float4 SvPos : SV_POSITION, out float4 Out : SV_Target0)
+{
+	const float2 uv = (SvPos.xy - Output_ViewportMin) * Output_ViewportSizeInverse;
+	const float px = 1.0 / (Lens.z * Output_ViewportSize.y);                              // one pixel in lens radii
+	const float2 h = float2((uv.x - Lens.x) * Lens.w, Lens.y - uv.y);                      // heights, y up
+	const float2 q = h / Lens.z;                                                          // lens radii
+	const float r = length(q);
+	const float2 mid = float2((uv.x - .5) * Lens.w, .5 - uv.y) / Lens.z;                    // around the optical axis: reticle and picture
+	float3 Main = SceneAt(uv);
+	float3 Col = Main;
+
+	const float Scoped = State.x, Cover = State.y;
+	if (Cover > 0.001)
+	{
+		// --- surroundings: out of focus and a little darker, the eye looks through the tube
+		float3 Around = Lin(Main);
+		if (State.w > 0.5)
+		{
+			float3 s = Surround.SampleLevel(Smp, uv, 0).rgb;
+			float3 mh = Lin(Mean(HipTiny)), ms = Mean(SurroundTiny);
+			float3 gain = all(mh > 1e-4) ? clamp(mh / max(ms, 1e-4), 0.1, 3.0) : 1;     // at night the capture has too much sky light: its mean is brought to the hip view
+			Around = s * gain;
+		}
+		// Style/10: soft and calm, the forms of trees and ferns still readable, warm greens, open shadows
+		float Day = 1;      // 0 = a night picture: nothing is taken away from it, its own dim blue air opens the shadows
+		if (State.w > 0.5)
+		{
+			float3 air = Lin(Mean(HipTiny)); float al = dot(air, float3(.3, .6, .1));
+			if (al > 1e-4) Day = smoothstep(.008, .045, al);
+			Around += air * (1 - Day) * .7 * Cover;
+			Around = lerp(Around, Around * 1.45 + lerp(al.xxx, air, .4) * float3(.098, .080, .054), Cover);        // the quick capture has no bounced light: its shadows are black
+		}
+		float lum = dot(Around, float3(.3, .6, .1));
+		Around = lerp(lum.xxx, Around, lerp(1, lerp(.95, 0.74, Day), Cover)) * lerp(float3(1, 1, 1), lerp(float3(1.6, 1.6, 1.6), float3(.88, .83, .69), Day), Cover);
+		Around = Around / (1 + Around * .55 * Cover);                                         // no glaring patches beside the tube
+		Around *= lerp(1.0, saturate(0.74 + 0.26 * smoothstep(1.02, 1.4, r)), Cover) * lerp(1, 0.82, smoothstep(1.3, 2.2, r) * Cover * Day);
+		float3 Outside = lerp(Main, Enc(Around), Scoped > 0.5 ? 1 : smoothstep(0, 0.75, Cover));
+
+		// --- inside of the lens
+		float3 In = 0;
+		if (Scoped > 0.5)
+		{
+			const float r2 = dot(mid, mid);
+			// a good scope: flat centre, a trace of pincushion and colour at the very edge
+			float2 s = mid * (1 - 0.018 * r2 * r2) + Shift.xy;
+			float2 ca = mid * 0.0022 * r2 * r2;
+			float2 k = float2(Lens.z / Lens.w, -Lens.z);
+			In.g = SceneAt(.5 + s * k).g;
+			In.r = SceneAt(.5 + (s + ca) * k).r;
+			In.b = SceneAt(.5 + (s - ca) * k).b;
+			// a crisp image: the fine detail the temporal filter took is given back, less at the edge of the field
+			{
+				float2 e = Output_ViewportSizeInverse * 1.15;
+				float3 n = SceneAt(.5 + s * k + float2(e.x, 0)) + SceneAt(.5 + s * k - float2(e.x, 0)) + SceneAt(.5 + s * k + float2(0, e.y)) + SceneAt(.5 + s * k - float2(0, e.y));
+				float3 c = SceneAt(.5 + s * k), d = c - n * .25;
+				In = max(0, In + clamp(d * 0.75, -.09, .09) * (1 - .6 * r2));
+			}
+			In = Lin(In);
+			// bright fully coated glass: gathers light, clean colour, a little vignetting
+			{
+				float l = dot(In, float3(.3, .6, .1));
+				In = lerp(l.xxx, In, 1.07);
+				In = max(0, In) * 1.10 * lerp(1, smoothstep(0, .06, l) * .12 + .92, .6);
+			}
+			In *= 1 - 0.18 * smoothstep(0.70, 1.0, r);
+			// exit pupil: where the eye is off the axis the field goes black from one side, soft edge
+			const float pr = length(q - Pupil.xy);
+			const float open = 1 - smoothstep(Pupil.z - Pupil.w, Pupil.z + Pupil.w, pr);
+			In *= open * open * (3 - 2 * open);
+			// reticle: etched, sharp, never quite black against the light
+			float ret = Reticle(mid, px);
+			In = lerp(In, In * 0.02 + float3(.0012, .0012, .0014), ret);
+		}
+		else
+		{
+			// the last centimetres before the eye finds the exit pupil: dark glass with a dim, tiny picture swimming in it
+			float2 p = (q - Pupil.xy) / max(Pupil.z, 0.05);
+			float o = 1 - smoothstep(0.75, 1.05, length(p));
+			In = lerp(float3(.004, .005, .006), Lin(SceneAt(saturate(.5 + p * 0.10 * float2(1 / Lens.w, -1)))) * .8, o * smoothstep(.15, .5, Pupil.z));
+		}
+		// coating: thin coloured crescents near the rim, as light from the side finds the glass
+		{
+			float2 dir = normalize(q + 1e-5);
+			float2 L = normalize(Glint.xy + float2(1e-4, 0.35));
+			float side = dot(dir, normalize(float2(-L.y * 1.0 - 0.35, 0.85)));
+			float side2 = dot(dir, normalize(float2(0.72, 0.70)));
+			float rim = smoothstep(0.966, 0.984, r) * (1 - smoothstep(0.988, 0.998, r));
+			float day = saturate(dot(Outside, .5) * 2.2);
+			In += rim * day * (smoothstep(0.86, 0.995, side) * float3(.03, .07, .42) + smoothstep(0.90, 0.995, side2) * float3(.42, .19, .06)) * 0.9;
+			In += day * float3(.010, .012, .016) * smoothstep(.55, 1.0, r) * saturate(dir.y * .5 + .5);
+		}
+
+		// --- tube: black ring with a satin bevel, the inner wall seen in depth when the eye is off the axis
+		const float RimIn = 1.0, RimOut = 1.036;
+		float ang = atan2(q.y, q.x);
+		float t = saturate((r - RimIn) / (RimOut - RimIn));
+		float up = saturate(q.y / max(r, .01));
+		float3 Ring = float3(.0045, .0047, .0050);
+		Ring += float3(.055, .060, .066) * exp(-pow((t - .30) / .10, 2)) * (0.25 + 0.75 * up) * 0.55;       // polished edge
+		Ring += float3(.040, .043, .047) * smoothstep(.72, .95, t) * (0.15 + up) * 0.5;                       // outer bevel takes sky light
+		Ring *= 0.85 + 0.15 * sin(ang * 3 + 1.3);
+		float2 qw = q - Pupil.xy * 0.02;
+		float inner = smoothstep(.988 - px, .988 + px, length(qw));
+		In = lerp(In, float3(.0025, .0026, .0028), inner);
+
+		float ringA = saturate((r - RimIn) / px + .5) * saturate((RimOut - r) / px + .5);
+		float lensA = saturate((RimIn - r) / px + .5);
+		float shadow = lerp(1, smoothstep(RimOut - .02, RimOut + .05, r) * .22 + .78, Cover);                  // contact darkness round the tube
+		Col = Outside * shadow;
+		float amt = Scoped > 0.5 ? 1 : smoothstep(0.15, 0.7, Cover);
+		Col = lerp(Col, Enc(In), lensA * amt);
+		Col = lerp(Col, Enc(Ring), ringA * amt);
+	}
+
+	// --- pain and falling asleep
+	if (Shift.z > 0 || Shift.w > 0)
+	{
+		float2 c = (uv - .5) * float2(Lens.w, 1);
+		float v = smoothstep(lerp(1.1, .25, Shift.z), lerp(1.5, .95, Shift.z), length(c) * 1.25);
+		float l = dot(Col, float3(.3, .6, .1));
+		Col = lerp(Col, l.xxx * float3(1.0, .94, .92), .55 * Shift.z);
+		Col *= 1 - v * saturate(Shift.z * 1.3);
+		Col *= 1 - Shift.w;
+	}
+	Out = float4(Col, 1);
+}

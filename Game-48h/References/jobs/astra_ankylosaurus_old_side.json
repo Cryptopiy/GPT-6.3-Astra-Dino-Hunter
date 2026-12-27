@@ -1,0 +1,13 @@
+[
+  {
+    "out": "References/dinos/ankylosaurus/old_side.png",
+    "refs": [
+      "References/dinos/ankylosaurus/ankylosaurus_stand.png",
+      "References/dinos/ankylosaurus/top.png",
+      "References/dinos/ankylosaurus/head_side.png",
+      "References/dinos/ankylosaurus/club.png",
+      "References/dinos/ankylosaurus/ankylosaurus_skin.png"
+    ],
+    "prompt": "Reproduce the geometry, perspective, pose and background of the first image as closely as possible in a paleontological reference portrait for an original simulation, changing the age and colour of this EXACT Ankylosaurus to a very mature bull. This is a low, extremely broad 7.15 metre armoured herbivore weighing six tonnes with a small low head. Preserve the warm grey-brown, earth and buff hide, pale oval bony plates in orderly rows, toothless dark hooked beak, two short horns swept back at the skull corners and two lower triangular cheek horns. A long rigid tapered section of tail ends in exactly one heavy, smooth, broad rounded knob made of paired coalescent scutes. No spikes on the club. Exactly FOUR short stout elephantine legs and FOUR padded feet only. The upper legs emerge from inside the armour and the folds below each limb articulate. Keep the belly low and heavy. No plates down the soft belly, no fantasy features, no turtle shell, no gnashing or roaring. The animal is exceptionally heavy and moves deliberately. Orthographic side view, head left. Keep the 16:9 horizontal framing of the first image exactly, isolated on flat middle grey ground with diffuse neutral even lighting, mid-height view. Keep the outlines and sizes of all many oval shields exactly as in the first image. A very old slate-coloured animal, slightly heavier, with a much darker charcoal brown flank, warmer pale grey ochre tones like weathered horn across the upper surface of the shields. Extensive weathering, pitting and buff and grey striations. A single thin ivory silvery healed concave scar snakes across the dark visible shoulder and merges with existing folds. The horn tip above its eye is worn a little shorter with a pale blunt smooth end. The main bilateral scutes of the round club are heavily worn and smooth. Keep individual scales and fine subtle colour, a dark alert chestnut eye, ankle folds and short claws precise enough for an extreme close-up. No watermark, captions, floor shadow, blood, text, props, other animals, dust effects or reflections."
+  }
+]

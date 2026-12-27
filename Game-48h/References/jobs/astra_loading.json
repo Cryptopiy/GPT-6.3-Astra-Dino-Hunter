@@ -1,0 +1,11 @@
+[
+  {
+    "out": "References/ui/loading.png",
+    "refs": [
+      "References/ui/menu.png",
+      "References/world/lake_morning_clear.png",
+      "References/sky/night_stars.png"
+    ],
+    "prompt": "One restrained 16:9 PC game loading screen concept for our photorealistic Dino Hunter reserve, using the exact same lake, pair of mountain peaks and dawn light of the supplied environment. Beautiful unpopulated natural history view, no rifle or player figure, no animal. A very gentle dark vignette in the lower quarter, slim pale ivory sans-serif title 'Dino Hunter' centered just above the lower quarter, smaller 'Долина просыпается' underneath and then a delicate warm ochre hairline progress bar at about two thirds completion with the fine label '67 %'. Airy type, clarity for a person sitting back from the monitor. No other UI elements: no buttons, panels, badges, icons, frames or logos. The image is a direct visual reference to implement a real dynamic loading screen, preserving an uninterrupted mountain view."
+  }
+]

@@ -1,0 +1,449 @@
+// Water simulation (Source/DinoHunter/Water/WaterShaders.cpp). Metres and seconds everywhere, X north, Y east.
+// 1) ambient waves: a real spectrum (JONSWAP + capillary tail, or isotropic river turbulence) through an inverse FFT, 256^2, tiling
+// 2) ripples round the camera: exact dispersive deep water waves (FFT forward, propagate, inverse), 1024^2, toroidal addressing
+// 3) trample map, foam field, caustics
+#include "/Engine/Public/Platform.ush"
+float Square(float X) { return X * X; }   // Platform.ush has none
+#ifndef PI
+#define PI 3.14159265359
+#endif
+
+#ifndef FFT_N
+#define FFT_N 256
+#endif
+
+Texture2D<float4> InTex;
+Texture2D<float4> InTex2;
+Texture2D<float4> FlowMap;       // rg flow m/s, b depth m, a shore distance m (negative in water)
+SamplerState SampWrap;
+SamplerState SampClamp;
+RWTexture2D<float4> OutTex;
+RWTexture2D<float4> OutTex2;
+RWTexture2D<float2> OutRG;
+RWTexture2D<float> OutR;
+RWTexture2D<uint> OutU;
+Texture2D<uint> InU;
+
+float2 Center;        // centre of the moving window, m
+float2 PrevCenter;
+float WindowSize;     // m
+float Dt;
+float Time;
+float TileSize;       // m
+float2 WindDir;
+float WindSpeed;
+float Kind;           // 0 wind waves, 1 river turbulence
+float Amp;
+float Seed;
+float FlowMapOrigin;  // m, both axes
+float FlowMapSize;    // m, 0 = no map: water everywhere, no flow
+float Depth;
+uint Size;
+uint PhotonsN;
+// one disturbance / stamp
+float4 D0;            // xy position m, z radius m, w strength
+float4 D1;            // xy velocity m/s, z foam, w type
+uint2 BoxMin;
+
+float2 CMul(float2 a, float2 b) { return float2(a.x * b.x - a.y * b.y, a.x * b.y + a.y * b.x); }
+float2 Conj(float2 a) { return float2(a.x, -a.y); }
+float2 Cis(float a) { float s, c; sincos(a, s, c); return float2(c, s); }
+
+uint Hash(uint3 v)
+{
+	v = v * 1664525u + 1013904223u;
+	v.x += v.y * v.z; v.y += v.z * v.x; v.z += v.x * v.y;
+	v ^= v >> 16u;
+	v.x += v.y * v.z; v.y += v.z * v.x; v.z += v.x * v.y;
+	return v.x ^ v.z;
+}
+float4 Hash4(uint3 v)
+{
+	uint a = Hash(v), b = Hash(v + 17u), c = Hash(v + 31u), d = Hash(v + 57u);
+	return float4(a, b, c, d) * (1.0 / 4294967296.0);
+}
+float2 Gauss(uint3 v)
+{
+	float4 u = Hash4(v);
+	return sqrt(-2.0 * log(max(u.x, 1e-7))) * Cis(2 * PI * u.y);
+}
+
+#if FFT_LINE
+#if FFT_WIDE
+#define CT float4
+CT TW(CT v, float2 w) { return float4(CMul(v.xy, w), CMul(v.zw, w)); }
+CT MulI(CT v, float s) { return float4(-v.y, v.x, -v.w, v.z) * s; }
+#else
+#define CT float2
+CT TW(CT v, float2 w) { return CMul(v, w); }
+CT MulI(CT v, float s) { return float2(-v.y, v.x) * s; }
+#endif
+groupshared CT Line[FFT_N];
+#define FFT_Q (FFT_N / 4)
+#if FFT_N == 1024
+#define FFT_STAGES 5
+#else
+#define FFT_STAGES 4
+#endif
+
+void FFTRun(uint j, float Dir)
+{
+	uint Ns = 1;
+	[unroll]
+	for (uint st = 0; st < FFT_STAGES; ++st)
+	{
+		const uint m = j % Ns;
+		const float a = Dir * 2.0 * PI * float(m) / float(Ns * 4);
+		CT v0 = Line[j];
+		CT v1 = TW(Line[j + FFT_Q], Cis(a));
+		CT v2 = TW(Line[j + 2 * FFT_Q], Cis(2 * a));
+		CT v3 = TW(Line[j + 3 * FFT_Q], Cis(3 * a));
+		GroupMemoryBarrierWithGroupSync();
+		CT a0 = v0 + v2, a1 = v0 - v2, a2 = v1 + v3, a3 = MulI(v1 - v3, Dir);
+		const uint o = (j / Ns) * Ns * 4 + m;
+		Line[o] = a0 + a2;
+		Line[o + Ns] = a1 + a3;
+		Line[o + 2 * Ns] = a0 - a2;
+		Line[o + 3 * Ns] = a1 - a3;
+		GroupMemoryBarrierWithGroupSync();
+		Ns *= 4;
+	}
+}
+#endif
+
+int Signed(uint i, uint N) { return i < N / 2 ? int(i) : int(i) - int(N); }
+
+// ---------------------------------------------------------------------------------------------------- ambient waves
+float Omega(float k) { return sqrt((9.81 * k + 7.3e-5 * k * k * k) * tanh(k * Depth)); }
+
+// variance spectrum over the wave vector plane, m^4
+float Psi(float2 K)
+{
+	const float k = length(K);
+	const float2 kd = K / k;
+	const float kMin = 2 * PI / TileSize;
+	if (Kind < 0.5)
+	{
+		const float U = max(WindSpeed, 0.05), g = 9.81, F = 700;
+		const float w = sqrt(g * k);
+		const float wp = 22.0 * pow(g * g / (U * F), 1.0 / 3.0);
+		const float al = 0.076 * pow(U * U / (F * g), 0.22);
+		const float sg = w < wp ? 0.07 : 0.09;
+		const float r = exp(-Square(w - wp) / (2 * sg * sg * wp * wp));
+		float S = al * g * g * pow(w, -5.0) * exp(-1.25 * pow(wp / w, 4.0)) * pow(3.3, r);
+		// short waves need wind to exist, viscosity ends them
+		S *= lerp(smoothstep(0.6, 4.5, U) * 0.6, 1.0, saturate(1.2 - k / 14.0)) * exp(-Square(k / 420.0));
+		const float c = dot(kd, WindDir);
+		const float D = (0.12 + 0.88 * pow(saturate(c), 2.0) * 2.0 + 0.0 * saturate(-c)) / PI;
+		const float dwdk = 0.5 * sqrt(g / k);
+		float P = S * D * dwdk / k;
+		// what never sleeps: long flat wobble of a mirror lake
+		P += 2.0e-8 * exp(-Square(log(k / 5.0)) * 1.1) / (k * k) * 5.0;
+		// the two tiles share the work: long waves in the big one, short ones in the small one
+		const float hi = smoothstep(9.0, 15.0, k);
+		return P * (TileSize > 10.0 ? 1 - hi : hi);
+	}
+	// river: isotropic turbulence, slope energy between 6 and 80 cm waves
+	const float s = exp(-Square(log(k / 22.0)) * 0.62) + 0.35 * exp(-Square(log(k / 75.0)) * 1.4);
+	return 0.0013 * s / (k * k * k * k);
+}
+
+#if ENTRY_WaveRows
+[numthreads(FFT_Q, 1, 1)]
+void WaveRowsCS(uint j : SV_DispatchThreadID, uint3 gid : SV_GroupID, uint gi : SV_GroupThreadID)
+{
+	const uint y = gid.y;
+	const uint N = FFT_N;
+	const float dk = 2 * PI / TileSize;
+	[unroll]
+	for (uint q = 0; q < 4; ++q)
+	{
+		const uint x = gi + q * FFT_Q;
+		const int2 n = int2(Signed(x, N), Signed(y, N));
+		float4 r = 0;
+		if (any(n != 0) && abs(n.x) < int(N / 2) - 1 && abs(n.y) < int(N / 2) - 1)
+		{
+			const float2 K = n * dk;
+			const float k = length(K);
+			const float T = 240.0;                                   // the whole field repeats after T seconds: phases stay exact
+			const float w = floor(Omega(k) * T / (2 * PI) + 0.5) * 2 * PI / T;
+			const float2 h0 = Gauss(uint3(x, y, uint(Seed))) * sqrt(max(Psi(K), 0) * 0.25) * dk;
+			const float2 h1 = Conj(Gauss(uint3((N - x) % N, (N - y) % N, uint(Seed)))) * sqrt(max(Psi(-K), 0) * 0.25) * dk;
+			const float2 e = Cis(-w * Time);
+			const float2 h = (CMul(h0, e) + CMul(h1, Conj(e))) * Amp;
+			r.xy = CMul(float2(-K.y, K.x), h);                       // sx + i sy
+			r.zw = h;
+		}
+		Line[x] = r;
+	}
+	GroupMemoryBarrierWithGroupSync();
+	FFTRun(gi, 1.0);
+	[unroll]
+	for (uint p = 0; p < 4; ++p) { const uint x = gi + p * FFT_Q; OutTex[uint2(x, y)] = Line[x]; }
+}
+#endif
+
+#if ENTRY_WaveCols
+[numthreads(FFT_Q, 1, 1)]
+void WaveColsCS(uint3 gid : SV_GroupID, uint gi : SV_GroupThreadID)
+{
+	const uint x = gid.y;
+	[unroll]
+	for (uint q = 0; q < 4; ++q) { const uint y = gi + q * FFT_Q; Line[y] = InTex[uint2(x, y)]; }
+	GroupMemoryBarrierWithGroupSync();
+	FFTRun(gi, 1.0);
+	[unroll]
+	for (uint p = 0; p < 4; ++p)
+	{
+		const uint y = gi + p * FFT_Q;
+		const float4 v = Line[y];
+		OutTex2[uint2(x, y)] = float4(v.x, v.y, v.z, dot(v.xy, v.xy));   // slope x, slope y, height m, slope^2 (its mips give the lost roughness)
+	}
+}
+#endif
+
+// light refracted by the waves onto a plane Depth metres below: photons are splatted, so folds give real caustic lines
+#if ENTRY_CausticSplat
+void Splat(int2 p, float w)
+{
+	const uint2 q = uint2(p + int2(Size, Size) * 4) % Size;
+	InterlockedAdd(OutU[q], uint(w * 256.0 + 0.5));
+}
+[numthreads(8, 8, 1)]
+void CausticSplatCS(uint2 id : SV_DispatchThreadID)
+{
+	const float2 uv = (id + 0.5) / PhotonsN;
+	const float2 s = InTex.SampleLevel(SampWrap, uv, 0).xy;
+	const float2 p = (uv * TileSize - s * 0.25 * Depth) / TileSize * Size - 0.5;
+	const int2 b = int2(floor(p));
+	const float2 f = p - b;
+	Splat(b, (1 - f.x) * (1 - f.y)); Splat(b + int2(1, 0), f.x * (1 - f.y));
+	Splat(b + int2(0, 1), (1 - f.x) * f.y); Splat(b + int2(1, 1), f.x * f.y);
+}
+#endif
+#if ENTRY_CausticResolve
+[numthreads(8, 8, 1)]
+void CausticResolveCS(uint2 id : SV_DispatchThreadID)
+{
+	const float mean = 256.0 * float(PhotonsN) * float(PhotonsN) / (float(Size) * float(Size));
+	OutR[id] = float(InU[id]) / mean;
+}
+#endif
+#if ENTRY_ClearU
+[numthreads(8, 8, 1)]
+void ClearUCS(uint2 id : SV_DispatchThreadID) { OutU[id] = 0; }
+#endif
+
+// ---------------------------------------------------------------------------------------------------- ripples round the camera
+float2 TexelWorld(uint2 id)
+{
+	const float2 p = (id + 0.5) * (WindowSize / Size);
+	float2 d = p - Center;
+	d -= WindowSize * floor(d / WindowSize + 0.5);
+	return Center + d;
+}
+
+float4 FlowAt(float2 w)
+{
+	if (FlowMapSize <= 0) return float4(0, 0, 1, -100);
+	return FlowMap.SampleLevel(SampClamp, (w - FlowMapOrigin) / FlowMapSize, 0);
+}
+
+#if ENTRY_Inject
+[numthreads(8, 8, 1)]
+void InjectCS(uint2 tid : SV_DispatchThreadID)
+{
+	const uint2 id = (tid + BoxMin) % Size;
+	const float2 w = TexelWorld(id);
+	const float2 d = w - D0.xy;
+	const float R = D0.z;
+	const float r2 = dot(d, d) / (R * R);
+	float4 s = OutTex[id];                                                  // height m, potential, foam
+	const float4 fl = FlowAt(w);
+	if (D1.w < 0.5 || D1.w > 2.5)                                                       // a body in the water: D0.w strength, D1.xy velocity (Dt already in the numbers)
+	{
+		const float2 v = D1.xy - fl.xy;
+		const float sp = length(v);
+		const float g = exp(-1.4 * r2);
+		s.x += D0.w * Dt * dot(v, d / R) * g * 0.55;                      // pile up in front, hollow behind
+		// nothing alive stands quite still: small irregular rocking sends out thin rings, 15 to 30 cm from crest to crest
+		const float ph = Hash4(uint3(int2(floor(D0.xy * 0.5)) + 100000, 3)).x * 6.283;
+		const float env = 0.22 + saturate(sin(Time * 0.83 + ph) * sin(Time * 0.31 + ph * 2.3) * 1.7);
+		if (D1.w < 0.5) s.x += D0.w * Dt * (1 - 2.6 * r2) * exp(-2.6 * r2) * 0.13 * env * sin(Time * (15.5 + 3.0 * sin(Time * 0.23 + ph)));
+		const float edge = exp(-Square(sqrt(r2) - 1.0) * 5.0);
+		s.z = max(s.z, saturate(D1.z * D0.w * edge * smoothstep(0.45, 1.7, sp)));
+	}
+	else if (D1.w < 1.5)                                                  // an impulse: D0.w height m
+	{
+		s.x += D0.w * (1 - 1.4 * r2) * exp(-1.4 * r2);
+		s.z = max(s.z, saturate(D1.z * exp(-r2)));
+	}
+	else                                                                  // the ground shakes: many small sources over a wide area
+	{
+		const float cell = 0.55;
+		const float2 c = floor(w / cell);
+		const float2 o = (Hash4(uint3(int2(c) + 100000, 7)).xy * 0.5 + 0.25) * cell;
+		const float2 q = w - (c * cell + o);
+		const float a = dot(q, q) / (0.085 * 0.085);
+		s.x += D0.w * exp(-r2 * 2.0) * (1 - a) * exp(-a);
+	}
+	OutTex[id] = s;
+}
+#endif
+
+#if ENTRY_SimRows
+[numthreads(FFT_Q, 1, 1)]
+void SimRowsCS(uint3 gid : SV_GroupID, uint gi : SV_GroupThreadID)
+{
+	const uint y = gid.y;
+	[unroll] for (uint q = 0; q < 4; ++q) { const uint x = gi + q * FFT_Q; Line[x] = InTex[uint2(x, y)].xy; }
+	GroupMemoryBarrierWithGroupSync();
+	FFTRun(gi, -1.0);
+	[unroll] for (uint p = 0; p < 4; ++p) { const uint x = gi + p * FFT_Q; OutRG[uint2(x, y)] = Line[x]; }
+}
+#endif
+#if ENTRY_SimCols
+[numthreads(FFT_Q, 1, 1)]
+void SimColsCS(uint3 gid : SV_GroupID, uint gi : SV_GroupThreadID)
+{
+	const uint x = gid.y;
+	[unroll] for (uint q = 0; q < 4; ++q) { const uint y = gi + q * FFT_Q; Line[y] = InTex[uint2(x, y)].xy; }
+	GroupMemoryBarrierWithGroupSync();
+	FFTRun(gi, -1.0);
+	[unroll] for (uint p = 0; p < 4; ++p) { const uint y = gi + p * FFT_Q; OutRG[uint2(x, y)] = Line[y]; }
+}
+#endif
+#if ENTRY_SimPropagate
+[numthreads(FFT_Q, 1, 1)]
+void SimPropagateCS(uint3 gid : SV_GroupID, uint gi : SV_GroupThreadID)
+{
+	const uint x = gid.y, N = FFT_N;
+	const float dk = 2 * PI / WindowSize;
+	[unroll]
+	for (uint q = 0; q < 4; ++q)
+	{
+		const uint y = gi + q * FFT_Q;
+		const float2 Z = InTex[uint2(x, y)].xy, Zm = Conj(InTex[uint2((N - x) % N, (N - y) % N)].xy);
+		const float2 H = 0.5 * (Z + Zm), t = 0.5 * (Z - Zm), P = float2(t.y, -t.x);
+		const float k = length(float2(Signed(x, N), Signed(y, N))) * dk;
+		float2 r = 0;
+		if (k > 0)
+		{
+			const float a = k * tanh(k * Depth), b = 9.81 + 7.3e-5 * k * k, w = sqrt(a * b);
+			float s, c; sincos(w * Dt, s, c);
+			const float damp = exp(-Dt * (0.10 + 0.7e-4 * k * k)) * exp(-Dt * 30.0 * smoothstep(60, 110, k));
+			const float2 H1 = (H * c + P * (a / w * s)) * damp;
+			const float2 P1 = (P * c - H * (b / w * s)) * damp;
+			r = H1 + float2(-P1.y, P1.x);
+		}
+		Line[y] = r;
+	}
+	GroupMemoryBarrierWithGroupSync();
+	FFTRun(gi, 1.0);
+	[unroll] for (uint p = 0; p < 4; ++p) { const uint y = gi + p * FFT_Q; OutRG[uint2(x, y)] = Line[y] / FFT_N; }
+}
+#endif
+#if ENTRY_SimRowsInv
+[numthreads(FFT_Q, 1, 1)]
+void SimRowsInvCS(uint3 gid : SV_GroupID, uint gi : SV_GroupThreadID)
+{
+	const uint y = gid.y;
+	[unroll] for (uint q = 0; q < 4; ++q) { const uint x = gi + q * FFT_Q; Line[x] = InTex[uint2(x, y)].xy; }
+	GroupMemoryBarrierWithGroupSync();
+	FFTRun(gi, 1.0);
+	[unroll] for (uint p = 0; p < 4; ++p) { const uint x = gi + p * FFT_Q; OutRG[uint2(x, y)] = Line[x] / FFT_N; }
+}
+#endif
+
+#if ENTRY_SimResolve
+// InTex = height, potential after propagation; InTex2 = state before (foam in z). Carries everything with the current, absorbs at the shore and window edge
+float3 Cubic(float2 p)   // p in texels
+{
+	const float2 b = floor(p - 0.5), f = p - 0.5 - b;
+	const float2 w0 = f * (-0.5 + f * (1.0 - 0.5 * f)), w1 = 1.0 + f * f * (-2.5 + 1.5 * f), w2 = f * (0.5 + f * (2.0 - 1.5 * f)), w3 = f * f * (-0.5 + 0.5 * f);
+	const float wx[4] = { w0.x, w1.x, w2.x, w3.x }, wy[4] = { w0.y, w1.y, w2.y, w3.y };
+	float2 r = 0;
+	[unroll] for (int j = 0; j < 4; ++j)
+		[unroll] for (int i = 0; i < 4; ++i)
+			r += InTex[uint2(int2(b) + int2(i - 1, j - 1) + int2(Size, Size) * 8) % Size].xy * (wx[i] * wy[j]);
+	return float3(r, 0);
+}
+[numthreads(8, 8, 1)]
+void SimResolveCS(uint2 id : SV_DispatchThreadID)
+{
+	const float2 w = TexelWorld(id);
+	const float2 pd = abs(w - PrevCenter);
+	const float cell = WindowSize / Size;
+	float4 s = 0;
+	if (max(pd.x, pd.y) < WindowSize * 0.5 - cell)
+	{
+		const float4 fl = FlowAt(w);
+		const float2 src = (w - fl.xy * Dt) / cell;
+		const bool bMove = dot(fl.xy, fl.xy) > 0.0009;
+		s.xy = bMove ? Cubic(src).xy : InTex[id].xy;
+		// foam drifts with the current and is torn by a slow turbulence
+		const float2 tw = float2(sin(w.y * 3.1 + Time * 0.7) + sin(w.y * 7.3 - Time), cos(w.x * 2.7 - Time * 0.6) + cos(w.x * 6.1 + Time)) * 0.035 * (0.3 + length(fl.xy));
+		s.z = InTex2.SampleLevel(SampWrap, ((w - (fl.xy + tw) * Dt) / cell) / Size, 0).z;
+		s.z *= exp(-Dt * lerp(0.9, 0.28, saturate(length(fl.xy))));
+		s.z = max(0, s.z - Dt * 0.02);
+		const float2 cd = abs(w - Center) / (WindowSize * 0.5);
+		const float edge = smoothstep(0.86, 0.985, max(cd.x, cd.y));
+		const float dry = smoothstep(0.05, -0.02, fl.z);
+		s.xy *= exp(-Dt * (edge * 18.0 + dry * 3.5));
+		s.xy = clamp(s.xy, -0.6, 0.6);
+	}
+	OutTex[id] = s;
+}
+#endif
+
+#if ENTRY_SimOutput
+[numthreads(8, 8, 1)]
+void SimOutputCS(uint2 id : SV_DispatchThreadID)
+{
+	const uint M = Size - 1;
+	const float4 c = InTex[id];
+	const float xp = InTex[uint2((id.x + 1) & M, id.y)].x, xm = InTex[uint2((id.x + M) & M, id.y)].x;
+	const float yp = InTex[uint2(id.x, (id.y + 1) & M)].x, ym = InTex[uint2(id.x, (id.y + M) & M)].x;
+	const float k = 0.5 * Size / WindowSize;
+	OutTex[id] = float4(c.x, (xp - xm) * k, (yp - ym) * k, c.z);   // height m, slope x, slope y, foam
+	OutRG[id] = float2(c.x, c.y * 20.0);
+}
+#endif
+
+// ---------------------------------------------------------------------------------------------------- trample
+#if ENTRY_TrampleScroll
+int2 Scroll;
+[numthreads(8, 8, 1)]
+void TrampleScrollCS(uint2 id : SV_DispatchThreadID)
+{
+	const int2 p = int2(id) + Scroll;
+	float4 v = 0;
+	if (all(p >= 0) && all(p < int(Size))) v = InTex[p];
+	// springy leaning first, slow rising of what was pressed flat
+	v.rg *= exp(-Dt / 14.0);
+	v.b = max(0, v.b - Dt * (0.004 + 0.012 * (1 - v.b)));
+	v.a = max(0, v.a - Dt * 0.0012);
+	OutTex[id] = v;
+}
+#endif
+#if ENTRY_TrampleStamp
+[numthreads(8, 8, 1)]
+void TrampleStampCS(uint2 tid : SV_DispatchThreadID)
+{
+	const uint2 id = tid + BoxMin;
+	if (any(id >= Size)) return;
+	const float2 w = Center + ((id + 0.5) / Size - 0.5) * WindowSize;
+	const float2 d = w - D0.xy;
+	const float r = length(d) / D0.z;
+	const float m = smoothstep(1.0, 0.35, r) * D0.w;
+	if (m <= 0) return;
+	float4 v = OutTex[id];
+	const float2 away = d / max(length(d), 1e-3);
+	float2 dir = away * saturate(r * 1.4) + D1.xy * 1.2;
+	dir /= max(length(dir), 1.0);
+	v.rg = lerp(v.rg, dir, saturate(m));
+	v.b = max(v.b, m * D1.z);
+	v.a = max(v.a, m * D1.w);
+	OutTex[id] = v;
+}
+#endif

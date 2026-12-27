@@ -1,0 +1,12 @@
+[
+  {
+    "out": "References/rifle/inspect.png",
+    "refs": [
+      "Style/08.png",
+      "Style/09.png",
+      "References/rifle/carry_raise.png",
+      "References/rifle/gloves.png"
+    ],
+    "prompt": "Make a cinematic first person animation study for a quiet inspection in our original wildlife game. The same adult player in brown worn leather gloves and muted olive sleeves in the same glacial lake camp, gently turns the single familiar walnut-stocked sporting rifle from the reference images to admire its wood grain and the patina on its matte blued finish. A wide contact sheet with four equal landscape frames, left to right then down. Show the start from the idle carry pose, a graceful upward tilt to see the polished wood from the side, a slow roll where the reflection glides down the outside of the scope, and the final lowering back to idle. Preserve proportions, one rifle per frame, same right-handed profile as the first image, right-side bolt, continuous hand contact. Soft summer morning sun from the left, diffuse water and pine reflections, softly blurred twin peaks and ferns. This is purely a non-operational visual inspection, the action is closed throughout. No ammunition, no manipulation of any controls, no firing, no targets, no animals, no text, no diagrams, no UI, no logo. Closely follow the supplied photorealistic game frames."
+  }
+]

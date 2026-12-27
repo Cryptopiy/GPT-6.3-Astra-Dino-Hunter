@@ -1,0 +1,715 @@
+{
+ "assets": [
+  {
+   "type": "texture",
+   "src": "Assets/build/dinokit/T_HideDetail_N.png",
+   "path": "/Game/Dinos/Common/T_HideDetail_N",
+   "kind": "normal"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/triceratops/T_Triceratops_Head_D.png",
+   "path": "/Game/Dinos/Triceratops/T_Triceratops_Head_D",
+   "kind": "hero"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/triceratops/T_Triceratops_Head_N.png",
+   "path": "/Game/Dinos/Triceratops/T_Triceratops_Head_N",
+   "kind": "normal"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/triceratops/T_Triceratops_Head_M.png",
+   "path": "/Game/Dinos/Triceratops/T_Triceratops_Head_M",
+   "kind": "masksbc7"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/triceratops/T_Triceratops_Head_R.png",
+   "path": "/Game/Dinos/Triceratops/T_Triceratops_Head_R",
+   "kind": "masksbc7"
+  },
+  {
+   "type": "instance",
+   "path": "/Game/Dinos/Triceratops/MI_Triceratops_Head",
+   "parent": "/Game/Dinos/Common/M_DinoSkin",
+   "textures": {
+    "Color": "/Game/Dinos/Triceratops/T_Triceratops_Head_D",
+    "Normal": "/Game/Dinos/Triceratops/T_Triceratops_Head_N",
+    "Mask": "/Game/Dinos/Triceratops/T_Triceratops_Head_M",
+    "Region": "/Game/Dinos/Triceratops/T_Triceratops_Head_R",
+    "Detail": "/Game/Dinos/Common/T_HideDetail_N"
+   },
+   "vectors": {
+    "Look": [
+     40,
+     0.45,
+     1.0,
+     0.2
+    ],
+    "Var1": [
+     0.72,
+     0.42,
+     0.2,
+     1.12
+    ],
+    "Var2": [
+     0.4,
+     0.1,
+     0.06,
+     0.78
+    ],
+    "Var3": [
+     0.85,
+     0.8,
+     0.72,
+     1.55
+    ]
+   }
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/triceratops/T_Triceratops_Body_D.png",
+   "path": "/Game/Dinos/Triceratops/T_Triceratops_Body_D",
+   "kind": "hero"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/triceratops/T_Triceratops_Body_N.png",
+   "path": "/Game/Dinos/Triceratops/T_Triceratops_Body_N",
+   "kind": "normal"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/triceratops/T_Triceratops_Body_M.png",
+   "path": "/Game/Dinos/Triceratops/T_Triceratops_Body_M",
+   "kind": "masksbc7"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/triceratops/T_Triceratops_Body_R.png",
+   "path": "/Game/Dinos/Triceratops/T_Triceratops_Body_R",
+   "kind": "masksbc7"
+  },
+  {
+   "type": "instance",
+   "path": "/Game/Dinos/Triceratops/MI_Triceratops_Body",
+   "parent": "/Game/Dinos/Common/M_DinoSkin",
+   "textures": {
+    "Color": "/Game/Dinos/Triceratops/T_Triceratops_Body_D",
+    "Normal": "/Game/Dinos/Triceratops/T_Triceratops_Body_N",
+    "Mask": "/Game/Dinos/Triceratops/T_Triceratops_Body_M",
+    "Region": "/Game/Dinos/Triceratops/T_Triceratops_Body_R",
+    "Detail": "/Game/Dinos/Common/T_HideDetail_N"
+   },
+   "vectors": {
+    "Look": [
+     60,
+     0.45,
+     1.0,
+     0.2
+    ],
+    "Var1": [
+     0.72,
+     0.42,
+     0.2,
+     1.12
+    ],
+    "Var2": [
+     0.4,
+     0.1,
+     0.06,
+     0.78
+    ],
+    "Var3": [
+     0.85,
+     0.8,
+     0.72,
+     1.55
+    ]
+   }
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/triceratops/T_Triceratops_Mouth_D.png",
+   "path": "/Game/Dinos/Triceratops/T_Triceratops_Mouth_D",
+   "kind": "hero"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/triceratops/T_Triceratops_Mouth_N.png",
+   "path": "/Game/Dinos/Triceratops/T_Triceratops_Mouth_N",
+   "kind": "normal"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/triceratops/T_Triceratops_Mouth_M.png",
+   "path": "/Game/Dinos/Triceratops/T_Triceratops_Mouth_M",
+   "kind": "masksbc7"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/triceratops/T_Triceratops_Mouth_R.png",
+   "path": "/Game/Dinos/Triceratops/T_Triceratops_Mouth_R",
+   "kind": "masksbc7"
+  },
+  {
+   "type": "instance",
+   "path": "/Game/Dinos/Triceratops/MI_Triceratops_Mouth",
+   "parent": "/Game/Dinos/Common/M_DinoSkin",
+   "textures": {
+    "Color": "/Game/Dinos/Triceratops/T_Triceratops_Mouth_D",
+    "Normal": "/Game/Dinos/Triceratops/T_Triceratops_Mouth_N",
+    "Mask": "/Game/Dinos/Triceratops/T_Triceratops_Mouth_M",
+    "Region": "/Game/Dinos/Triceratops/T_Triceratops_Mouth_R",
+    "Detail": "/Game/Dinos/Common/T_HideDetail_N"
+   },
+   "vectors": {
+    "Look": [
+     40,
+     0.45,
+     1.0,
+     0.6
+    ],
+    "Var1": [
+     0.72,
+     0.42,
+     0.2,
+     1.12
+    ],
+    "Var2": [
+     0.4,
+     0.1,
+     0.06,
+     0.78
+    ],
+    "Var3": [
+     0.85,
+     0.8,
+     0.72,
+     1.55
+    ]
+   }
+  },
+  {
+   "type": "instance",
+   "path": "/Game/Dinos/Triceratops/MI_Triceratops_Eye",
+   "parent": "/Game/Dinos/Common/M_DinoEye",
+   "vectors": {
+    "Iris": [
+     0.22,
+     0.088,
+     0.017,
+     0.52
+    ],
+    "IrisInner": [
+     0.106,
+     0.036,
+     0.008,
+     1
+    ],
+    "Sclera": [
+     0.037,
+     0.013,
+     0.007,
+     1
+    ],
+    "Shape": [
+     0.31,
+     0.094,
+     1.94,
+     0.59
+    ]
+   }
+  },
+  {
+   "type": "skeletal",
+   "src": "Assets/build/dinos/triceratops/SK_Triceratops_LOD0.dmesh",
+   "lods": [
+    "Assets/build/dinos/triceratops/SK_Triceratops_LOD1.dmesh",
+    "Assets/build/dinos/triceratops/SK_Triceratops_LOD2.dmesh"
+   ],
+   "hit": "Assets/build/dinos/triceratops/SK_Triceratops_Hit.dmesh",
+   "mass": 7800,
+   "path": "/Game/Dinos/Triceratops/SK_Triceratops",
+   "nanite": {},
+   "materials": {
+    "head": "/Game/Dinos/Triceratops/MI_Triceratops_Head",
+    "body": "/Game/Dinos/Triceratops/MI_Triceratops_Body",
+    "mouth": "/Game/Dinos/Triceratops/MI_Triceratops_Mouth",
+    "eye": "/Game/Dinos/Triceratops/MI_Triceratops_Eye"
+   }
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/triceratops/T_Triceratops_Juvenile_Head_D.png",
+   "path": "/Game/Dinos/Triceratops/T_Triceratops_Juvenile_Head_D",
+   "kind": "hero"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/triceratops/T_Triceratops_Juvenile_Head_N.png",
+   "path": "/Game/Dinos/Triceratops/T_Triceratops_Juvenile_Head_N",
+   "kind": "normal"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/triceratops/T_Triceratops_Juvenile_Head_M.png",
+   "path": "/Game/Dinos/Triceratops/T_Triceratops_Juvenile_Head_M",
+   "kind": "masksbc7"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/triceratops/T_Triceratops_Juvenile_Head_R.png",
+   "path": "/Game/Dinos/Triceratops/T_Triceratops_Juvenile_Head_R",
+   "kind": "masksbc7"
+  },
+  {
+   "type": "instance",
+   "path": "/Game/Dinos/Triceratops/MI_Triceratops_Juvenile_Head",
+   "parent": "/Game/Dinos/Common/M_DinoSkin",
+   "textures": {
+    "Color": "/Game/Dinos/Triceratops/T_Triceratops_Juvenile_Head_D",
+    "Normal": "/Game/Dinos/Triceratops/T_Triceratops_Juvenile_Head_N",
+    "Mask": "/Game/Dinos/Triceratops/T_Triceratops_Juvenile_Head_M",
+    "Region": "/Game/Dinos/Triceratops/T_Triceratops_Juvenile_Head_R",
+    "Detail": "/Game/Dinos/Common/T_HideDetail_N"
+   },
+   "vectors": {
+    "Look": [
+     40,
+     0.45,
+     1.0,
+     0.2
+    ],
+    "Var1": [
+     0.72,
+     0.42,
+     0.2,
+     1.12
+    ],
+    "Var2": [
+     0.4,
+     0.1,
+     0.06,
+     0.78
+    ],
+    "Var3": [
+     0.85,
+     0.8,
+     0.72,
+     1.55
+    ]
+   }
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/triceratops/T_Triceratops_Juvenile_Body_D.png",
+   "path": "/Game/Dinos/Triceratops/T_Triceratops_Juvenile_Body_D",
+   "kind": "hero"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/triceratops/T_Triceratops_Juvenile_Body_N.png",
+   "path": "/Game/Dinos/Triceratops/T_Triceratops_Juvenile_Body_N",
+   "kind": "normal"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/triceratops/T_Triceratops_Juvenile_Body_M.png",
+   "path": "/Game/Dinos/Triceratops/T_Triceratops_Juvenile_Body_M",
+   "kind": "masksbc7"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/triceratops/T_Triceratops_Juvenile_Body_R.png",
+   "path": "/Game/Dinos/Triceratops/T_Triceratops_Juvenile_Body_R",
+   "kind": "masksbc7"
+  },
+  {
+   "type": "instance",
+   "path": "/Game/Dinos/Triceratops/MI_Triceratops_Juvenile_Body",
+   "parent": "/Game/Dinos/Common/M_DinoSkin",
+   "textures": {
+    "Color": "/Game/Dinos/Triceratops/T_Triceratops_Juvenile_Body_D",
+    "Normal": "/Game/Dinos/Triceratops/T_Triceratops_Juvenile_Body_N",
+    "Mask": "/Game/Dinos/Triceratops/T_Triceratops_Juvenile_Body_M",
+    "Region": "/Game/Dinos/Triceratops/T_Triceratops_Juvenile_Body_R",
+    "Detail": "/Game/Dinos/Common/T_HideDetail_N"
+   },
+   "vectors": {
+    "Look": [
+     60,
+     0.45,
+     1.0,
+     0.2
+    ],
+    "Var1": [
+     0.72,
+     0.42,
+     0.2,
+     1.12
+    ],
+    "Var2": [
+     0.4,
+     0.1,
+     0.06,
+     0.78
+    ],
+    "Var3": [
+     0.85,
+     0.8,
+     0.72,
+     1.55
+    ]
+   }
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/triceratops/T_Triceratops_Juvenile_Mouth_D.png",
+   "path": "/Game/Dinos/Triceratops/T_Triceratops_Juvenile_Mouth_D",
+   "kind": "hero"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/triceratops/T_Triceratops_Juvenile_Mouth_N.png",
+   "path": "/Game/Dinos/Triceratops/T_Triceratops_Juvenile_Mouth_N",
+   "kind": "normal"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/triceratops/T_Triceratops_Juvenile_Mouth_M.png",
+   "path": "/Game/Dinos/Triceratops/T_Triceratops_Juvenile_Mouth_M",
+   "kind": "masksbc7"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/triceratops/T_Triceratops_Juvenile_Mouth_R.png",
+   "path": "/Game/Dinos/Triceratops/T_Triceratops_Juvenile_Mouth_R",
+   "kind": "masksbc7"
+  },
+  {
+   "type": "instance",
+   "path": "/Game/Dinos/Triceratops/MI_Triceratops_Juvenile_Mouth",
+   "parent": "/Game/Dinos/Common/M_DinoSkin",
+   "textures": {
+    "Color": "/Game/Dinos/Triceratops/T_Triceratops_Juvenile_Mouth_D",
+    "Normal": "/Game/Dinos/Triceratops/T_Triceratops_Juvenile_Mouth_N",
+    "Mask": "/Game/Dinos/Triceratops/T_Triceratops_Juvenile_Mouth_M",
+    "Region": "/Game/Dinos/Triceratops/T_Triceratops_Juvenile_Mouth_R",
+    "Detail": "/Game/Dinos/Common/T_HideDetail_N"
+   },
+   "vectors": {
+    "Look": [
+     40,
+     0.45,
+     1.0,
+     0.6
+    ],
+    "Var1": [
+     0.72,
+     0.42,
+     0.2,
+     1.12
+    ],
+    "Var2": [
+     0.4,
+     0.1,
+     0.06,
+     0.78
+    ],
+    "Var3": [
+     0.85,
+     0.8,
+     0.72,
+     1.55
+    ]
+   }
+  },
+  {
+   "type": "instance",
+   "path": "/Game/Dinos/Triceratops/MI_Triceratops_Juvenile_Eye",
+   "parent": "/Game/Dinos/Common/M_DinoEye",
+   "vectors": {
+    "Iris": [
+     0.51,
+     0.219,
+     0.046,
+     0.52
+    ],
+    "IrisInner": [
+     0.106,
+     0.036,
+     0.008,
+     1
+    ],
+    "Sclera": [
+     0.037,
+     0.013,
+     0.007,
+     1
+    ],
+    "Shape": [
+     0.348,
+     0.084,
+     1.16,
+     0.93
+    ]
+   }
+  },
+  {
+   "type": "skeletal",
+   "src": "Assets/build/dinos/triceratops/SK_Triceratops_Juvenile_LOD0.dmesh",
+   "lods": [
+    "Assets/build/dinos/triceratops/SK_Triceratops_Juvenile_LOD1.dmesh",
+    "Assets/build/dinos/triceratops/SK_Triceratops_Juvenile_LOD2.dmesh"
+   ],
+   "hit": "Assets/build/dinos/triceratops/SK_Triceratops_Juvenile_Hit.dmesh",
+   "mass": 620,
+   "path": "/Game/Dinos/Triceratops/SK_Triceratops_Juvenile",
+   "nanite": {},
+   "materials": {
+    "head": "/Game/Dinos/Triceratops/MI_Triceratops_Juvenile_Head",
+    "body": "/Game/Dinos/Triceratops/MI_Triceratops_Juvenile_Body",
+    "mouth": "/Game/Dinos/Triceratops/MI_Triceratops_Juvenile_Mouth",
+    "eye": "/Game/Dinos/Triceratops/MI_Triceratops_Juvenile_Eye"
+   }
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/triceratops/T_Triceratops_OldBull_Head_D.png",
+   "path": "/Game/Dinos/Triceratops/T_Triceratops_OldBull_Head_D",
+   "kind": "hero"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/triceratops/T_Triceratops_OldBull_Head_N.png",
+   "path": "/Game/Dinos/Triceratops/T_Triceratops_OldBull_Head_N",
+   "kind": "normal"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/triceratops/T_Triceratops_OldBull_Head_M.png",
+   "path": "/Game/Dinos/Triceratops/T_Triceratops_OldBull_Head_M",
+   "kind": "masksbc7"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/triceratops/T_Triceratops_OldBull_Head_R.png",
+   "path": "/Game/Dinos/Triceratops/T_Triceratops_OldBull_Head_R",
+   "kind": "masksbc7"
+  },
+  {
+   "type": "instance",
+   "path": "/Game/Dinos/Triceratops/MI_Triceratops_OldBull_Head",
+   "parent": "/Game/Dinos/Common/M_DinoSkin",
+   "textures": {
+    "Color": "/Game/Dinos/Triceratops/T_Triceratops_OldBull_Head_D",
+    "Normal": "/Game/Dinos/Triceratops/T_Triceratops_OldBull_Head_N",
+    "Mask": "/Game/Dinos/Triceratops/T_Triceratops_OldBull_Head_M",
+    "Region": "/Game/Dinos/Triceratops/T_Triceratops_OldBull_Head_R",
+    "Detail": "/Game/Dinos/Common/T_HideDetail_N"
+   },
+   "vectors": {
+    "Look": [
+     40,
+     0.45,
+     1.0,
+     0.2
+    ],
+    "Var1": [
+     0.72,
+     0.42,
+     0.2,
+     1.12
+    ],
+    "Var2": [
+     0.4,
+     0.1,
+     0.06,
+     0.78
+    ],
+    "Var3": [
+     0.85,
+     0.8,
+     0.72,
+     1.55
+    ]
+   }
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/triceratops/T_Triceratops_OldBull_Body_D.png",
+   "path": "/Game/Dinos/Triceratops/T_Triceratops_OldBull_Body_D",
+   "kind": "hero"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/triceratops/T_Triceratops_OldBull_Body_N.png",
+   "path": "/Game/Dinos/Triceratops/T_Triceratops_OldBull_Body_N",
+   "kind": "normal"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/triceratops/T_Triceratops_OldBull_Body_M.png",
+   "path": "/Game/Dinos/Triceratops/T_Triceratops_OldBull_Body_M",
+   "kind": "masksbc7"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/triceratops/T_Triceratops_OldBull_Body_R.png",
+   "path": "/Game/Dinos/Triceratops/T_Triceratops_OldBull_Body_R",
+   "kind": "masksbc7"
+  },
+  {
+   "type": "instance",
+   "path": "/Game/Dinos/Triceratops/MI_Triceratops_OldBull_Body",
+   "parent": "/Game/Dinos/Common/M_DinoSkin",
+   "textures": {
+    "Color": "/Game/Dinos/Triceratops/T_Triceratops_OldBull_Body_D",
+    "Normal": "/Game/Dinos/Triceratops/T_Triceratops_OldBull_Body_N",
+    "Mask": "/Game/Dinos/Triceratops/T_Triceratops_OldBull_Body_M",
+    "Region": "/Game/Dinos/Triceratops/T_Triceratops_OldBull_Body_R",
+    "Detail": "/Game/Dinos/Common/T_HideDetail_N"
+   },
+   "vectors": {
+    "Look": [
+     60,
+     0.45,
+     1.0,
+     0.2
+    ],
+    "Var1": [
+     0.72,
+     0.42,
+     0.2,
+     1.12
+    ],
+    "Var2": [
+     0.4,
+     0.1,
+     0.06,
+     0.78
+    ],
+    "Var3": [
+     0.85,
+     0.8,
+     0.72,
+     1.55
+    ]
+   }
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/triceratops/T_Triceratops_OldBull_Mouth_D.png",
+   "path": "/Game/Dinos/Triceratops/T_Triceratops_OldBull_Mouth_D",
+   "kind": "hero"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/triceratops/T_Triceratops_OldBull_Mouth_N.png",
+   "path": "/Game/Dinos/Triceratops/T_Triceratops_OldBull_Mouth_N",
+   "kind": "normal"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/triceratops/T_Triceratops_OldBull_Mouth_M.png",
+   "path": "/Game/Dinos/Triceratops/T_Triceratops_OldBull_Mouth_M",
+   "kind": "masksbc7"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/triceratops/T_Triceratops_OldBull_Mouth_R.png",
+   "path": "/Game/Dinos/Triceratops/T_Triceratops_OldBull_Mouth_R",
+   "kind": "masksbc7"
+  },
+  {
+   "type": "instance",
+   "path": "/Game/Dinos/Triceratops/MI_Triceratops_OldBull_Mouth",
+   "parent": "/Game/Dinos/Common/M_DinoSkin",
+   "textures": {
+    "Color": "/Game/Dinos/Triceratops/T_Triceratops_OldBull_Mouth_D",
+    "Normal": "/Game/Dinos/Triceratops/T_Triceratops_OldBull_Mouth_N",
+    "Mask": "/Game/Dinos/Triceratops/T_Triceratops_OldBull_Mouth_M",
+    "Region": "/Game/Dinos/Triceratops/T_Triceratops_OldBull_Mouth_R",
+    "Detail": "/Game/Dinos/Common/T_HideDetail_N"
+   },
+   "vectors": {
+    "Look": [
+     40,
+     0.45,
+     1.0,
+     0.6
+    ],
+    "Var1": [
+     0.72,
+     0.42,
+     0.2,
+     1.12
+    ],
+    "Var2": [
+     0.4,
+     0.1,
+     0.06,
+     0.78
+    ],
+    "Var3": [
+     0.85,
+     0.8,
+     0.72,
+     1.55
+    ]
+   }
+  },
+  {
+   "type": "instance",
+   "path": "/Game/Dinos/Triceratops/MI_Triceratops_OldBull_Eye",
+   "parent": "/Game/Dinos/Common/M_DinoEye",
+   "vectors": {
+    "Iris": [
+     0.24,
+     0.102,
+     0.025,
+     0.48
+    ],
+    "IrisInner": [
+     0.106,
+     0.036,
+     0.008,
+     1
+    ],
+    "Sclera": [
+     0.037,
+     0.013,
+     0.007,
+     1
+    ],
+    "Shape": [
+     0.31,
+     0.094,
+     1.94,
+     0.59
+    ]
+   }
+  },
+  {
+   "type": "skeletal",
+   "src": "Assets/build/dinos/triceratops/SK_Triceratops_OldBull_LOD0.dmesh",
+   "lods": [
+    "Assets/build/dinos/triceratops/SK_Triceratops_OldBull_LOD1.dmesh",
+    "Assets/build/dinos/triceratops/SK_Triceratops_OldBull_LOD2.dmesh"
+   ],
+   "hit": "Assets/build/dinos/triceratops/SK_Triceratops_OldBull_Hit.dmesh",
+   "mass": 8900,
+   "path": "/Game/Dinos/Triceratops/SK_Triceratops_OldBull",
+   "nanite": {},
+   "materials": {
+    "head": "/Game/Dinos/Triceratops/MI_Triceratops_OldBull_Head",
+    "body": "/Game/Dinos/Triceratops/MI_Triceratops_OldBull_Body",
+    "mouth": "/Game/Dinos/Triceratops/MI_Triceratops_OldBull_Mouth",
+    "eye": "/Game/Dinos/Triceratops/MI_Triceratops_OldBull_Eye"
+   }
+  }
+ ]
+}

@@ -1,0 +1,1182 @@
+{
+ "hunt_trike": {
+  "code": 0,
+  "wall": 94,
+  "errors": [],
+  "log": "DinoHunter/Saved/Logs/exe_hunt_trike.log",
+  "events": [
+   "1.18] look_back Gallimimus  248.59",
+   "1.58] alarm Gallimimus sight:hunter 91.42",
+   "10.55] shot   0.00",
+   "10.60] hit Triceratops Gut 51.61",
+   "11.08] alarm Triceratops pain:hunter 51.61",
+   "14.83] shot   0.00",
+   "14.88] hit Triceratops Lungs 51.89",
+   "15.28] flee Gallimimus 11 382.58",
+   "17.18] flee Triceratops 3 164.73",
+   "18.87] shot   0.00",
+   "18.93] hit Triceratops Lungs 54.77",
+   "27.32] shot   0.00",
+   "27.38] hit Triceratops Gut 63.74",
+   "28.23] death Triceratops Lungs 7420.46",
+   "30.88] alarm Gallimimus sight:hunter 133.22",
+   "34.08] alarm Triceratops sight:hunter 61.02",
+   "34.08] face_off Triceratops  61.02",
+   "40.28] flee Gallimimus 11 349.06"
+  ],
+  "frames": 16,
+  "args": "-Scene=Hunt -Species=Triceratops -Count=3 -Distance=55 -Place=River -Hour=17.6 -Weather=Clear -Season=Autumn -Seed=4 -Camera=Player -AutoPlay=Hunt -HUD=0",
+  "ok": true,
+  "seen": "три выстрела через реку, зверь виден в оптике 15-27 с, хорошо"
+ },
+ "rec_hunt": {
+  "code": 0,
+  "wall": 827,
+  "errors": [],
+  "log": "DinoHunter/Saved/Logs/exe_rec_hunt.log",
+  "events": [
+   "1.18] alarm Gallimimus sight:hunter 71.36",
+   "1.18] flee Gallimimus 10 241.40",
+   "9.13] shot   0.00",
+   "9.18] hit Triceratops Gut 49.14",
+   "9.58] alarm Triceratops pain:hunter 49.71",
+   "9.58] face_off Triceratops  49.71",
+   "13.33] shot   0.00",
+   "13.38] hit Triceratops Lungs 50.72",
+   "17.53] shot   0.00",
+   "17.58] hit Triceratops Neck 49.33"
+  ],
+  "frames": 1,
+  "clip": "rec_hunt.mp4: h264 High yuv420p 2560x1440 60/1 fps, bt709/tv, 284.6 MB, 113.8 Mbit/s; sound aac 48000\nframes 1200 = 20.000 s, every step 1/60 s: yes\nbrightness mean 91.9, min 58.7, max 129.4 of 255; change per frame median 2.493, max 48.20\nsound 20.000 s, peak -0.4 dB, rms -22.7 dB, seconds below -70 dB: 0 of 20\nevents 10: 1.18 alarm Gallimimus, 1.18 flee Gallimimus, 9.13 shot, 9.18 hit Triceratops, 9.58 alarm Triceratops, 9.58 face_off Triceratops, 13.33 shot, 13.38 hit Triceratops, 17.53 shot, 17.58 hit Triceratops\nsheet _scratch\\clips\\rec_hunt_sheet.jpg\nCLIP OK",
+  "args": "-Scene=Hunt -Event=TrikeCharge -Seed=3 -Camera=Player -AutoPlay=Hunt -HUD=0",
+  "ok": true,
+  "seen": "2560x1440, 1200 кадров, битых кадров нет, звук -22.7 дБ; зверя закрывает куст, выстрелы 9, 13, 17 с"
+ },
+ "menu": {
+  "code": 0,
+  "wall": 121,
+  "errors": [],
+  "log": "DinoHunter/Saved/Logs/exe_menu.log",
+  "events": [
+   "0.85] alarm Gallimimus hearing:something 35.36",
+   "4.92] look_back Gallimimus  266.69"
+  ],
+  "frames": 5,
+  "args": "",
+  "ok": true,
+  "seen": "меню чистое, озеро на рассвете"
+ },
+ "hunt_para": {
+  "code": 0,
+  "wall": 118,
+  "errors": [],
+  "log": "DinoHunter/Saved/Logs/exe_hunt_para.log",
+  "events": [
+   "25.48] alarm Parasaurolophus sight:hunter 71.90",
+   "27.78] alarm_call Parasaurolophus  0.00"
+  ],
+  "frames": 14,
+  "args": "-Scene=Hunt -Species=Parasaurolophus -Count=4 -Distance=45 -Place=Lake -Hour=6.5 -Weather=Clear -Season=Spring -Seed=1 -Camera=Player -AutoPlay=Stalk -HUD=1",
+  "ok": true,
+  "seen": "слабо: за 40 с стада в кадре нет"
+ },
+ "hunt_rex": {
+  "code": 0,
+  "wall": 619,
+  "errors": [],
+  "log": "DinoHunter/Saved/Logs/exe_hunt_rex.log",
+  "events": [
+   "9.48] circle TRex hunter 50.75",
+   "13.68] chase TRex hunter 48.51",
+   "14.48] alarm Gallimimus sight:predator 84.14",
+   "17.58] alarm TRex sight:hunter 38.32",
+   "23.28] attack TRex strike 0.00",
+   "24.18] chase TRex hunter 4.63",
+   "25.38] attack TRex strike 0.00",
+   "26.28] chase TRex hunter 5.41",
+   "27.48] attack TRex strike 0.00",
+   "27.48] player_hit TRex  0.77",
+   "27.48] player_hurt   0.77",
+   "28.38] chase TRex hunter 5.42",
+   "29.58] attack TRex strike 0.00",
+   "29.58] player_hit TRex  1.09",
+   "29.58] player_death   0.00",
+   "34.08] chase TRex hunter 4.25",
+   "34.38] chase_failed TRex hunter 0.03",
+   "35.78] wake_up   0.00"
+  ],
+  "frames": 14,
+  "args": "-Scene=Hunt -Species=TRex -Count=1 -Distance=60 -Place=Meadow -Hour=20.5 -Weather=Storm -Season=Summer -Seed=7 -Camera=Player -AutoPlay=Hunt -HUD=0",
+  "ok": true,
+  "seen": "слабо: тираннозавра не видно, на 30 с охотник гибнет и попадает в лагерь"
+ },
+ "hunt_deino": {
+  "code": 0,
+  "wall": 1045,
+  "errors": [],
+  "log": "DinoHunter/Saved/Logs/exe_hunt_deino.log",
+  "events": [
+   "5.02] shot   0.00",
+   "5.07] hit Deinonychus Lungs 43.89",
+   "5.58] alarm Deinonychus pain:hunter 43.89",
+   "12.75] death Deinonychus Lungs 70.62",
+   "13.58] carcass Deinonychus hunter 0.90",
+   "14.18] circle Deinonychus hunter 41.92",
+   "17.68] carcass Deinonychus hunter 5.00"
+  ],
+  "frames": 11,
+  "args": "-Scene=Hunt -Species=Deinonychus -Count=3 -Distance=45 -Place=OldForest -Hour=19.4 -Weather=Rain -Season=Summer -Seed=5 -Camera=Player -AutoPlay=Shoot -HUD=0",
+  "ok": true,
+  "seen": "снято до исправления цвета: почти чёрно-белый лес; дейноних 13 с падает, в кадре почти не виден"
+ },
+ "hunt_pachy": {
+  "code": 0,
+  "wall": 37,
+  "errors": [],
+  "log": "DinoHunter/Saved/Logs/exe_hunt_pachy.log",
+  "events": [],
+  "frames": 9,
+  "args": "-Scene=Hunt -Species=Pachycephalosaurus -Count=4 -Distance=60 -Place=AspenSlope -Hour=8.2 -Weather=Clear -Season=Autumn -Seed=3 -Camera=Scope -HUD=0",
+  "ok": true,
+  "seen": "пахицефалозавр в просвете осин через прицел, осень, хорошо"
+ },
+ "hunt_anky": {
+  "code": 0,
+  "wall": 62,
+  "errors": [],
+  "log": "DinoHunter/Saved/Logs/exe_hunt_anky.log",
+  "events": [
+   "11.92] shot   0.00",
+   "11.97] hit Ankylosaurus Gut 45.46",
+   "12.38] alarm Ankylosaurus pain:hunter 45.78",
+   "17.78] tail_guard Ankylosaurus  45.96",
+   "20.37] shot   0.00",
+   "20.42] hit Ankylosaurus Gut 45.46",
+   "29.60] shot   0.00",
+   "29.65] hit Ankylosaurus Armor 45.59",
+   "33.38] alarm_call Ankylosaurus  0.00",
+   "39.18] shot   0.00",
+   "39.23] hit Ankylosaurus Gut 45.73"
+  ],
+  "frames": 14,
+  "args": "-Scene=Hunt -Species=Ankylosaurus -Count=1 -Distance=40 -Place=AspenSlope -Hour=12 -Weather=Clear -Season=Summer -Seed=2 -Camera=Player -AutoPlay=Hunt -HUD=0",
+  "ok": true,
+  "seen": "зверь в оптике 15-40 с, четыре выстрела, не падает: броня. Хорошо"
+ },
+ "hunt_galli": {
+  "code": 0,
+  "wall": 57,
+  "errors": [],
+  "log": "DinoHunter/Saved/Logs/exe_hunt_galli.log",
+  "events": [
+   "0.78] alarm Gallimimus sight:hunter 56.40",
+   "0.78] flee Gallimimus 10 276.78",
+   "1.08] alarm Parasaurolophus sight:hunter 56.19",
+   "35.88] look_back Gallimimus  290.32"
+  ],
+  "frames": 14,
+  "args": "-Scene=Hunt -Species=Gallimimus -Count=10 -Distance=60 -Place=Meadow -Hour=10 -Weather=Clear -Season=Summer -Seed=9 -Camera=Player -AutoPlay=Hunt -HUD=0",
+  "ok": true,
+  "seen": "слабо: за 40 с стая в кадр не попала, для галлимимов брать GalliRush"
+ },
+ "event_carcass": {
+  "code": 0,
+  "wall": 125,
+  "errors": [],
+  "log": "DinoHunter/Saved/Logs/exe_event_carcass.log",
+  "events": [
+   "0.08] alarm Gallimimus hearing:something 18.61",
+   "11.28] shot   0.00",
+   "11.37] hit Parasaurolophus Heart 68.99",
+   "11.78] alarm Parasaurolophus pain:hunter 68.99",
+   "11.78] flee Parasaurolophus 5 253.90",
+   "18.13] death Parasaurolophus Heart 4007.46",
+   "30.98] flee Gallimimus 14 370.87",
+   "49.32] trophy Parasaurolophus  61.50",
+   "49.68] alarm_call Gallimimus  0.00",
+   "50.08] alarm Gallimimus sight:predator 409.21",
+   "50.68] flee Gallimimus 11 432.67",
+   "58.30] journal Parasaurolophus Серебро 61.50",
+   "58.78] flee Parasaurolophus 4 272.22",
+   "73.58] flee Parasaurolophus 4 389.89",
+   "95.18] flee Gallimimus 14 408.03",
+   "107.68] flee Gallimimus 14 440.15",
+   "115.75] shot   0.00",
+   "115.78] hit TRex Head 39.96",
+   "115.98] alarm TRex sight:hunter 45.57",
+   "119.18] alarm_call Gallimimus  0.00",
+   "119.98] flee Gallimimus 14 332.54"
+  ],
+  "frames": 22,
+  "args": "-Scene=Hunt -Event=RexCarcass -Seed=10 -Camera=Player -AutoPlay=Hunt -HUD=0",
+  "ok": true,
+  "seen": "11 с выстрел, 18 с добыча падает, 49 с трофей, 59-79 с тираннозавр в оптике, 116 с выстрел в него. Гибели охотника в этой сборке нет"
+ },
+ "event_charge": {
+  "code": 0,
+  "wall": 186,
+  "errors": [],
+  "log": "DinoHunter/Saved/Logs/exe_event_charge.log",
+  "events": [
+   "0.88] alarm Gallimimus sight:hunter 58.42",
+   "8.92] shot   0.00",
+   "8.97] hit Triceratops Gut 41.63",
+   "9.28] alarm Triceratops pain:hunter 42.03",
+   "9.28] bluff Triceratops  42.03",
+   "11.92] shot   0.00",
+   "11.97] hit Triceratops Heart 41.84",
+   "14.92] shot   0.00",
+   "14.95] hit Triceratops Head 27.41",
+   "16.65] death Triceratops Heart 7314.25",
+   "19.88] face_off Triceratops  53.02",
+   "22.28] Charge Triceratops  54.25",
+   "25.58] face_off Triceratops  41.99",
+   "25.88] bluff Triceratops  41.99",
+   "26.20] shot   0.00",
+   "26.23] hit Triceratops Leg 32.99",
+   "27.78] face_off Triceratops  55.89",
+   "29.20] shot   0.00",
+   "29.22] hit Triceratops Head 18.90",
+   "32.78] Charge Triceratops  14.15",
+   "35.18] attack Triceratops charge 0.00",
+   "37.68] face_off Triceratops  56.55",
+   "37.88] flee Triceratops 3 177.37"
+  ],
+  "frames": 16,
+  "args": "-Scene=Hunt -Event=TrikeCharge -Seed=3 -Camera=Player -AutoPlay=Hunt -HUD=0",
+  "ok": true,
+  "seen": "9-15 с выстрелы, 17 с падает, 33-38 с второй зверь вплотную, сильная сцена"
+ },
+ "show_triceratops": {
+  "code": 0,
+  "wall": 23,
+  "errors": [],
+  "log": "DinoHunter/Saved/Logs/exe_show_triceratops.log",
+  "events": [
+   "0.07] showcase Triceratops Move 0.00",
+   "6.00] showcase Triceratops LookAround 0.00",
+   "12.00] showcase Triceratops Move 1.30"
+  ],
+  "frames": 11,
+  "args": "-Scene=Showcase -Species=Triceratops -Place=River -Hour=9 -Weather=Clear -Season=Summer -Camera=Orbit -HUD=0",
+  "ok": true
+ },
+ "show_parasaurolophus": {
+  "code": 0,
+  "wall": 23,
+  "errors": [],
+  "log": "DinoHunter/Saved/Logs/exe_show_parasaurolophus.log",
+  "events": [
+   "0.07] showcase Parasaurolophus Move 0.00",
+   "6.00] showcase Parasaurolophus LookAround 0.00",
+   "12.00] showcase Parasaurolophus Move 1.40"
+  ],
+  "frames": 11,
+  "args": "-Scene=Showcase -Species=Parasaurolophus -Place=Lake -Hour=7.5 -Weather=Clear -Season=Summer -Camera=Orbit -HUD=0",
+  "ok": true
+ },
+ "show_trex": {
+  "code": 0,
+  "wall": 22,
+  "errors": [],
+  "log": "DinoHunter/Saved/Logs/exe_show_trex.log",
+  "events": [
+   "0.07] showcase TRex Move 0.00",
+   "6.00] showcase TRex LookAround 0.00",
+   "12.00] showcase TRex Move 1.70"
+  ],
+  "frames": 11,
+  "args": "-Scene=Showcase -Species=TRex -Place=Meadow -Hour=17.5 -Weather=Clear -Season=Summer -Camera=Follow -HUD=0",
+  "ok": true
+ },
+ "show_deinonychus": {
+  "code": 0,
+  "wall": 23,
+  "errors": [],
+  "log": "DinoHunter/Saved/Logs/exe_show_deinonychus.log",
+  "events": [
+   "0.07] showcase Deinonychus Move 0.00",
+   "6.00] showcase Deinonychus LookAround 0.00",
+   "12.00] showcase Deinonychus Move 1.10"
+  ],
+  "frames": 11,
+  "args": "-Scene=Showcase -Species=Deinonychus -Place=OldForest -Hour=17.5 -Weather=Clear -Season=Summer -Camera=Orbit -HUD=0",
+  "ok": true
+ },
+ "show_pachycephalosaurus": {
+  "code": 0,
+  "wall": 23,
+  "errors": [],
+  "log": "DinoHunter/Saved/Logs/exe_show_pachycephalosaurus.log",
+  "events": [
+   "0.07] showcase Pachycephalosaurus Move 0.00",
+   "6.00] showcase Pachycephalosaurus LookAround 0.00",
+   "12.00] showcase Pachycephalosaurus Move 1.20"
+  ],
+  "frames": 11,
+  "args": "-Scene=Showcase -Species=Pachycephalosaurus -Place=AspenSlope -Hour=9 -Weather=Clear -Season=Summer -Camera=Follow -HUD=0",
+  "ok": true
+ },
+ "show_ankylosaurus": {
+  "code": 0,
+  "wall": 23,
+  "errors": [],
+  "log": "DinoHunter/Saved/Logs/exe_show_ankylosaurus.log",
+  "events": [
+   "0.07] showcase Ankylosaurus Move 0.00",
+   "6.00] showcase Ankylosaurus LookAround 0.00",
+   "12.00] showcase Ankylosaurus Move 0.90"
+  ],
+  "frames": 11,
+  "args": "-Scene=Showcase -Species=Ankylosaurus -Place=Meadow -Hour=11 -Weather=Clear -Season=Summer -Camera=Orbit -HUD=0",
+  "ok": true
+ },
+ "show_gallimimus": {
+  "code": 0,
+  "wall": 23,
+  "errors": [],
+  "log": "DinoHunter/Saved/Logs/exe_show_gallimimus.log",
+  "events": [
+   "0.07] showcase Gallimimus Move 0.00",
+   "6.00] showcase Gallimimus LookAround 0.00",
+   "12.00] showcase Gallimimus Move 1.40"
+  ],
+  "frames": 11,
+  "args": "-Scene=Showcase -Species=Gallimimus -Place=Meadow -Hour=9 -Weather=Clear -Season=Summer -Camera=Orbit -HUD=0",
+  "ok": true
+ },
+ "show_rifle": {
+  "code": 0,
+  "wall": 87,
+  "errors": [],
+  "log": "DinoHunter/Saved/Logs/exe_show_rifle.log",
+  "events": [
+   "7.80] shot   0.00",
+   "7.85] miss  ShallowWater 50.50",
+   "12.03] shot   0.00",
+   "12.07] miss  ShallowWater 39.86",
+   "43.10] shot   0.00",
+   "43.15] miss  ShallowWater 50.47",
+   "47.33] shot   0.00",
+   "47.38] miss  ShallowWater 41.25"
+  ],
+  "frames": 21,
+  "args": "-Scene=Showcase -Species=Rifle -Place=Lake -Hour=9 -Weather=Clear -Season=Summer -HUD=0",
+  "ok": true,
+  "seen": "все движения винтовки, чисто"
+ },
+ "walk_lake_winter": {
+  "code": 0,
+  "wall": 228,
+  "errors": [],
+  "log": "DinoHunter/Saved/Logs/exe_walk_lake_winter.log",
+  "events": [
+   "17.18] look_back Gallimimus  273.19"
+  ],
+  "frames": 13,
+  "args": "-Scene=World -Place=Lake -Hour=16.2 -Weather=Snow -Season=Winter -Seed=2 -Camera=Player -AutoPlay=Walk -HUD=0",
+  "ok": true,
+  "seen": "снег на закате теперь голубой, раньше был коричневым; чисто"
+ },
+ "walk_river_spring": {
+  "code": 0,
+  "wall": 71,
+  "errors": [],
+  "log": "DinoHunter/Saved/Logs/exe_walk_river_spring.log",
+  "events": [
+   "17.68] look_back Parasaurolophus  134.42",
+   "20.88] alarm Gallimimus hearing:something 17.88"
+  ],
+  "frames": 13,
+  "args": "-Scene=World -Place=River -Hour=12 -Weather=Rain -Season=Spring -Seed=3 -Camera=Player -AutoPlay=Walk -HUD=0",
+  "ok": true,
+  "seen": "дождь, серо, чисто"
+ },
+ "walk_forest_fog": {
+  "code": 0,
+  "wall": 61,
+  "errors": [],
+  "log": "DinoHunter/Saved/Logs/exe_walk_forest_fog.log",
+  "events": [],
+  "frames": 13,
+  "args": "-Scene=World -Place=OldForest -Hour=8 -Weather=Fog -Season=Autumn -Seed=4 -Camera=Player -AutoPlay=Walk -HUD=0",
+  "ok": true,
+  "seen": "осень в тумане, красиво"
+ },
+ "follow_galli": {
+  "code": 0,
+  "wall": 184,
+  "errors": [],
+  "log": "DinoHunter/Saved/Logs/exe_follow_galli.log",
+  "events": [
+   "1.28] alarm Gallimimus sight:hunter 47.93",
+   "1.28] flee Gallimimus 12 353.42",
+   "3.60] shot   0.00",
+   "3.65] hit Gallimimus Spine 51.05",
+   "3.65] death Gallimimus Spine 439.43"
+  ],
+  "frames": 13,
+  "args": "-Scene=Hunt -Species=Gallimimus -Count=12 -Distance=60 -Place=Meadow -Hour=16.5 -Weather=Clear -Season=Spring -Seed=9 -Camera=Follow -AutoPlay=Shoot -HUD=0",
+  "ok": true,
+  "seen": "1-19 с стая крупно, с 20 с зверь уходит в кусты: брать первые 18 с"
+ },
+ "bullet": {
+  "code": 0,
+  "wall": 35,
+  "errors": [],
+  "log": "DinoHunter/Saved/Logs/exe_bullet.log",
+  "events": [
+   "13.77] shot   0.00",
+   "13.77] bullet_camera Triceratops  200.00"
+  ],
+  "frames": 17,
+  "args": "-Scene=Hunt -Species=Triceratops -Count=2 -Distance=190 -Place=Meadow -Hour=11 -Weather=Clear -Season=Summer -Seed=8 -Camera=Bullet -AutoPlay=Shoot -HUD=0",
+  "ok": true,
+  "seen": "13 с выстрел, 14-16 с полёт за пулей к трицератопсу, хорошо"
+ },
+ "reload": {
+  "code": 0,
+  "wall": 34,
+  "errors": [],
+  "log": "DinoHunter/Saved/Logs/exe_reload.log",
+  "events": [
+   "0.28] look_back Gallimimus  77.27",
+   "1.18] alarm Gallimimus sight:hunter 77.23",
+   "1.28] flee Gallimimus 12 331.09",
+   "1.62] shot   0.00",
+   "1.67] miss  Sand 44.32",
+   "5.17] shot   0.00",
+   "5.23] miss  Sand 57.39",
+   "7.78] alarm_call Gallimimus  0.00",
+   "8.72] shot   0.00",
+   "8.82] miss  ShallowWater 79.38",
+   "9.08] alarm_call Gallimimus  0.00",
+   "15.38] flee Gallimimus 12 292.74"
+  ],
+  "frames": 15,
+  "args": "-Scene=Hunt -Species=Parasaurolophus -Count=2 -Distance=150 -Place=River -Hour=9 -Weather=Clear -Season=Summer -Seed=1 -Camera=Player -AutoPlay=Reload -HUD=1",
+  "ok": true,
+  "seen": "перезарядка целиком, руки и затвор чистые"
+ },
+ "event_carcass7": {
+  "code": 0,
+  "wall": 190,
+  "errors": [],
+  "log": "DinoHunter/Saved/Logs/exe_event_carcass7.log",
+  "events": [
+   "10.78] alarm Gallimimus sight:predator 99.16",
+   "10.98] shot   0.00",
+   "11.07] hit Parasaurolophus Heart 75.01",
+   "11.58] alarm Parasaurolophus pain:hunter 75.01",
+   "11.58] flee Parasaurolophus 5 322.27",
+   "16.00] death Parasaurolophus Heart 4237.27",
+   "17.78] alarm_call Gallimimus  0.00",
+   "19.18] alarm_call Gallimimus  0.00",
+   "30.58] flee Gallimimus 8 441.34",
+   "38.68] flock_past Gallimimus 8 39.93",
+   "51.98] alarm_call Gallimimus  0.00",
+   "52.38] alarm Gallimimus sight:predator 395.07",
+   "63.38] trophy Parasaurolophus  73.49",
+   "63.88] flee Gallimimus 8 244.92",
+   "72.37] journal Parasaurolophus Серебро 73.49",
+   "77.38] alarm_call Gallimimus  0.00",
+   "79.48] look_back Gallimimus  480.18",
+   "80.08] flee Parasaurolophus 4 402.90",
+   "81.28] alarm_call Gallimimus  0.00",
+   "83.98] flee Gallimimus 8 375.33",
+   "94.28] alarm TRex sight:hunter 43.45",
+   "95.18] face_off TRex  42.29",
+   "101.08] alarm Gallimimus sight:predator 476.65",
+   "109.88] chase TRex hunter 46.69",
+   "119.18] flee Parasaurolophus 4 401.79",
+   "122.18] flee Gallimimus 8 291.76",
+   "129.98] attack TRex strike 0.00"
+  ],
+  "frames": 22,
+  "args": "-Scene=Hunt -Event=RexCarcass -Seed=7 -Camera=Player -AutoPlay=Hunt -HUD=0",
+  "ok": true,
+  "seen": "11 с выстрел, 16 с добыча, 73-94 с тираннозавр в оптике, 110 с погоня, 130 с удар: сильная сцена"
+ },
+ "event_rush": {
+  "code": 0,
+  "wall": 102,
+  "errors": [],
+  "log": "DinoHunter/Saved/Logs/exe_event_rush.log",
+  "events": [
+   "0.08] stalk Deinonychus Gallimimus 57.38",
+   "0.78] alarm Gallimimus sight:predator 48.82",
+   "0.78] flee Gallimimus 13 323.75",
+   "1.38] alarm Triceratops sight:predator 15.12",
+   "1.38] flee Triceratops 5 113.96",
+   "2.68] chase Deinonychus Gallimimus 30.10",
+   "3.58] flock_past Gallimimus 13 39.97",
+   "7.58] stalk Deinonychus Gallimimus 79.50",
+   "10.58] Charge Triceratops  7.11",
+   "10.98] stalk Deinonychus Gallimimus 70.36",
+   "11.18] attack Deinonychus strike 0.00",
+   "11.48] stalk Deinonychus Gallimimus 69.03",
+   "11.68] alarm Deinonychus sight:hunter 35.14",
+   "11.68] chase Deinonychus Gallimimus 1.16",
+   "12.38] attack Deinonychus strike 0.00",
+   "12.88] chase Deinonychus Gallimimus 5.69",
+   "15.38] attack Deinonychus strike 0.00",
+   "15.88] chase Deinonychus Gallimimus 3.22",
+   "16.18] attack Triceratops charge 0.00",
+   "21.98] attack Deinonychus strike 0.00",
+   "21.98] strike Deinonychus Gallimimus 0.44"
+  ],
+  "frames": 15,
+  "args": "-Scene=Hunt -Event=GalliRush -Seed=9 -Camera=Player -AutoPlay=Hunt -HUD=0",
+  "ok": true,
+  "seen": "4-13 с стая бежит мимо в 35 м, за ней дейнонихи, хорошо"
+ },
+ "event_rush3": {
+  "code": 0,
+  "wall": 59,
+  "errors": [],
+  "log": "DinoHunter/Saved/Logs/exe_event_rush3.log",
+  "events": [
+   "0.08] stalk Deinonychus Gallimimus 47.25",
+   "0.18] stalk Deinonychus Gallimimus 51.02",
+   "0.28] stalk Deinonychus Gallimimus 39.68",
+   "0.88] alarm Gallimimus sight:predator 52.97",
+   "0.88] flee Gallimimus 13 254.25",
+   "2.08] chase Deinonychus Gallimimus 37.55",
+   "4.08] flock_past Gallimimus 13 39.36",
+   "8.98] alarm Deinonychus sight:hunter 30.67",
+   "13.48] look_back Parasaurolophus  128.20",
+   "20.48] attack Deinonychus strike 0.00",
+   "20.98] chase Deinonychus Gallimimus 3.59",
+   "28.48] chase_failed Deinonychus Gallimimus 61.29",
+   "29.08] flee Gallimimus 13 238.00",
+   "38.78] flee Gallimimus 13 306.22",
+   "40.08] alarm Gallimimus sight:predator 130.44",
+   "45.98] alarm_call Gallimimus  0.00",
+   "48.28] flee Gallimimus 13 337.31",
+   "49.28] circle Deinonychus hunter 53.88"
+  ],
+  "frames": 17,
+  "args": "-Scene=Hunt -Event=GalliRush -Seed=3 -Camera=Player -AutoPlay=Hunt -HUD=0",
+  "ok": true,
+  "seen": "4-9 с стая мимо, с 17 с охотник стоит за стволом: брать первые 12 с"
+ },
+ "event_trail": {
+  "code": 0,
+  "wall": 92,
+  "errors": [],
+  "log": "DinoHunter/Saved/Logs/exe_event_trail.log",
+  "events": [
+   "0.18] follow Deinonychus hunter 200.00",
+   "3.78] alarm Deinonychus sight:hunter 44.13",
+   "10.58] follow Deinonychus hunter 200.00",
+   "10.78] circle Deinonychus hunter 64.81",
+   "55.58] circle Deinonychus hunter 32.97",
+   "64.98] follow Deinonychus hunter 31.27"
+  ],
+  "frames": 19,
+  "args": "-Scene=Hunt -Event=RaptorTrail -Seed=1 -Camera=Player -AutoPlay=Walk -HUD=0",
+  "ok": true,
+  "seen": "13-23 с стая в оптике, 40 с отпечатки, 61 с зверь на тропе; 66-75 с оптика упирается в ветки"
+ },
+ "event_trail8": {
+  "code": 0,
+  "wall": 39,
+  "errors": [],
+  "log": "DinoHunter/Saved/Logs/exe_event_trail8.log",
+  "events": [
+   "0.88] follow Deinonychus hunter 200.00",
+   "5.78] follow Deinonychus hunter 200.00",
+   "7.08] alarm Deinonychus sight:hunter 45.56"
+  ],
+  "frames": 16,
+  "args": "-Scene=Hunt -Event=RaptorTrail -Seed=8 -Camera=Player -AutoPlay=Walk -HUD=0",
+  "ok": true
+ },
+ "event_storm": {
+  "code": 0,
+  "wall": 57,
+  "errors": [],
+  "log": "DinoHunter/Saved/Logs/exe_event_storm.log",
+  "events": [
+   "23.98] alarm TRex sight:hunter 29.36",
+   "23.98] face_off TRex  29.36",
+   "24.62] shot   0.00",
+   "24.63] hit TRex Heart 24.63",
+   "27.62] shot   0.00",
+   "27.63] hit TRex Heart 24.64",
+   "30.62] shot   0.00",
+   "30.63] hit TRex Gut 25.10",
+   "32.68] face_off TRex  29.03",
+   "33.28] chase TRex hunter 29.03",
+   "33.62] shot   0.00",
+   "33.63] hit TRex Head 23.36",
+   "33.97] death TRex Heart 7137.29"
+  ],
+  "frames": 17,
+  "args": "-Scene=Hunt -Event=StormShadow -Seed=9 -Camera=Player -AutoPlay=Hunt -HUD=0",
+  "ok": true,
+  "seen": "25-34 с четыре выстрела, 34 с падает, 45 с туша вблизи; темно, зверь мелкий"
+ },
+ "event_storm12": {
+  "code": 0,
+  "wall": 49,
+  "errors": [],
+  "log": "DinoHunter/Saved/Logs/exe_event_storm12.log",
+  "events": [
+   "25.78] alarm TRex sight:hunter 32.71",
+   "25.78] face_off TRex  32.71",
+   "26.42] shot   0.00",
+   "26.45] hit TRex Heart 28.65",
+   "28.78] chase TRex hunter 32.71",
+   "29.42] shot   0.00",
+   "29.43] hit TRex Head 26.54",
+   "32.42] shot   0.00",
+   "32.43] hit TRex Neck 17.79",
+   "32.55] death TRex Heart 7554.51",
+   "37.33] trophy TRex  62.24"
+  ],
+  "frames": 14,
+  "args": "-Scene=Hunt -Event=StormShadow -Seed=12 -Camera=Player -AutoPlay=Hunt -HUD=0",
+  "ok": true,
+  "seen": "26-33 с тираннозавр идёт в прицел, 33 с падает: лучшая сцена"
+ },
+ "event_chase": {
+  "code": 0,
+  "wall": 821,
+  "errors": [],
+  "log": "DinoHunter/Saved/Logs/exe_event_chase.log",
+  "events": [
+   "0.28] stalk TRex Parasaurolophus 64.16",
+   "1.48] chase TRex Parasaurolophus 60.81",
+   "1.98] alarm Parasaurolophus sight:predator 67.77",
+   "1.98] flee Parasaurolophus 7 273.66",
+   "2.08] alarm Gallimimus hearing:something 30.08",
+   "19.48] attack TRex strike 0.00",
+   "20.38] chase TRex Parasaurolophus 3.17",
+   "21.58] attack TRex strike 0.00",
+   "21.58] strike TRex Parasaurolophus 0.99",
+   "22.48] chase TRex Parasaurolophus 4.84",
+   "23.50] death Parasaurolophus None 530.35",
+   "23.58] kill Parasaurolophus hunter 0.00",
+   "23.68] attack TRex strike 0.00",
+   "26.18] shot   0.00",
+   "26.33] hit Parasaurolophus Gut 122.16",
+   "35.30] shot   0.00",
+   "35.48] hit Parasaurolophus Lungs 143.24",
+   "36.78] flee Gallimimus 12 238.00",
+   "44.68] carcass TRex own 21.20"
+  ],
+  "frames": 16,
+  "args": "-Scene=Hunt -Event=RexChase -Seed=1 -Camera=Player -AutoPlay=Hunt -HUD=0",
+  "ok": true,
+  "seen": "3-23 с тираннозавр в оптике гонит стадо через реку, 24 с добыча, хорошо"
+ },
+ "event_chase_follow": {
+  "code": 0,
+  "wall": 103,
+  "errors": [],
+  "log": "DinoHunter/Saved/Logs/exe_event_chase_follow.log",
+  "events": [
+   "0.08] stalk TRex Parasaurolophus 68.61",
+   "0.48] alarm Parasaurolophus sight:predator 71.06",
+   "0.48] flee Parasaurolophus 7 378.56",
+   "0.98] look_back Triceratops  81.50",
+   "1.28] chase TRex Parasaurolophus 70.84",
+   "7.88] alarm Pachycephalosaurus sight:predator 154.47",
+   "8.28] alarm_call Pachycephalosaurus  0.00",
+   "8.88] flee Pachycephalosaurus 4 187.30",
+   "10.08] alarm Triceratops sight:predator 141.61",
+   "22.28] attack TRex strike 0.00",
+   "23.18] chase TRex Parasaurolophus 1.78",
+   "24.38] attack TRex strike 0.00",
+   "24.38] strike TRex Parasaurolophus 1.20",
+   "24.38] death Parasaurolophus Flesh 611.74",
+   "30.18] look_back Pachycephalosaurus  111.27",
+   "32.48] carcass TRex hunter 8.10",
+   "36.28] look_back Triceratops  195.94",
+   "39.08] carcass TRex hunter 14.70"
+  ],
+  "frames": 16,
+  "args": "-Scene=Hunt -Event=RexChase -Seed=4 -Camera=Follow -HUD=0",
+  "ok": true,
+  "seen": "паразауролофы бегут через реку, сам тираннозавр почти не в кадре; с 33 с стволы: брать 3-27 с"
+ },
+ "rec_cuts": {
+  "code": 0,
+  "wall": 377,
+  "errors": [],
+  "log": "DinoHunter/Saved/Logs/exe_rec_cuts.log",
+  "events": [
+   "600.00] showcase TRex Move 0.00",
+   "5.98] showcase TRex LookAround 0.00",
+   "11.98] showcase TRex Move 1.70"
+  ],
+  "frames": 1,
+  "clip": "rec_cuts.mp4: h264 High yuv420p 2560x1440 60/1 fps, bt709/tv, 238.5 MB, 136.3 Mbit/s; sound aac 48000\nframes 840 = 14.000 s, every step 1/60 s: yes\nbrightness mean 117.8, min 109.3, max 123.5 of 255; change per frame median 7.551, max 73.25\nsound 14.000 s, peak -14.9 dB, rms -30.7 dB, seconds below -70 dB: 0 of 14\nevents 2: 5.98 showcase TRex, 11.98 showcase TRex\nsheet _scratch\\clips\\rec_cuts_sheet.jpg\nnote: sudden changes (cut, lightning, flash or popping: look at them): ['5.98s', '11.98s']\nCLIP OK",
+  "args": "-Scene=Showcase -Species=TRex -Place=Meadow -Hour=17.5 -Weather=Clear -Season=Summer -HUD=0",
+  "ok": true,
+  "seen": "2560x1440, 840 кадров, склейки чистые, звук -30.7 дБ"
+ },
+ "rec_lake": {
+  "code": 0,
+  "wall": 243,
+  "errors": [],
+  "log": "DinoHunter/Saved/Logs/exe_rec_lake.log",
+  "events": [
+   "0.68] alarm Parasaurolophus sight:hunter 24.09",
+   "0.68] flee Parasaurolophus 5 378.67"
+  ],
+  "frames": 1,
+  "clip": "rec_lake.mp4: h264 High yuv420p 2560x1440 60/1 fps, bt709/tv, 133.3 MB, 133.3 Mbit/s; sound aac 48000\nframes 480 = 8.000 s, every step 1/60 s: yes\nbrightness mean 119.3, min 85.0, max 128.3 of 255; change per frame median 5.286, max 28.97\nsound 8.000 s, peak -12.1 dB, rms -30.1 dB, seconds below -70 dB: 0 of 8\nevents 2: 0.68 alarm Parasaurolophus, 0.68 flee Parasaurolophus\nsheet _scratch\\clips\\rec_lake_sheet.jpg\nCLIP OK",
+  "args": "-Scene=World -Place=Lake -Hour=6.6 -Weather=Clear -Season=Spring -Camera=Free -HUD=0",
+  "ok": true,
+  "seen": "2560x1440, 480 кадров, битых нет, звук -30.1 дБ; листья в первые 2 с, маршрут потом исправлен"
+ },
+ "lapse_seasons": {
+  "code": 0,
+  "wall": 67,
+  "errors": [],
+  "log": "DinoHunter/Saved/Logs/exe_lapse_seasons.log",
+  "events": [],
+  "frames": 17,
+  "args": "-Scene=Timelapse -Timelapse=Seasons -HUD=0",
+  "ok": true,
+  "seen": "четыре сезона подряд, хорошо"
+ },
+ "lapse_day": {
+  "code": 0,
+  "wall": 70,
+  "errors": [],
+  "log": "DinoHunter/Saved/Logs/exe_lapse_day.log",
+  "events": [],
+  "frames": 17,
+  "args": "-Scene=Timelapse -Timelapse=Day -Season=Summer -HUD=0",
+  "ok": true,
+  "seen": "сутки идут; первая и последняя секунда с белым небом, их срезать"
+ },
+ "camp_rest": {
+  "code": 0,
+  "wall": 137,
+  "errors": [],
+  "log": "DinoHunter/Saved/Logs/exe_camp_rest.log",
+  "events": [
+   "0.00] rest  08:00 Snow Winter 15.49"
+  ],
+  "frames": 14,
+  "args": "-Scene=Camp -Event=Rest -Hour=21 -RestHour=8 -RestWeather=Snow -RestSeason=Winter -HUD=0",
+  "ok": true,
+  "seen": "отдых до зимнего утра работает; снято до исправления цвета снега, утро коричневато-серое"
+ },
+ "camp_table": {
+  "code": 0,
+  "wall": 94,
+  "errors": [],
+  "log": "DinoHunter/Saved/Logs/exe_camp_table.log",
+  "events": [],
+  "frames": 4,
+  "args": "-Scene=Camp -Event=Table -Hour=7.6 -Weather=Clear -Season=Summer -HUD=0",
+  "ok": true,
+  "seen": "чисто"
+ },
+ "camp_night": {
+  "code": 0,
+  "wall": 55,
+  "errors": [],
+  "log": "DinoHunter/Saved/Logs/exe_camp_night.log",
+  "events": [],
+  "frames": 5,
+  "args": "-Scene=Camp -Event=Table -Hour=23 -Weather=Clear -Season=Summer -HUD=0",
+  "ok": true,
+  "seen": "костёр и лампа, красиво"
+ },
+ "camp_restmenu": {
+  "code": 0,
+  "wall": 80,
+  "errors": [],
+  "log": "DinoHunter/Saved/Logs/exe_camp_restmenu.log",
+  "events": [],
+  "frames": 3,
+  "args": "-Scene=Camp -Event=RestMenu -Hour=5.5 -HUD=1",
+  "ok": true,
+  "seen": "меню отдыха работает; у дальнего берега красная полоса рассвета"
+ },
+ "var_triceratops_juvenile": {
+  "code": 0,
+  "wall": 40,
+  "errors": [],
+  "log": "DinoHunter/Saved/Logs/exe_var_triceratops_juvenile.log",
+  "events": [
+   "0.07] showcase Triceratops Move 0.00",
+   "6.00] showcase Triceratops LookAround 0.00"
+  ],
+  "frames": 5,
+  "args": "-Scene=Showcase -Species=Triceratops -Variant=Juvenile -Place=River -Hour=10 -Weather=Clear -Season=Summer -Camera=Orbit -ColorVariant=1 -HUD=0",
+  "ok": true,
+  "seen": "детёныш, окрас 1, чисто"
+ },
+ "camp_journal": {
+  "code": 0,
+  "wall": 41,
+  "errors": [],
+  "log": "DinoHunter/Saved/Logs/exe_camp_journal.log",
+  "events": [],
+  "frames": 3,
+  "args": "-Scene=Camp -Event=Journal -Species=TRex -Hour=10 -HUD=1",
+  "ok": true,
+  "seen": "журнал открыт на тираннозавре, страница пуста, потому что трофеев нет"
+ },
+ "var_triceratops_oldbull": {
+  "code": 0,
+  "wall": 40,
+  "errors": [],
+  "log": "DinoHunter/Saved/Logs/exe_var_triceratops_oldbull.log",
+  "events": [
+   "0.07] showcase Triceratops Move 0.00",
+   "6.00] showcase Triceratops LookAround 0.00"
+  ],
+  "frames": 5,
+  "args": "-Scene=Showcase -Species=Triceratops -Variant=OldBull -Place=River -Hour=10 -Weather=Clear -Season=Summer -Camera=Orbit -ColorVariant=0 -HUD=0",
+  "ok": true,
+  "seen": "старый самец, чисто"
+ },
+ "camp_standing": {
+  "code": 0,
+  "wall": 43,
+  "errors": [],
+  "log": "DinoHunter/Saved/Logs/exe_camp_standing.log",
+  "events": [],
+  "frames": 4,
+  "args": "-Scene=Camp -Event=Standing -Hour=20.4 -Weather=Clear -Season=Autumn -HUD=1",
+  "ok": true,
+  "seen": "чисто"
+ },
+ "var_parasaurolophus_juvenile": {
+  "code": 0,
+  "wall": 48,
+  "errors": [],
+  "log": "DinoHunter/Saved/Logs/exe_var_parasaurolophus_juvenile.log",
+  "events": [
+   "0.07] showcase Parasaurolophus Move 0.00",
+   "6.00] showcase Parasaurolophus LookAround 0.00"
+  ],
+  "frames": 5,
+  "args": "-Scene=Showcase -Species=Parasaurolophus -Variant=Juvenile -Place=River -Hour=10 -Weather=Clear -Season=Summer -Camera=Orbit -ColorVariant=2 -HUD=0",
+  "ok": true,
+  "seen": "детёныш, окрас 2, чисто"
+ },
+ "free_lake": {
+  "code": 0,
+  "wall": 130,
+  "errors": [],
+  "log": "DinoHunter/Saved/Logs/exe_free_lake.log",
+  "events": [
+   "0.68] alarm Parasaurolophus sight:hunter 24.09",
+   "0.68] flee Parasaurolophus 5 378.67"
+  ],
+  "frames": 11,
+  "args": "-Scene=World -Place=Lake -Hour=6.6 -Weather=Clear -Season=Spring -Camera=Free -CameraPath=Lake -HUD=0",
+  "ok": true,
+  "seen": "после исправления маршрута листья не закрывают объектив, чисто"
+ },
+ "var_trex_oldbull": {
+  "code": 0,
+  "wall": 80,
+  "errors": [],
+  "log": "DinoHunter/Saved/Logs/exe_var_trex_oldbull.log",
+  "events": [
+   "0.07] showcase TRex Move 0.00",
+   "6.00] showcase TRex LookAround 0.00"
+  ],
+  "frames": 5,
+  "args": "-Scene=Showcase -Species=TRex -Variant=OldBull -Place=River -Hour=10 -Weather=Clear -Season=Summer -Camera=Orbit -ColorVariant=0 -HUD=0",
+  "ok": true,
+  "seen": "старый самец, чисто"
+ },
+ "free_river": {
+  "code": 0,
+  "wall": 81,
+  "errors": [],
+  "log": "DinoHunter/Saved/Logs/exe_free_river.log",
+  "events": [
+   "15.58] alarm Parasaurolophus hearing:something 46.48",
+   "15.58] flee Parasaurolophus 6 352.65"
+  ],
+  "frames": 11,
+  "args": "-Scene=World -Place=River -Hour=13 -Weather=Clear -Season=Summer -Camera=Free -CameraPath=River -HUD=0",
+  "ok": true,
+  "seen": "чисто"
+ },
+ "var_pachycephalosaurus_female": {
+  "code": 0,
+  "wall": 89,
+  "errors": [],
+  "log": "DinoHunter/Saved/Logs/exe_var_pachycephalosaurus_female.log",
+  "events": [
+   "0.07] showcase Pachycephalosaurus Move 0.00",
+   "6.00] showcase Pachycephalosaurus LookAround 0.00"
+  ],
+  "frames": 5,
+  "args": "-Scene=Showcase -Species=Pachycephalosaurus -Variant=Female -Place=River -Hour=10 -Weather=Clear -Season=Summer -Camera=Orbit -ColorVariant=3 -HUD=0",
+  "ok": true,
+  "seen": "самка, окрас 3, куст перед ногами"
+ },
+ "free_oldforest": {
+  "code": 0,
+  "wall": 90,
+  "errors": [],
+  "log": "DinoHunter/Saved/Logs/exe_free_oldforest.log",
+  "events": [
+   "13.08] look_back Deinonychus  25.07"
+  ],
+  "frames": 11,
+  "args": "-Scene=World -Place=OldForest -Hour=10 -Weather=Clear -Season=Summer -Camera=Free -CameraPath=OldForest -HUD=0",
+  "ok": true,
+  "seen": "чисто, к концу темно"
+ },
+ "var_ankylosaurus_oldbull": {
+  "code": 0,
+  "wall": 151,
+  "errors": [],
+  "log": "DinoHunter/Saved/Logs/exe_var_ankylosaurus_oldbull.log",
+  "events": [
+   "0.07] showcase Ankylosaurus Move 0.00",
+   "6.00] showcase Ankylosaurus LookAround 0.00"
+  ],
+  "frames": 5,
+  "args": "-Scene=Showcase -Species=Ankylosaurus -Variant=OldBull -Place=River -Hour=10 -Weather=Clear -Season=Summer -Camera=Orbit -ColorVariant=0 -HUD=0",
+  "ok": true,
+  "seen": "старый самец, чисто"
+ },
+ "free_aspenslope": {
+  "code": 0,
+  "wall": 131,
+  "errors": [],
+  "log": "DinoHunter/Saved/Logs/exe_free_aspenslope.log",
+  "events": [],
+  "frames": 11,
+  "args": "-Scene=World -Place=AspenSlope -Hour=16.5 -Weather=Clear -Season=Autumn -Camera=Free -CameraPath=AspenSlope -HUD=0",
+  "ok": true,
+  "seen": "осень, красиво"
+ },
+ "var_gallimimus_juvenile": {
+  "code": 0,
+  "wall": 168,
+  "errors": [],
+  "log": "DinoHunter/Saved/Logs/exe_var_gallimimus_juvenile.log",
+  "events": [
+   "0.07] showcase Gallimimus Move 0.00",
+   "6.00] showcase Gallimimus LookAround 0.00"
+  ],
+  "frames": 5,
+  "args": "-Scene=Showcase -Species=Gallimimus -Variant=Juvenile -Place=Meadow -Hour=10 -Weather=Clear -Season=Summer -Camera=Orbit -ColorVariant=1 -HUD=0",
+  "ok": true,
+  "seen": "птенец на лугу, чисто; у реки его закрывает ива"
+ },
+ "free_meadow": {
+  "code": 0,
+  "wall": 213,
+  "errors": [],
+  "log": "DinoHunter/Saved/Logs/exe_free_meadow.log",
+  "events": [
+   "5.98] look_back Gallimimus  311.31",
+   "14.68] alarm Gallimimus sight:hunter 50.92",
+   "24.68] look_back Gallimimus  111.51"
+  ],
+  "frames": 11,
+  "args": "-Scene=World -Place=Meadow -Hour=9 -Weather=Clear -Season=Summer -Camera=Free -CameraPath=Meadow -HUD=0",
+  "ok": true,
+  "seen": "после подъёма камеры трава объектив не закрывает"
+ },
+ "act_look": {
+  "code": 0,
+  "wall": 69,
+  "errors": [],
+  "log": "DinoHunter/Saved/Logs/exe_act_look.log",
+  "events": [
+   "0.07] showcase Pachycephalosaurus LookAround 0.00",
+   "6.00] showcase Pachycephalosaurus Move 1.20"
+  ],
+  "frames": 12,
+  "args": "-Scene=Showcase -Species=Pachycephalosaurus -Event=LookAround -Place=River -Hour=16.9 -Weather=Clear -Season=Summer -Camera=Orbit -HUD=0",
+  "ok": true,
+  "seen": "0-9 с хорошо, с 9 с зверь в иве: ставить -Seconds=8"
+ },
+ "free_camp": {
+  "code": 0,
+  "wall": 71,
+  "errors": [],
+  "log": "DinoHunter/Saved/Logs/exe_free_camp.log",
+  "events": [],
+  "frames": 11,
+  "args": "-Scene=World -Place=Camp -Hour=7.6 -Weather=Clear -Season=Summer -Camera=Free -CameraPath=Camp -HUD=0",
+  "ok": true,
+  "seen": "после переноса начала маршрута кусты камеру не закрывают"
+ },
+ "act_drink": {
+  "code": 0,
+  "wall": 127,
+  "errors": [],
+  "log": "DinoHunter/Saved/Logs/exe_act_drink.log",
+  "events": [
+   "0.07] showcase Deinonychus Drink 0.00",
+   "6.00] showcase Deinonychus Sniff 0.00",
+   "9.48] showcase Deinonychus Sniff 0.00"
+  ],
+  "frames": 12,
+  "args": "-Scene=Showcase -Species=Deinonychus -Event=Drink -Place=River -Hour=16.18 -Weather=Clear -Season=Summer -Camera=Orbit -HUD=0",
+  "ok": true,
+  "seen": "0-6 с водопой крупно, хорошо; дальше ива: ставить -Seconds=6"
+ },
+ "lapse_meadow": {
+  "code": 0,
+  "wall": 45,
+  "errors": [],
+  "log": "DinoHunter/Saved/Logs/exe_lapse_meadow.log",
+  "events": [],
+  "frames": 11,
+  "args": "-Scene=Timelapse -Timelapse=Day -Place=Meadow -Season=Autumn -HUD=0",
+  "ok": true,
+  "seen": "чисто"
+ },
+ "act_rearup": {
+  "code": 0,
+  "wall": 48,
+  "errors": [],
+  "log": "DinoHunter/Saved/Logs/exe_act_rearup.log",
+  "events": [
+   "0.07] showcase Parasaurolophus RearUp 0.00",
+   "7.00] showcase Parasaurolophus Call 0.00",
+   "10.13] showcase Parasaurolophus Threat 0.00"
+  ],
+  "frames": 12,
+  "args": "-Scene=Showcase -Species=Parasaurolophus -Event=RearUp -Place=Lake -Hour=8 -Weather=Clear -Season=Spring -Camera=Orbit -HUD=0",
+  "ok": true,
+  "seen": "встаёт на задние лапы 1-6 с, хорошо"
+ },
+ "act_call": {
+  "code": 0,
+  "wall": 70,
+  "errors": [],
+  "log": "DinoHunter/Saved/Logs/exe_act_call.log",
+  "events": [
+   "0.07] showcase Parasaurolophus Call 0.00",
+   "3.13] showcase Parasaurolophus Threat 0.00",
+   "6.90] showcase Parasaurolophus Attack 0.00",
+   "9.32] showcase Parasaurolophus Shake 0.00"
+  ],
+  "frames": 12,
+  "args": "-Scene=Showcase -Species=Parasaurolophus -Event=Call -Place=Meadow -Hour=9 -Weather=Clear -Season=Summer -Camera=Orbit -HUD=0",
+  "ok": true,
+  "seen": "крик крупно 0-4 с, хорошо"
+ },
+ "act_threat": {
+  "code": 0,
+  "wall": 65,
+  "errors": [],
+  "log": "DinoHunter/Saved/Logs/exe_act_threat.log",
+  "events": [
+   "0.07] showcase Ankylosaurus Threat 0.00",
+   "4.68] showcase Ankylosaurus Attack 0.00",
+   "7.47] showcase Ankylosaurus Shake 0.00",
+   "9.88] showcase Ankylosaurus Flinch 0.00"
+  ],
+  "frames": 12,
+  "args": "-Scene=Showcase -Species=Ankylosaurus -Event=Threat -Place=AspenSlope -Hour=10 -Weather=Clear -Season=Autumn -Camera=Orbit -HUD=0",
+  "ok": true,
+  "seen": "угроза булавой 0-8 с, хорошо"
+ },
+ "walk_forest_day": {
+  "code": 0,
+  "wall": 65,
+  "errors": [],
+  "log": "DinoHunter/Saved/Logs/exe_walk_forest_day.log",
+  "events": [],
+  "frames": 13,
+  "args": "-Scene=World -Place=OldForest -Hour=11 -Weather=Clear -Season=Summer -Seed=5 -Camera=Player -AutoPlay=Walk -HUD=0",
+  "ok": true,
+  "seen": "чисто, один поворот вплотную к стволу"
+ },
+ "act_attack": {
+  "code": 0,
+  "wall": 64,
+  "errors": [],
+  "log": "DinoHunter/Saved/Logs/exe_act_attack.log",
+  "events": [
+   "0.07] showcase Ankylosaurus Attack 0.00",
+   "2.78] showcase Ankylosaurus Shake 0.00",
+   "5.20] showcase Ankylosaurus Flinch 0.00",
+   "7.22] showcase Ankylosaurus Stumble 0.90",
+   "9.33] showcase Ankylosaurus LieDown 0.00"
+  ],
+  "frames": 12,
+  "args": "-Scene=Showcase -Species=Ankylosaurus -Event=Attack -Place=AspenSlope -Hour=10 -Weather=Clear -Season=Autumn -Camera=Orbit -HUD=0",
+  "ok": true,
+  "seen": "удар булавой 0-3 с, хорошо"
+ },
+ "walk_aspen": {
+  "code": 0,
+  "wall": 62,
+  "errors": [],
+  "log": "DinoHunter/Saved/Logs/exe_walk_aspen.log",
+  "events": [],
+  "frames": 13,
+  "args": "-Scene=World -Place=AspenSlope -Hour=9 -Weather=Clear -Season=Summer -Seed=6 -Camera=Player -AutoPlay=Walk -HUD=0",
+  "ok": true,
+  "seen": "чисто"
+ },
+ "world_para": {
+  "code": 0,
+  "wall": 639,
+  "errors": [],
+  "log": "DinoHunter/Saved/Logs/exe_world_para.log",
+  "events": [],
+  "frames": 11,
+  "args": "-Scene=World -Species=Parasaurolophus -Place=Lake -Hour=7.5 -Weather=Fog -Season=Spring -Camera=Follow -HUD=0",
+  "ok": true,
+  "seen": "стадо в тумане у воды, хорошо; в 6 часов туман белёсо-розовый, в 7.5 чисто"
+ },
+ "walk_meadow": {
+  "code": 0,
+  "wall": 170,
+  "errors": [],
+  "log": "DinoHunter/Saved/Logs/exe_walk_meadow.log",
+  "events": [
+   "1.18] flee Gallimimus 7 303.56",
+   "2.68] flock_past Gallimimus 7 29.44",
+   "20.38] alarm_call Gallimimus  0.00",
+   "21.38] alarm Gallimimus sight:hunter 280.83",
+   "21.58] look_back Gallimimus  275.05",
+   "23.08] alarm Triceratops sight:hunter 31.94",
+   "23.08] face_off Triceratops  31.94"
+  ],
+  "frames": 13,
+  "args": "-Scene=World -Place=Meadow -Hour=14 -Weather=Clear -Season=Spring -Seed=7 -Camera=Player -AutoPlay=Walk -HUD=0",
+  "ok": true,
+  "seen": "чисто"
+ },
+ "path_file": {
+  "code": 0,
+  "wall": 84,
+  "errors": [],
+  "log": "DinoHunter/Saved/Logs/exe_path_file.log",
+  "events": [
+   "0.98] alarm Parasaurolophus sight:hunter 24.00",
+   "0.98] flee Parasaurolophus 5 393.46"
+  ],
+  "frames": 6,
+  "args": "-Scene=World -Place=Lake -Hour=18.5 -Weather=Clear -Season=Autumn -Camera=Free -CameraPath=Docs/tests/own_path.json -HUD=0",
+  "ok": true,
+  "seen": "свой файл маршрута читается; листья в первые секунды, файл потом исправлен"
+ },
+ "walk_camp": {
+  "code": 0,
+  "wall": 183,
+  "errors": [],
+  "log": "DinoHunter/Saved/Logs/exe_walk_camp.log",
+  "events": [],
+  "frames": 11,
+  "args": "-Scene=World -Place=Camp -Hour=20 -Weather=Clear -Season=Summer -Seed=8 -Camera=Player -AutoPlay=Walk -HUD=0",
+  "ok": true,
+  "seen": "чисто"
+ }
+}

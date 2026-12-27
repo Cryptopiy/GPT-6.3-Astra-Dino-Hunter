@@ -1,0 +1,756 @@
+{
+ "assets": [
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/pachycephalosaurus/T_Pachycephalosaurus_Head_D.png",
+   "path": "/Game/Dinos/Pachycephalosaurus/T_Pachycephalosaurus_Head_D",
+   "kind": "hero"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/pachycephalosaurus/T_Pachycephalosaurus_Head_N.png",
+   "path": "/Game/Dinos/Pachycephalosaurus/T_Pachycephalosaurus_Head_N",
+   "kind": "normal"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/pachycephalosaurus/T_Pachycephalosaurus_Head_M.png",
+   "path": "/Game/Dinos/Pachycephalosaurus/T_Pachycephalosaurus_Head_M",
+   "kind": "masksbc7"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/pachycephalosaurus/T_Pachycephalosaurus_Head_R.png",
+   "path": "/Game/Dinos/Pachycephalosaurus/T_Pachycephalosaurus_Head_R",
+   "kind": "masksbc7"
+  },
+  {
+   "type": "instance",
+   "path": "/Game/Dinos/Pachycephalosaurus/MI_Pachycephalosaurus_Head",
+   "parent": "/Game/Dinos/Common/M_DinoSkin",
+   "textures": {
+    "Detail": "/Game/Dinos/Common/T_HideDetail_N",
+    "Color": "/Game/Dinos/Pachycephalosaurus/T_Pachycephalosaurus_Head_D",
+    "Normal": "/Game/Dinos/Pachycephalosaurus/T_Pachycephalosaurus_Head_N",
+    "Mask": "/Game/Dinos/Pachycephalosaurus/T_Pachycephalosaurus_Head_M",
+    "Region": "/Game/Dinos/Pachycephalosaurus/T_Pachycephalosaurus_Head_R"
+   },
+   "vectors": {
+    "Var1": [
+     0.766,
+     0.7,
+     0.603,
+     0.937
+    ],
+    "Var2": [
+     1.138,
+     0.941,
+     0.72,
+     1.061
+    ],
+    "Var3": [
+     0.72,
+     0.783,
+     0.665,
+     0.84
+    ],
+    "Base": [
+     1.0,
+     1.0,
+     1.0,
+     0.0
+    ],
+    "Look": [
+     40,
+     0.417,
+     1.0,
+     0.19
+    ]
+   }
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/pachycephalosaurus/T_Pachycephalosaurus_Body_D.png",
+   "path": "/Game/Dinos/Pachycephalosaurus/T_Pachycephalosaurus_Body_D",
+   "kind": "hero"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/pachycephalosaurus/T_Pachycephalosaurus_Body_N.png",
+   "path": "/Game/Dinos/Pachycephalosaurus/T_Pachycephalosaurus_Body_N",
+   "kind": "normal"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/pachycephalosaurus/T_Pachycephalosaurus_Body_M.png",
+   "path": "/Game/Dinos/Pachycephalosaurus/T_Pachycephalosaurus_Body_M",
+   "kind": "masksbc7"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/pachycephalosaurus/T_Pachycephalosaurus_Body_R.png",
+   "path": "/Game/Dinos/Pachycephalosaurus/T_Pachycephalosaurus_Body_R",
+   "kind": "masksbc7"
+  },
+  {
+   "type": "instance",
+   "path": "/Game/Dinos/Pachycephalosaurus/MI_Pachycephalosaurus_Body",
+   "parent": "/Game/Dinos/Common/M_DinoSkin",
+   "textures": {
+    "Detail": "/Game/Dinos/Common/T_HideDetail_N",
+    "Color": "/Game/Dinos/Pachycephalosaurus/T_Pachycephalosaurus_Body_D",
+    "Normal": "/Game/Dinos/Pachycephalosaurus/T_Pachycephalosaurus_Body_N",
+    "Mask": "/Game/Dinos/Pachycephalosaurus/T_Pachycephalosaurus_Body_M",
+    "Region": "/Game/Dinos/Pachycephalosaurus/T_Pachycephalosaurus_Body_R"
+   },
+   "vectors": {
+    "Var1": [
+     0.766,
+     0.7,
+     0.603,
+     0.937
+    ],
+    "Var2": [
+     1.138,
+     0.941,
+     0.72,
+     1.061
+    ],
+    "Var3": [
+     0.72,
+     0.783,
+     0.665,
+     0.84
+    ],
+    "Base": [
+     1.0,
+     1.0,
+     1.0,
+     0.0
+    ],
+    "Look": [
+     79,
+     0.417,
+     1.0,
+     0.19
+    ]
+   }
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/pachycephalosaurus/T_Pachycephalosaurus_Mouth_D.png",
+   "path": "/Game/Dinos/Pachycephalosaurus/T_Pachycephalosaurus_Mouth_D",
+   "kind": "hero"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/pachycephalosaurus/T_Pachycephalosaurus_Mouth_N.png",
+   "path": "/Game/Dinos/Pachycephalosaurus/T_Pachycephalosaurus_Mouth_N",
+   "kind": "normal"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/pachycephalosaurus/T_Pachycephalosaurus_Mouth_M.png",
+   "path": "/Game/Dinos/Pachycephalosaurus/T_Pachycephalosaurus_Mouth_M",
+   "kind": "masksbc7"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/pachycephalosaurus/T_Pachycephalosaurus_Mouth_R.png",
+   "path": "/Game/Dinos/Pachycephalosaurus/T_Pachycephalosaurus_Mouth_R",
+   "kind": "masksbc7"
+  },
+  {
+   "type": "instance",
+   "path": "/Game/Dinos/Pachycephalosaurus/MI_Pachycephalosaurus_Mouth",
+   "parent": "/Game/Dinos/Common/M_DinoSkin",
+   "textures": {
+    "Detail": "/Game/Dinos/Common/T_HideDetail_N",
+    "Color": "/Game/Dinos/Pachycephalosaurus/T_Pachycephalosaurus_Mouth_D",
+    "Normal": "/Game/Dinos/Pachycephalosaurus/T_Pachycephalosaurus_Mouth_N",
+    "Mask": "/Game/Dinos/Pachycephalosaurus/T_Pachycephalosaurus_Mouth_M",
+    "Region": "/Game/Dinos/Pachycephalosaurus/T_Pachycephalosaurus_Mouth_R"
+   },
+   "vectors": {
+    "Var1": [
+     0.766,
+     0.7,
+     0.603,
+     0.937
+    ],
+    "Var2": [
+     1.138,
+     0.941,
+     0.72,
+     1.061
+    ],
+    "Var3": [
+     0.72,
+     0.783,
+     0.665,
+     0.84
+    ],
+    "Base": [
+     1.0,
+     1.0,
+     1.0,
+     0.0
+    ],
+    "Look": [
+     40,
+     0.417,
+     1.0,
+     0.6
+    ]
+   }
+  },
+  {
+   "type": "instance",
+   "path": "/Game/Dinos/Pachycephalosaurus/MI_Pachycephalosaurus_Eye",
+   "parent": "/Game/Dinos/Common/M_DinoEye",
+   "vectors": {
+    "Iris": [
+     0.289,
+     0.134,
+     0.037,
+     0.09
+    ],
+    "IrisInner": [
+     0.102,
+     0.045,
+     0.016,
+     1.0
+    ],
+    "Sclera": [
+     0.124,
+     0.077,
+     0.041,
+     1.0
+    ],
+    "Shape": [
+     0.397,
+     0.129,
+     1.01,
+     1.061
+    ]
+   }
+  },
+  {
+   "type": "skeletal",
+   "src": "Assets/build/dinos/pachycephalosaurus/SK_Pachycephalosaurus_LOD0.dmesh",
+   "lods": [
+    "Assets/build/dinos/pachycephalosaurus/SK_Pachycephalosaurus_LOD1.dmesh",
+    "Assets/build/dinos/pachycephalosaurus/SK_Pachycephalosaurus_LOD2.dmesh"
+   ],
+   "hit": "Assets/build/dinos/pachycephalosaurus/SK_Pachycephalosaurus_Hit.dmesh",
+   "mass": 420.0,
+   "path": "/Game/Dinos/Pachycephalosaurus/SK_Pachycephalosaurus",
+   "nanite": {},
+   "materials": {
+    "head": "/Game/Dinos/Pachycephalosaurus/MI_Pachycephalosaurus_Head",
+    "body": "/Game/Dinos/Pachycephalosaurus/MI_Pachycephalosaurus_Body",
+    "mouth": "/Game/Dinos/Pachycephalosaurus/MI_Pachycephalosaurus_Mouth",
+    "eye": "/Game/Dinos/Pachycephalosaurus/MI_Pachycephalosaurus_Eye"
+   },
+   "physics": {
+    "foot_l": {
+     "share": 0.0065
+    },
+    "foot_r": {
+     "share": 0.006619
+    },
+    "forearm_l": {
+     "share": 0.001619
+    },
+    "forearm_r": {
+     "share": 0.0017143
+    },
+    "hand_l": {
+     "share": 0.0009048
+    },
+    "hand_r": {
+     "share": 0.0007381
+    },
+    "head": {
+     "share": 0.065881,
+     "twist": 11.0,
+     "swing1": 16.0,
+     "swing2": 21.0
+    },
+    "humerus_l": {
+     "share": 0.0045714
+    },
+    "humerus_r": {
+     "share": 0.0045714
+    },
+    "jaw": {
+     "share": 0.0061429,
+     "bend_min": -2.0,
+     "bend_max": 13.0
+    },
+    "meta_l": {
+     "share": 0.0061429
+    },
+    "meta_r": {
+     "share": 0.0057143
+    },
+    "neck_01": {
+     "share": 0.0237619,
+     "twist": 9.0,
+     "swing1": 19.0,
+     "swing2": 17.0
+    },
+    "neck_03": {
+     "share": 0.0061429,
+     "twist": 9.0,
+     "swing1": 19.0,
+     "swing2": 17.0
+    },
+    "neck_04": {
+     "share": 0.0118095,
+     "twist": 9.0,
+     "swing1": 19.0,
+     "swing2": 17.0
+    },
+    "neck_06": {
+     "share": 0.00045,
+     "twist": 9.0,
+     "swing1": 19.0,
+     "swing2": 17.0,
+     "a": [
+      118,
+      0,
+      166
+     ],
+     "b": [
+      125,
+      0,
+      171
+     ],
+     "r": 12.4
+    },
+    "pelvis": {
+     "share": 0.1397619
+    },
+    "shin_l": {
+     "share": 0.0235952
+    },
+    "shin_r": {
+     "share": 0.0232857
+    },
+    "spine_01": {
+     "share": 0.1684048
+    },
+    "spine_03": {
+     "share": 0.0918095
+    },
+    "spine_05": {
+     "share": 0.0603571
+    },
+    "tail_01": {
+     "share": 0.119381
+    },
+    "tail_03": {
+     "share": 0.0601429
+    },
+    "tail_05": {
+     "share": 0.0308333
+    },
+    "tail_07": {
+     "share": 0.0164762
+    },
+    "tail_09": {
+     "share": 0.0079048
+    },
+    "tail_11": {
+     "share": 0.0030714
+    },
+    "tail_13": {
+     "share": 0.00045
+    },
+    "thigh_l": {
+     "share": 0.0505238
+    },
+    "thigh_r": {
+     "share": 0.0508095
+    }
+   }
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/pachycephalosaurus/T_Pachycephalosaurus_Female_Head_D.png",
+   "path": "/Game/Dinos/Pachycephalosaurus/T_Pachycephalosaurus_Female_Head_D",
+   "kind": "hero"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/pachycephalosaurus/T_Pachycephalosaurus_Female_Head_N.png",
+   "path": "/Game/Dinos/Pachycephalosaurus/T_Pachycephalosaurus_Female_Head_N",
+   "kind": "normal"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/pachycephalosaurus/T_Pachycephalosaurus_Female_Head_M.png",
+   "path": "/Game/Dinos/Pachycephalosaurus/T_Pachycephalosaurus_Female_Head_M",
+   "kind": "masksbc7"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/pachycephalosaurus/T_Pachycephalosaurus_Female_Head_R.png",
+   "path": "/Game/Dinos/Pachycephalosaurus/T_Pachycephalosaurus_Female_Head_R",
+   "kind": "masksbc7"
+  },
+  {
+   "type": "instance",
+   "path": "/Game/Dinos/Pachycephalosaurus/MI_Pachycephalosaurus_Female_Head",
+   "parent": "/Game/Dinos/Common/M_DinoSkin",
+   "textures": {
+    "Detail": "/Game/Dinos/Common/T_HideDetail_N",
+    "Color": "/Game/Dinos/Pachycephalosaurus/T_Pachycephalosaurus_Female_Head_D",
+    "Normal": "/Game/Dinos/Pachycephalosaurus/T_Pachycephalosaurus_Female_Head_N",
+    "Mask": "/Game/Dinos/Pachycephalosaurus/T_Pachycephalosaurus_Female_Head_M",
+    "Region": "/Game/Dinos/Pachycephalosaurus/T_Pachycephalosaurus_Female_Head_R"
+   },
+   "vectors": {
+    "Var1": [
+     0.766,
+     0.7,
+     0.603,
+     0.937
+    ],
+    "Var2": [
+     1.138,
+     0.941,
+     0.72,
+     1.061
+    ],
+    "Var3": [
+     0.72,
+     0.783,
+     0.665,
+     0.84
+    ],
+    "Base": [
+     1.0,
+     1.0,
+     1.0,
+     0.0
+    ],
+    "Look": [
+     40,
+     0.417,
+     1.0,
+     0.19
+    ]
+   }
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/pachycephalosaurus/T_Pachycephalosaurus_Female_Body_D.png",
+   "path": "/Game/Dinos/Pachycephalosaurus/T_Pachycephalosaurus_Female_Body_D",
+   "kind": "hero"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/pachycephalosaurus/T_Pachycephalosaurus_Female_Body_N.png",
+   "path": "/Game/Dinos/Pachycephalosaurus/T_Pachycephalosaurus_Female_Body_N",
+   "kind": "normal"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/pachycephalosaurus/T_Pachycephalosaurus_Female_Body_M.png",
+   "path": "/Game/Dinos/Pachycephalosaurus/T_Pachycephalosaurus_Female_Body_M",
+   "kind": "masksbc7"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/pachycephalosaurus/T_Pachycephalosaurus_Female_Body_R.png",
+   "path": "/Game/Dinos/Pachycephalosaurus/T_Pachycephalosaurus_Female_Body_R",
+   "kind": "masksbc7"
+  },
+  {
+   "type": "instance",
+   "path": "/Game/Dinos/Pachycephalosaurus/MI_Pachycephalosaurus_Female_Body",
+   "parent": "/Game/Dinos/Common/M_DinoSkin",
+   "textures": {
+    "Detail": "/Game/Dinos/Common/T_HideDetail_N",
+    "Color": "/Game/Dinos/Pachycephalosaurus/T_Pachycephalosaurus_Female_Body_D",
+    "Normal": "/Game/Dinos/Pachycephalosaurus/T_Pachycephalosaurus_Female_Body_N",
+    "Mask": "/Game/Dinos/Pachycephalosaurus/T_Pachycephalosaurus_Female_Body_M",
+    "Region": "/Game/Dinos/Pachycephalosaurus/T_Pachycephalosaurus_Female_Body_R"
+   },
+   "vectors": {
+    "Var1": [
+     0.766,
+     0.7,
+     0.603,
+     0.937
+    ],
+    "Var2": [
+     1.138,
+     0.941,
+     0.72,
+     1.061
+    ],
+    "Var3": [
+     0.72,
+     0.783,
+     0.665,
+     0.84
+    ],
+    "Base": [
+     1.0,
+     1.0,
+     1.0,
+     0.0
+    ],
+    "Look": [
+     79,
+     0.417,
+     1.0,
+     0.19
+    ]
+   }
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/pachycephalosaurus/T_Pachycephalosaurus_Female_Mouth_D.png",
+   "path": "/Game/Dinos/Pachycephalosaurus/T_Pachycephalosaurus_Female_Mouth_D",
+   "kind": "hero"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/pachycephalosaurus/T_Pachycephalosaurus_Female_Mouth_N.png",
+   "path": "/Game/Dinos/Pachycephalosaurus/T_Pachycephalosaurus_Female_Mouth_N",
+   "kind": "normal"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/pachycephalosaurus/T_Pachycephalosaurus_Female_Mouth_M.png",
+   "path": "/Game/Dinos/Pachycephalosaurus/T_Pachycephalosaurus_Female_Mouth_M",
+   "kind": "masksbc7"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/pachycephalosaurus/T_Pachycephalosaurus_Female_Mouth_R.png",
+   "path": "/Game/Dinos/Pachycephalosaurus/T_Pachycephalosaurus_Female_Mouth_R",
+   "kind": "masksbc7"
+  },
+  {
+   "type": "instance",
+   "path": "/Game/Dinos/Pachycephalosaurus/MI_Pachycephalosaurus_Female_Mouth",
+   "parent": "/Game/Dinos/Common/M_DinoSkin",
+   "textures": {
+    "Detail": "/Game/Dinos/Common/T_HideDetail_N",
+    "Color": "/Game/Dinos/Pachycephalosaurus/T_Pachycephalosaurus_Female_Mouth_D",
+    "Normal": "/Game/Dinos/Pachycephalosaurus/T_Pachycephalosaurus_Female_Mouth_N",
+    "Mask": "/Game/Dinos/Pachycephalosaurus/T_Pachycephalosaurus_Female_Mouth_M",
+    "Region": "/Game/Dinos/Pachycephalosaurus/T_Pachycephalosaurus_Female_Mouth_R"
+   },
+   "vectors": {
+    "Var1": [
+     0.766,
+     0.7,
+     0.603,
+     0.937
+    ],
+    "Var2": [
+     1.138,
+     0.941,
+     0.72,
+     1.061
+    ],
+    "Var3": [
+     0.72,
+     0.783,
+     0.665,
+     0.84
+    ],
+    "Base": [
+     1.0,
+     1.0,
+     1.0,
+     0.0
+    ],
+    "Look": [
+     40,
+     0.417,
+     1.0,
+     0.6
+    ]
+   }
+  },
+  {
+   "type": "instance",
+   "path": "/Game/Dinos/Pachycephalosaurus/MI_Pachycephalosaurus_Female_Eye",
+   "parent": "/Game/Dinos/Common/M_DinoEye",
+   "vectors": {
+    "Iris": [
+     0.277,
+     0.121,
+     0.032,
+     0.09
+    ],
+    "IrisInner": [
+     0.101,
+     0.043,
+     0.018,
+     1.0
+    ],
+    "Sclera": [
+     0.114,
+     0.069,
+     0.029,
+     1.0
+    ],
+    "Shape": [
+     0.402,
+     0.135,
+     1.01,
+     1.063
+    ]
+   }
+  },
+  {
+   "type": "skeletal",
+   "src": "Assets/build/dinos/pachycephalosaurus/SK_Pachycephalosaurus_Female_LOD0.dmesh",
+   "lods": [
+    "Assets/build/dinos/pachycephalosaurus/SK_Pachycephalosaurus_Female_LOD1.dmesh",
+    "Assets/build/dinos/pachycephalosaurus/SK_Pachycephalosaurus_Female_LOD2.dmesh"
+   ],
+   "hit": "Assets/build/dinos/pachycephalosaurus/SK_Pachycephalosaurus_Female_Hit.dmesh",
+   "mass": 390.0,
+   "path": "/Game/Dinos/Pachycephalosaurus/SK_Pachycephalosaurus_Female",
+   "nanite": {},
+   "materials": {
+    "head": "/Game/Dinos/Pachycephalosaurus/MI_Pachycephalosaurus_Female_Head",
+    "body": "/Game/Dinos/Pachycephalosaurus/MI_Pachycephalosaurus_Female_Body",
+    "mouth": "/Game/Dinos/Pachycephalosaurus/MI_Pachycephalosaurus_Female_Mouth",
+    "eye": "/Game/Dinos/Pachycephalosaurus/MI_Pachycephalosaurus_Female_Eye"
+   },
+   "physics": {
+    "foot_l": {
+     "share": 0.0065128
+    },
+    "foot_r": {
+     "share": 0.006641
+    },
+    "forearm_l": {
+     "share": 0.0016154
+    },
+    "forearm_r": {
+     "share": 0.0017179
+    },
+    "hand_l": {
+     "share": 0.0008718
+    },
+    "hand_r": {
+     "share": 0.0007436
+    },
+    "head": {
+     "share": 0.0658718,
+     "twist": 11.0,
+     "swing1": 16.0,
+     "swing2": 21.0
+    },
+    "humerus_l": {
+     "share": 0.0045641
+    },
+    "humerus_r": {
+     "share": 0.0045641
+    },
+    "jaw": {
+     "share": 0.0061282,
+     "bend_min": -2.0,
+     "bend_max": 13.0
+    },
+    "meta_l": {
+     "share": 0.0061538
+    },
+    "meta_r": {
+     "share": 0.0057179
+    },
+    "neck_01": {
+     "share": 0.0237692,
+     "twist": 9.0,
+     "swing1": 19.0,
+     "swing2": 17.0
+    },
+    "neck_03": {
+     "share": 0.0061282,
+     "twist": 9.0,
+     "swing1": 19.0,
+     "swing2": 17.0
+    },
+    "neck_04": {
+     "share": 0.0117949,
+     "twist": 9.0,
+     "swing1": 19.0,
+     "swing2": 17.0
+    },
+    "neck_06": {
+     "share": 0.00045,
+     "twist": 9.0,
+     "swing1": 19.0,
+     "swing2": 17.0,
+     "a": [
+      116,
+      0,
+      162
+     ],
+     "b": [
+      122,
+      0,
+      168
+     ],
+     "r": 11.2
+    },
+    "pelvis": {
+     "share": 0.1397692
+    },
+    "shin_l": {
+     "share": 0.0235897
+    },
+    "shin_r": {
+     "share": 0.0232821
+    },
+    "spine_01": {
+     "share": 0.1684103
+    },
+    "spine_03": {
+     "share": 0.0917949
+    },
+    "spine_05": {
+     "share": 0.060359
+    },
+    "tail_01": {
+     "share": 0.1194103
+    },
+    "tail_03": {
+     "share": 0.0601795
+    },
+    "tail_05": {
+     "share": 0.0308205
+    },
+    "tail_07": {
+     "share": 0.0164872
+    },
+    "tail_09": {
+     "share": 0.0079231
+    },
+    "tail_11": {
+     "share": 0.0030513
+    },
+    "tail_13": {
+     "share": 0.00045
+    },
+    "thigh_l": {
+     "share": 0.0505385
+    },
+    "thigh_r": {
+     "share": 0.0508205
+    }
+   }
+  }
+ ]
+}

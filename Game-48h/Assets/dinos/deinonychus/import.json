@@ -1,0 +1,762 @@
+{
+ "assets": [
+  {
+   "type": "texture",
+   "src": "References/dinos/deinonychus/deinonychus_vanes.png",
+   "path": "/Game/Dinos/Deinonychus/T_Deinonychus_Vanes",
+   "kind": "hero",
+   "wrap": "clamp",
+   "coverage": true
+  },
+  {
+   "type": "texture",
+   "src": "References/dinos/deinonychus/deinonychus_coverts.png",
+   "path": "/Game/Dinos/Deinonychus/T_Deinonychus_Coverts",
+   "kind": "hero",
+   "wrap": "clamp",
+   "coverage": true
+  },
+  {
+   "type": "material",
+   "path": "/Game/Dinos/Deinonychus/M_Deinonychus_Plumage",
+   "model": "MSM_TwoSidedFoliage",
+   "props": {
+    "TwoSided": true,
+    "BlendMode": "BLEND_Masked",
+    "OpacityMaskClipValue": 0.41
+   },
+   "usage": [
+    "SkeletalMesh",
+    "Nanite"
+   ],
+   "nodes": {
+    "uv": {
+     "class": "TextureCoordinate"
+    },
+    "ref": {
+     "class": "VertexInterpolator",
+     "in": {
+      "VS": "pre"
+     }
+    },
+    "var1": {
+     "vector": "Var1",
+     "default": [
+      0.75,
+      0.8,
+      0.9,
+      0.85
+     ]
+    },
+    "var2": {
+     "vector": "Var2",
+     "default": [
+      1.2,
+      1.05,
+      0.7,
+      1.1
+     ]
+    },
+    "var3": {
+     "vector": "Var3",
+     "default": [
+      1.5,
+      0.6,
+      0.45,
+      0.7
+     ]
+    },
+    "variant": {
+     "scalar": "Variant",
+     "default": 0.0,
+     "cpd": 5
+    },
+    "shift": {
+     "scalar": "Shift",
+     "default": 0.0,
+     "cpd": 6
+    },
+    "age": {
+     "scalar": "Age",
+     "default": 1.0,
+     "cpd": 7
+    },
+    "wetline": {
+     "scalar": "WetLine",
+     "default": 0.0,
+     "cpd": 0
+    },
+    "rainwet": {
+     "scalar": "RainWet",
+     "default": 0.0,
+     "cpd": 1
+    },
+    "mudline": {
+     "scalar": "MudLine",
+     "default": 0.0,
+     "cpd": 2
+    },
+    "snow": {
+     "scalar": "Snow",
+     "default": 0.0,
+     "cpd": 3
+    },
+    "dust": {
+     "scalar": "Dust",
+     "default": 0.0,
+     "cpd": 4
+    },
+    "count": {
+     "scalar": "WoundCount",
+     "default": 0.0,
+     "cpd": 11
+    },
+    "w0": {
+     "vector": "Wound0",
+     "default": [
+      0,
+      0,
+      -9999,
+      0
+     ]
+    },
+    "b0": {
+     "vector": "WoundB0",
+     "default": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "w1": {
+     "vector": "Wound1",
+     "default": [
+      0,
+      0,
+      -9999,
+      0
+     ]
+    },
+    "b1": {
+     "vector": "WoundB1",
+     "default": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "w2": {
+     "vector": "Wound2",
+     "default": [
+      0,
+      0,
+      -9999,
+      0
+     ]
+    },
+    "b2": {
+     "vector": "WoundB2",
+     "default": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "w3": {
+     "vector": "Wound3",
+     "default": [
+      0,
+      0,
+      -9999,
+      0
+     ]
+    },
+    "b3": {
+     "vector": "WoundB3",
+     "default": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "w4": {
+     "vector": "Wound4",
+     "default": [
+      0,
+      0,
+      -9999,
+      0
+     ]
+    },
+    "b4": {
+     "vector": "WoundB4",
+     "default": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "w5": {
+     "vector": "Wound5",
+     "default": [
+      0,
+      0,
+      -9999,
+      0
+     ]
+    },
+    "b5": {
+     "vector": "WoundB5",
+     "default": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "w6": {
+     "vector": "Wound6",
+     "default": [
+      0,
+      0,
+      -9999,
+      0
+     ]
+    },
+    "b6": {
+     "vector": "WoundB6",
+     "default": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "w7": {
+     "vector": "Wound7",
+     "default": [
+      0,
+      0,
+      -9999,
+      0
+     ]
+    },
+    "b7": {
+     "vector": "WoundB7",
+     "default": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "pre": {
+     "class": "PreSkinnedPosition"
+    },
+    "flow": {
+     "class": "TextureCoordinate",
+     "props": {
+      "CoordinateIndex": 1
+     }
+    },
+    "vanes": {
+     "texture": "Plumage",
+     "default": "/Game/Dinos/Deinonychus/T_Deinonychus_Vanes"
+    },
+    "alpha": {
+     "custom": "return Vanes.Sample(VanesSampler, UV).a;",
+     "out": "float",
+     "in": {
+      "Vanes": "vanes",
+      "UV": "uv"
+     }
+    },
+    "coat": {
+     "custom": "return DV_Color(Parameters, UV, Flow, Ref, Vanes, Var1, Var2, Var3, Variant, Shift, Age, WetLine, RainWet, MudLine, Snow, Dust, Count, W0, B0, W1, B1, W2, B2, W3, B3, W4, B4, W5, B5, W6, B6, W7, B7, Trans, Rough, Spec, Ao);",
+     "include": [
+      "/DinoHunter/DinoFeathers.ush"
+     ],
+     "out": "float3",
+     "outs": {
+      "Trans": "float3",
+      "Rough": "float",
+      "Spec": "float",
+      "Ao": "float"
+     },
+     "in": {
+      "UV": "uv",
+      "Flow": "flow",
+      "Ref": "ref",
+      "Vanes": "vanes",
+      "Var1": "var1.RGBA",
+      "Var2": "var2.RGBA",
+      "Var3": "var3.RGBA",
+      "Variant": "variant",
+      "Shift": "shift",
+      "Age": "age",
+      "WetLine": "wetline",
+      "RainWet": "rainwet",
+      "MudLine": "mudline",
+      "Snow": "snow",
+      "Dust": "dust",
+      "Count": "count",
+      "W0": "w0.RGBA",
+      "B0": "b0.RGBA",
+      "W1": "w1.RGBA",
+      "B1": "b1.RGBA",
+      "W2": "w2.RGBA",
+      "B2": "b2.RGBA",
+      "W3": "w3.RGBA",
+      "B3": "b3.RGBA",
+      "W4": "w4.RGBA",
+      "B4": "b4.RGBA",
+      "W5": "w5.RGBA",
+      "B5": "b5.RGBA",
+      "W6": "w6.RGBA",
+      "B6": "b6.RGBA",
+      "W7": "w7.RGBA",
+      "B7": "b7.RGBA"
+     }
+    }
+   },
+   "pins": {
+    "BaseColor": "coat",
+    "SubsurfaceColor": "coat.Trans",
+    "Roughness": "coat.Rough",
+    "Specular": "coat.Spec",
+    "AmbientOcclusion": "coat.Ao",
+    "OpacityMask": "alpha"
+   }
+  },
+  {
+   "type": "instance",
+   "path": "/Game/Dinos/Deinonychus/MI_Deinonychus_Plumage",
+   "parent": "/Game/Dinos/Deinonychus/M_Deinonychus_Plumage",
+   "vectors": {
+    "Var1": [
+     0.623,
+     0.586,
+     0.513,
+     1.11
+    ],
+    "Var2": [
+     1.098,
+     0.871,
+     0.687,
+     1.02
+    ],
+    "Var3": [
+     0.959,
+     1.079,
+     1.191,
+     0.57
+    ]
+   },
+   "textures": {
+    "Plumage": "/Game/Dinos/Deinonychus/T_Deinonychus_Vanes"
+   }
+  },
+  {
+   "type": "instance",
+   "path": "/Game/Dinos/Deinonychus/MI_Deinonychus_Coverts",
+   "parent": "/Game/Dinos/Deinonychus/M_Deinonychus_Plumage",
+   "vectors": {
+    "Var1": [
+     0.623,
+     0.586,
+     0.513,
+     1.11
+    ],
+    "Var2": [
+     1.098,
+     0.871,
+     0.687,
+     1.02
+    ],
+    "Var3": [
+     0.959,
+     1.079,
+     1.191,
+     0.57
+    ]
+   },
+   "textures": {
+    "Plumage": "/Game/Dinos/Deinonychus/T_Deinonychus_Coverts"
+   }
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/deinonychus/T_Deinonychus_Head_D.png",
+   "path": "/Game/Dinos/Deinonychus/T_Deinonychus_Head_D",
+   "kind": "hero"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/deinonychus/T_Deinonychus_Head_N.png",
+   "path": "/Game/Dinos/Deinonychus/T_Deinonychus_Head_N",
+   "kind": "normal"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/deinonychus/T_Deinonychus_Head_M.png",
+   "path": "/Game/Dinos/Deinonychus/T_Deinonychus_Head_M",
+   "kind": "masksbc7"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/deinonychus/T_Deinonychus_Head_R.png",
+   "path": "/Game/Dinos/Deinonychus/T_Deinonychus_Head_R",
+   "kind": "masksbc7"
+  },
+  {
+   "type": "instance",
+   "path": "/Game/Dinos/Deinonychus/MI_Deinonychus_Head",
+   "parent": "/Game/Dinos/Common/M_DinoSkin",
+   "textures": {
+    "Detail": "/Game/Dinos/Common/T_HideDetail_N",
+    "Color": "/Game/Dinos/Deinonychus/T_Deinonychus_Head_D",
+    "Normal": "/Game/Dinos/Deinonychus/T_Deinonychus_Head_N",
+    "Mask": "/Game/Dinos/Deinonychus/T_Deinonychus_Head_M",
+    "Region": "/Game/Dinos/Deinonychus/T_Deinonychus_Head_R"
+   },
+   "vectors": {
+    "Var1": [
+     0.623,
+     0.586,
+     0.513,
+     1.11
+    ],
+    "Var2": [
+     1.098,
+     0.871,
+     0.687,
+     1.02
+    ],
+    "Var3": [
+     0.959,
+     1.079,
+     1.191,
+     0.57
+    ],
+    "Base": [
+     1.0,
+     1.0,
+     1.0,
+     0.0
+    ],
+    "Look": [
+     51,
+     0.276,
+     1.0,
+     0.19
+    ]
+   }
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/deinonychus/T_Deinonychus_Body_D.png",
+   "path": "/Game/Dinos/Deinonychus/T_Deinonychus_Body_D",
+   "kind": "hero"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/deinonychus/T_Deinonychus_Body_N.png",
+   "path": "/Game/Dinos/Deinonychus/T_Deinonychus_Body_N",
+   "kind": "normal"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/deinonychus/T_Deinonychus_Body_M.png",
+   "path": "/Game/Dinos/Deinonychus/T_Deinonychus_Body_M",
+   "kind": "masksbc7"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/deinonychus/T_Deinonychus_Body_R.png",
+   "path": "/Game/Dinos/Deinonychus/T_Deinonychus_Body_R",
+   "kind": "masksbc7"
+  },
+  {
+   "type": "instance",
+   "path": "/Game/Dinos/Deinonychus/MI_Deinonychus_Body",
+   "parent": "/Game/Dinos/Common/M_DinoSkin",
+   "textures": {
+    "Detail": "/Game/Dinos/Common/T_HideDetail_N",
+    "Color": "/Game/Dinos/Deinonychus/T_Deinonychus_Body_D",
+    "Normal": "/Game/Dinos/Deinonychus/T_Deinonychus_Body_N",
+    "Mask": "/Game/Dinos/Deinonychus/T_Deinonychus_Body_M",
+    "Region": "/Game/Dinos/Deinonychus/T_Deinonychus_Body_R"
+   },
+   "vectors": {
+    "Var1": [
+     0.623,
+     0.586,
+     0.513,
+     1.11
+    ],
+    "Var2": [
+     1.098,
+     0.871,
+     0.687,
+     1.02
+    ],
+    "Var3": [
+     0.959,
+     1.079,
+     1.191,
+     0.57
+    ],
+    "Base": [
+     1.0,
+     1.0,
+     1.0,
+     0.0
+    ],
+    "Look": [
+     86,
+     0.276,
+     1.0,
+     0.19
+    ]
+   }
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/deinonychus/T_Deinonychus_Mouth_D.png",
+   "path": "/Game/Dinos/Deinonychus/T_Deinonychus_Mouth_D",
+   "kind": "hero"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/deinonychus/T_Deinonychus_Mouth_N.png",
+   "path": "/Game/Dinos/Deinonychus/T_Deinonychus_Mouth_N",
+   "kind": "normal"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/deinonychus/T_Deinonychus_Mouth_M.png",
+   "path": "/Game/Dinos/Deinonychus/T_Deinonychus_Mouth_M",
+   "kind": "masksbc7"
+  },
+  {
+   "type": "texture",
+   "src": "Assets/build/dinos/deinonychus/T_Deinonychus_Mouth_R.png",
+   "path": "/Game/Dinos/Deinonychus/T_Deinonychus_Mouth_R",
+   "kind": "masksbc7"
+  },
+  {
+   "type": "instance",
+   "path": "/Game/Dinos/Deinonychus/MI_Deinonychus_Mouth",
+   "parent": "/Game/Dinos/Common/M_DinoSkin",
+   "textures": {
+    "Detail": "/Game/Dinos/Common/T_HideDetail_N",
+    "Color": "/Game/Dinos/Deinonychus/T_Deinonychus_Mouth_D",
+    "Normal": "/Game/Dinos/Deinonychus/T_Deinonychus_Mouth_N",
+    "Mask": "/Game/Dinos/Deinonychus/T_Deinonychus_Mouth_M",
+    "Region": "/Game/Dinos/Deinonychus/T_Deinonychus_Mouth_R"
+   },
+   "vectors": {
+    "Var1": [
+     0.623,
+     0.586,
+     0.513,
+     1.11
+    ],
+    "Var2": [
+     1.098,
+     0.871,
+     0.687,
+     1.02
+    ],
+    "Var3": [
+     0.959,
+     1.079,
+     1.191,
+     0.57
+    ],
+    "Base": [
+     1.0,
+     1.0,
+     1.0,
+     0.0
+    ],
+    "Look": [
+     51,
+     0.276,
+     1.0,
+     0.6
+    ]
+   }
+  },
+  {
+   "type": "instance",
+   "path": "/Game/Dinos/Deinonychus/MI_Deinonychus_Eye",
+   "parent": "/Game/Dinos/Common/M_DinoEye",
+   "vectors": {
+    "Iris": [
+     0.651,
+     0.208,
+     0.016,
+     0.094
+    ],
+    "IrisInner": [
+     0.236,
+     0.051,
+     0.007,
+     1.0
+    ],
+    "Sclera": [
+     0.03,
+     0.012,
+     0.008,
+     1.0
+    ],
+    "Shape": [
+     0.4,
+     0.142,
+     1.0,
+     0.95
+    ]
+   }
+  },
+  {
+   "type": "skeletal",
+   "src": "Assets/build/dinos/deinonychus/SK_Deinonychus_LOD0.dmesh",
+   "lods": [
+    "Assets/build/dinos/deinonychus/SK_Deinonychus_LOD1.dmesh",
+    "Assets/build/dinos/deinonychus/SK_Deinonychus_LOD2.dmesh"
+   ],
+   "hit": "Assets/build/dinos/deinonychus/SK_Deinonychus_Hit.dmesh",
+   "mass": 81.0,
+   "path": "/Game/Dinos/Deinonychus/SK_Deinonychus",
+   "nanite": {},
+   "materials": {
+    "head": "/Game/Dinos/Deinonychus/MI_Deinonychus_Head",
+    "body": "/Game/Dinos/Deinonychus/MI_Deinonychus_Body",
+    "mouth": "/Game/Dinos/Deinonychus/MI_Deinonychus_Mouth",
+    "eye": "/Game/Dinos/Deinonychus/MI_Deinonychus_Eye",
+    "feathers": "/Game/Dinos/Deinonychus/MI_Deinonychus_Plumage",
+    "coverts": "/Game/Dinos/Deinonychus/MI_Deinonychus_Coverts"
+   },
+   "physics": {
+    "foot_l": {
+     "share": 0.0067901
+    },
+    "foot_r": {
+     "share": 0.0066667
+    },
+    "forearm_l": {
+     "share": 0.0054321
+    },
+    "forearm_r": {
+     "share": 0.0054321
+    },
+    "hand_l": {
+     "share": 0.0037037
+    },
+    "hand_r": {
+     "share": 0.0037037
+    },
+    "head": {
+     "share": 0.0495062,
+     "twist": 14.0,
+     "swing1": 21.0,
+     "swing2": 25.0
+    },
+    "humerus_l": {
+     "share": 0.0083951
+    },
+    "humerus_r": {
+     "share": 0.0082716
+    },
+    "jaw": {
+     "share": 0.0097531,
+     "bend_min": -2.0,
+     "bend_max": 21.0
+    },
+    "meta_l": {
+     "share": 0.0069136
+    },
+    "meta_r": {
+     "share": 0.0069136
+    },
+    "neck_01": {
+     "share": 0.0476543
+    },
+    "neck_03": {
+     "share": 0.0132099
+    },
+    "neck_04": {
+     "share": 0.0159259
+    },
+    "neck_06": {
+     "share": 0.0009877,
+     "a": [
+      71.5,
+      0.0,
+      112.8
+     ],
+     "b": [
+      75.9,
+      0.0,
+      115.4
+     ],
+     "r": 7.6,
+     "twist": 10.0,
+     "swing1": 17.0,
+     "swing2": 19.0
+    },
+    "pelvis": {
+     "share": 0.1341975
+    },
+    "shin_l": {
+     "share": 0.0371605
+    },
+    "shin_r": {
+     "share": 0.0371605
+    },
+    "spine_01": {
+     "share": 0.1196296
+    },
+    "spine_03": {
+     "share": 0.0895062
+    },
+    "spine_05": {
+     "share": 0.0625926
+    },
+    "tail_01": {
+     "share": 0.1138272
+    },
+    "tail_03": {
+     "share": 0.0520988
+    },
+    "tail_05": {
+     "share": 0.0341975
+    },
+    "tail_07": {
+     "share": 0.0293827
+    },
+    "tail_09": {
+     "share": 0.0206173
+    },
+    "tail_11": {
+     "share": 0.0124691
+    },
+    "tail_13": {
+     "share": 0.0007407
+    },
+    "thigh_l": {
+     "share": 0.0285185
+    },
+    "thigh_r": {
+     "share": 0.0285185
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+[
+  {
+    "out": "References/dinos/trex/trex_night.png",
+    "refs": [
+      "References/dinos/trex/stalk_day.png",
+      "References/dinos/trex/head_34.png",
+      "References/world/forest_storm_night.png"
+    ],
+    "prompt": "Original wildlife reference still for my game Dino Hunter. Match the animal from the first two source drawings exactly and the atmosphere of the third image. At a person's eye height 1.65 m on a narrow wet muddy game trail under towering old dark conifers at the edge of a remote alpine lake. Summer 22:00 thunderstorm. A very large 12.5 m long fully lipped olive-brown adult Tyrannosaurus with two russet ridges above its eyes and small honey brown eyes has stepped out across the trail at about 23 m distance, lowering its massive head to quietly investigate us. Three quarter front profile, facing left, tiny two-fingered inward hands, robust heavy thighs, one foot lifted at the toe, dark barred tail, rain streaming off its closed muzzle, forearm barely visible. A natural white-blue sheet of distant lightning barely silhouettes it against the dim pines. True nocturnal contrast, cool glints on wet pebbles, light grey curtains of rain in backlight. Physically grounded field photography 16:9 horizontal, high detail. No luminous eyes, no people, no equipment, no typography, no graphics, no guns."
+  }
+]

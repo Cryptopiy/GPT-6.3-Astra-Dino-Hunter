@@ -1,0 +1,3117 @@
+{
+ "habitats": [
+  "OldForest",
+  "TrailEdge",
+  "Meadow",
+  "AspenSlope",
+  "LakeShore",
+  "RiverBank"
+ ],
+ "density_unit": "instances per 100 m2",
+ "plants": [
+  {
+   "name": "SM_SwordFern_A",
+   "path": "/Game/Foliage/Under/SM_SwordFern_A.SM_SwordFern_A",
+   "plant": "sword fern, large old plant",
+   "density": {
+    "OldForest": 5.5,
+    "TrailEdge": 3.0,
+    "Meadow": 0,
+    "AspenSlope": 0.3,
+    "LakeShore": 1.2,
+    "RiverBank": 0.3
+   },
+   "seasons": "SUA",
+   "winter": "SM_SwordFernDead_C",
+   "cull_m": 130,
+   "wpo_m": 30,
+   "max_slope": 1.2,
+   "wetness": [
+    0.35,
+    1
+   ],
+   "scale": [
+    0.8,
+    1.2
+   ],
+   "align_to_ground": 0.3,
+   "shadow": 1,
+   "note": "hero plant, groups of 3-7 with B and C; green all year in deep forest is also right",
+   "tris": 33083,
+   "width_cm": 173.7,
+   "height_cm": 79.2
+  },
+  {
+   "name": "SM_SwordFern_B",
+   "path": "/Game/Foliage/Under/SM_SwordFern_B.SM_SwordFern_B",
+   "plant": "sword fern, middle",
+   "density": {
+    "OldForest": 6.5,
+    "TrailEdge": 4.0,
+    "Meadow": 0,
+    "AspenSlope": 0.5,
+    "LakeShore": 1.8,
+    "RiverBank": 0.5
+   },
+   "seasons": "SUA",
+   "winter": "SM_SwordFernDead_D",
+   "cull_m": 130,
+   "wpo_m": 30,
+   "max_slope": 1.2,
+   "wetness": [
+    0.35,
+    1
+   ],
+   "scale": [
+    0.8,
+    1.2
+   ],
+   "align_to_ground": 0.3,
+   "shadow": 1,
+   "note": "",
+   "tris": 23075,
+   "width_cm": 139.9,
+   "height_cm": 62.1
+  },
+  {
+   "name": "SM_SwordFern_C",
+   "path": "/Game/Foliage/Under/SM_SwordFern_C.SM_SwordFern_C",
+   "plant": "sword fern, young, light green",
+   "density": {
+    "OldForest": 3.0,
+    "TrailEdge": 3.0,
+    "Meadow": 0,
+    "AspenSlope": 0.3,
+    "LakeShore": 1.5,
+    "RiverBank": 0.3
+   },
+   "seasons": "SUA",
+   "winter": "SM_SwordFernDead_B",
+   "cull_m": 100,
+   "wpo_m": 30,
+   "max_slope": 1.2,
+   "wetness": [
+    0.35,
+    1
+   ],
+   "scale": [
+    0.8,
+    1.2
+   ],
+   "align_to_ground": 0.3,
+   "shadow": 1,
+   "note": "",
+   "tris": 11059,
+   "width_cm": 86.5,
+   "height_cm": 45.5
+  },
+  {
+   "name": "SM_SwordFern_D",
+   "path": "/Game/Foliage/Under/SM_SwordFern_D.SM_SwordFern_D",
+   "plant": "sword fern, old with dead fronds",
+   "density": {
+    "OldForest": 2.0,
+    "TrailEdge": 1.5,
+    "Meadow": 0,
+    "AspenSlope": 0.2,
+    "LakeShore": 0.6,
+    "RiverBank": 0.2
+   },
+   "seasons": "SUA",
+   "winter": "SM_SwordFernDead_C",
+   "cull_m": 130,
+   "wpo_m": 30,
+   "max_slope": 1.2,
+   "wetness": [
+    0.3,
+    1
+   ],
+   "scale": [
+    0.8,
+    1.2
+   ],
+   "align_to_ground": 0.3,
+   "shadow": 1,
+   "note": "",
+   "tris": 24603,
+   "width_cm": 156.7,
+   "height_cm": 74.8
+  },
+  {
+   "name": "SM_SwordFernDead_A",
+   "path": "/Game/Foliage/Under/SM_SwordFernDead_A.SM_SwordFernDead_A",
+   "plant": "sword fern, collapsed, brown",
+   "density": {
+    "OldForest": 0,
+    "TrailEdge": 0,
+    "Meadow": 0,
+    "AspenSlope": 0,
+    "LakeShore": 0,
+    "RiverBank": 0
+   },
+   "seasons": "W",
+   "winter": "",
+   "cull_m": 130,
+   "wpo_m": 30,
+   "max_slope": 1.2,
+   "wetness": [
+    0.2,
+    1.0
+   ],
+   "scale": [
+    0.8,
+    1.2
+   ],
+   "align_to_ground": 0.3,
+   "shadow": 1,
+   "note": "winter form of A and D; 15 percent of the ferns may stay green",
+   "tris": 11826,
+   "width_cm": 143.9,
+   "height_cm": 40.3
+  },
+  {
+   "name": "SM_SwordFernDead_B",
+   "path": "/Game/Foliage/Under/SM_SwordFernDead_B.SM_SwordFernDead_B",
+   "plant": "sword fern, collapsed, small",
+   "density": {
+    "OldForest": 0,
+    "TrailEdge": 0,
+    "Meadow": 0,
+    "AspenSlope": 0,
+    "LakeShore": 0,
+    "RiverBank": 0
+   },
+   "seasons": "W",
+   "winter": "",
+   "cull_m": 110,
+   "wpo_m": 30,
+   "max_slope": 1.2,
+   "wetness": [
+    0.2,
+    1.0
+   ],
+   "scale": [
+    0.8,
+    1.2
+   ],
+   "align_to_ground": 0.3,
+   "shadow": 1,
+   "note": "winter form of B and C",
+   "tris": 8614,
+   "width_cm": 112.6,
+   "height_cm": 24.1
+  },
+  {
+   "name": "SM_SwordFernDead_C",
+   "path": "/Game/Foliage/Under/SM_SwordFernDead_C.SM_SwordFernDead_C",
+   "plant": "sword fern, brown, still arching",
+   "density": {
+    "OldForest": 0,
+    "TrailEdge": 0,
+    "Meadow": 0,
+    "AspenSlope": 0,
+    "LakeShore": 0,
+    "RiverBank": 0
+   },
+   "seasons": "W",
+   "winter": "",
+   "cull_m": 140,
+   "wpo_m": 30,
+   "max_slope": 1.2,
+   "wetness": [
+    0.2,
+    1.0
+   ],
+   "scale": [
+    0.8,
+    1.2
+   ],
+   "align_to_ground": 0.3,
+   "shadow": 1,
+   "note": "",
+   "tris": 15770,
+   "width_cm": 170.4,
+   "height_cm": 67.9
+  },
+  {
+   "name": "SM_SwordFernDead_D",
+   "path": "/Game/Foliage/Under/SM_SwordFernDead_D.SM_SwordFernDead_D",
+   "plant": "sword fern, brown, middle",
+   "density": {
+    "OldForest": 0,
+    "TrailEdge": 0,
+    "Meadow": 0,
+    "AspenSlope": 0,
+    "LakeShore": 0,
+    "RiverBank": 0
+   },
+   "seasons": "W",
+   "winter": "",
+   "cull_m": 130,
+   "wpo_m": 30,
+   "max_slope": 1.2,
+   "wetness": [
+    0.2,
+    1.0
+   ],
+   "scale": [
+    0.8,
+    1.2
+   ],
+   "align_to_ground": 0.3,
+   "shadow": 1,
+   "note": "",
+   "tris": 12103,
+   "width_cm": 123.4,
+   "height_cm": 55.1
+  },
+  {
+   "name": "SM_LadyFern_A",
+   "path": "/Game/Foliage/Under/SM_LadyFern_A.SM_LadyFern_A",
+   "plant": "lady fern, tall",
+   "density": {
+    "OldForest": 2.0,
+    "TrailEdge": 1.5,
+    "Meadow": 0,
+    "AspenSlope": 0.8,
+    "LakeShore": 1.0,
+    "RiverBank": 0.8
+   },
+   "seasons": "SUA",
+   "winter": "SM_LadyFernDead_A",
+   "cull_m": 110,
+   "wpo_m": 30,
+   "max_slope": 1.0,
+   "wetness": [
+    0.5,
+    1
+   ],
+   "scale": [
+    0.8,
+    1.2
+   ],
+   "align_to_ground": 0.3,
+   "shadow": 1,
+   "note": "streams and wet hollows",
+   "tris": 52827,
+   "width_cm": 154.2,
+   "height_cm": 80.2
+  },
+  {
+   "name": "SM_LadyFern_B",
+   "path": "/Game/Foliage/Under/SM_LadyFern_B.SM_LadyFern_B",
+   "plant": "lady fern, middle",
+   "density": {
+    "OldForest": 2.5,
+    "TrailEdge": 2.0,
+    "Meadow": 0,
+    "AspenSlope": 1.0,
+    "LakeShore": 1.2,
+    "RiverBank": 1.0
+   },
+   "seasons": "SUA",
+   "winter": "SM_LadyFernDead_A",
+   "cull_m": 110,
+   "wpo_m": 30,
+   "max_slope": 1.0,
+   "wetness": [
+    0.5,
+    1
+   ],
+   "scale": [
+    0.8,
+    1.2
+   ],
+   "align_to_ground": 0.3,
+   "shadow": 1,
+   "note": "",
+   "tris": 37783,
+   "width_cm": 111.1,
+   "height_cm": 57.9
+  },
+  {
+   "name": "SM_LadyFern_C",
+   "path": "/Game/Foliage/Under/SM_LadyFern_C.SM_LadyFern_C",
+   "plant": "lady fern, small",
+   "density": {
+    "OldForest": 2.0,
+    "TrailEdge": 2.5,
+    "Meadow": 0,
+    "AspenSlope": 1.0,
+    "LakeShore": 1.0,
+    "RiverBank": 0.8
+   },
+   "seasons": "SUA",
+   "winter": "SM_LadyFernDead_A",
+   "cull_m": 90,
+   "wpo_m": 30,
+   "max_slope": 1.0,
+   "wetness": [
+    0.5,
+    1
+   ],
+   "scale": [
+    0.8,
+    1.2
+   ],
+   "align_to_ground": 0.3,
+   "shadow": 1,
+   "note": "",
+   "tris": 20763,
+   "width_cm": 70.7,
+   "height_cm": 40.2
+  },
+  {
+   "name": "SM_LadyFernDead_A",
+   "path": "/Game/Foliage/Under/SM_LadyFernDead_A.SM_LadyFernDead_A",
+   "plant": "lady fern, collapsed, brown",
+   "density": {
+    "OldForest": 0,
+    "TrailEdge": 0,
+    "Meadow": 0,
+    "AspenSlope": 0,
+    "LakeShore": 0,
+    "RiverBank": 0
+   },
+   "seasons": "W",
+   "winter": "",
+   "cull_m": 90,
+   "wpo_m": 25,
+   "max_slope": 1.0,
+   "wetness": [
+    0.2,
+    1.0
+   ],
+   "scale": [
+    0.8,
+    1.2
+   ],
+   "align_to_ground": 0.3,
+   "shadow": 1,
+   "note": "",
+   "tris": 21697,
+   "width_cm": 127.8,
+   "height_cm": 35.1
+  },
+  {
+   "name": "SM_Bracken_A",
+   "path": "/Game/Foliage/Under/SM_Bracken_A.SM_Bracken_A",
+   "plant": "bracken, rusty in autumn",
+   "density": {
+    "OldForest": 0.3,
+    "TrailEdge": 0.6,
+    "Meadow": 1.2,
+    "AspenSlope": 4,
+    "LakeShore": 2,
+    "RiverBank": 4
+   },
+   "seasons": "SUA",
+   "winter": "SM_BrackenDead_A",
+   "cull_m": 120,
+   "wpo_m": 30,
+   "max_slope": 0.9,
+   "wetness": [
+    0.1,
+    0.7
+   ],
+   "scale": [
+    0.8,
+    1.2
+   ],
+   "align_to_ground": 0.3,
+   "shadow": 1,
+   "note": "edges of the forest, groups of 5-12: the red ferns of Style 03",
+   "tris": 11831,
+   "width_cm": 160.3,
+   "height_cm": 106.0
+  },
+  {
+   "name": "SM_Bracken_B",
+   "path": "/Game/Foliage/Under/SM_Bracken_B.SM_Bracken_B",
+   "plant": "bracken, middle",
+   "density": {
+    "OldForest": 0.3,
+    "TrailEdge": 0.6,
+    "Meadow": 1.4,
+    "AspenSlope": 5,
+    "LakeShore": 2.4,
+    "RiverBank": 5
+   },
+   "seasons": "SUA",
+   "winter": "SM_BrackenDead_A",
+   "cull_m": 120,
+   "wpo_m": 30,
+   "max_slope": 0.9,
+   "wetness": [
+    0.1,
+    0.7
+   ],
+   "scale": [
+    0.8,
+    1.2
+   ],
+   "align_to_ground": 0.3,
+   "shadow": 1,
+   "note": "",
+   "tris": 11933,
+   "width_cm": 92.2,
+   "height_cm": 65.1
+  },
+  {
+   "name": "SM_Bracken_C",
+   "path": "/Game/Foliage/Under/SM_Bracken_C.SM_Bracken_C",
+   "plant": "bracken, low",
+   "density": {
+    "OldForest": 0.2,
+    "TrailEdge": 0.6,
+    "Meadow": 1.4,
+    "AspenSlope": 4,
+    "LakeShore": 2,
+    "RiverBank": 4
+   },
+   "seasons": "SUA",
+   "winter": "SM_BrackenDead_A",
+   "cull_m": 100,
+   "wpo_m": 30,
+   "max_slope": 0.9,
+   "wetness": [
+    0.1,
+    0.7
+   ],
+   "scale": [
+    0.8,
+    1.2
+   ],
+   "align_to_ground": 0.3,
+   "shadow": 1,
+   "note": "",
+   "tris": 9484,
+   "width_cm": 86.3,
+   "height_cm": 46.0
+  },
+  {
+   "name": "SM_BrackenDead_A",
+   "path": "/Game/Foliage/Under/SM_BrackenDead_A.SM_BrackenDead_A",
+   "plant": "bracken, bent brown stalks",
+   "density": {
+    "OldForest": 0,
+    "TrailEdge": 0,
+    "Meadow": 0,
+    "AspenSlope": 0,
+    "LakeShore": 0,
+    "RiverBank": 0
+   },
+   "seasons": "W",
+   "winter": "",
+   "cull_m": 120,
+   "wpo_m": 30,
+   "max_slope": 0.9,
+   "wetness": [
+    0.2,
+    1.0
+   ],
+   "scale": [
+    0.8,
+    1.2
+   ],
+   "align_to_ground": 0.3,
+   "shadow": 1,
+   "note": "",
+   "tris": 11564,
+   "width_cm": 112.2,
+   "height_cm": 23.6
+  },
+  {
+   "name": "SM_SwordFern_E",
+   "path": "/Game/Foliage/Under/SM_SwordFern_E.SM_SwordFern_E",
+   "plant": "sword fern, giant 1.4 m fronds",
+   "density": {
+    "OldForest": 2.4,
+    "TrailEdge": 1.0,
+    "Meadow": 0,
+    "AspenSlope": 0,
+    "LakeShore": 0.3,
+    "RiverBank": 0
+   },
+   "seasons": "SUA",
+   "winter": "SM_SwordFernDead_C",
+   "cull_m": 150,
+   "wpo_m": 32,
+   "max_slope": 1.2,
+   "wetness": [
+    0.35,
+    1
+   ],
+   "scale": [
+    0.8,
+    1.2
+   ],
+   "align_to_ground": 0.3,
+   "shadow": 1,
+   "note": "foreground plant at the feet of old trees",
+   "tris": 49035,
+   "width_cm": 240.4,
+   "height_cm": 113.6
+  },
+  {
+   "name": "SM_Crozier_A",
+   "path": "/Game/Foliage/Under/SM_Crozier_A.SM_Crozier_A",
+   "plant": "three curled fern croziers",
+   "density": {
+    "OldForest": 1.0,
+    "TrailEdge": 1.2,
+    "Meadow": 0,
+    "AspenSlope": 0.3,
+    "LakeShore": 0.4,
+    "RiverBank": 0.2
+   },
+   "seasons": "S",
+   "winter": "",
+   "cull_m": 35,
+   "wpo_m": 12,
+   "max_slope": 1.0,
+   "wetness": [
+    0.4,
+    1
+   ],
+   "scale": [
+    0.8,
+    1.2
+   ],
+   "align_to_ground": 0.3,
+   "shadow": 1,
+   "note": "next to sword ferns, 30-60 cm from the centre",
+   "tris": 19151,
+   "width_cm": 14.0,
+   "height_cm": 17.9
+  },
+  {
+   "name": "SM_Crozier_B",
+   "path": "/Game/Foliage/Under/SM_Crozier_B.SM_Crozier_B",
+   "plant": "one tall crozier with a small one",
+   "density": {
+    "OldForest": 0.8,
+    "TrailEdge": 1.0,
+    "Meadow": 0,
+    "AspenSlope": 0.2,
+    "LakeShore": 0.3,
+    "RiverBank": 0.2
+   },
+   "seasons": "S",
+   "winter": "",
+   "cull_m": 35,
+   "wpo_m": 12,
+   "max_slope": 1.0,
+   "wetness": [
+    0.4,
+    1
+   ],
+   "scale": [
+    0.8,
+    1.2
+   ],
+   "align_to_ground": 0.3,
+   "shadow": 1,
+   "note": "",
+   "tris": 10103,
+   "width_cm": 15.5,
+   "height_cm": 24.3
+  },
+  {
+   "name": "SM_Crozier_C",
+   "path": "/Game/Foliage/Under/SM_Crozier_C.SM_Crozier_C",
+   "plant": "tall croziers 45 cm, five",
+   "density": {
+    "OldForest": 0.8,
+    "TrailEdge": 1.0,
+    "Meadow": 0,
+    "AspenSlope": 0.1,
+    "LakeShore": 0.2,
+    "RiverBank": 0.1
+   },
+   "seasons": "S",
+   "winter": "",
+   "cull_m": 60,
+   "wpo_m": 15,
+   "max_slope": 1.0,
+   "wetness": [
+    0.4,
+    1
+   ],
+   "scale": [
+    0.8,
+    1.2
+   ],
+   "align_to_ground": 0.3,
+   "shadow": 1,
+   "note": "hero of Style 02",
+   "tris": 27762,
+   "width_cm": 28.4,
+   "height_cm": 47.3
+  },
+  {
+   "name": "SM_Huckleberry_A",
+   "path": "/Game/Foliage/Under/SM_Huckleberry_A.SM_Huckleberry_A",
+   "plant": "red huckleberry 0.9 m",
+   "density": {
+    "OldForest": 1.2,
+    "TrailEdge": 1.5,
+    "Meadow": 0,
+    "AspenSlope": 0.6,
+    "LakeShore": 0.8,
+    "RiverBank": 0.4
+   },
+   "seasons": "SUA",
+   "winter": "SM_HuckleberryBare_A",
+   "cull_m": 140,
+   "wpo_m": 35,
+   "max_slope": 1.0,
+   "wetness": [
+    0.2,
+    0.9
+   ],
+   "scale": [
+    0.8,
+    1.2
+   ],
+   "align_to_ground": 0.3,
+   "shadow": 1,
+   "note": "",
+   "tris": 11571,
+   "width_cm": 90.4,
+   "height_cm": 89.4
+  },
+  {
+   "name": "SM_Huckleberry_B",
+   "path": "/Game/Foliage/Under/SM_Huckleberry_B.SM_Huckleberry_B",
+   "plant": "red huckleberry 1.5 m",
+   "density": {
+    "OldForest": 0.55,
+    "TrailEdge": 1.2,
+    "Meadow": 0,
+    "AspenSlope": 0.5,
+    "LakeShore": 0.7,
+    "RiverBank": 0.4
+   },
+   "seasons": "SUA",
+   "winter": "SM_HuckleberryBare_B",
+   "cull_m": 180,
+   "wpo_m": 35,
+   "max_slope": 1.0,
+   "wetness": [
+    0.2,
+    0.9
+   ],
+   "scale": [
+    0.8,
+    1.2
+   ],
+   "align_to_ground": 0.3,
+   "shadow": 1,
+   "note": "",
+   "tris": 24075,
+   "width_cm": 204.1,
+   "height_cm": 130.0
+  },
+  {
+   "name": "SM_Huckleberry_C",
+   "path": "/Game/Foliage/Under/SM_Huckleberry_C.SM_Huckleberry_C",
+   "plant": "red huckleberry 2.4 m",
+   "density": {
+    "OldForest": 0.4,
+    "TrailEdge": 0.9,
+    "Meadow": 0,
+    "AspenSlope": 0.2,
+    "LakeShore": 0.3,
+    "RiverBank": 0.2
+   },
+   "seasons": "SUA",
+   "winter": "SM_HuckleberryBare_C",
+   "cull_m": 200,
+   "wpo_m": 38,
+   "max_slope": 1.0,
+   "wetness": [
+    0.2,
+    0.9
+   ],
+   "scale": [
+    0.8,
+    1.2
+   ],
+   "align_to_ground": 0.3,
+   "shadow": 1,
+   "note": "",
+   "tris": 40428,
+   "width_cm": 365.7,
+   "height_cm": 279.5
+  },
+  {
+   "name": "SM_VineMaple_A",
+   "path": "/Game/Foliage/Under/SM_VineMaple_A.SM_VineMaple_A",
+   "plant": "vine maple 2.1 m, layered",
+   "density": {
+    "OldForest": 0.25,
+    "TrailEdge": 0.8,
+    "Meadow": 0,
+    "AspenSlope": 0.12,
+    "LakeShore": 0.3,
+    "RiverBank": 0.05
+   },
+   "seasons": "SUA",
+   "winter": "SM_VineMapleBare_A",
+   "cull_m": 220,
+   "wpo_m": 40,
+   "max_slope": 1.0,
+   "wetness": [
+    0.3,
+    1
+   ],
+   "scale": [
+    0.8,
+    1.2
+   ],
+   "align_to_ground": 0.3,
+   "shadow": 1,
+   "note": "light gaps and trail bends: glowing leaves against the dark forest",
+   "tris": 48049,
+   "width_cm": 236.4,
+   "height_cm": 222.5
+  },
+  {
+   "name": "SM_VineMaple_B",
+   "path": "/Game/Foliage/Under/SM_VineMaple_B.SM_VineMaple_B",
+   "plant": "vine maple 3.8 m, arching, layered",
+   "density": {
+    "OldForest": 0.24,
+    "TrailEdge": 0.7,
+    "Meadow": 0,
+    "AspenSlope": 0.03,
+    "LakeShore": 0.15,
+    "RiverBank": 0.02
+   },
+   "seasons": "SUA",
+   "winter": "SM_VineMapleBare_B",
+   "cull_m": 240,
+   "wpo_m": 45,
+   "max_slope": 1.0,
+   "wetness": [
+    0.3,
+    1
+   ],
+   "scale": [
+    0.8,
+    1.2
+   ],
+   "align_to_ground": 0.3,
+   "shadow": 1,
+   "note": "middle storey: light gaps, trail sides, stream sides",
+   "tris": 120664,
+   "width_cm": 651.5,
+   "height_cm": 383.4
+  },
+  {
+   "name": "SM_VineMaple_C",
+   "path": "/Game/Foliage/Under/SM_VineMaple_C.SM_VineMaple_C",
+   "plant": "vine maple 2.9 m, leaning stems",
+   "density": {
+    "OldForest": 0.28,
+    "TrailEdge": 0.8,
+    "Meadow": 0,
+    "AspenSlope": 0.03,
+    "LakeShore": 0.15,
+    "RiverBank": 0.02
+   },
+   "seasons": "SUA",
+   "winter": "SM_VineMapleBare_C",
+   "cull_m": 240,
+   "wpo_m": 45,
+   "max_slope": 1.0,
+   "wetness": [
+    0.3,
+    1
+   ],
+   "scale": [
+    0.8,
+    1.2
+   ],
+   "align_to_ground": 0.3,
+   "shadow": 1,
+   "note": "",
+   "tris": 53268,
+   "width_cm": 443.5,
+   "height_cm": 276.3
+  },
+  {
+   "name": "SM_HuckleberryBare_A",
+   "path": "/Game/Foliage/Under/SM_HuckleberryBare_A.SM_HuckleberryBare_A",
+   "plant": "huckleberry without leaves",
+   "density": {
+    "OldForest": 0,
+    "TrailEdge": 0,
+    "Meadow": 0,
+    "AspenSlope": 0,
+    "LakeShore": 0,
+    "RiverBank": 0
+   },
+   "seasons": "W",
+   "winter": "",
+   "cull_m": 120,
+   "wpo_m": 30,
+   "max_slope": 1.0,
+   "wetness": [
+    0.2,
+    1.0
+   ],
+   "scale": [
+    0.8,
+    1.2
+   ],
+   "align_to_ground": 0.3,
+   "shadow": 1,
+   "note": "",
+   "tris": 6710,
+   "width_cm": 82.1,
+   "height_cm": 85.6
+  },
+  {
+   "name": "SM_HuckleberryBare_B",
+   "path": "/Game/Foliage/Under/SM_HuckleberryBare_B.SM_HuckleberryBare_B",
+   "plant": "huckleberry without leaves",
+   "density": {
+    "OldForest": 0,
+    "TrailEdge": 0,
+    "Meadow": 0,
+    "AspenSlope": 0,
+    "LakeShore": 0,
+    "RiverBank": 0
+   },
+   "seasons": "W",
+   "winter": "",
+   "cull_m": 150,
+   "wpo_m": 30,
+   "max_slope": 1.0,
+   "wetness": [
+    0.2,
+    1.0
+   ],
+   "scale": [
+    0.8,
+    1.2
+   ],
+   "align_to_ground": 0.3,
+   "shadow": 1,
+   "note": "",
+   "tris": 11592,
+   "width_cm": 193.5,
+   "height_cm": 127.5
+  },
+  {
+   "name": "SM_HuckleberryBare_C",
+   "path": "/Game/Foliage/Under/SM_HuckleberryBare_C.SM_HuckleberryBare_C",
+   "plant": "huckleberry without leaves",
+   "density": {
+    "OldForest": 0,
+    "TrailEdge": 0,
+    "Meadow": 0,
+    "AspenSlope": 0,
+    "LakeShore": 0,
+    "RiverBank": 0
+   },
+   "seasons": "W",
+   "winter": "",
+   "cull_m": 170,
+   "wpo_m": 30,
+   "max_slope": 1.0,
+   "wetness": [
+    0.2,
+    1.0
+   ],
+   "scale": [
+    0.8,
+    1.2
+   ],
+   "align_to_ground": 0.3,
+   "shadow": 1,
+   "note": "",
+   "tris": 15430,
+   "width_cm": 357.6,
+   "height_cm": 277.8
+  },
+  {
+   "name": "SM_VineMapleBare_B",
+   "path": "/Game/Foliage/Under/SM_VineMapleBare_B.SM_VineMapleBare_B",
+   "plant": "vine maple without leaves",
+   "density": {
+    "OldForest": 0,
+    "TrailEdge": 0,
+    "Meadow": 0,
+    "AspenSlope": 0,
+    "LakeShore": 0,
+    "RiverBank": 0
+   },
+   "seasons": "W",
+   "winter": "",
+   "cull_m": 200,
+   "wpo_m": 35,
+   "max_slope": 1.0,
+   "wetness": [
+    0.2,
+    1.0
+   ],
+   "scale": [
+    0.8,
+    1.2
+   ],
+   "align_to_ground": 0.3,
+   "shadow": 1,
+   "note": "",
+   "tris": 14890,
+   "width_cm": 632.9,
+   "height_cm": 378.1
+  },
+  {
+   "name": "SM_VineMapleBare_C",
+   "path": "/Game/Foliage/Under/SM_VineMapleBare_C.SM_VineMapleBare_C",
+   "plant": "vine maple without leaves",
+   "density": {
+    "OldForest": 0,
+    "TrailEdge": 0,
+    "Meadow": 0,
+    "AspenSlope": 0,
+    "LakeShore": 0,
+    "RiverBank": 0
+   },
+   "seasons": "W",
+   "winter": "",
+   "cull_m": 200,
+   "wpo_m": 35,
+   "max_slope": 1.0,
+   "wetness": [
+    0.2,
+    1.0
+   ],
+   "scale": [
+    0.8,
+    1.2
+   ],
+   "align_to_ground": 0.3,
+   "shadow": 1,
+   "note": "",
+   "tris": 6858,
+   "width_cm": 428.8,
+   "height_cm": 273.9
+  },
+  {
+   "name": "SM_VineMapleBare_A",
+   "path": "/Game/Foliage/Under/SM_VineMapleBare_A.SM_VineMapleBare_A",
+   "plant": "vine maple without leaves",
+   "density": {
+    "OldForest": 0,
+    "TrailEdge": 0,
+    "Meadow": 0,
+    "AspenSlope": 0,
+    "LakeShore": 0,
+    "RiverBank": 0
+   },
+   "seasons": "W",
+   "winter": "",
+   "cull_m": 180,
+   "wpo_m": 35,
+   "max_slope": 1.0,
+   "wetness": [
+    0.2,
+    1.0
+   ],
+   "scale": [
+    0.8,
+    1.2
+   ],
+   "align_to_ground": 0.3,
+   "shadow": 1,
+   "note": "",
+   "tris": 6950,
+   "width_cm": 217.3,
+   "height_cm": 214.7
+  },
+  {
+   "name": "SM_Blueberry_A",
+   "path": "/Game/Foliage/Under/SM_Blueberry_A.SM_Blueberry_A",
+   "plant": "blueberry bush with berries",
+   "density": {
+    "OldForest": 1.5,
+    "TrailEdge": 2.0,
+    "Meadow": 0.1,
+    "AspenSlope": 1.2,
+    "LakeShore": 1.5,
+    "RiverBank": 0.4
+   },
+   "seasons": "SUA",
+   "winter": "SM_BlueberryBare_A",
+   "cull_m": 90,
+   "wpo_m": 25,
+   "max_slope": 0.9,
+   "wetness": [
+    0.2,
+    0.9
+   ],
+   "scale": [
+    0.8,
+    1.2
+   ],
+   "align_to_ground": 0.3,
+   "shadow": 1,
+   "note": "berries in summer",
+   "tris": 14584,
+   "width_cm": 95.8,
+   "height_cm": 57.2
+  },
+  {
+   "name": "SM_Blueberry_B",
+   "path": "/Game/Foliage/Under/SM_Blueberry_B.SM_Blueberry_B",
+   "plant": "blueberry, low and wide",
+   "density": {
+    "OldForest": 2.0,
+    "TrailEdge": 2.5,
+    "Meadow": 0.1,
+    "AspenSlope": 1.5,
+    "LakeShore": 1.5,
+    "RiverBank": 0.4
+   },
+   "seasons": "SUA",
+   "winter": "SM_BlueberryBare_A",
+   "cull_m": 90,
+   "wpo_m": 25,
+   "max_slope": 0.9,
+   "wetness": [
+    0.2,
+    0.9
+   ],
+   "scale": [
+    0.8,
+    1.2
+   ],
+   "align_to_ground": 0.3,
+   "shadow": 1,
+   "note": "",
+   "tris": 14352,
+   "width_cm": 88.8,
+   "height_cm": 43.1
+  },
+  {
+   "name": "SM_BlueberryBare_A",
+   "path": "/Game/Foliage/Under/SM_BlueberryBare_A.SM_BlueberryBare_A",
+   "plant": "blueberry without leaves",
+   "density": {
+    "OldForest": 0,
+    "TrailEdge": 0,
+    "Meadow": 0,
+    "AspenSlope": 0,
+    "LakeShore": 0,
+    "RiverBank": 0
+   },
+   "seasons": "W",
+   "winter": "",
+   "cull_m": 70,
+   "wpo_m": 20,
+   "max_slope": 0.9,
+   "wetness": [
+    0.2,
+    1.0
+   ],
+   "scale": [
+    0.8,
+    1.2
+   ],
+   "align_to_ground": 0.3,
+   "shadow": 1,
+   "note": "",
+   "tris": 5616,
+   "width_cm": 89.5,
+   "height_cm": 54.9
+  },
+  {
+   "name": "SM_Willow_A",
+   "path": "/Game/Foliage/Under/SM_Willow_A.SM_Willow_A",
+   "plant": "willow bush 2.6 m",
+   "density": {
+    "OldForest": 0,
+    "TrailEdge": 0,
+    "Meadow": 1.3,
+    "AspenSlope": 0.5,
+    "LakeShore": 3.2,
+    "RiverBank": 8
+   },
+   "seasons": "SUA",
+   "winter": "SM_WillowBare_A",
+   "cull_m": 520,
+   "wpo_m": 28,
+   "max_slope": 0.6,
+   "wetness": [
+    0.5,
+    1
+   ],
+   "scale": [
+    0.8,
+    1.2
+   ],
+   "align_to_ground": 0.3,
+   "shadow": 1,
+   "note": "belts along the water, touching each other",
+   "tris": 28350,
+   "width_cm": 258.0,
+   "height_cm": 263.3
+  },
+  {
+   "name": "SM_Willow_B",
+   "path": "/Game/Foliage/Under/SM_Willow_B.SM_Willow_B",
+   "plant": "willow bush 1.6 m",
+   "density": {
+    "OldForest": 0,
+    "TrailEdge": 0,
+    "Meadow": 1.6,
+    "AspenSlope": 0.7,
+    "LakeShore": 4,
+    "RiverBank": 9
+   },
+   "seasons": "SUA",
+   "winter": "SM_WillowBare_B",
+   "cull_m": 480,
+   "wpo_m": 28,
+   "max_slope": 0.6,
+   "wetness": [
+    0.5,
+    1
+   ],
+   "scale": [
+    0.8,
+    1.2
+   ],
+   "align_to_ground": 0.3,
+   "shadow": 1,
+   "note": "",
+   "tris": 19784,
+   "width_cm": 189.0,
+   "height_cm": 167.0
+  },
+  {
+   "name": "SM_WillowBare_A",
+   "path": "/Game/Foliage/Under/SM_WillowBare_A.SM_WillowBare_A",
+   "plant": "willow without leaves",
+   "density": {
+    "OldForest": 0,
+    "TrailEdge": 0,
+    "Meadow": 0,
+    "AspenSlope": 0,
+    "LakeShore": 0,
+    "RiverBank": 0
+   },
+   "seasons": "W",
+   "winter": "",
+   "cull_m": 350,
+   "wpo_m": 40,
+   "max_slope": 0.6,
+   "wetness": [
+    0.2,
+    1.0
+   ],
+   "scale": [
+    0.8,
+    1.2
+   ],
+   "align_to_ground": 0.3,
+   "shadow": 1,
+   "note": "",
+   "tris": 16250,
+   "width_cm": 246.7,
+   "height_cm": 256.2
+  },
+  {
+   "name": "SM_WillowBare_B",
+   "path": "/Game/Foliage/Under/SM_WillowBare_B.SM_WillowBare_B",
+   "plant": "willow without leaves",
+   "density": {
+    "OldForest": 0,
+    "TrailEdge": 0,
+    "Meadow": 0,
+    "AspenSlope": 0,
+    "LakeShore": 0,
+    "RiverBank": 0
+   },
+   "seasons": "W",
+   "winter": "",
+   "cull_m": 300,
+   "wpo_m": 35,
+   "max_slope": 0.6,
+   "wetness": [
+    0.2,
+    1.0
+   ],
+   "scale": [
+    0.8,
+    1.2
+   ],
+   "align_to_ground": 0.3,
+   "shadow": 1,
+   "note": "",
+   "tris": 12320,
+   "width_cm": 180.7,
+   "height_cm": 161.3
+  },
+  {
+   "name": "SM_Sorrel_A",
+   "path": "/Game/Foliage/Under/SM_Sorrel_A.SM_Sorrel_A",
+   "plant": "wood sorrel carpet 50 cm, flowers",
+   "density": {
+    "OldForest": 18,
+    "TrailEdge": 12,
+    "Meadow": 0,
+    "AspenSlope": 2,
+    "LakeShore": 3,
+    "RiverBank": 0
+   },
+   "seasons": "SUA",
+   "winter": "",
+   "cull_m": 35,
+   "wpo_m": 12,
+   "max_slope": 1.1,
+   "wetness": [
+    0.4,
+    1
+   ],
+   "scale": [
+    0.8,
+    1.2
+   ],
+   "align_to_ground": 0.9,
+   "shadow": 0,
+   "note": "closed carpets: groups of 10-40 touching",
+   "tris": 6679,
+   "width_cm": 61.4,
+   "height_cm": 13.7
+  },
+  {
+   "name": "SM_Sorrel_B",
+   "path": "/Game/Foliage/Under/SM_Sorrel_B.SM_Sorrel_B",
+   "plant": "wood sorrel patch 30 cm",
+   "density": {
+    "OldForest": 12,
+    "TrailEdge": 12,
+    "Meadow": 0,
+    "AspenSlope": 2,
+    "LakeShore": 3,
+    "RiverBank": 0
+   },
+   "seasons": "SUA",
+   "winter": "",
+   "cull_m": 30,
+   "wpo_m": 12,
+   "max_slope": 1.1,
+   "wetness": [
+    0.4,
+    1
+   ],
+   "scale": [
+    0.8,
+    1.2
+   ],
+   "align_to_ground": 0.9,
+   "shadow": 0,
+   "note": "",
+   "tris": 2755,
+   "width_cm": 35.3,
+   "height_cm": 13.5
+  },
+  {
+   "name": "SM_Bunchberry_A",
+   "path": "/Game/Foliage/Under/SM_Bunchberry_A.SM_Bunchberry_A",
+   "plant": "bunchberry patch",
+   "density": {
+    "OldForest": 5,
+    "TrailEdge": 5,
+    "Meadow": 0,
+    "AspenSlope": 3,
+    "LakeShore": 2,
+    "RiverBank": 0
+   },
+   "seasons": "SUA",
+   "winter": "",
+   "cull_m": 35,
+   "wpo_m": 12,
+   "max_slope": 1.0,
+   "wetness": [
+    0.3,
+    0.9
+   ],
+   "scale": [
+    0.8,
+    1.2
+   ],
+   "align_to_ground": 0.8,
+   "shadow": 0,
+   "note": "",
+   "tris": 1835,
+   "width_cm": 42.3,
+   "height_cm": 10.8
+  },
+  {
+   "name": "SM_Moss_A",
+   "path": "/Game/Foliage/Under/SM_Moss_A.SM_Moss_A",
+   "plant": "moss cushion 45 cm",
+   "density": {
+    "OldForest": 8,
+    "TrailEdge": 6,
+    "Meadow": 0,
+    "AspenSlope": 0.5,
+    "LakeShore": 2,
+    "RiverBank": 0.5
+   },
+   "seasons": "SUAW",
+   "winter": "",
+   "cull_m": 60,
+   "wpo_m": 0,
+   "max_slope": 1.6,
+   "wetness": [
+    0.4,
+    1
+   ],
+   "scale": [
+    0.8,
+    1.2
+   ],
+   "align_to_ground": 1.0,
+   "shadow": 1,
+   "note": "also on boulders, logs and tree feet, aligned to the surface",
+   "tris": 17880,
+   "width_cm": 52.9,
+   "height_cm": 11.2
+  },
+  {
+   "name": "SM_Moss_B",
+   "path": "/Game/Foliage/Under/SM_Moss_B.SM_Moss_B",
+   "plant": "moss cushion 25 cm",
+   "density": {
+    "OldForest": 12,
+    "TrailEdge": 9,
+    "Meadow": 0,
+    "AspenSlope": 0.8,
+    "LakeShore": 3,
+    "RiverBank": 0.8
+   },
+   "seasons": "SUAW",
+   "winter": "",
+   "cull_m": 45,
+   "wpo_m": 0,
+   "max_slope": 2.0,
+   "wetness": [
+    0.4,
+    1
+   ],
+   "scale": [
+    0.8,
+    1.2
+   ],
+   "align_to_ground": 1.0,
+   "shadow": 1,
+   "note": "",
+   "tris": 7080,
+   "width_cm": 30.1,
+   "height_cm": 7.7
+  },
+  {
+   "name": "SM_Moss_C",
+   "path": "/Game/Foliage/Under/SM_Moss_C.SM_Moss_C",
+   "plant": "flat moss carpet 70 cm",
+   "density": {
+    "OldForest": 8,
+    "TrailEdge": 6,
+    "Meadow": 0,
+    "AspenSlope": 0.5,
+    "LakeShore": 2,
+    "RiverBank": 0.3
+   },
+   "seasons": "SUAW",
+   "winter": "",
+   "cull_m": 60,
+   "wpo_m": 0,
+   "max_slope": 1.6,
+   "wetness": [
+    0.4,
+    1
+   ],
+   "scale": [
+    0.8,
+    1.2
+   ],
+   "align_to_ground": 1.0,
+   "shadow": 1,
+   "note": "",
+   "tris": 25290,
+   "width_cm": 75.1,
+   "height_cm": 6.4
+  },
+  {
+   "name": "SM_GrassTuft_A",
+   "path": "/Game/Foliage/Under/SM_GrassTuft_A.SM_GrassTuft_A",
+   "plant": "forest grass tuft 25 cm",
+   "density": {
+    "OldForest": 10,
+    "TrailEdge": 25,
+    "Meadow": 4,
+    "AspenSlope": 8,
+    "LakeShore": 14,
+    "RiverBank": 8
+   },
+   "seasons": "SUA",
+   "winter": "SM_GrassTuftDead_A",
+   "cull_m": 50,
+   "wpo_m": 18,
+   "max_slope": 1.0,
+   "wetness": [
+    0.2,
+    1.0
+   ],
+   "scale": [
+    0.8,
+    1.2
+   ],
+   "align_to_ground": 0.5,
+   "shadow": 0,
+   "note": "",
+   "tris": 920,
+   "width_cm": 43.0,
+   "height_cm": 21.7
+  },
+  {
+   "name": "SM_GrassTuft_B",
+   "path": "/Game/Foliage/Under/SM_GrassTuft_B.SM_GrassTuft_B",
+   "plant": "forest grass tuft 35 cm, fuller",
+   "density": {
+    "OldForest": 8,
+    "TrailEdge": 22,
+    "Meadow": 5,
+    "AspenSlope": 8,
+    "LakeShore": 14,
+    "RiverBank": 9
+   },
+   "seasons": "SUA",
+   "winter": "SM_GrassTuftDead_A",
+   "cull_m": 60,
+   "wpo_m": 20,
+   "max_slope": 1.0,
+   "wetness": [
+    0.2,
+    1.0
+   ],
+   "scale": [
+    0.8,
+    1.2
+   ],
+   "align_to_ground": 0.5,
+   "shadow": 0,
+   "note": "",
+   "tris": 1480,
+   "width_cm": 68.9,
+   "height_cm": 30.5
+  },
+  {
+   "name": "SM_GrassTuft_C",
+   "path": "/Game/Foliage/Under/SM_GrassTuft_C.SM_GrassTuft_C",
+   "plant": "thin fescue 15 cm",
+   "density": {
+    "OldForest": 12,
+    "TrailEdge": 25,
+    "Meadow": 6,
+    "AspenSlope": 10,
+    "LakeShore": 10,
+    "RiverBank": 8
+   },
+   "seasons": "SUA",
+   "winter": "SM_GrassTuftDead_A",
+   "cull_m": 40,
+   "wpo_m": 15,
+   "max_slope": 1.0,
+   "wetness": [
+    0.2,
+    1.0
+   ],
+   "scale": [
+    0.8,
+    1.2
+   ],
+   "align_to_ground": 0.6,
+   "shadow": 0,
+   "note": "",
+   "tris": 1000,
+   "width_cm": 35.1,
+   "height_cm": 14.1
+  },
+  {
+   "name": "SM_GrassTuftDead_A",
+   "path": "/Game/Foliage/Under/SM_GrassTuftDead_A.SM_GrassTuftDead_A",
+   "plant": "straw tuft, bent",
+   "density": {
+    "OldForest": 0,
+    "TrailEdge": 0,
+    "Meadow": 0,
+    "AspenSlope": 0,
+    "LakeShore": 0,
+    "RiverBank": 0
+   },
+   "seasons": "W",
+   "winter": "",
+   "cull_m": 50,
+   "wpo_m": 18,
+   "max_slope": 1.0,
+   "wetness": [
+    0.2,
+    1.0
+   ],
+   "scale": [
+    0.8,
+    1.2
+   ],
+   "align_to_ground": 0.5,
+   "shadow": 0,
+   "note": "",
+   "tris": 1120,
+   "width_cm": 53.0,
+   "height_cm": 18.4
+  },
+  {
+   "name": "SM_Sedge_A",
+   "path": "/Game/Foliage/Under/SM_Sedge_A.SM_Sedge_A",
+   "plant": "sedge clump 45 cm",
+   "density": {
+    "OldForest": 1,
+    "TrailEdge": 1,
+    "Meadow": 1,
+    "AspenSlope": 1,
+    "LakeShore": 22,
+    "RiverBank": 20
+   },
+   "seasons": "SUA",
+   "winter": "SM_SedgeDead_A",
+   "cull_m": 90,
+   "wpo_m": 25,
+   "max_slope": 0.7,
+   "wetness": [
+    0.5,
+    1
+   ],
+   "scale": [
+    0.8,
+    1.2
+   ],
+   "align_to_ground": 0.3,
+   "shadow": 0,
+   "note": "",
+   "tris": 3204,
+   "width_cm": 86.7,
+   "height_cm": 49.2
+  },
+  {
+   "name": "SM_Sedge_B",
+   "path": "/Game/Foliage/Under/SM_Sedge_B.SM_Sedge_B",
+   "plant": "sedge clump 60 cm",
+   "density": {
+    "OldForest": 0.5,
+    "TrailEdge": 1,
+    "Meadow": 1,
+    "AspenSlope": 1,
+    "LakeShore": 20,
+    "RiverBank": 18
+   },
+   "seasons": "SUA",
+   "winter": "SM_SedgeDead_A",
+   "cull_m": 100,
+   "wpo_m": 25,
+   "max_slope": 0.7,
+   "wetness": [
+    0.5,
+    1
+   ],
+   "scale": [
+    0.8,
+    1.2
+   ],
+   "align_to_ground": 0.3,
+   "shadow": 0,
+   "note": "",
+   "tris": 3564,
+   "width_cm": 125.6,
+   "height_cm": 65.4
+  },
+  {
+   "name": "SM_SedgeDead_A",
+   "path": "/Game/Foliage/Under/SM_SedgeDead_A.SM_SedgeDead_A",
+   "plant": "sedge, straw, arched over",
+   "density": {
+    "OldForest": 0,
+    "TrailEdge": 0,
+    "Meadow": 0,
+    "AspenSlope": 0,
+    "LakeShore": 0,
+    "RiverBank": 0
+   },
+   "seasons": "W",
+   "winter": "",
+   "cull_m": 90,
+   "wpo_m": 25,
+   "max_slope": 0.7,
+   "wetness": [
+    0.2,
+    1.0
+   ],
+   "scale": [
+    0.8,
+    1.2
+   ],
+   "align_to_ground": 0.3,
+   "shadow": 0,
+   "note": "",
+   "tris": 2520,
+   "width_cm": 104.1,
+   "height_cm": 42.2
+  },
+  {
+   "name": "SM_MeadowGrass_A",
+   "path": "/Game/Foliage/Under/SM_MeadowGrass_A.SM_MeadowGrass_A",
+   "plant": "meadow grass 95 cm, seed heads",
+   "density": {
+    "OldForest": 0,
+    "TrailEdge": 0,
+    "Meadow": 13,
+    "AspenSlope": 4,
+    "LakeShore": 4,
+    "RiverBank": 8
+   },
+   "seasons": "UA",
+   "winter": "SM_MeadowGrassDead_A",
+   "cull_m": 130,
+   "wpo_m": 30,
+   "max_slope": 0.9,
+   "wetness": [
+    0.2,
+    1.0
+   ],
+   "scale": [
+    0.8,
+    1.2
+   ],
+   "align_to_ground": 0.3,
+   "shadow": 0,
+   "note": "A-D mixed; all lean with one wind direction: keep the yaw within +-40 degrees of a slowly varying field",
+   "tris": 7682,
+   "width_cm": 107.1,
+   "height_cm": 104.7
+  },
+  {
+   "name": "SM_MeadowGrass_B",
+   "path": "/Game/Foliage/Under/SM_MeadowGrass_B.SM_MeadowGrass_B",
+   "plant": "meadow grass 75 cm, seed heads",
+   "density": {
+    "OldForest": 0,
+    "TrailEdge": 0,
+    "Meadow": 15,
+    "AspenSlope": 6,
+    "LakeShore": 5,
+    "RiverBank": 9
+   },
+   "seasons": "UA",
+   "winter": "SM_MeadowGrassDead_A",
+   "cull_m": 120,
+   "wpo_m": 30,
+   "max_slope": 0.9,
+   "wetness": [
+    0.2,
+    1.0
+   ],
+   "scale": [
+    0.8,
+    1.2
+   ],
+   "align_to_ground": 0.3,
+   "shadow": 0,
+   "note": "",
+   "tris": 6632,
+   "width_cm": 97.1,
+   "height_cm": 79.9
+  },
+  {
+   "name": "SM_MeadowGrass_C",
+   "path": "/Game/Foliage/Under/SM_MeadowGrass_C.SM_MeadowGrass_C",
+   "plant": "meadow grass 60 cm, only blades",
+   "density": {
+    "OldForest": 0,
+    "TrailEdge": 1,
+    "Meadow": 12,
+    "AspenSlope": 8,
+    "LakeShore": 8,
+    "RiverBank": 10
+   },
+   "seasons": "SUA",
+   "winter": "SM_MeadowGrassDead_B",
+   "cull_m": 100,
+   "wpo_m": 28,
+   "max_slope": 0.9,
+   "wetness": [
+    0.2,
+    1.0
+   ],
+   "scale": [
+    0.8,
+    1.2
+   ],
+   "align_to_ground": 0.3,
+   "shadow": 0,
+   "note": "",
+   "tris": 3000,
+   "width_cm": 105.7,
+   "height_cm": 56.1
+  },
+  {
+   "name": "SM_MeadowGrass_D",
+   "path": "/Game/Foliage/Under/SM_MeadowGrass_D.SM_MeadowGrass_D",
+   "plant": "meadow grass 110 cm, thin, tall heads",
+   "density": {
+    "OldForest": 0,
+    "TrailEdge": 0,
+    "Meadow": 9,
+    "AspenSlope": 3,
+    "LakeShore": 3,
+    "RiverBank": 5
+   },
+   "seasons": "UA",
+   "winter": "SM_MeadowGrassDead_A",
+   "cull_m": 140,
+   "wpo_m": 30,
+   "max_slope": 0.9,
+   "wetness": [
+    0.2,
+    1.0
+   ],
+   "scale": [
+    0.8,
+    1.2
+   ],
+   "align_to_ground": 0.3,
+   "shadow": 0,
+   "note": "",
+   "tris": 6668,
+   "width_cm": 101.1,
+   "height_cm": 119.7
+  },
+  {
+   "name": "SM_MeadowGrassDead_A",
+   "path": "/Game/Foliage/Under/SM_MeadowGrassDead_A.SM_MeadowGrassDead_A",
+   "plant": "straw grass, broken stems",
+   "density": {
+    "OldForest": 0,
+    "TrailEdge": 0,
+    "Meadow": 0,
+    "AspenSlope": 0,
+    "LakeShore": 0,
+    "RiverBank": 0
+   },
+   "seasons": "W",
+   "winter": "",
+   "cull_m": 120,
+   "wpo_m": 28,
+   "max_slope": 0.9,
+   "wetness": [
+    0.2,
+    1.0
+   ],
+   "scale": [
+    0.8,
+    1.2
+   ],
+   "align_to_ground": 0.3,
+   "shadow": 0,
+   "note": "",
+   "tris": 4646,
+   "width_cm": 101.7,
+   "height_cm": 71.7
+  },
+  {
+   "name": "SM_MeadowGrassDead_B",
+   "path": "/Game/Foliage/Under/SM_MeadowGrassDead_B.SM_MeadowGrassDead_B",
+   "plant": "straw grass, arched mat",
+   "density": {
+    "OldForest": 0,
+    "TrailEdge": 0,
+    "Meadow": 0,
+    "AspenSlope": 0,
+    "LakeShore": 0,
+    "RiverBank": 0
+   },
+   "seasons": "W",
+   "winter": "",
+   "cull_m": 100,
+   "wpo_m": 25,
+   "max_slope": 0.9,
+   "wetness": [
+    0.2,
+    1.0
+   ],
+   "scale": [
+    0.8,
+    1.2
+   ],
+   "align_to_ground": 0.3,
+   "shadow": 0,
+   "note": "",
+   "tris": 2800,
+   "width_cm": 96.5,
+   "height_cm": 37.2
+  },
+  {
+   "name": "SM_BunchGrass_A",
+   "path": "/Game/Foliage/Under/SM_BunchGrass_A.SM_BunchGrass_A",
+   "plant": "golden bunch grass 65 cm",
+   "density": {
+    "OldForest": 0,
+    "TrailEdge": 0.3,
+    "Meadow": 8,
+    "AspenSlope": 4,
+    "LakeShore": 5,
+    "RiverBank": 11
+   },
+   "seasons": "SUAW",
+   "winter": "",
+   "cull_m": 130,
+   "wpo_m": 28,
+   "max_slope": 1.0,
+   "wetness": [
+    0,
+    0.6
+   ],
+   "scale": [
+    0.8,
+    1.2
+   ],
+   "align_to_ground": 0.3,
+   "shadow": 0,
+   "note": "golden from late summer",
+   "tris": 3342,
+   "width_cm": 108.0,
+   "height_cm": 80.6
+  },
+  {
+   "name": "SM_BunchGrass_B",
+   "path": "/Game/Foliage/Under/SM_BunchGrass_B.SM_BunchGrass_B",
+   "plant": "golden bunch grass 45 cm",
+   "density": {
+    "OldForest": 0,
+    "TrailEdge": 0.3,
+    "Meadow": 9,
+    "AspenSlope": 5,
+    "LakeShore": 5,
+    "RiverBank": 11
+   },
+   "seasons": "SUAW",
+   "winter": "",
+   "cull_m": 110,
+   "wpo_m": 25,
+   "max_slope": 1.0,
+   "wetness": [
+    0,
+    0.6
+   ],
+   "scale": [
+    0.8,
+    1.2
+   ],
+   "align_to_ground": 0.3,
+   "shadow": 0,
+   "note": "",
+   "tris": 2562,
+   "width_cm": 79.5,
+   "height_cm": 55.3
+  },
+  {
+   "name": "SM_Reed_A",
+   "path": "/Game/Foliage/Under/SM_Reed_A.SM_Reed_A",
+   "plant": "lake reeds 130 cm",
+   "density": {
+    "OldForest": 0,
+    "TrailEdge": 0,
+    "Meadow": 0,
+    "AspenSlope": 0,
+    "LakeShore": 30,
+    "RiverBank": 8
+   },
+   "seasons": "SUA",
+   "winter": "SM_ReedDead_A",
+   "cull_m": 250,
+   "wpo_m": 40,
+   "max_slope": 0.3,
+   "wetness": [
+    0.9,
+    1
+   ],
+   "scale": [
+    0.8,
+    1.2
+   ],
+   "align_to_ground": 0.3,
+   "shadow": 1,
+   "note": "in 0-40 cm of water and on the wet edge; closed belts",
+   "tris": 3290,
+   "width_cm": 175.1,
+   "height_cm": 139.9
+  },
+  {
+   "name": "SM_Reed_B",
+   "path": "/Game/Foliage/Under/SM_Reed_B.SM_Reed_B",
+   "plant": "lake reeds 95 cm",
+   "density": {
+    "OldForest": 0,
+    "TrailEdge": 0,
+    "Meadow": 0,
+    "AspenSlope": 0,
+    "LakeShore": 40,
+    "RiverBank": 12
+   },
+   "seasons": "SUA",
+   "winter": "SM_ReedDead_B",
+   "cull_m": 220,
+   "wpo_m": 40,
+   "max_slope": 0.3,
+   "wetness": [
+    0.9,
+    1
+   ],
+   "scale": [
+    0.8,
+    1.2
+   ],
+   "align_to_ground": 0.3,
+   "shadow": 1,
+   "note": "",
+   "tris": 3318,
+   "width_cm": 144.0,
+   "height_cm": 101.0
+  },
+  {
+   "name": "SM_ReedDead_A",
+   "path": "/Game/Foliage/Under/SM_ReedDead_A.SM_ReedDead_A",
+   "plant": "reeds, straw, partly broken",
+   "density": {
+    "OldForest": 0,
+    "TrailEdge": 0,
+    "Meadow": 0,
+    "AspenSlope": 0,
+    "LakeShore": 0,
+    "RiverBank": 0
+   },
+   "seasons": "W",
+   "winter": "",
+   "cull_m": 250,
+   "wpo_m": 40,
+   "max_slope": 0.3,
+   "wetness": [
+    0.2,
+    1.0
+   ],
+   "scale": [
+    0.8,
+    1.2
+   ],
+   "align_to_ground": 0.3,
+   "shadow": 1,
+   "note": "",
+   "tris": 3290,
+   "width_cm": 198.7,
+   "height_cm": 126.3
+  },
+  {
+   "name": "SM_ReedDead_B",
+   "path": "/Game/Foliage/Under/SM_ReedDead_B.SM_ReedDead_B",
+   "plant": "reeds, straw, low",
+   "density": {
+    "OldForest": 0,
+    "TrailEdge": 0,
+    "Meadow": 0,
+    "AspenSlope": 0,
+    "LakeShore": 0,
+    "RiverBank": 0
+   },
+   "seasons": "W",
+   "winter": "",
+   "cull_m": 220,
+   "wpo_m": 40,
+   "max_slope": 0.3,
+   "wetness": [
+    0.2,
+    1.0
+   ],
+   "scale": [
+    0.8,
+    1.2
+   ],
+   "align_to_ground": 0.3,
+   "shadow": 1,
+   "note": "",
+   "tris": 3318,
+   "width_cm": 158.7,
+   "height_cm": 102.6
+  },
+  {
+   "name": "SM_Yarrow_A",
+   "path": "/Game/Foliage/Under/SM_Yarrow_A.SM_Yarrow_A",
+   "plant": "white yarrow 55 cm",
+   "density": {
+    "OldForest": 0,
+    "TrailEdge": 0.3,
+    "Meadow": 9,
+    "AspenSlope": 4,
+    "LakeShore": 2,
+    "RiverBank": 3
+   },
+   "seasons": "SUA",
+   "winter": "",
+   "cull_m": 70,
+   "wpo_m": 25,
+   "max_slope": 0.9,
+   "wetness": [
+    0.2,
+    1.0
+   ],
+   "scale": [
+    0.8,
+    1.2
+   ],
+   "align_to_ground": 0.3,
+   "shadow": 0,
+   "note": "flowers close with Bloom",
+   "tris": 7848,
+   "width_cm": 27.9,
+   "height_cm": 52.2
+  },
+  {
+   "name": "SM_Yarrow_B",
+   "path": "/Game/Foliage/Under/SM_Yarrow_B.SM_Yarrow_B",
+   "plant": "white yarrow 40 cm",
+   "density": {
+    "OldForest": 0,
+    "TrailEdge": 0.4,
+    "Meadow": 11,
+    "AspenSlope": 4,
+    "LakeShore": 2,
+    "RiverBank": 3
+   },
+   "seasons": "SUA",
+   "winter": "",
+   "cull_m": 60,
+   "wpo_m": 25,
+   "max_slope": 0.9,
+   "wetness": [
+    0.2,
+    1.0
+   ],
+   "scale": [
+    0.8,
+    1.2
+   ],
+   "align_to_ground": 0.3,
+   "shadow": 0,
+   "note": "",
+   "tris": 6852,
+   "width_cm": 28.1,
+   "height_cm": 37.7
+  },
+  {
+   "name": "SM_Lupine_A",
+   "path": "/Game/Foliage/Under/SM_Lupine_A.SM_Lupine_A",
+   "plant": "purple lupine 75 cm, four spikes",
+   "density": {
+    "OldForest": 0,
+    "TrailEdge": 0.2,
+    "Meadow": 7,
+    "AspenSlope": 5,
+    "LakeShore": 1,
+    "RiverBank": 2
+   },
+   "seasons": "SU",
+   "winter": "",
+   "cull_m": 100,
+   "wpo_m": 28,
+   "max_slope": 0.9,
+   "wetness": [
+    0.2,
+    1.0
+   ],
+   "scale": [
+    0.8,
+    1.2
+   ],
+   "align_to_ground": 0.3,
+   "shadow": 1,
+   "note": "drifts of 20-60",
+   "tris": 9355,
+   "width_cm": 57.5,
+   "height_cm": 70.8
+  },
+  {
+   "name": "SM_Lupine_B",
+   "path": "/Game/Foliage/Under/SM_Lupine_B.SM_Lupine_B",
+   "plant": "purple lupine 50 cm, two spikes",
+   "density": {
+    "OldForest": 0,
+    "TrailEdge": 0.2,
+    "Meadow": 8,
+    "AspenSlope": 5,
+    "LakeShore": 1,
+    "RiverBank": 2
+   },
+   "seasons": "SU",
+   "winter": "",
+   "cull_m": 80,
+   "wpo_m": 25,
+   "max_slope": 0.9,
+   "wetness": [
+    0.2,
+    1.0
+   ],
+   "scale": [
+    0.8,
+    1.2
+   ],
+   "align_to_ground": 0.3,
+   "shadow": 1,
+   "note": "",
+   "tris": 4970,
+   "width_cm": 45.4,
+   "height_cm": 48.8
+  },
+  {
+   "name": "SM_Buttercup_A",
+   "path": "/Game/Foliage/Under/SM_Buttercup_A.SM_Buttercup_A",
+   "plant": "yellow buttercup 35 cm",
+   "density": {
+    "OldForest": 0,
+    "TrailEdge": 1,
+    "Meadow": 16,
+    "AspenSlope": 7,
+    "LakeShore": 4,
+    "RiverBank": 4
+   },
+   "seasons": "SU",
+   "winter": "",
+   "cull_m": 50,
+   "wpo_m": 20,
+   "max_slope": 0.9,
+   "wetness": [
+    0.2,
+    1.0
+   ],
+   "scale": [
+    0.8,
+    1.2
+   ],
+   "align_to_ground": 0.3,
+   "shadow": 0,
+   "note": "",
+   "tris": 1557,
+   "width_cm": 26.3,
+   "height_cm": 33.7
+  },
+  {
+   "name": "SM_Buttercup_B",
+   "path": "/Game/Foliage/Under/SM_Buttercup_B.SM_Buttercup_B",
+   "plant": "yellow buttercup 22 cm",
+   "density": {
+    "OldForest": 0,
+    "TrailEdge": 1,
+    "Meadow": 14,
+    "AspenSlope": 7,
+    "LakeShore": 4,
+    "RiverBank": 4
+   },
+   "seasons": "SU",
+   "winter": "",
+   "cull_m": 45,
+   "wpo_m": 18,
+   "max_slope": 0.9,
+   "wetness": [
+    0.2,
+    1.0
+   ],
+   "scale": [
+    0.8,
+    1.2
+   ],
+   "align_to_ground": 0.3,
+   "shadow": 0,
+   "note": "",
+   "tris": 1326,
+   "width_cm": 25.7,
+   "height_cm": 19.6
+  },
+  {
+   "name": "SM_Daisy_A",
+   "path": "/Game/Foliage/Under/SM_Daisy_A.SM_Daisy_A",
+   "plant": "small daisies 18 cm",
+   "density": {
+    "OldForest": 0,
+    "TrailEdge": 0.5,
+    "Meadow": 9,
+    "AspenSlope": 4,
+    "LakeShore": 2,
+    "RiverBank": 2
+   },
+   "seasons": "SU",
+   "winter": "",
+   "cull_m": 40,
+   "wpo_m": 15,
+   "max_slope": 0.9,
+   "wetness": [
+    0.2,
+    1.0
+   ],
+   "scale": [
+    0.8,
+    1.2
+   ],
+   "align_to_ground": 0.3,
+   "shadow": 0,
+   "note": "",
+   "tris": 618,
+   "width_cm": 13.6,
+   "height_cm": 17.1
+  },
+  {
+   "name": "SM_Clover_A",
+   "path": "/Game/Foliage/Under/SM_Clover_A.SM_Clover_A",
+   "plant": "clover patch 35 cm",
+   "density": {
+    "OldForest": 0,
+    "TrailEdge": 2,
+    "Meadow": 10,
+    "AspenSlope": 6,
+    "LakeShore": 5,
+    "RiverBank": 3
+   },
+   "seasons": "SUA",
+   "winter": "",
+   "cull_m": 35,
+   "wpo_m": 12,
+   "max_slope": 0.9,
+   "wetness": [
+    0.2,
+    1.0
+   ],
+   "scale": [
+    0.8,
+    1.2
+   ],
+   "align_to_ground": 0.8,
+   "shadow": 0,
+   "note": "",
+   "tris": 5875,
+   "width_cm": 40.4,
+   "height_cm": 14.5
+  },
+  {
+   "name": "SM_Herb_A",
+   "path": "/Game/Foliage/Under/SM_Herb_A.SM_Herb_A",
+   "plant": "plantain rosette",
+   "density": {
+    "OldForest": 0,
+    "TrailEdge": 3,
+    "Meadow": 6,
+    "AspenSlope": 4,
+    "LakeShore": 3,
+    "RiverBank": 4
+   },
+   "seasons": "SUA",
+   "winter": "",
+   "cull_m": 35,
+   "wpo_m": 12,
+   "max_slope": 0.9,
+   "wetness": [
+    0.2,
+    1.0
+   ],
+   "scale": [
+    0.8,
+    1.2
+   ],
+   "align_to_ground": 0.7,
+   "shadow": 0,
+   "note": "",
+   "tris": 750,
+   "width_cm": 29.5,
+   "height_cm": 27.5
+  },
+  {
+   "name": "SM_Herb_B",
+   "path": "/Game/Foliage/Under/SM_Herb_B.SM_Herb_B",
+   "plant": "wild strawberry",
+   "density": {
+    "OldForest": 1,
+    "TrailEdge": 4,
+    "Meadow": 5,
+    "AspenSlope": 6,
+    "LakeShore": 2,
+    "RiverBank": 2
+   },
+   "seasons": "SUA",
+   "winter": "",
+   "cull_m": 35,
+   "wpo_m": 12,
+   "max_slope": 0.9,
+   "wetness": [
+    0.2,
+    1.0
+   ],
+   "scale": [
+    0.8,
+    1.2
+   ],
+   "align_to_ground": 0.7,
+   "shadow": 0,
+   "note": "",
+   "tris": 2310,
+   "width_cm": 32.3,
+   "height_cm": 7.5
+  },
+  {
+   "name": "SM_Herb_C",
+   "path": "/Game/Foliage/Under/SM_Herb_C.SM_Herb_C",
+   "plant": "violet leaves",
+   "density": {
+    "OldForest": 4,
+    "TrailEdge": 5,
+    "Meadow": 1,
+    "AspenSlope": 5,
+    "LakeShore": 2,
+    "RiverBank": 1
+   },
+   "seasons": "SUA",
+   "winter": "",
+   "cull_m": 35,
+   "wpo_m": 12,
+   "max_slope": 0.9,
+   "wetness": [
+    0.2,
+    1.0
+   ],
+   "scale": [
+    0.8,
+    1.2
+   ],
+   "align_to_ground": 0.7,
+   "shadow": 0,
+   "note": "",
+   "tris": 1632,
+   "width_cm": 26.7,
+   "height_cm": 7.1
+  },
+  {
+   "name": "SM_Sward_A",
+   "path": "/Game/Foliage/Under/SM_Sward_A.SM_Sward_A",
+   "plant": "closed meadow grass, 1.8 m patch, straw heads",
+   "density": {
+    "OldForest": 0,
+    "TrailEdge": 0,
+    "Meadow": 40,
+    "AspenSlope": 15,
+    "LakeShore": 4,
+    "RiverBank": 9
+   },
+   "seasons": "SUA",
+   "winter": "SM_SwardDead_A",
+   "cull_m": 190,
+   "wpo_m": 32,
+   "max_slope": 0.9,
+   "wetness": [
+    0.2,
+    1.0
+   ],
+   "scale": [
+    0.8,
+    1.15
+   ],
+   "align_to_ground": 0.7,
+   "shadow": 1,
+   "note": "open country: Open() in DinoScatter.cpp; leans toward +X",
+   "tris": 16574,
+   "width_cm": 218.2,
+   "height_cm": 82.1
+  },
+  {
+   "name": "SM_Sward_B",
+   "path": "/Game/Foliage/Under/SM_Sward_B.SM_Sward_B",
+   "plant": "closed meadow grass, leafy, green",
+   "density": {
+    "OldForest": 0,
+    "TrailEdge": 4,
+    "Meadow": 30,
+    "AspenSlope": 38,
+    "LakeShore": 14,
+    "RiverBank": 20
+   },
+   "seasons": "SUA",
+   "winter": "SM_SwardDead_A",
+   "cull_m": 190,
+   "wpo_m": 32,
+   "max_slope": 0.9,
+   "wetness": [
+    0.2,
+    1.0
+   ],
+   "scale": [
+    0.8,
+    1.15
+   ],
+   "align_to_ground": 0.7,
+   "shadow": 1,
+   "note": "",
+   "tris": 12202,
+   "width_cm": 210.7,
+   "height_cm": 71.5
+  },
+  {
+   "name": "SM_Sward_C",
+   "path": "/Game/Foliage/Under/SM_Sward_C.SM_Sward_C",
+   "plant": "fine dry fescue with pale heads",
+   "density": {
+    "OldForest": 0,
+    "TrailEdge": 0,
+    "Meadow": 26,
+    "AspenSlope": 14,
+    "LakeShore": 4,
+    "RiverBank": 15
+   },
+   "seasons": "SUA",
+   "winter": "SM_SwardDead_A",
+   "cull_m": 190,
+   "wpo_m": 32,
+   "max_slope": 1.0,
+   "wetness": [
+    0.2,
+    1.0
+   ],
+   "scale": [
+    0.8,
+    1.2
+   ],
+   "align_to_ground": 0.7,
+   "shadow": 1,
+   "note": "",
+   "tris": 11008,
+   "width_cm": 185.6,
+   "height_cm": 60.1
+  },
+  {
+   "name": "SM_Sward_D",
+   "path": "/Game/Foliage/Under/SM_Sward_D.SM_Sward_D",
+   "plant": "low grass with clover and strawberry",
+   "density": {
+    "OldForest": 0,
+    "TrailEdge": 8,
+    "Meadow": 14,
+    "AspenSlope": 38,
+    "LakeShore": 14,
+    "RiverBank": 10
+   },
+   "seasons": "SUA",
+   "winter": "SM_SwardDead_B",
+   "cull_m": 120,
+   "wpo_m": 25,
+   "max_slope": 1.0,
+   "wetness": [
+    0.2,
+    1.0
+   ],
+   "scale": [
+    0.8,
+    1.2
+   ],
+   "align_to_ground": 0.8,
+   "shadow": 1,
+   "note": "",
+   "tris": 13127,
+   "width_cm": 185.3,
+   "height_cm": 33.6
+  },
+  {
+   "name": "SM_SwardDead_A",
+   "path": "/Game/Foliage/Under/SM_SwardDead_A.SM_SwardDead_A",
+   "plant": "straw, laid over, with old heads",
+   "density": {
+    "OldForest": 0,
+    "TrailEdge": 0,
+    "Meadow": 0,
+    "AspenSlope": 0,
+    "LakeShore": 0.01,
+    "RiverBank": 0
+   },
+   "seasons": "W",
+   "winter": "",
+   "cull_m": 160,
+   "wpo_m": 28,
+   "max_slope": 0.9,
+   "wetness": [
+    0.2,
+    1.0
+   ],
+   "scale": [
+    0.8,
+    1.2
+   ],
+   "align_to_ground": 0.3,
+   "shadow": 0,
+   "note": "",
+   "tris": 8756,
+   "width_cm": 228.1,
+   "height_cm": 65.8
+  },
+  {
+   "name": "SM_SwardDead_B",
+   "path": "/Game/Foliage/Under/SM_SwardDead_B.SM_SwardDead_B",
+   "plant": "straw, low",
+   "density": {
+    "OldForest": 0,
+    "TrailEdge": 0,
+    "Meadow": 0,
+    "AspenSlope": 0,
+    "LakeShore": 0,
+    "RiverBank": 0
+   },
+   "seasons": "W",
+   "winter": "",
+   "cull_m": 110,
+   "wpo_m": 25,
+   "max_slope": 0.9,
+   "wetness": [
+    0.2,
+    1.0
+   ],
+   "scale": [
+    0.8,
+    1.2
+   ],
+   "align_to_ground": 0.3,
+   "shadow": 0,
+   "note": "",
+   "tris": 6080,
+   "width_cm": 203.5,
+   "height_cm": 28.6
+  },
+  {
+   "name": "SM_Turf_A",
+   "path": "/Game/Foliage/Under/SM_Turf_A.SM_Turf_A",
+   "plant": "short grass 15 cm with clover, 1.4 m",
+   "density": {
+    "OldForest": 0,
+    "TrailEdge": 30,
+    "Meadow": 3,
+    "AspenSlope": 8,
+    "LakeShore": 12,
+    "RiverBank": 5
+   },
+   "seasons": "SUA",
+   "winter": "SM_TurfDead_A",
+   "cull_m": 70,
+   "wpo_m": 12,
+   "max_slope": 1.0,
+   "wetness": [
+    0.2,
+    1.0
+   ],
+   "scale": [
+    0.8,
+    1.2
+   ],
+   "align_to_ground": 0.95,
+   "shadow": 0,
+   "note": "",
+   "tris": 24251,
+   "width_cm": 137.7,
+   "height_cm": 11.9
+  },
+  {
+   "name": "SM_Turf_B",
+   "path": "/Game/Foliage/Under/SM_Turf_B.SM_Turf_B",
+   "plant": "short grass 25 cm with herbs, 1.4 m",
+   "density": {
+    "OldForest": 0,
+    "TrailEdge": 26,
+    "Meadow": 5,
+    "AspenSlope": 22,
+    "LakeShore": 18,
+    "RiverBank": 9
+   },
+   "seasons": "SUA",
+   "winter": "SM_TurfDead_A",
+   "cull_m": 90,
+   "wpo_m": 16,
+   "max_slope": 1.1,
+   "wetness": [
+    0.2,
+    1.0
+   ],
+   "scale": [
+    0.8,
+    1.25
+   ],
+   "align_to_ground": 0.9,
+   "shadow": 1,
+   "note": "",
+   "tris": 17523,
+   "width_cm": 139.1,
+   "height_cm": 22.1
+  },
+  {
+   "name": "SM_TurfDead_A",
+   "path": "/Game/Foliage/Under/SM_TurfDead_A.SM_TurfDead_A",
+   "plant": "short straw",
+   "density": {
+    "OldForest": 0,
+    "TrailEdge": 0,
+    "Meadow": 0,
+    "AspenSlope": 0,
+    "LakeShore": 0,
+    "RiverBank": 0
+   },
+   "seasons": "W",
+   "winter": "",
+   "cull_m": 70,
+   "wpo_m": 12,
+   "max_slope": 1.0,
+   "wetness": [
+    0.2,
+    1.0
+   ],
+   "scale": [
+    0.8,
+    1.2
+   ],
+   "align_to_ground": 0.3,
+   "shadow": 0,
+   "note": "",
+   "tris": 10800,
+   "width_cm": 156.4,
+   "height_cm": 16.3
+  },
+  {
+   "name": "SM_Umbel_A",
+   "path": "/Game/Foliage/Under/SM_Umbel_A.SM_Umbel_A",
+   "plant": "cow parsnip 90 cm, white umbels",
+   "density": {
+    "OldForest": 0,
+    "TrailEdge": 0.2,
+    "Meadow": 5,
+    "AspenSlope": 3,
+    "LakeShore": 1,
+    "RiverBank": 1.5
+   },
+   "seasons": "SU",
+   "winter": "",
+   "cull_m": 150,
+   "wpo_m": 30,
+   "max_slope": 0.9,
+   "wetness": [
+    0.2,
+    1.0
+   ],
+   "scale": [
+    0.8,
+    1.2
+   ],
+   "align_to_ground": 0.3,
+   "shadow": 0,
+   "note": "groups of 3-9 in the meadow",
+   "tris": 16670,
+   "width_cm": 73.8,
+   "height_cm": 93.4
+  },
+  {
+   "name": "SM_Umbel_B",
+   "path": "/Game/Foliage/Under/SM_Umbel_B.SM_Umbel_B",
+   "plant": "cow parsnip 60 cm",
+   "density": {
+    "OldForest": 0,
+    "TrailEdge": 0.2,
+    "Meadow": 6,
+    "AspenSlope": 4,
+    "LakeShore": 1.5,
+    "RiverBank": 1.5
+   },
+   "seasons": "SU",
+   "winter": "",
+   "cull_m": 130,
+   "wpo_m": 28,
+   "max_slope": 0.9,
+   "wetness": [
+    0.2,
+    1.0
+   ],
+   "scale": [
+    0.8,
+    1.2
+   ],
+   "align_to_ground": 0.3,
+   "shadow": 0,
+   "note": "",
+   "tris": 14914,
+   "width_cm": 71.9,
+   "height_cm": 63.4
+  },
+  {
+   "name": "SM_AspenLeaf_A",
+   "path": "/Game/Foliage/Under/SM_AspenLeaf_A.SM_AspenLeaf_A",
+   "plant": "one fallen aspen leaf",
+   "density": {
+    "OldForest": 0,
+    "TrailEdge": 0,
+    "Meadow": 0,
+    "AspenSlope": 0,
+    "LakeShore": 0,
+    "RiverBank": 0
+   },
+   "seasons": "AW",
+   "winter": "",
+   "cull_m": 20,
+   "wpo_m": 0,
+   "max_slope": 2.0,
+   "wetness": [
+    0.2,
+    1.0
+   ],
+   "scale": [
+    0.8,
+    1.2
+   ],
+   "align_to_ground": 1.0,
+   "shadow": 0,
+   "note": "for logs, stones, camp table; use the groups on the ground",
+   "tris": 16,
+   "width_cm": 4.9,
+   "height_cm": 3.1
+  },
+  {
+   "name": "SM_AspenLeaves_A",
+   "path": "/Game/Foliage/Under/SM_AspenLeaves_A.SM_AspenLeaves_A",
+   "plant": "fallen aspen leaves, 80 cm",
+   "density": {
+    "OldForest": 0.5,
+    "TrailEdge": 3,
+    "Meadow": 2,
+    "AspenSlope": 60,
+    "LakeShore": 3,
+    "RiverBank": 3
+   },
+   "seasons": "AW",
+   "winter": "",
+   "cull_m": 45,
+   "wpo_m": 0,
+   "max_slope": 1.2,
+   "wetness": [
+    0.2,
+    1.0
+   ],
+   "scale": [
+    0.8,
+    1.2
+   ],
+   "align_to_ground": 1.0,
+   "shadow": 0,
+   "note": "number of instances follows EnvMisc.FallenLeaves near aspens",
+   "tris": 1058,
+   "width_cm": 95.5,
+   "height_cm": 5.9
+  },
+  {
+   "name": "SM_AspenLeaves_B",
+   "path": "/Game/Foliage/Under/SM_AspenLeaves_B.SM_AspenLeaves_B",
+   "plant": "fallen aspen leaves, loose",
+   "density": {
+    "OldForest": 0.5,
+    "TrailEdge": 4,
+    "Meadow": 3,
+    "AspenSlope": 50,
+    "LakeShore": 4,
+    "RiverBank": 4
+   },
+   "seasons": "AW",
+   "winter": "",
+   "cull_m": 45,
+   "wpo_m": 0,
+   "max_slope": 1.2,
+   "wetness": [
+    0.2,
+    1.0
+   ],
+   "scale": [
+    0.8,
+    1.2
+   ],
+   "align_to_ground": 1.0,
+   "shadow": 0,
+   "note": "",
+   "tris": 368,
+   "width_cm": 89.3,
+   "height_cm": 5.0
+  },
+  {
+   "name": "SM_BrownLeaves_A",
+   "path": "/Game/Foliage/Under/SM_BrownLeaves_A.SM_BrownLeaves_A",
+   "plant": "old brown leaves, 70 cm",
+   "density": {
+    "OldForest": 6,
+    "TrailEdge": 8,
+    "Meadow": 0.5,
+    "AspenSlope": 15,
+    "LakeShore": 4,
+    "RiverBank": 2
+   },
+   "seasons": "SUAW",
+   "winter": "",
+   "cull_m": 35,
+   "wpo_m": 0,
+   "max_slope": 1.2,
+   "wetness": [
+    0.2,
+    1.0
+   ],
+   "scale": [
+    0.8,
+    1.2
+   ],
+   "align_to_ground": 1.0,
+   "shadow": 0,
+   "note": "",
+   "tris": 419,
+   "width_cm": 73.3,
+   "height_cm": 5.3
+  },
+  {
+   "name": "SM_Litter_A",
+   "path": "/Game/Foliage/Under/SM_Litter_A.SM_Litter_A",
+   "plant": "fir needles and twigs, 80 cm",
+   "density": {
+    "OldForest": 45,
+    "TrailEdge": 35,
+    "Meadow": 0,
+    "AspenSlope": 5,
+    "LakeShore": 8,
+    "RiverBank": 0
+   },
+   "seasons": "SUAW",
+   "winter": "",
+   "cull_m": 30,
+   "wpo_m": 0,
+   "max_slope": 1.2,
+   "wetness": [
+    0.2,
+    1.0
+   ],
+   "scale": [
+    0.8,
+    1.2
+   ],
+   "align_to_ground": 1.0,
+   "shadow": 0,
+   "note": "under conifers and on the trail",
+   "tris": 1880,
+   "width_cm": 87.3,
+   "height_cm": 1.5
+  },
+  {
+   "name": "SM_Litter_B",
+   "path": "/Game/Foliage/Under/SM_Litter_B.SM_Litter_B",
+   "plant": "twigs and bark crumbs, 80 cm",
+   "density": {
+    "OldForest": 25,
+    "TrailEdge": 25,
+    "Meadow": 0,
+    "AspenSlope": 8,
+    "LakeShore": 6,
+    "RiverBank": 1
+   },
+   "seasons": "SUAW",
+   "winter": "",
+   "cull_m": 35,
+   "wpo_m": 0,
+   "max_slope": 1.2,
+   "wetness": [
+    0.2,
+    1.0
+   ],
+   "scale": [
+    0.8,
+    1.2
+   ],
+   "align_to_ground": 1.0,
+   "shadow": 0,
+   "note": "",
+   "tris": 2120,
+   "width_cm": 92.1,
+   "height_cm": 1.7
+  },
+  {
+   "name": "SM_Cone_A",
+   "path": "/Game/Foliage/Under/SM_Cone_A.SM_Cone_A",
+   "plant": "Douglas fir cone",
+   "density": {
+    "OldForest": 12,
+    "TrailEdge": 8,
+    "Meadow": 0,
+    "AspenSlope": 0.5,
+    "LakeShore": 2,
+    "RiverBank": 0
+   },
+   "seasons": "SUAW",
+   "winter": "",
+   "cull_m": 25,
+   "wpo_m": 0,
+   "max_slope": 1.0,
+   "wetness": [
+    0.2,
+    1.0
+   ],
+   "scale": [
+    0.8,
+    1.2
+   ],
+   "align_to_ground": 1.0,
+   "shadow": 0,
+   "note": "",
+   "tris": 650,
+   "width_cm": 7.6,
+   "height_cm": 3.8
+  },
+  {
+   "name": "SM_ConeGroup_A",
+   "path": "/Game/Foliage/Under/SM_ConeGroup_A.SM_ConeGroup_A",
+   "plant": "five cones, 60 cm",
+   "density": {
+    "OldForest": 3,
+    "TrailEdge": 1.5,
+    "Meadow": 0,
+    "AspenSlope": 0,
+    "LakeShore": 0.3,
+    "RiverBank": 0
+   },
+   "seasons": "SUAW",
+   "winter": "",
+   "cull_m": 30,
+   "wpo_m": 0,
+   "max_slope": 1.0,
+   "wetness": [
+    0.2,
+    1.0
+   ],
+   "scale": [
+    0.8,
+    1.2
+   ],
+   "align_to_ground": 1.0,
+   "shadow": 0,
+   "note": "",
+   "tris": 3250,
+   "width_cm": 55.2,
+   "height_cm": 3.8
+  },
+  {
+   "name": "SM_DeadBranch_A",
+   "path": "/Game/Foliage/Under/SM_DeadBranch_A.SM_DeadBranch_A",
+   "plant": "dead branch 1.8 m, forked",
+   "density": {
+    "OldForest": 2.0,
+    "TrailEdge": 1.2,
+    "Meadow": 0,
+    "AspenSlope": 0.8,
+    "LakeShore": 1.2,
+    "RiverBank": 0.8
+   },
+   "seasons": "SUAW",
+   "winter": "",
+   "cull_m": 110,
+   "wpo_m": 0,
+   "max_slope": 1.0,
+   "wetness": [
+    0.2,
+    1.0
+   ],
+   "scale": [
+    0.8,
+    1.2
+   ],
+   "align_to_ground": 1.0,
+   "shadow": 1,
+   "note": "",
+   "tris": 3638,
+   "width_cm": 177.1,
+   "height_cm": 32.4
+  },
+  {
+   "name": "SM_DeadBranch_B",
+   "path": "/Game/Foliage/Under/SM_DeadBranch_B.SM_DeadBranch_B",
+   "plant": "dead branch 1.1 m",
+   "density": {
+    "OldForest": 3.0,
+    "TrailEdge": 2.0,
+    "Meadow": 0,
+    "AspenSlope": 1.0,
+    "LakeShore": 1.5,
+    "RiverBank": 0.8
+   },
+   "seasons": "SUAW",
+   "winter": "",
+   "cull_m": 80,
+   "wpo_m": 0,
+   "max_slope": 1.0,
+   "wetness": [
+    0.2,
+    1.0
+   ],
+   "scale": [
+    0.8,
+    1.2
+   ],
+   "align_to_ground": 1.0,
+   "shadow": 1,
+   "note": "",
+   "tris": 1180,
+   "width_cm": 103.0,
+   "height_cm": 21.2
+  },
+  {
+   "name": "SM_DeadBranch_C",
+   "path": "/Game/Foliage/Under/SM_DeadBranch_C.SM_DeadBranch_C",
+   "plant": "thin fir twig 0.6 m",
+   "density": {
+    "OldForest": 6.0,
+    "TrailEdge": 5.0,
+    "Meadow": 0,
+    "AspenSlope": 1.5,
+    "LakeShore": 1.5,
+    "RiverBank": 0.5
+   },
+   "seasons": "SUAW",
+   "winter": "",
+   "cull_m": 50,
+   "wpo_m": 0,
+   "max_slope": 1.0,
+   "wetness": [
+    0.2,
+    1.0
+   ],
+   "scale": [
+    0.8,
+    1.2
+   ],
+   "align_to_ground": 1.0,
+   "shadow": 0,
+   "note": "",
+   "tris": 1114,
+   "width_cm": 56.9,
+   "height_cm": 8.0
+  }
+ ]
+}

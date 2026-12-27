@@ -1,0 +1,497 @@
+{
+ "assets": [
+  {
+   "type": "object",
+   "class": "SubsurfaceProfile",
+   "path": "/Game/Dinos/Common/SSP_DinoSkin",
+   "props": {
+    "Settings.bEnableBurley": true,
+    "Settings.SurfaceAlbedo": "(R=0.42,G=0.30,B=0.22,A=1.0)",
+    "Settings.MeanFreePathColor": "(R=1.0,G=0.32,B=0.18,A=1.0)",
+    "Settings.MeanFreePathDistance": 0.55,
+    "Settings.Roughness0": 0.8,
+    "Settings.Roughness1": 1.3,
+    "Settings.LobeMix": 0.8
+   }
+  },
+  {
+   "type": "material",
+   "path": "/Game/Dinos/Common/M_DinoSkin",
+   "model": "MSM_SubsurfaceProfile",
+   "props": {
+    "SubsurfaceProfile": "/Game/Dinos/Common/SSP_DinoSkin.SSP_DinoSkin"
+   },
+   "usage": [
+    "SkeletalMesh",
+    "Nanite"
+   ],
+   "nodes": {
+    "uv": {
+     "class": "TextureCoordinate"
+    },
+    "pre": {
+     "class": "PreSkinnedPosition"
+    },
+    "ref": {
+     "class": "VertexInterpolator",
+     "in": {
+      "VS": "pre"
+     }
+    },
+    "tc": {
+     "texture": "Color",
+     "default": "/Engine/EngineResources/WhiteSquareTexture.WhiteSquareTexture"
+    },
+    "tn": {
+     "texture": "Normal",
+     "default": "/Engine/EngineMaterials/DefaultNormal.DefaultNormal"
+    },
+    "tm": {
+     "texture": "Mask",
+     "default": "/Engine/EngineResources/WhiteSquareTexture.WhiteSquareTexture"
+    },
+    "tr": {
+     "texture": "Region",
+     "default": "/Engine/EngineResources/Black.Black"
+    },
+    "td": {
+     "texture": "Detail",
+     "default": "/Engine/EngineMaterials/DefaultNormal.DefaultNormal"
+    },
+    "look": {
+     "vector": "Look",
+     "default": [
+      24,
+      0.6,
+      1,
+      0.25
+     ]
+    },
+    "base": {
+     "vector": "Base",
+     "default": [
+      1,
+      1,
+      1,
+      0
+     ]
+    },
+    "var1": {
+     "vector": "Var1",
+     "default": [
+      0.75,
+      0.8,
+      0.9,
+      0.85
+     ]
+    },
+    "var2": {
+     "vector": "Var2",
+     "default": [
+      1.2,
+      1.05,
+      0.7,
+      1.1
+     ]
+    },
+    "var3": {
+     "vector": "Var3",
+     "default": [
+      1.5,
+      0.6,
+      0.45,
+      0.7
+     ]
+    },
+    "ground": {
+     "mpc": "EnvGround"
+    },
+    "wetline": {
+     "scalar": "WetLine",
+     "default": 0.0,
+     "cpd": 0
+    },
+    "rainwet": {
+     "scalar": "RainWet",
+     "default": 0.0,
+     "cpd": 1
+    },
+    "mudline": {
+     "scalar": "MudLine",
+     "default": 0.0,
+     "cpd": 2
+    },
+    "snow": {
+     "scalar": "Snow",
+     "default": 0.0,
+     "cpd": 3
+    },
+    "dust": {
+     "scalar": "Dust",
+     "default": 0.0,
+     "cpd": 4
+    },
+    "variant": {
+     "scalar": "Variant",
+     "default": 0.0,
+     "cpd": 5
+    },
+    "shift": {
+     "scalar": "Shift",
+     "default": 0.0,
+     "cpd": 6
+    },
+    "age": {
+     "scalar": "Age",
+     "default": 1.0,
+     "cpd": 7
+    },
+    "count": {
+     "scalar": "WoundCount",
+     "default": 0.0,
+     "cpd": 11
+    },
+    "w0": {
+     "vector": "Wound0",
+     "default": [
+      0,
+      0,
+      -9999,
+      0
+     ]
+    },
+    "b0": {
+     "vector": "WoundB0",
+     "default": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "w1": {
+     "vector": "Wound1",
+     "default": [
+      0,
+      0,
+      -9999,
+      0
+     ]
+    },
+    "b1": {
+     "vector": "WoundB1",
+     "default": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "w2": {
+     "vector": "Wound2",
+     "default": [
+      0,
+      0,
+      -9999,
+      0
+     ]
+    },
+    "b2": {
+     "vector": "WoundB2",
+     "default": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "w3": {
+     "vector": "Wound3",
+     "default": [
+      0,
+      0,
+      -9999,
+      0
+     ]
+    },
+    "b3": {
+     "vector": "WoundB3",
+     "default": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "w4": {
+     "vector": "Wound4",
+     "default": [
+      0,
+      0,
+      -9999,
+      0
+     ]
+    },
+    "b4": {
+     "vector": "WoundB4",
+     "default": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "w5": {
+     "vector": "Wound5",
+     "default": [
+      0,
+      0,
+      -9999,
+      0
+     ]
+    },
+    "b5": {
+     "vector": "WoundB5",
+     "default": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "w6": {
+     "vector": "Wound6",
+     "default": [
+      0,
+      0,
+      -9999,
+      0
+     ]
+    },
+    "b6": {
+     "vector": "WoundB6",
+     "default": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "w7": {
+     "vector": "Wound7",
+     "default": [
+      0,
+      0,
+      -9999,
+      0
+     ]
+    },
+    "b7": {
+     "vector": "WoundB7",
+     "default": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "skin": {
+     "custom": "return DS_Skin(Parameters, UV, Ref, ColorT, NormalT, MaskT, RegionT, DetailT, Look, Base, Var1, Var2, Var3, WetLine, RainWet, MudLine, Snow, Dust, Variant, Shift, Age, Count, Ground, W0, B0, W1, B1, W2, B2, W3, B3, W4, B4, W5, B5, W6, B6, W7, B7, OutNormal, OutRough, OutSpec, OutAO, OutScatter);",
+     "include": [
+      "/DinoHunter/DinoSkin.ush"
+     ],
+     "out": "float3",
+     "in": {
+      "UV": "uv",
+      "Ref": "ref",
+      "ColorT": "tc",
+      "NormalT": "tn",
+      "MaskT": "tm",
+      "RegionT": "tr",
+      "DetailT": "td",
+      "Look": "look.RGBA",
+      "Base": "base.RGBA",
+      "Var1": "var1.RGBA",
+      "Var2": "var2.RGBA",
+      "Var3": "var3.RGBA",
+      "WetLine": "wetline",
+      "RainWet": "rainwet",
+      "MudLine": "mudline",
+      "Snow": "snow",
+      "Dust": "dust",
+      "Variant": "variant",
+      "Shift": "shift",
+      "Age": "age",
+      "Count": "count",
+      "Ground": "ground",
+      "W0": "w0.RGBA",
+      "B0": "b0.RGBA",
+      "W1": "w1.RGBA",
+      "B1": "b1.RGBA",
+      "W2": "w2.RGBA",
+      "B2": "b2.RGBA",
+      "W3": "w3.RGBA",
+      "B3": "b3.RGBA",
+      "W4": "w4.RGBA",
+      "B4": "b4.RGBA",
+      "W5": "w5.RGBA",
+      "B5": "b5.RGBA",
+      "W6": "w6.RGBA",
+      "B6": "b6.RGBA",
+      "W7": "w7.RGBA",
+      "B7": "b7.RGBA"
+     },
+     "outs": {
+      "OutNormal": "float3",
+      "OutRough": "float",
+      "OutSpec": "float",
+      "OutAO": "float",
+      "OutScatter": "float"
+     }
+    }
+   },
+   "pins": {
+    "BaseColor": "skin",
+    "Normal": "skin.OutNormal",
+    "Roughness": "skin.OutRough",
+    "Specular": "skin.OutSpec",
+    "AmbientOcclusion": "skin.OutAO",
+    "Opacity": "skin.OutScatter"
+   }
+  },
+  {
+   "type": "material",
+   "path": "/Game/Dinos/Common/M_DinoEye",
+   "model": "MSM_ClearCoat",
+   "usage": [
+    "SkeletalMesh",
+    "Nanite"
+   ],
+   "nodes": {
+    "uv": {
+     "class": "TextureCoordinate"
+    },
+    "pre": {
+     "class": "PreSkinnedPosition"
+    },
+    "ref": {
+     "class": "VertexInterpolator",
+     "in": {
+      "VS": "pre"
+     }
+    },
+    "cam": {
+     "class": "CameraVectorWS"
+    },
+    "vt": {
+     "class": "Transform",
+     "props": {
+      "TransformSourceType": "TRANSFORMSOURCE_World",
+      "TransformType": "TRANSFORM_Tangent"
+     },
+     "in": {
+      "": "cam"
+     }
+    },
+    "iris": {
+     "vector": "Iris",
+     "default": [
+      0.2,
+      0.085,
+      0.022,
+      1
+     ]
+    },
+    "irisin": {
+     "vector": "IrisInner",
+     "default": [
+      0.32,
+      0.13,
+      0.03,
+      1
+     ]
+    },
+    "scl": {
+     "vector": "Sclera",
+     "default": [
+      0.1,
+      0.055,
+      0.035,
+      1
+     ]
+    },
+    "shape": {
+     "vector": "Shape",
+     "default": [
+      0.36,
+      0.35,
+      2.2,
+      0.55
+     ]
+    },
+    "pupil": {
+     "scalar": "Pupil",
+     "default": 0.45,
+     "cpd": 10
+    },
+    "shine": {
+     "scalar": "Shine",
+     "default": 0,
+     "cpd": 9
+    },
+    "dead": {
+     "scalar": "Dead",
+     "default": 0
+    },
+    "eye": {
+     "custom": "return DS_Eye(UV, V, Ref, Iris, IrisIn, Sclera, Shape, Pupil, Shine, Dead, OutNormal, OutRough, OutEmissive, OutCoat, OutAO);",
+     "include": [
+      "/DinoHunter/DinoSkin.ush"
+     ],
+     "out": "float3",
+     "in": {
+      "UV": "uv",
+      "V": "vt",
+      "Ref": "ref",
+      "Iris": "iris.RGBA",
+      "IrisIn": "irisin.RGBA",
+      "Sclera": "scl.RGBA",
+      "Shape": "shape.RGBA",
+      "Pupil": "pupil",
+      "Shine": "shine",
+      "Dead": "dead"
+     },
+     "outs": {
+      "OutNormal": "float3",
+      "OutRough": "float",
+      "OutEmissive": "float3",
+      "OutCoat": "float",
+      "OutAO": "float"
+     }
+    },
+    "eyeSpec": {
+     "class": "Constant",
+     "props": {
+      "R": 0.13
+     }
+    },
+    "cr": {
+     "class": "Constant",
+     "props": {
+      "R": 0.047
+     }
+    }
+   },
+   "pins": {
+    "BaseColor": "eye",
+    "Normal": "eye.OutNormal",
+    "Specular": "eyeSpec",
+    "Roughness": "eye.OutRough",
+    "EmissiveColor": "eye.OutEmissive",
+    "CustomData0": "eye.OutCoat",
+    "CustomData1": "cr",
+    "AmbientOcclusion": "eye.OutAO"
+   }
+  }
+ ]
+}

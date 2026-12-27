@@ -1,0 +1,32 @@
+0.0 trace 1
+0.5 move 1 0
+3.0 jog 1
+5.0 jog 0
+5.0 sprint 1
+9.0 sprint 0
+9.0 press crouch
+12.0 press prone
+15.0 press prone
+15.5 move 0 0
+# logs of 25 45 70 88 125 cm north along y=-1500
+17.0 tp 300 -1500 0 0
+17.5 move 1 0
+20.0 press step
+21.0 press step
+22.0 press step
+23.0 press step
+25.0 press step
+27.0 press step
+29.0 press step
+31.0 press step
+33.0 move 0 0
+# slopes 20 35 50
+34.0 tp 1300 3000 0 0
+34.5 move 1 0
+40.0 tp 1300 3900 0 0
+46.0 tp 1300 4800 0 0
+# pool
+51.0 tp -2800 4000 0 180
+58.0 sprint 0
+70.0 move 0 0
+71.0 quit
