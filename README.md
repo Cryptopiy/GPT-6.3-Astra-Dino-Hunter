@@ -1,9 +1,5 @@
 # Dino Hunter · 24h & 48h
 
-> **Идёт загрузка v1.0.0.** Код, документация и примеры уже доступны. Скачивание игр и крупных ресурсов заработает после публикации [релиза](https://github.com/Cryptopiy/GPT-6.3-Astra-Dino-Hunter/releases).
->
-> **v1.0.0 is uploading.** Code, documentation and examples are available. Game and data downloads will work when the [release](https://github.com/Cryptopiy/GPT-6.3-Astra-Dino-Hunter/releases) goes live.
-
 [Русский](#ru) · [English](#en) · [YouTube · Cryptopiy](https://www.youtube.com/@cryptopiy_) · [Releases](https://github.com/Cryptopiy/GPT-6.3-Astra-Dino-Hunter/releases)
 
 | [24h](Game-24h) · Тираннозавр / T. rex | [48h](Game-48h) · Трицератопс / Triceratops |
