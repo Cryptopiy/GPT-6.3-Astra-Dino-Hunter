@@ -29,6 +29,10 @@
 
 **Управление и скриншоты** · [Игра 24h](Game-24h/README.md#ru) · [Игра 48h](Game-48h/README.md#ru) · [Помощь при установке](Launcher/README.md#ru)
 
+### Галерея референсов
+
+Распакуйте [ZIP репозитория](https://github.com/Cryptopiy/GPT-6.3-Astra-Dino-Hunter/archive/refs/heads/main.zip) и откройте **Gallery/index.html** двойным щелчком. Поиск по 1 260 записям, десять исходных кадров и две пары сравнений доступны сразу. После восстановления обеих игр через **Get-Projects.exe** в галерее будут доступны все 148 пар. Вкладка «Промпты» показывает оригинал, помеченный машинный перевод и исходные изображения. Переключайте кадры стрелками ← и →.
+
 ### Полные проекты и работа с ИИ
 
 1. Скачайте [ZIP репозитория](https://github.com/Cryptopiy/GPT-6.3-Astra-Dino-Hunter/archive/refs/heads/main.zip) и распакуйте в короткий путь, например `C:\Dino`. Можно также сделать `git clone`.
@@ -56,6 +60,10 @@ Use the same file next time. Installed games work offline. Keep the `Game-24h` o
 Use 64-bit Windows with DirectX 12 support. The launchers use .NET Framework 4.8. Playing a packaged build requires no Unreal Editor, Git or Python. These launchers are unsigned. You can inspect the [source](Launcher/Program.cs) and [checksums](https://github.com/Cryptopiy/GPT-6.3-Astra-Dino-Hunter/releases/download/v1.0.0/SHA256SUMS.txt).
 
 **Controls and screenshots** · [24h](Game-24h/README.md#en) · [48h](Game-48h/README.md#en) · [Installation help](Launcher/README.md#en)
+
+### Reference gallery
+
+Extract the [repository ZIP](https://github.com/Cryptopiy/GPT-6.3-Astra-Dino-Hunter/archive/refs/heads/main.zip) and double-click **Gallery/index.html**. Search all 1,260 records, browse ten initial targets and open two comparison pairs immediately. Restore both projects with **Get-Projects.exe** to see all 148 pairs. The Prompts tab shows the original, a marked machine translation and input images. Use ← and → to browse.
 
 ### Full projects and AI workflow
 

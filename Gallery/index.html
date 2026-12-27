@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'">
+<title>Dino Hunter · Галерея / Gallery</title>
+<link rel="stylesheet" href="style.css">
+<script src="catalog.js" defer></script>
+<script src="viewer.js" defer></script>
+</head>
+<body>
+<header>
+ <div><b>Dino Hunter</b><span id="brand"></span></div>
+ <div class="seg"><button id="ru">RU</button><button id="en">EN</button></div>
+</header>
+<div id="page">
+ <nav>
+  <div class="seg"><button id="e24">24h</button><button id="e48">48h</button></div>
+  <div id="tabs"><button id="style"></button><button id="pairs"></button><button id="prompts"></button></div>
+  <input id="find" type="search" autocomplete="off">
+  <small id="count"></small>
+  <div id="items"></div>
+ </nav>
+ <main>
+  <div id="bar"><div><small id="tag"></small><h1 id="title"></h1></div>
+   <div class="seg"><button id="prev" aria-label="Назад / Back">←</button><button id="next" aria-label="Далее / Next">→</button></div>
+  </div>
+  <section id="images"></section>
+  <aside id="hint" hidden></aside>
+  <div id="actions"><button id="goto"></button><button id="version"></button><button id="copy"></button></div>
+  <p id="prompt"></p>
+  <div id="inputs"></div>
+  <footer>Cryptopiy · youtube.com/@cryptopiy_</footer>
+ </main>
+</div>
+</body>
+</html>
