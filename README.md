@@ -1,9 +1,5 @@
 # Dino Hunter · 24h & 48h
 
-**Обе игры готовы к запуску.** Загружайте Play-24h.exe или Play-48h.exe. Данные для редактора ещё загружаются. Используйте Get-Projects.exe после завершения передачи.
-
-**Both games are ready to play.** Download Play-24h.exe or Play-48h.exe. Editor data is still uploading. Use Get-Projects.exe after the transfer completes.
-
 [Русский](#ru) · [English](#en) · [YouTube · Cryptopiy](https://www.youtube.com/@cryptopiy_) · [Releases](https://github.com/Cryptopiy/GPT-6.3-Astra-Dino-Hunter/releases)
 
 | [24h](Game-24h) · Тираннозавр / T. rex | [48h](Game-48h) · Трицератопс / Triceratops |
