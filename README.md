@@ -14,7 +14,7 @@
 <a id="ru"></a>
 ## Русский
 
-Две самостоятельные игры об охоте на динозавров от первого лица. Один творческий бриф, семь видов животных и два разных заповедника на Unreal Engine 5.8. Метки **24h** и **48h** обозначают заданные бюджеты активной разработки. На снимках выше — кадры из игр.
+**Dino Hunter 24h** и **Dino Hunter 48h** — две самостоятельные игры об охоте на динозавров от первого лица. Одно задание, семь видов динозавров и два разных заповедника на Unreal Engine 5.8. На снимках выше — кадры из игр.
 
 ### Как запустить на Windows
 
@@ -46,7 +46,7 @@
 <a id="en"></a>
 ## English
 
-Two independent first-person dinosaur hunting games built from one brief. Explore two different reserves with seven species in Unreal Engine 5.8. **24h** and **48h** identify the assigned active development budgets. The pictures above are in-game captures.
+**Dino Hunter 24h** and **Dino Hunter 48h** are two independent first-person dinosaur hunting games built from one brief. Explore two different reserves with seven species in Unreal Engine 5.8. The pictures above are in-game captures.
 
 ### Play on Windows
 

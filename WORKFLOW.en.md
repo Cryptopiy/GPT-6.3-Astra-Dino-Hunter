@@ -6,7 +6,7 @@
 
 ## The experiment
 
-Both projects started from the same brief. Original development used Claude Opus 5.6 Max in Ultracode mode. GPT-6.3 Astra generated visual targets and participated in continued development. Folder names identify the planned active work budgets. The plans excluded interruptions and idle time. These labels do not certify actual elapsed work.
+Both games started from the same brief. The creator allotted 24 hours to **24h** and 48 hours to **48h**. Claude Opus 5.6 Max started both games in Ultracode mode. GPT-6.3 Astra created visual references and continued development in Persistent mode, then Opus took over again.
 
 Each reserve features Triceratops, Parasaurolophus, Tyrannosaurus, Deinonychus, Pachycephalosaurus, Ankylosaurus and Gallimimus. The core loop runs from finding tracks to recording the encounter in a field journal. Animals respond to sight, sound and scent carried by wind.
 

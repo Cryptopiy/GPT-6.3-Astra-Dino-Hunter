@@ -8,7 +8,7 @@
 
 Build an original first-person dinosaur hunting game from scratch. Use the slow, observation-based hunting of theHunter: Call of the Wild as a genre reference. For this YouTube project, prioritize convincing visuals and encounters driven by animal behavior.
 
-The active work budget for this edition was 48 hours.
+Edition **48h**. The brief allows 48 hours for development.
 
 ## 1.The main rule: first the reference from GPT 6.3 Astra
 
