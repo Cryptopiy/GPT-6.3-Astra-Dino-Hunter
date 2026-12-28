@@ -1,11 +1,11 @@
 # Dino Hunter · 48h
 
-[Русский](#ru) · [English](#en) · [Play-48h.exe](https://github.com/Cryptopiy/GPT-6.3-Astra-Dino-Hunter/releases/download/v1.0.0/Play-48h.exe) · [↑](../README.md)
+[Русский](#ru) · [English](#en) · [Скачать / Download](../README.md) · [↑](../README.md)
 
 <a id="ru"></a>
 ## Русский
 
-Откройте **Play-48h.exe**, нажмите **1** и **Enter**. Загрузка займёт 5,27 ГБ. Оставьте 7 ГБ. Выберите **Новая охота**. Найдите открытый вид на реку и нажмите **Tab**, чтобы осмотреть дальний берег в бинокль. Для осмотра винтовки в этой версии нажмите **V**.
+[Инструкция для Windows](../README.md#ru). Выберите **Новая охота**. Найдите открытый вид на реку и нажмите **Tab**, чтобы осмотреть дальний берег в бинокль. Для осмотра винтовки в этой версии нажмите **V**.
 
 ![Главное меню 48h](../Gallery/48h-ru.png)
 
@@ -14,7 +14,7 @@
 <a id="en"></a>
 ## English
 
-Open **Play-48h.exe**, type **2** and press **Enter**. The initial download is 5.27 GB. Allow 7 GB of disk space. Choose **New hunt**. Find a clear view of the river and press **Tab** to scan the far bank through binoculars. Use **V** to inspect your rifle in this version.
+[Windows instructions](../README.md#en). Choose **New hunt**. Find a clear view of the river and press **Tab** to scan the far bank through binoculars. Use **V** to inspect your rifle in this version.
 
 ![48h main menu](../Gallery/48h-en.png)
 

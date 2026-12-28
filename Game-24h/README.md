@@ -1,11 +1,11 @@
 # Dino Hunter · 24h
 
-[Русский](#ru) · [English](#en) · [Play-24h.exe](https://github.com/Cryptopiy/GPT-6.3-Astra-Dino-Hunter/releases/download/v1.0.0/Play-24h.exe) · [↑](../README.md)
+[Русский](#ru) · [English](#en) · [Скачать / Download](../README.md) · [↑](../README.md)
 
 <a id="ru"></a>
 ## Русский
 
-Откройте **Play-24h.exe**, нажмите **1** и **Enter**. Первая загрузка займёт 3,42 ГБ. На время установки оставьте 8 ГБ. В меню выберите **Охота**. С берега озера следите за просеками. Нажмите **Q**, чтобы проверить ветер, прежде чем подойти к стаду.
+[Инструкция для Windows](../README.md#ru). В меню выберите **Охота**. С берега озера следите за просеками. Нажмите **Q**, чтобы проверить ветер, прежде чем подойти к стаду.
 
 ![Главное меню 24h](../Gallery/24h-ru.png)
 
@@ -14,7 +14,7 @@
 <a id="en"></a>
 ## English
 
-Open **Play-24h.exe**, type **2** and press **Enter**. The first download is 3.42 GB. Allow 8 GB during setup. Choose **Hunt**. Watch the clearings from the lakeshore. Press **Q** to check the wind before moving in on a herd.
+[Windows instructions](../README.md#en). Choose **Hunt**. Watch the clearings from the lakeshore. Press **Q** to check the wind before moving in on a herd.
 
 ![24h main menu](../Gallery/24h-en.png)
 

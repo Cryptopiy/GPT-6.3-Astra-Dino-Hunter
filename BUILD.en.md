@@ -2,11 +2,11 @@
 
 [Русский](BUILD.ru.md) · [Home](README.md#en) · [AI workflow](WORKFLOW.en.md)
 
-Use `Play-24h.exe` or `Play-48h.exe` to play. This guide covers working with the source projects.
+See the [Windows instructions](README.md#en) to play. This guide covers working with the source projects.
 
 ## 1. Restore your project
 
-Extract the [source ZIP](https://github.com/Cryptopiy/GPT-6.3-Astra-Dino-Hunter/archive/refs/heads/main.zip) to a short local path such as `C:\Dino`, outside cloud sync. Run **Get-Projects.exe** and select an edition. Allow additional space for Unreal Engine, caches, intermediate files and your own build.
+Extract the source ZIP and project data using the [project file instructions](Downloads/README.md#en). Allow extra space for the editor, its cache and builds.
 
 | Edition | Project download | Extracted data | Content only | Project file |
 |---|---:|---:|---:|---|
@@ -14,14 +14,6 @@ Extract the [source ZIP](https://github.com/Cryptopiy/GPT-6.3-Astra-Dino-Hunter/
 | 48h | 17.30 GB | 21.27 GB | 7.08 GB | [Game-48h/DinoHunter/DinoHunter.uproject](Game-48h/DinoHunter/DinoHunter.uproject) |
 
 “Content only” is the editor data download. Restore the source textures, meshes, visual comparisons and clips before editing assets. Run the following in PowerShell at the repository root.
-
-```powershell
-.\Get-Projects.exe --en --24 --content-only
-.\Get-Projects.exe --en --48
-.\Get-Projects.exe --en --48 --verify
-```
-
-See [installation help](Launcher/README.md#en) for file groups, offline setup and verification.
 
 ## 2. Install the tools
 

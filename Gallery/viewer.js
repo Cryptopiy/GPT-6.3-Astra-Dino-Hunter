@@ -40,7 +40,7 @@ function show(){
  $('prev').disabled=cursor<=0;
  $('next').disabled=cursor>=filtered.length-1;
  $('hint').hidden=true;
- $('hint').textContent=t('Для просмотра остальных изображений запустите Get-Projects.exe в корне репозитория и выберите нужную игру.','For more images run Get-Projects.exe in the repository root and select this edition.');
+ $('hint').textContent=t('Для просмотра остальных изображений распакуйте архивы Art в папку своей игры. Инструкция в Downloads/README.md.','For more images, extract the Art ZIPs into your game folder. See Downloads/README.md.');
  clear($('images'));clear($('inputs'));
  $('tag').textContent='';$('prompt').textContent='';
  $('goto').hidden=true;$('version').hidden=true;$('copy').hidden=true;

@@ -2,7 +2,7 @@
 
 # Dino Hunter controls and capture commands
 
-Use [Play-24h.exe](README.md#en) for the initial download. The commands below target the installed game at `Build/Windows/DinoHunter.exe`.
+[Download and extract the game](../README.md#en). In the examples below, replace `Build/Windows/DinoHunter.exe` with the path to the extracted `DinoHunter.exe`.
 
 ## Controls
 

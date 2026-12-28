@@ -2,7 +2,7 @@
 
 [Русский](AI.ru.md) · [Development workflow](WORKFLOW.en.md) · [Build guide](BUILD.en.md)
 
-Paste the block into an agent chat. Add the repository URL, theme, platform, constraints and budget. If the agent can only see Git, restore images with `Get-Projects.exe` first or attach the relevant files.
+Paste the block into an agent chat. Add the repository URL, theme, platform, constraints and budget. If the agent can only see Git, restore images from the [Art archives](Downloads/README.md#en) first or attach the relevant files.
 
 ```text
 Build an original first-person game about [theme]. Target [platform] with [hours] of active work. Read WORKFLOW.en.md and BUILD.en.md. Study Game-24h and Game-48h as examples of project organization. Create a separate working directory and preserve both examples.

@@ -21,7 +21,7 @@ foreach ($file in $uproject,$build,$editor,$uat) {
 }
 $level=Join-Path $projectRoot ("Content\"+$map.Substring(6)+'.umap')
 if (-not (Test-Path -LiteralPath $level -PathType Leaf)) {
-    throw 'Run Get-Projects.exe first / Сначала запустите Get-Projects.exe'
+    throw 'Extract Content ZIPs first. See Downloads/README.md / Распакуйте архивы Content по инструкции Downloads/README.md'
 }
 Write-Output "$Edition  $uproject  $map"
 if ($Action -eq 'Check') { return }

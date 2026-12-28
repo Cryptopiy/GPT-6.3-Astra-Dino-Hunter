@@ -1,5 +1,7 @@
 [English · machine translation](COMMANDS.en.md)
 
+[Как скачать игру](../README.md#ru). После распаковки подставьте в команды ниже путь к `DinoHunter.exe` из папки игры вместо `Build/Windows/DinoHunter.exe`.
+
 <!-- archive -->
 
 # Команды съёмки Dino Hunter

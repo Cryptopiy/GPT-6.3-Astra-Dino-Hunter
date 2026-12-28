@@ -2,7 +2,7 @@
 
 # Dino Hunter capture commands
 
-Use [Play-48h.exe](README.md#en) to install and start the game. The following commands target the installed executable. It sets up a scene, records the requested sequence and exits.
+[Download and extract the game](../README.md#en). In the examples below, replace `Build/Windows/DinoHunter.exe` with the path to the extracted `DinoHunter.exe`.
 
     Build\Windows\DinoHunter.exe -Scene=Hunt -Species=TRex -Count=1 -Distance=60 -Place=OldForest -Hour=22 -Weather=Storm -Season=Summer -Seed=7 -Camera=Player -AutoPlay=Hunt -HUD=0 -Seconds=30 -Record=Clips/trex_night
 

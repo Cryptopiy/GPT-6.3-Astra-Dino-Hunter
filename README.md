@@ -5,35 +5,29 @@
 | [24h](Game-24h) · Тираннозавр / T. rex | [48h](Game-48h) · Трицератопс / Triceratops |
 |:---:|:---:|
 | [![24h](Game-24h/Pairs/trex_ridge_game.png)](Game-24h/Pairs/trex_ridge_game.png) | [![48h](Game-48h/Pairs/triceratops_charge_game.png)](Game-48h/Pairs/triceratops_charge_game.png) |
-| [Скачать / Download Play-24h.exe](https://github.com/Cryptopiy/GPT-6.3-Astra-Dino-Hunter/releases/download/v1.0.0/Play-24h.exe) · 3.42 GB | [Скачать / Download Play-48h.exe](https://github.com/Cryptopiy/GPT-6.3-Astra-Dino-Hunter/releases/download/v1.0.0/Play-48h.exe) · 5.27 GB |
+
+> Сборки переходят на обычные архивы. Дождитесь ссылок на все части. Если игра уже установлена, откройте `Build/Windows/DinoHunter.exe` в её папке. Оставьте папки `DinoHunter` и `Engine` рядом с ним.
+>
+> Game downloads are moving to standard archives. Please wait for links to all volumes. If the game is installed, open `Build/Windows/DinoHunter.exe` in its folder. Keep the `DinoHunter` and `Engine` folders alongside it.
+
 
 <a id="ru"></a>
 ## Русский
 
 **Dino Hunter 24h** и **Dino Hunter 48h** — две самостоятельные игры об охоте на динозавров от первого лица. Одно задание, семь видов динозавров и два разных заповедника на Unreal Engine 5.8. На снимках выше — кадры из игр.
+### Windows x64 · DirectX 12
 
-### Как запустить на Windows
+[Ход обновления](https://github.com/Cryptopiy/GPT-6.3-Astra-Dino-Hunter/releases/latest)
 
-1. Скачайте **один** файл для выбранной игры. Для [24h](https://github.com/Cryptopiy/GPT-6.3-Astra-Dino-Hunter/releases/download/v1.0.0/Play-24h.exe) оставьте 8 ГБ свободного места, для [48h](https://github.com/Cryptopiy/GPT-6.3-Astra-Dino-Hunter/releases/download/v1.0.0/Play-48h.exe) хватит 7 ГБ. Разница связана с распаковкой.
-2. Переместите файл в постоянную папку, например `C:\Games\Dino`. Откройте двойным щелчком. Введите `1` для русского или `2` для английского и нажмите **Enter**.
-3. При первом запуске оставьте окно открытым. Программа скачает сборку из GitHub Releases, сверит SHA-256, распакует файлы и запустит игру. При обрыве связи откройте тот же файл повторно.
-4. В меню выберите **Охота** или **Новая охота**. Ходите клавишами **WASD**, осматривайтесь мышью. Правая кнопка поднимает прицел, левая стреляет. **E** позволяет изучать следы, **J** открывает журнал.
+В меню выберите **Охота** или **Новая охота**. Ходите клавишами **WASD**, осматривайтесь мышью. Правая кнопка поднимает прицел, левая стреляет. **E** позволяет изучать следы, **J** открывает журнал.
 
-Для следующих запусков открывайте тот же файл. Установленная игра работает без интернета. Папку `Game-24h` или `Game-48h` оставьте рядом с файлом запуска. Если вы уже распаковали весь репозиторий, используйте `Play` внутри папки игры.
+**Управление и скриншоты** · [Игра 24h](Game-24h/README.md#ru) · [Игра 48h](Game-48h/README.md#ru)
 
-Нужна 64-разрядная Windows с поддержкой DirectX 12. Загрузчики используют .NET Framework 4.8. Для готовых игр не требуется редактор Unreal Engine, Git или Python. Файлы запуска без цифровой подписи. [Исходный код загрузчика](Launcher/Program.cs) и [контрольные суммы](https://github.com/Cryptopiy/GPT-6.3-Astra-Dino-Hunter/releases/download/v1.0.0/SHA256SUMS.txt) доступны для проверки.
+### Галерея и полные проекты
 
-**Управление и скриншоты** · [Игра 24h](Game-24h/README.md#ru) · [Игра 48h](Game-48h/README.md#ru) · [Помощь при установке](Launcher/README.md#ru)
-
-### Галерея референсов
-
-Распакуйте [ZIP репозитория](https://github.com/Cryptopiy/GPT-6.3-Astra-Dino-Hunter/archive/refs/heads/main.zip) и откройте **Gallery/index.html** двойным щелчком. Поиск по 1 260 записям, десять исходных кадров и две пары сравнений доступны сразу. После восстановления обеих игр через **Get-Projects.exe** в галерее будут доступны все 148 пар. Вкладка «Промпты» показывает оригинал, помеченный машинный перевод и исходные изображения. Переключайте кадры стрелками ← и →.
-
-### Полные проекты и работа с ИИ
-
-1. Скачайте [ZIP репозитория](https://github.com/Cryptopiy/GPT-6.3-Astra-Dino-Hunter/archive/refs/heads/main.zip) и распакуйте в короткий путь, например `C:\Dino`. Можно также сделать `git clone`.
-2. Откройте **Get-Projects.exe** в корне, выберите язык и проект. Цифра `3` восстановит оба. Оставьте 40 ГБ под материалы двух проектов и отдельно место для сборки. Готовые игры устанавливаются независимо.
-3. Откройте [руководство по сборке](BUILD.ru.md) или передайте ИИ [готовый бриф](AI.ru.md) вместе с [описанием разработки](WORKFLOW.ru.md). В каждой папке есть C++, шейдеры, настройки, генераторы, запросы, исходные ориентиры, тесты и сравнения. Крупные файлы хранятся в релизе того же репозитория. Архив **Code → Download ZIP** содержит код и загрузчик этих материалов.
+1. Распакуйте [ZIP с исходниками](https://github.com/Cryptopiy/GPT-6.3-Astra-Dino-Hunter/archive/refs/heads/main.zip) и откройте **Gallery/index.html**. Поиск по 1 260 записям, десять исходных кадров и две пары сравнений доступны сразу. Для всех 148 пар распакуйте ZIP из строк **Art** для обеих игр по [инструкции](Downloads/README.md#ru). Вкладка «Промпты» показывает оригинал, помеченный машинный перевод и исходные изображения.
+2. Для разработки выберите [данные проекта](Downloads/README.md#ru) и следуйте [руководству по сборке](BUILD.ru.md). Для полного проекта нужны все четыре группы ZIP выбранной игры. Для сборки также потребуется место под редактор и его кэш.
+3. Чтобы повторить процесс с ИИ, передайте агенту [готовый бриф](AI.ru.md) и [описание разработки](WORKFLOW.ru.md). В каждой папке есть C++, шейдеры, настройки, генераторы, промпты, тесты и сравнения.
 
 [Лицензия](LICENSE) разрешает использовать и изменять авторские материалы, в том числе в коммерческих проектах. При публикации укажите **[Cryptopiy](https://www.youtube.com/@cryptopiy_)** и ссылку на канал. При распространении приложите лицензию. Для движка и сторонних материалов действуют [их условия](THIRD_PARTY.md).
 
@@ -43,28 +37,18 @@
 ## English
 
 **Dino Hunter 24h** and **Dino Hunter 48h** are two independent first-person dinosaur hunting games built from one brief. Explore two different reserves with seven species in Unreal Engine 5.8. The pictures above are in-game captures.
+### Windows x64 · DirectX 12
 
-### Play on Windows
+[Download status](https://github.com/Cryptopiy/GPT-6.3-Astra-Dino-Hunter/releases/latest)
 
-1. Download **one** file. Allow 8 GB of free space for [24h](https://github.com/Cryptopiy/GPT-6.3-Astra-Dino-Hunter/releases/download/v1.0.0/Play-24h.exe) or 7 GB for [48h](https://github.com/Cryptopiy/GPT-6.3-Astra-Dino-Hunter/releases/download/v1.0.0/Play-48h.exe). The installers use different amounts of temporary space.
-2. Put the file in a permanent writable folder such as `C:\Games\Dino`. Double-click it, type `2` for English or `1` for Russian and press **Enter**.
-3. Leave the window open on first launch. It downloads the build from GitHub Releases, checks SHA-256, unpacks it and starts the game. If the connection drops, run the same file again.
-4. Choose **Hunt** or **New hunt**. Move with **WASD**, look around with the mouse, aim with the right button and fire with the left. Press **E** to examine tracks and **J** to open your journal.
+Choose **Hunt** or **New hunt** in the menu. Move with **WASD** and look around with the mouse. Right click to aim and left click to shoot. Press **E** to inspect tracks and **J** for the journal.
 
-Use the same file next time. Installed games work offline. Keep the `Game-24h` or `Game-48h` directory beside the launcher. If you extracted the repository, use the `Play` file inside the game folder.
+**Controls and screenshots** · [24h](Game-24h/README.md#en) · [48h](Game-48h/README.md#en)
 
-Use 64-bit Windows with DirectX 12 support. The launchers use .NET Framework 4.8. Playing a packaged build requires no Unreal Editor, Git or Python. These launchers are unsigned. You can inspect the [source](Launcher/Program.cs) and [checksums](https://github.com/Cryptopiy/GPT-6.3-Astra-Dino-Hunter/releases/download/v1.0.0/SHA256SUMS.txt).
+### Reference gallery and full projects
 
-**Controls and screenshots** · [24h](Game-24h/README.md#en) · [48h](Game-48h/README.md#en) · [Installation help](Launcher/README.md#en)
-
-### Reference gallery
-
-Extract the [repository ZIP](https://github.com/Cryptopiy/GPT-6.3-Astra-Dino-Hunter/archive/refs/heads/main.zip) and double-click **Gallery/index.html**. Search all 1,260 records, browse ten initial targets and open two comparison pairs immediately. Restore both projects with **Get-Projects.exe** to see all 148 pairs. The Prompts tab shows the original, a marked machine translation and input images. Use ← and → to browse.
-
-### Full projects and AI workflow
-
-1. Extract the [repository ZIP](https://github.com/Cryptopiy/GPT-6.3-Astra-Dino-Hunter/archive/refs/heads/main.zip) to a short path such as `C:\Dino`, or clone with Git.
-2. Run **Get-Projects.exe** at the repository root. Choose a language and a project. Select `3` for both. Allow 40 GB for both projects plus separate build space. Playable builds install independently.
-3. Follow the [build guide](BUILD.en.md), or give an AI the [starter brief](AI.en.md) and [development workflow](WORKFLOW.en.md). Each folder includes C++, shaders, settings, generators, prompts, visual targets, tests and comparisons. Large files live in this repository's release. **Code → Download ZIP** includes the code and the program that retrieves those files.
+1. Extract the [source ZIP](https://github.com/Cryptopiy/GPT-6.3-Astra-Dino-Hunter/archive/refs/heads/main.zip) and open **Gallery/index.html**. Search 1,260 entries, view the first ten style frames and compare two pairs right away. For all 148 pairs, extract the **Art** ZIPs for both games using the [instructions](Downloads/README.md#en). The Prompts tab includes originals, labeled machine translations and input images.
+2. For development, download the [project files](Downloads/README.md#en) and follow the [build guide](BUILD.en.md). All four groups of ZIPs make up a full project. Allow extra space for the editor and build cache.
+3. To follow the workflow with an AI agent, share the [starter brief](AI.en.md) and [development workflow](WORKFLOW.en.md). Each project includes C++, shaders, settings, generators, prompts, tests and comparisons.
 
 The [license](LICENSE) permits reuse and modification of the author's materials, including commercial use. Credit **[Cryptopiy](https://www.youtube.com/@cryptopiy_)** with the channel link when publishing. Include the license when redistributing. See [third-party terms](THIRD_PARTY.md) for engine and dependency rights.
